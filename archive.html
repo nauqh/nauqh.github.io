@@ -50,7 +50,7 @@
                     </g>
                 </svg>
             </a>
-            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu">
+            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
                 <span class="nav__menu-btn-text"><span
                         class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
                 <span class="nav__menu-btn-icon"><span class="nav__menu-icon-roller"><span
@@ -65,7 +65,7 @@
     <div class="nav-backdrop" id="navBackdrop"></div>
 
     <!--=============== NAV OVERLAY ===============-->
-    <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="nav-overlay__header">
             <a href="index.html" class="nav-overlay__brand">Minh Quan</a>
             <button class="nav-overlay__close" id="navClose" aria-label="Close menu">
@@ -102,64 +102,64 @@
             <div class="container">
                 <div class="archive__header">
                     <h1 class="section__title">the <em>archive</em></h1>
-                    <p class="archive__subtitle">A comprehensive list of all my projects and work</p>
+                    <p class="archive__subtitle">Older and smaller projects, with links where they still run</p>
                 </div>
 
                 <div class="archive__content">
-                    <div class="archive__table">
-                        <div class="archive__table-header">
-                            <div class="archive__col">Year</div>
-                            <div class="archive__col">Title</div>
-                            <div class="archive__col">Category</div>
-                            <div class="archive__col">Built with</div>
-                            <div class="archive__col">Links</div>
+                    <div class="archive__table" role="table" aria-label="All projects">
+                        <div class="archive__table-header" role="row">
+                            <div class="archive__col" role="columnheader">Year</div>
+                            <div class="archive__col" role="columnheader">Title</div>
+                            <div class="archive__col" role="columnheader">Category</div>
+                            <div class="archive__col" role="columnheader">Built with</div>
+                            <div class="archive__col" role="columnheader">Links</div>
                         </div>
 
-                        <div class="archive__table-body">
+                        <div class="archive__table-body" role="rowgroup">
                             <!-- Projects -->
-                            <div class="archive__row">
-                                <div class="archive__col">2024</div>
-                                <div class="archive__col">
-                                    <a href="https://csassessment.it.com/" target="_blank" class="archive__title-link">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2024</div>
+                                <div class="archive__col" role="cell">
+                                    <a href="https://eassess.vercel.app/" target="_blank" class="archive__title-link">
                                         Online Assessment Platform
                                     </a>
                                 </div>
-                                <div class="archive__col">Web App</div>
-                                <div class="archive__col">Next.js · Shadcn · Clerk · FastAPI</div>
-                                <div class="archive__col">
-                                    <a href="https://csassessment.it.com/" target="_blank" class="archive__link" aria-label="Live site">
+                                <div class="archive__col" role="cell">Web App</div>
+                                <div class="archive__col" role="cell">FastAPI · React · PostgreSQL · Docker</div>
+                                <div class="archive__col" role="cell">
+                                    <a href="https://eassess.vercel.app/" target="_blank" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2024</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2024</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/ti" target="_blank" class="archive__title-link">
                                         AI Teaching Assistant
                                     </a>
                                 </div>
-                                <div class="archive__col">AI Tool</div>
-                                <div class="archive__col">OpenAI · Next.js · GitHub · ChromaDB · Discord.py</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">AI Tool</div>
+                                <div class="archive__col" role="cell">OpenAI · Next.js · GitHub · ChromaDB · Discord.py</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/ti" target="_blank" class="archive__link" aria-label="GitHub repository">
                                         <i class="bx bxl-github"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2024</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2024</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://keleidoscope.vercel.app/" target="_blank"
                                         class="archive__title-link">
                                         Keleidoscope
                                     </a>
                                 </div>
-                                <div class="archive__col">Web App</div>
-                                <div class="archive__col">Next.js · Shadcn · Tailwind</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Web App</div>
+                                <div class="archive__col" role="cell">Next.js · Shadcn · Tailwind</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://keleidoscope.vercel.app/" target="_blank" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
                                     </a>
@@ -170,91 +170,85 @@
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://hymaram.streamlit.app/" target="_blank"
                                         class="archive__title-link">
                                         ARAM Analysis
                                     </a>
                                 </div>
-                                <div class="archive__col">Data Analysis</div>
-                                <div class="archive__col">Streamlit · RiotAPI · Pandas · Plotly</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Data Analysis</div>
+                                <div class="archive__col" role="cell">Streamlit · RiotAPI · Pandas · Plotly</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://hymaram.streamlit.app/" target="_blank" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2024</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2024</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/resonance" target="_blank"
                                         class="archive__title-link">
                                         Musicotherapy
                                     </a>
                                 </div>
-                                <div class="archive__col">Data</div>
-                                <div class="archive__col">React · FastAPI · OpenAI</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Data</div>
+                                <div class="archive__col" role="cell">React · FastAPI · OpenAI</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/resonance" target="_blank" class="archive__link" aria-label="GitHub repository">
                                         <i class="bx bxl-github"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2024</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2024</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/Echodb-app" target="_blank"
                                         class="archive__title-link">
                                         Echodb
                                     </a>
                                 </div>
-                                <div class="archive__col">Data</div>
-                                <div class="archive__col">FastAPI · Airflow · PostgreSQL</div>
-                                <div class="archive__col">
-                                    <a href="error.html" class="archive__link" aria-label="Live site">
-                                        <i class="bx bx-link-alt"></i>
-                                    </a>
+                                <div class="archive__col" role="cell">Data</div>
+                                <div class="archive__col" role="cell">FastAPI · Airflow · PostgreSQL</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/Echodb-app" target="_blank" class="archive__link" aria-label="GitHub repository">
                                         <i class="bx bxl-github"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/Ashema" target="_blank"
                                         class="archive__title-link">
                                         Phonobot
                                     </a>
                                 </div>
-                                <div class="archive__col">Software</div>
-                                <div class="archive__col">Hikari · Discord API</div>
-                                <div class="archive__col">
-                                    <a href="error.html" class="archive__link" aria-label="Live site">
-                                        <i class="bx bx-link-alt"></i>
-                                    </a>
+                                <div class="archive__col" role="cell">Software</div>
+                                <div class="archive__col" role="cell">Hikari · Discord API</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://github.com/nauqh/Ashema" target="_blank" class="archive__link" aria-label="GitHub repository">
                                         <i class="bx bxl-github"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://public.tableau.com/views/Musicdashboard_16932136545670/Dashboard"
                                         target="_blank" class="archive__title-link">
                                         Music Correlation
                                     </a>
                                 </div>
-                                <div class="archive__col">Data</div>
-                                <div class="archive__col">Tableau</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Data</div>
+                                <div class="archive__col" role="cell">Tableau</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://public.tableau.com/views/Musicdashboard_16932136545670/Dashboard"
                                         target="_blank" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
@@ -262,17 +256,17 @@
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://nauqh.github.io/porodocs/" target="_blank"
                                         class="archive__title-link">
                                         Porobot
                                     </a>
                                 </div>
-                                <div class="archive__col">Software</div>
-                                <div class="archive__col">Riot API · Discord.py</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Software</div>
+                                <div class="archive__col" role="cell">Riot API · Discord.py</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://nauqh.github.io/porodocs/" target="_blank" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
                                     </a>
@@ -282,33 +276,33 @@
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="visualisation.html" class="archive__title-link">
                                         Data Visualisation Project
                                     </a>
                                 </div>
-                                <div class="archive__col">Data Visualisation</div>
-                                <div class="archive__col">D3.js · JavaScript · Python · Pandas</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Data Visualisation</div>
+                                <div class="archive__col" role="cell">D3.js · JavaScript · Python · Pandas</div>
+                                <div class="archive__col" role="cell">
                                     <a href="visualisation.html" class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="archive__row">
-                                <div class="archive__col">2023</div>
-                                <div class="archive__col">
+                            <div class="archive__row" role="row">
+                                <div class="archive__col" role="cell">2023</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://nauqh.github.io/FIT3179-Data-Visualization-II/" target="_blank"
                                         class="archive__title-link">
                                         Netflix Revenue
                                     </a>
                                 </div>
-                                <div class="archive__col">Data</div>
-                                <div class="archive__col">HTML · CSS · Vega-Lite</div>
-                                <div class="archive__col">
+                                <div class="archive__col" role="cell">Data</div>
+                                <div class="archive__col" role="cell">HTML · CSS · Vega-Lite</div>
+                                <div class="archive__col" role="cell">
                                     <a href="https://nauqh.github.io/FIT3179-Data-Visualization-II/" target="_blank"
                                         class="archive__link" aria-label="Live site">
                                         <i class="bx bx-link-alt"></i>
@@ -336,7 +330,7 @@
     </footer>
 
     <!--=============== LENIS SMOOTH SCROLL ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
 
     <!--=============== ARCHIVE JS ===============-->
     <script src="assets/js/archive.js"></script>

@@ -23,13 +23,13 @@
     <title>Ho Do Minh Quan | Software Engineer</title>
 
     <meta name="description"
-        content="Full stack engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
+        content="Software engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
 
     <link rel="canonical" href="https://nauqh.github.io/">
 
     <meta property="og:title" content="Minh Quan">
     <meta property="og:description"
-        content="Full stack engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
+        content="Software engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
     <meta property="og:url" content="https://nauqh.github.io/">
     <meta property="og:image" content="https://nauqh.github.io/assets/img/og-banner.png">
     <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Minh Quan">
     <meta name="twitter:description"
-        content="Full stack engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
+        content="Software engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
     <meta name="twitter:image" content="https://nauqh.github.io/assets/img/og-banner.png">
 
     <script type="application/ld+json">
@@ -60,7 +60,7 @@
     "https://github.com/nauqh",
     "https://www.linkedin.com/in/nauqh/"
   ],
-  "jobTitle": "Full Stack Engineer"
+  "jobTitle": "Software Engineer"
 }
 </script>
 </head>
@@ -85,7 +85,7 @@
                     </g>
                 </svg>
             </a>
-            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu">
+            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
                 <span class="nav__menu-btn-text"><span
                         class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
                 <span class="nav__menu-btn-icon"><span class="nav__menu-icon-roller"><span
@@ -114,8 +114,7 @@
             var DRAW_MS = 1400, FLIGHT_MS = 800, HEADER_FADE_MS = 600;
             var skip = matchMedia('(prefers-reduced-motion: reduce)').matches;
             try {
-                // TEMP: once-per-session disabled for testing, uncomment to restore
-                // skip = skip || sessionStorage.getItem('intro-seen') === '1';
+                skip = skip || sessionStorage.getItem('intro-seen') === '1';
                 sessionStorage.setItem('intro-seen', '1');
             } catch (e) { }
 
@@ -139,7 +138,7 @@
 
             var pct = document.getElementById('loading-pct');
             var fill = document.getElementById('loading-fill');
-            var FINISH_MS = 700, t0 = performance.now(), t90 = 0, ready = false;
+            var GIVE_UP_MS = 8000, t0 = performance.now(), last = t0, v = 0, done = 0, TOTAL = 4;
 
             // odometer: one rolling strip per digit, blank cells hide the leading zeros.
             // the ones strip ends on a second 0 so 9 rolls forward into it
@@ -153,11 +152,13 @@
             });
             pct.insertAdjacentHTML('beforeend', '<span>%</span>');
 
+            // the counter is real: four things the page waits on, a quarter each
+            function settle() { done++; }
             // only show the counter once Poppins is in, so it never swaps font mid-count
-            document.fonts.load('300 1em Poppins').finally(function () { pct.classList.add('is-ready'); });
-            whenReady(function () {
-                document.fonts.ready.then(function () { ready = true; });
-            });
+            document.fonts.load('300 1em Poppins').finally(function () { pct.classList.add('is-ready'); settle(); });
+            document.fonts.load('400 1em "Shantell Sans"').finally(settle);
+            whenReady(function () { document.fonts.ready.then(settle); });
+            addEventListener('load', settle, { once: true });
 
             function show(v) {
                 var ones = v % 10, carry = Math.max(0, ones - 9);
@@ -170,15 +171,15 @@
 
             function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
 
-            // spins fast then settles on 90 with the logo draw, holds there until the
-            // page has really loaded, then rolls the last ten and flies
+            // glides toward the real progress, never ahead of it and never faster than
+            // the logo draws; on a slow network it flies anyway after GIVE_UP_MS
             requestAnimationFrame(function tick(now) {
-                var t = Math.min((now - t0) / DRAW_MS, 1);
-                if (t === 1 && ready && !t90) t90 = now;
-                var t2 = t90 ? Math.min((now - t90) / FINISH_MS, 1) : 0;
-                show(90 * easeOut(t) + 10 * easeOut(t2));
-                if (t2 < 1) requestAnimationFrame(tick);
-                else setTimeout(fly, 250);
+                var target = Math.min(done / TOTAL, easeOut(Math.min((now - t0) / DRAW_MS, 1))) * 100;
+                v += (target - v) * (1 - Math.exp((last - now) / 150));
+                last = now;
+                if (target === 100 && v > 99.5) { show(100); setTimeout(fly, 250); }
+                else if (now - t0 > GIVE_UP_MS) fly();
+                else { show(v); requestAnimationFrame(tick); }
             });
 
             function fly() {
@@ -205,7 +206,7 @@
     <div class="nav-backdrop" id="navBackdrop"></div>
 
     <!--=============== NAV OVERLAY ===============-->
-    <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="nav-overlay__header">
             <a href="index.html" class="nav-overlay__brand">Minh Quan</a>
             <button class="nav-overlay__close" id="navClose" aria-label="Close menu">
@@ -286,7 +287,7 @@
                     <img src="assets/img/self.jpg" alt="Portrait of Quan in a black coat in front of a weathered timber cottage" class="about__img" width="900" height="1200" loading="lazy">
                     <div class="about__content">
                         <p class="about__description">
-                            I’m a Full Stack Engineer with a strong focus on data, building AI applications,
+                            I’m a Software Engineer with a strong focus on data, building AI applications,
                             data pipelines and workflow automation. I work across backend systems, frontend
                             development and cloud deployment, and I look for repetitive work to automate so
                             time goes to the problems that need it.
@@ -485,7 +486,7 @@
                             <span class="timeline-date">Jul 2024 - Jun 2026</span>
                             <h3 class="timeline-title">
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Arms_of_Monash_University.svg"
-                                    alt="Monash Logo"
+                                    alt=""
                                     style="height: 30px; padding:0.2rem; margin-right: 5px; border-radius: 0.5rem; vertical-align: middle;">
                                 MONASH University
                             </h3>
@@ -510,7 +511,7 @@
                             <span class="timeline-date">Mar 2021 - Jun 2024</span>
                             <h3 class="timeline-title">
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Arms_of_Monash_University.svg"
-                                    alt="Monash Logo"
+                                    alt=""
                                     style="height: 30px; padding:0.2rem; margin-right: 5px; border-radius: 0.5rem; vertical-align: middle;">
                                 MONASH University
                             </h3>
@@ -535,7 +536,7 @@
                             <span class="timeline-date">Oct 2020 - Feb 2021</span>
                             <h3 class="timeline-title">
                                 <img src="https://keystoneacademic-res.cloudinary.com/image/upload/c_limit,w_640/dpr_1/f_auto/q_auto/v1/element/19/197425_OISP_official_logo-041.png"
-                                    alt="HCMUT Logo"
+                                    alt=""
                                     style="height: 30px; padding:0.2rem; margin-right: 5px; border-radius: 0.5rem; vertical-align: middle;">
                                 OISP - HCMUT
                             </h3>
@@ -558,17 +559,17 @@
 
             <div class="experience-container">
                 <!-- Left Column: Company List -->
-                <div class="company-list" data-active="coderschool">
-                    <button class="company-tab active" data-company="coderschool">
+                <div class="company-list" data-active="coderschool" role="tablist" aria-label="Roles">
+                    <button class="company-tab active" data-company="coderschool" role="tab" id="tab-coderschool" aria-controls="coderschool" aria-selected="true">
                         CoderSchool <span class="company-tab__role">Automation</span>
                     </button>
-                    <button class="company-tab" data-company="curriculum">
+                    <button class="company-tab" data-company="curriculum" role="tab" id="tab-curriculum" aria-controls="curriculum" aria-selected="false" tabindex="-1">
                         CoderSchool <span class="company-tab__role">Operations</span>
                     </button>
-                    <button class="company-tab" data-company="gdg">
+                    <button class="company-tab" data-company="gdg" role="tab" id="tab-gdg" aria-controls="gdg" aria-selected="false" tabindex="-1">
                         GDG on Campus <span class="company-tab__role">Operations</span>
                     </button>
-                    <button class="company-tab" data-company="monash">
+                    <button class="company-tab" data-company="monash" role="tab" id="tab-monash" aria-controls="monash" aria-selected="false" tabindex="-1">
                         Monash IT <span class="company-tab__role">Mentoring</span>
                     </button>
                 </div>
@@ -576,7 +577,7 @@
                 <!-- Right Column: Job Details -->
                 <div class="job-details">
                     <!-- CoderSchool - Automation Engineer -->
-                    <div class="job-content active" id="coderschool">
+                    <div class="job-content active" id="coderschool" role="tabpanel" aria-labelledby="tab-coderschool">
                         <div class="job-flip">
                             <div class="job-face job-face--front">
                                 <div class="job-head">
@@ -670,7 +671,7 @@
                     </div>
 
                     <!-- CoderSchool - Course Coordinator -->
-                    <div class="job-content" id="curriculum">
+                    <div class="job-content" id="curriculum" role="tabpanel" aria-labelledby="tab-curriculum">
                         <h3 class="job-title">Operations Executive <span class="job-title__at">@
                                 CoderSchool</span></h3>
                         <p class="job-dates">Sep 2023 ~ Present</p>
@@ -691,14 +692,14 @@
                     </div>
 
                     <!-- GDG Details -->
-                    <div class="job-content" id="gdg">
+                    <div class="job-content" id="gdg" role="tabpanel" aria-labelledby="tab-gdg">
                         <h3 class="job-title">Operations Lead <span class="job-title__at">@ Google
                                 Developer Group
                                 on Campus</span></h3>
                         <p class="job-dates">Oct 2020 ~ Oct 2024</p>
                         <ul class="job-metrics">
                             <li class="job-metric">12 workshops</li>
-                            <li class="job-metric">200+ avg attendance</li>
+                            <li class="job-metric">100+ avg attendance</li>
                             <li class="job-metric">90%+ satisfaction</li>
                         </ul>
                         <ul class="job-description">
@@ -713,7 +714,7 @@
                     </div>
 
                     <!-- Monash Details -->
-                    <div class="job-content" id="monash">
+                    <div class="job-content" id="monash" role="tabpanel" aria-labelledby="tab-monash">
                         <h3 class="job-title">Peer Mentor <span class="job-title__at">@ Monash IT
                                 Faculty</span></h3>
                         <p class="job-dates">Mar ~ Nov 2023</p>
@@ -744,22 +745,22 @@
                 <div class="building__card">
                     <div class="building__grid">
                         <div class="building__media">
-                            <img class="building__frame" src="assets/img/greyfall.png" alt="Lanternport island from above: cliffs, cottages and knights around a bonfire" loading="lazy">
+                            <img class="building__frame" src="assets/img/greyfall.png" width="2460" height="2004" alt="Lanternport island from above: cliffs, cottages and knights around a bonfire" loading="lazy">
                             <div class="building__notes" id="greyfall-notes" aria-hidden="true">
                                 <figure class="building__note">
-                                    <img src="assets/img/greyfall1.png" alt="Map of Lanternport, from the Burg Gate down to the Old Bridge" loading="lazy">
+                                    <img src="assets/img/greyfall1.png" width="3492" height="2106" alt="Map of Lanternport, from the Burg Gate down to the Old Bridge" loading="lazy">
                                     <figcaption>lanternport</figcaption>
                                 </figure>
                                 <figure class="building__note">
-                                    <img src="assets/img/greyfall2.png" alt="Map of Emberwood, a forest of pine and burnt trees" loading="lazy">
+                                    <img src="assets/img/greyfall2.png" width="3810" height="2073" alt="Map of Emberwood, a forest of pine and burnt trees" loading="lazy">
                                     <figcaption>emberwood</figcaption>
                                 </figure>
                                 <figure class="building__note">
-                                    <img src="assets/img/greyfall3.png" alt="Class select screen showing the Warrior's stats" loading="lazy">
+                                    <img src="assets/img/greyfall3.png" width="3672" height="2082" alt="Class select screen showing the Warrior's stats" loading="lazy">
                                     <figcaption>pick a class</figcaption>
                                 </figure>
                                 <figure class="building__note">
-                                    <img src="assets/img/greyfall4.png" alt="Overview of the Greyfall world, from the Grey Gate to the lantern-lit village" loading="lazy">
+                                    <img src="assets/img/greyfall4.png" width="3831" height="2136" alt="Overview of the Greyfall world, from the Grey Gate to the lantern-lit village" loading="lazy">
                                     <figcaption>the greyfall</figcaption>
                                 </figure>
                             </div>
@@ -827,7 +828,7 @@
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">ai / agent</span>
                             <div class="project-card__img">
-                                <img src="assets/img/tierra-agent.png" alt="Tierra customer service agent">
+                                <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra customer service agent">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -837,13 +838,13 @@
                     </a>
 
                     <a href="https://eassess.vercel.app/" class="project-card" data-cursor="view project" target="_blank"
-                        data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-3.png"
+                        data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
                         data-description="A full-stack platform for running automated computer science assessments, featuring real-time code execution and instant grading."
                         data-tech="FastAPI, React, PostgreSQL, Docker">
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">web application</span>
                             <div class="project-card__img">
-                                <img src="assets/img/exam.png" alt="Online Assessment Platform">
+                                <img src="assets/img/exam.png" width="3453" height="1710" alt="Online Assessment Platform">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -859,7 +860,7 @@
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">ai / tooling</span>
                             <div class="project-card__img">
-                                <img src="assets/img/ti-thumbnail.png" alt="AI Teaching Assistant">
+                                <img src="assets/img/ti-thumbnail.png" width="2921" height="1549" alt="AI Teaching Assistant">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -878,7 +879,7 @@
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">self-hosted / service</span>
                             <div class="project-card__img">
-                                <img src="assets/img/alfred.png" alt="alfred">
+                                <img src="assets/img/alfred.png" width="1733" height="851" alt="alfred">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -894,7 +895,7 @@
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">ai / automation</span>
                             <div class="project-card__img">
-                                <img src="assets/img/fb-agent-hero.png" alt="Facebook Pages Automation">
+                                <img src="assets/img/fb-agent-hero.png" width="3421" height="1458" alt="Facebook Pages Automation">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -904,12 +905,11 @@
                     </a>
 
                     <a href="https://www.minuri.tech/" class="project-card" data-cursor="view project"
-                        data-images="assets/img/minuri-1.png,assets/img/minuri-2.png,assets/img/minuri-3.png"
                         data-description="Minuri is the first friend you make in a new city - the one who knows where to go, what to bring, and what it actually costs. A guide built for young Melburnians, giving you one clear step at a time, starting with whatever you need most right now.">
                         <div class="project-card__thumbnail">
                             <span class="project-card__tag">product / mobile</span>
                             <div class="project-card__img">
-                                <img src="assets/img/minuri.png" alt="Minuri">
+                                <img src="assets/img/minuri.png" width="3808" height="1990" alt="Minuri">
                             </div>
                         </div>
                         <div class="project-card__info">
@@ -983,10 +983,9 @@
     <section class="contact section" id="contact" data-header-color="#0f172a" data-header-accent="#0D9488">
         <div class="contact__body">
             <div class="contact__header">
-                <span class="contact__eyebrow">Get in touch</span>
                 <h2 class="contact__signature">nauqh<span class="contact__dot">.</span></h2>
-                <p class="contact__tagline">Full Stack Engineer</p>
-                <p class="contact__lead">Have a project in mind or just want to chat? My inbox is always open.</p>
+                <p class="contact__tagline">Software Engineer</p>
+                <p class="contact__lead">Open to roles in AI, automation and data engineering. Email reaches me fastest.</p>
             </div>
             <nav class="contact__links" aria-label="Contact">
                 <span class="contact__links-title">Elsewhere</span>
@@ -1025,7 +1024,7 @@
     <!--=============== PROJECT DRAWER ===============-->
     <div id="project-drawer" aria-hidden="true">
         <div class="project-drawer__backdrop" id="drawerBackdrop"></div>
-        <aside class="project-drawer__panel" data-lenis-prevent>
+        <aside class="project-drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
             <div class="project-drawer__head">
                 <span class="project-drawer__tag" id="drawerTag"></span>
                 <button class="project-drawer__close" id="drawerClose" aria-label="Close">✕</button>
@@ -1060,8 +1059,8 @@
     </div>
 
     <!--=============== LENIS SMOOTH SCROLL ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" integrity="sha256-4zbSsdOY69AlX+PsJusvzqybrhW9PdS5GTgB4b0hRaM=" crossorigin="anonymous"></script>
 
     <!--=============== GREYFALL NOTES ===============-->
     <script>
@@ -1093,7 +1092,6 @@
     <!--=============== MAIN JS ===============-->
     <script src="assets/js/main.js"></script>
 
-    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
 </body>
 
 </html>

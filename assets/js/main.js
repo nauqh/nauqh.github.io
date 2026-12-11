@@ -1,9 +1,9 @@
 /*=============== LENIS SMOOTH SCROLL ===============*/
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lenis = new Lenis({
 	duration: 1.2,
 	easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-	smoothWheel: true,
-	smoothTouch: true,
+	smoothWheel: !calm,
 	touchMultiplier: 1.5,
 });
 
@@ -53,9 +53,23 @@ if (heroData) {
 document.querySelectorAll('a.seam-note[href^="#"]').forEach((link) => {
 	link.addEventListener("click", (e) => {
 		e.preventDefault();
-		lenis.scrollTo(link.hash);
+		lenis.scrollTo(link.hash, { immediate: calm });
 	});
 });
+
+/*=============== MODAL FOCUS ===============*/
+// While a modal is open the rest of the page goes inert, so Tab stays inside it.
+// Returns the undo, which also hands focus back to whatever opened the modal.
+function holdFocus(...keep) {
+	const opener = document.activeElement;
+	const others = [...document.body.children].filter((el) => !keep.includes(el) && !el.inert);
+	others.forEach((el) => (el.inert = true));
+	keep[0].querySelector("a[href], button")?.focus({ preventScroll: true });
+	return () => {
+		others.forEach((el) => (el.inert = false));
+		opener?.focus?.({ preventScroll: true });
+	};
+}
 
 /*=============== NAV OVERLAY ===============*/
 const navOverlay = document.getElementById("navOverlay");
@@ -67,17 +81,26 @@ const navClose = document.getElementById("navClose");
 // out of the tab order and the accessibility tree.
 navOverlay.inert = true;
 
+let releaseNav = null;
+
 function openNav() {
+	if (releaseNav) return;
 	navOverlay.classList.add("active");
 	navOverlay.inert = false;
+	navMenuBtn.setAttribute("aria-expanded", "true");
+	releaseNav = holdFocus(navOverlay, navBackdrop);
 	navBackdrop.classList.add("active");
 	document.body.style.overflow = "hidden";
 	lenis.stop();
 }
 
 function closeNav() {
+	if (!releaseNav) return;
+	releaseNav();
+	releaseNav = null;
 	navOverlay.classList.remove("active");
 	navOverlay.inert = true;
+	navMenuBtn.setAttribute("aria-expanded", "false");
 	navBackdrop.classList.remove("active");
 	document.body.style.overflow = "";
 	lenis.start();
@@ -90,9 +113,9 @@ document.querySelectorAll("[data-close]").forEach((link) => {
 	link.addEventListener("click", (e) => {
 		closeNav();
 		// The footer is the last thing on the page: go to the end.
-		if (link.hash === "#contact") {
+		if (link.hash === "#contact" && link.pathname === location.pathname) {
 			e.preventDefault();
-			lenis.scrollTo(lenis.limit);
+			lenis.scrollTo(lenis.limit, { immediate: calm });
 		}
 	});
 });
@@ -223,16 +246,32 @@ document.addEventListener("DOMContentLoaded", function () {
 	const companyList = document.querySelector(".company-list");
 
 	if (companyTabs.length > 0 && companyList) {
+		const tabs = [...companyTabs];
+		companyList.addEventListener("keydown", (e) => {
+			const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+			if (!step) return;
+			e.preventDefault();
+			const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+			next.focus();
+			next.click();
+		});
+
 		companyTabs.forEach((tab) => {
 			tab.addEventListener("click", () => {
 				// Remove active class from all tabs and contents
-				companyTabs.forEach((t) => t.classList.remove("active"));
+				companyTabs.forEach((t) => {
+					t.classList.remove("active");
+					t.setAttribute("aria-selected", "false");
+					t.tabIndex = -1;
+				});
 				jobContents.forEach((content) =>
 					content.classList.remove("active"),
 				);
 
 				// Add active class to clicked tab
 				tab.classList.add("active");
+				tab.setAttribute("aria-selected", "true");
+				tab.tabIndex = 0;
 
 				// Update the data-active attribute to move the highlight bar
 				const companyId = tab.getAttribute("data-company");
@@ -453,6 +492,8 @@ document.addEventListener("DOMContentLoaded", function () {
 	const drawerImg = document.getElementById("drawerImg");
 	const drawerThumbs = document.getElementById("drawerThumbs");
 	if (!projectDrawer) return;
+	projectDrawer.inert = true;
+	let releaseDrawer = null;
 	// Autoplay: one full progress ring per image, then advance to the next.
 	const AUTOPLAY_MS = 4000; // keep in sync with .drawer-ring-fill duration
 	let galleryTimer = null;
@@ -499,14 +540,21 @@ document.addEventListener("DOMContentLoaded", function () {
 			drawerThumbs.hidden = true;
 		};
 		drawerThumbs.hidden = false;
-		drawerThumbs.innerHTML = images
-			.map(
-				(src, i) =>
-					`<button type="button" class="project-drawer__thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="view image ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`,
-			)
-			.join("");
-		const thumbs = drawerThumbs.querySelectorAll(".project-drawer__thumb");
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		drawerThumbs.classList.remove("is-paused");
+		drawerThumbs.innerHTML =
+			(reduceMotion || images.length < 2
+				? ""
+				: '<button type="button" class="project-drawer__pause" aria-pressed="false">pause</button>') +
+			images
+				.map(
+					(src, i) =>
+						`<button type="button" class="project-drawer__thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="view image ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`,
+				)
+				.join("");
+		const thumbs = drawerThumbs.querySelectorAll(".project-drawer__thumb");
+		const pauseBtn = drawerThumbs.querySelector(".project-drawer__pause");
+		const paused = () => drawerThumbs.classList.contains("is-paused");
 
 		const activate = (btn) => {
 			// restart the subtle fade-in on every switch
@@ -520,7 +568,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		function startAuto() {
 			stopGalleryAuto();
-			if (reduceMotion || thumbs.length < 2) return;
+			if (reduceMotion || thumbs.length < 2 || paused()) return;
 			galleryTimer = setTimeout(() => {
 				const cur = Array.from(thumbs).findIndex((b) =>
 					b.classList.contains("active"),
@@ -529,6 +577,18 @@ document.addEventListener("DOMContentLoaded", function () {
 				startAuto();
 			}, AUTOPLAY_MS);
 		}
+
+		pauseBtn?.addEventListener("click", () => {
+			const pause = !paused();
+			drawerThumbs.classList.toggle("is-paused", pause);
+			pauseBtn.setAttribute("aria-pressed", String(pause));
+			pauseBtn.textContent = pause ? "play" : "pause";
+			if (pause) stopGalleryAuto();
+			else {
+				activate(drawerThumbs.querySelector(".project-drawer__thumb.active") || thumbs[0]);
+				startAuto();
+			}
+		});
 
 		thumbs.forEach((btn) => {
 			const thumbImg = btn.querySelector("img");
@@ -565,13 +625,18 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 		projectDrawer.classList.add("active");
 		projectDrawer.setAttribute("aria-hidden", "false");
+		projectDrawer.inert = false;
+		releaseDrawer = holdFocus(projectDrawer);
 		lenis.stop();
 		document.body.style.overflow = "hidden";
 	}
 
 	function closeDrawer() {
+		releaseDrawer?.();
+		releaseDrawer = null;
 		projectDrawer.classList.remove("active");
 		projectDrawer.setAttribute("aria-hidden", "true");
+		projectDrawer.inert = true;
 		lenis.start();
 		document.body.style.overflow = "";
 		stopGalleryAuto();
@@ -847,7 +912,6 @@ document.addEventListener("DOMContentLoaded", function () {
 			<div class="gh-card">
 				<div class="gh-card__head">
 					<div class="gh-card__head-left">
-						<span class="gh-card__eyebrow">github</span>
 						<a class="gh-card__link" href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/${USERNAME} <i class="bx bx-link-external"></i></a>
 					</div>
 					<div class="gh-card__total">

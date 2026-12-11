@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--=============== FAVICON ===============-->
-    <link rel="shortcut icon" href="assets/img/logo.svg?v=2" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/assets/img/logo.svg?v=2" type="image/svg+xml" />
 
     <!--=============== BOXICONS ===============-->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
@@ -16,8 +16,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,800&display=swap" rel="stylesheet">
 
     <!--=============== CSS ===============-->
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="assets/css/error.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/assets/css/error.css" />
 
     <title>Page Not Found | Minh Quan</title>
 
@@ -32,7 +32,7 @@
     <!--=============== HEADER ===============-->
     <header class="header" id="header">
         <nav class="nav container">
-            <a href="index.html" class="nav__logo" aria-label="Nauqh">
+            <a href="/index.html" class="nav__logo" aria-label="Nauqh">
                 <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
                     stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <g class="nav__logo-art">
@@ -45,7 +45,7 @@
                     </g>
                 </svg>
             </a>
-            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu">
+            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
                 <span class="nav__menu-btn-text"><span
                         class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
                 <span class="nav__menu-btn-icon"><span class="nav__menu-icon-roller"><span
@@ -60,23 +60,23 @@
     <div class="nav-backdrop" id="navBackdrop"></div>
 
     <!--=============== NAV OVERLAY ===============-->
-    <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="nav-overlay__header">
-            <a href="index.html" class="nav-overlay__brand">Minh Quan</a>
+            <a href="/index.html" class="nav-overlay__brand">Minh Quan</a>
             <button class="nav-overlay__close" id="navClose" aria-label="Close menu">
                 ✕
             </button>
         </div>
 
         <nav class="nav-overlay__menu">
-            <a href="index.html#about" class="nav-overlay__link" data-close>About</a>
-            <a href="index.html#skills" class="nav-overlay__link" data-close>Tech Stack</a>
-            <a href="index.html#qualification" class="nav-overlay__link" data-close>Qualifications</a>
-            <a href="index.html#experience" class="nav-overlay__link" data-close>Experience</a>
-            <a href="index.html#building" class="nav-overlay__link" data-close>Now Building</a>
-            <a href="index.html#work" class="nav-overlay__link" data-close>Projects</a>
-            <a href="index.html#github" class="nav-overlay__link" data-close>GitHub</a>
-            <a href="index.html#contact" class="nav-overlay__link" data-close>Contact</a>
+            <a href="/index.html#about" class="nav-overlay__link" data-close>About</a>
+            <a href="/index.html#skills" class="nav-overlay__link" data-close>Tech Stack</a>
+            <a href="/index.html#qualification" class="nav-overlay__link" data-close>Qualifications</a>
+            <a href="/index.html#experience" class="nav-overlay__link" data-close>Experience</a>
+            <a href="/index.html#building" class="nav-overlay__link" data-close>Now Building</a>
+            <a href="/index.html#work" class="nav-overlay__link" data-close>Projects</a>
+            <a href="/index.html#github" class="nav-overlay__link" data-close>GitHub</a>
+            <a href="/index.html#contact" class="nav-overlay__link" data-close>Contact</a>
         </nav>
 
         <div class="nav-overlay__footer">
@@ -85,7 +85,7 @@
                 <a href="https://www.linkedin.com/in/nauqh/" target="_blank">LinkedIn</a>
             </div>
             <div class="nav-overlay__footer-col">
-                <a href="assets/pdf/resume.pdf" target="_blank">Resume</a>
+                <a href="/assets/pdf/resume.pdf" target="_blank">Resume</a>
             </div>
         </div>
     </div>
@@ -114,12 +114,12 @@
                         <div class="stack-btn-wrapper stack-btn-wrapper--dark">
                             <div class="stack-btn__shadow-back"></div>
                             <div class="stack-btn__shadow-mid"></div>
-                            <a href="index.html" class="stack-btn stack-btn--dark">back to home</a>
+                            <a href="/index.html" class="stack-btn stack-btn--dark">back to home</a>
                         </div>
                         <div class="stack-btn-wrapper">
                             <div class="stack-btn__shadow-back"></div>
                             <div class="stack-btn__shadow-mid"></div>
-                            <a href="archive.html" class="stack-btn">browse archive</a>
+                            <a href="/archive.html" class="stack-btn">browse archive</a>
                         </div>
                     </div>
                 </div>
@@ -131,16 +131,16 @@
     <footer class="footer">
         <div class="footer__container container">
             <span class="footer__copy">
-                Designed and Built by <a href="index.html">Nauqh</a>
+                Designed and Built by <a href="/index.html">Nauqh</a>
             </span>
         </div>
     </footer>
 
     <!--=============== LENIS SMOOTH SCROLL ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
 
     <!--=============== MAIN JS ===============-->
-    <script src="assets/js/main.js"></script>
+    <script src="/assets/js/main.js"></script>
 </body>
 
 </html>
