@@ -179,44 +179,8 @@ someone else's. Not in Herdr? Skip `Pane:` and messaging.
 
 ## Teams
 
-When the user asks for a team, the session they asked becomes the lead and
-spawns workers through Herdr.
-
-### Lead
-
-- **Plan first, then confirm.** Split the work into 2-4 tasks whose `Files:`
-  do not overlap; a task that needs another's output waits for it. Show the
-  user the split (task, worker, tool, files) before you spawn anything.
-- **Track the team in your own status file**: a `Team:` line per worker
-  (name, pane, branch, task), and `Status: working` until the merge.
-- **One worktree per worker** on branch `team/&lt;worker&gt;`, then start the
-  worker's agent (claude, pi, codex, ...) interactively in a new terminal
-  there, then send it the brief. The user asking for the team is the ask for
-  these terminals and branches.
-- **The brief is self-contained**: goal, done criteria, the files the worker
-  owns, the check command, your pane, and "report back, do not commit".
-- **Wait, do not poll**: use the CLI's wait until the worker is done or
-  blocked, run in the background so you stay `idle` for reports. Read a
-  blocked worker; answer it, or hand it to the user.
-- **Merge the work in yourself.** Review each branch's diff, merge it, run the
-  repo's checks once over the whole result, then commit as the user asked.
-- **Clean up by name**: close each worker's terminal or workspace first
-  (Windows locks a folder that is any process's cwd, including a
-  dev server the worker left running), then remove the worktrees and delete
-  the `team/` branches you created. Workers have pushed despite the brief, so
-  check `git ls-remote --heads origin` for `team/*` too. Then delete your
-  status file.
-
-### Worker
-
-- The lead's brief is your task. Skip the status file: `.agents/status/` in a
-  worktree is invisible to the main tree, so the lead's file tracks you.
-- Edit only the files the brief names. Need another one? Ask the lead.
-- Never commit, push, or write to a live service; that stays with the lead
-  and the user.
-- When done, run the check and reply to the lead with what changed, the check
-  output and any open question. Longer than a screen? Write it to a file and
-  send the path: a full-screen agent's scrollback cannot be read back.
+When the user asks for a team, or a lead's brief makes you a worker, load the
+`team` skill before anything else.
 
 ## Linear
 
@@ -225,17 +189,11 @@ the project's `AGENTS.md` names on its `Linear:` line. No line: ask the user
 for the team key and add the line.
 
 - **Standing permission:** create issues, comment on them and change their
-  state, in that team only. Never close, cancel or delete one; the user does.
+  state, in that team only. Close, cancel or delete one only when the user asks.
 - **Every session:** when you claim your status file, create an issue for
   your task (title = `Task:`) or reuse the one the user named, put its id in
   `Issue:`, and move it to In Progress. Comment on decisions others need,
   and move it to In Review when you hand the summary to the user.
-- **Lead:** when the user confirms the split, create a parent issue for the
-  task and one sub-issue per worker. Put the parent in your status file
-  `Issue:` and each sub-issue id in that worker's brief.
-- **Worker:** this is the one live write you make. Move your issue to In
-  Progress when you start, comment on decisions others need (what would go
-  in `Notes:`), and move it to In Review when you report back.
 - Comments carry facts, not narration: what changed, the check result, the
   open question.
 
