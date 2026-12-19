@@ -615,7 +615,11 @@ document.addEventListener("DOMContentLoaded", function () {
 		stopGalleryAuto();
 	}
 
-	document.querySelectorAll(".project-card").forEach((card) => {
+	const projects = document.querySelectorAll(".project-card");
+	const stack = document.querySelector(".stack");
+	if (stack) setupStack(stack, projects, openDrawer);
+
+	projects.forEach((card) => {
 		card.addEventListener("click", (e) => {
 			e.preventDefault();
 			openDrawer(card);
@@ -629,6 +633,93 @@ document.addEventListener("DOMContentLoaded", function () {
 			closeDrawer();
 	});
 });
+
+/*=============== TECH STACK ===============*/
+function setupStack(stack, projects, openDrawer) {
+	const controls = document.querySelector(".stack-tools");
+	const template = document.getElementById("stack-projects");
+	const cards = [...stack.children];
+	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+	const building = document.getElementById("building");
+	const buildingTools = [...building.querySelectorAll(".building__tech span")];
+
+	for (const card of cards) {
+		const panel = template.content.firstElementChild.cloneNode(true);
+		const back = panel.querySelector("button");
+		if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+			card.onpointermove = (event) => {
+				const bounds = card.getBoundingClientRect();
+				const tilt = (event.clientX - bounds.left) / bounds.width - 0.5;
+				card.style.setProperty("--tilt", `${tilt * 4}deg`);
+			};
+			card.onpointerleave = () => card.style.removeProperty("--tilt");
+		}
+		panel.onkeydown = (event) => {
+			if (event.key === "Escape") back.click();
+		};
+
+		for (const item of card.querySelectorAll(".stack__chips li")) {
+			const tool = item.textContent.trim();
+			const matches = [...projects].filter((project) =>
+				project.dataset.tech?.split(", ").includes(tool),
+			);
+			const inProgress = buildingTools.some((el) => el.textContent === tool.toLowerCase());
+			if (!matches.length && !inProgress) continue;
+
+			const trigger = document.createElement("button");
+			trigger.type = "button";
+			trigger.setAttribute("aria-expanded", "false");
+			trigger.append(...item.childNodes);
+			item.append(trigger);
+			trigger.onclick = () => {
+				const heading = panel.querySelector("h4");
+				heading.textContent = `${tool} projects`;
+				panel.replaceChildren(back, heading);
+				for (const project of matches) {
+					const link = document.createElement("button");
+					link.type = "button";
+					link.textContent = project.querySelector(".project-card__title").textContent;
+					link.onclick = () => openDrawer(project);
+					panel.append(link);
+				}
+				if (inProgress) {
+					const link = document.createElement("a");
+					link.href = "#building";
+					link.textContent = building.querySelector(".building__name").textContent;
+					panel.append(link);
+				}
+				back.onclick = () => {
+					panel.remove();
+					trigger.setAttribute("aria-expanded", "false");
+					trigger.focus({ preventScroll: true });
+				};
+				trigger.setAttribute("aria-expanded", "true");
+				card.append(panel);
+				heading.nextElementSibling.focus({ preventScroll: true });
+			};
+		}
+	}
+
+	controls.hidden = false;
+	controls.querySelector("button").onclick = () => {
+		stack.querySelectorAll(".stack__projects").forEach((panel) => panel.remove());
+		stack.querySelectorAll('[aria-expanded="true"]').forEach((button) => {
+			button.setAttribute("aria-expanded", "false");
+		});
+		// Exclude i so every card moves, even on repeated shuffles.
+		for (let i = cards.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * i);
+			[cards[i], cards[j]] = [cards[j], cards[i]];
+		}
+		stack.append(...cards);
+		stack.scrollLeft = 0;
+		if (motion.matches) cards.forEach((card, i) => {
+			card.animate([{ transform: "translateY(1rem) rotate(-6deg)" }, { transform: "none" }], {
+				duration: 300, delay: i * 45, fill: "backwards",
+			});
+		});
+	};
+}
 
 /*=============== FOOTER SIGNATURE DRAW-IN ===============*/
 // Plays the hand-drawn write-in on the footer “nauqh.” once the footer

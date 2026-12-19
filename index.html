@@ -220,10 +220,18 @@
             </svg>
             <p class="side-note" aria-hidden="true">the tools I<br>reach for most</p>
 
-            <!-- Two tiers per area: "core" is what I reach for by default,
-                 "familiar" is what I have used in real projects. -->
+            <div class="stack-tools container" hidden>
+                <p>Pick an underlined tool to see where I used it.</p>
+                <button type="button"><i class="bx bx-shuffle" aria-hidden="true"></i> shuffle cards</button>
+            </div>
+            <template id="stack-projects">
+                <div class="stack__projects">
+                    <button type="button" class="stack__back">back to tools</button>
+                    <h4 class="stack__headline"></h4>
+                </div>
+            </template>
             <div class="stack container">
-                <article class="stack__card">
+                <article class="stack__card" style="--paper: #7dd3fc">
                     <h3 class="stack__label"><i class="bx bx-brain" aria-hidden="true"></i>ai &amp; llms</h3>
                     <p class="stack__headline">I wire LLMs into products people use.</p>
                     <div class="stack__tier">
@@ -242,7 +250,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card">
+                <article class="stack__card" style="--paper: #f9a8d4">
                     <h3 class="stack__label"><i class="bx bx-data" aria-hidden="true"></i>data</h3>
                     <p class="stack__headline">I move data from raw to usable.</p>
                     <div class="stack__tier">
@@ -264,7 +272,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card">
+                <article class="stack__card" style="--paper: #fcd34d">
                     <h3 class="stack__label"><i class="bx bx-server" aria-hidden="true"></i>backend &amp; infra</h3>
                     <p class="stack__headline">I build and ship the services behind it.</p>
                     <div class="stack__tier">
@@ -285,7 +293,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card">
+                <article class="stack__card" style="--paper: #c4b5fd">
                     <h3 class="stack__label"><i class="bx bx-layout" aria-hidden="true"></i>frontend</h3>
                     <p class="stack__headline">I build the interfaces on top.</p>
                     <div class="stack__tier">
@@ -714,7 +722,7 @@
                 <a id="tierra" href="https://tierra-agent.vercel.app" class="project-card project-card--featured"
                         data-cursor="view project" target="_blank"
                         data-description="A customer service agent for Tierra, a diamond jewelry brand - it answers policy and product questions with hybrid search (pgvector + BM25) over 1,300+ products and hands complex cases to staff. This is an English demo of the Vietnamese production bot."
-                        data-tech="Python, FastAPI, Pydantic AI, OpenRouter, Postgres, pgvector">
+                        data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
                     <div class="project-card__thumbnail">
                         <span class="project-card__tag">ai / agent</span>
                         <div class="project-card__img">

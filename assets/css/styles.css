@@ -2885,6 +2885,84 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== TECH STACK ===============*/
+.stack-tools:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	font: 1.05rem/1.4 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--title-color);
+}
+
+.stack-tools button,
+.stack button,
+.stack__projects a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2rem;
+	background: transparent;
+	font: inherit;
+	color: var(--title-color);
+	text-align: left;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.stack-tools button {
+	padding: 0.45rem 0.8rem;
+	border: 1px solid;
+	box-shadow: 3px 3px var(--title-color);
+	text-decoration: none;
+}
+
+.stack-tools button:is(:hover, :focus-visible) {
+	background: #d4e5ff;
+}
+
+.stack-tools button:active {
+	translate: 3px 3px;
+	box-shadow: none;
+}
+
+.stack :is(button, a):is(:hover, :focus-visible) {
+	text-decoration-thickness: 2px;
+}
+
+.stack :is(button, a):active {
+	translate: 0 2px;
+}
+
+.stack__card:has(.stack__projects) > :not(.stack__projects) {
+	visibility: hidden;
+}
+
+.stack__projects {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1.5rem;
+	overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.stack__projects {
+		animation: deal-note 0.25s ease-out;
+	}
+
+	@keyframes deal-note {
+		from { opacity: 0; transform: translateY(0.5rem); }
+	}
+}
+
+.stack__projects .stack__back {
+	font: 1rem "Shantell Sans", "Segoe Print", cursive;
+}
+
 /* A fanned hand of tilted cards. Each card keeps its tilt and offset in
    --r / --y; hovering one straightens and lifts it while the cards on either
    side slide out of its way. */
@@ -2909,7 +2987,7 @@ a.seam-note:focus-visible .work__all-head {
 	padding: 2rem 1.75rem;
 	border: 2px solid var(--title-color);
 	box-shadow: 6px 6px 0 var(--title-color);
-	background: #c4b5fd;
+	background: var(--paper);
 	rotate: var(--r);
 	translate: 0 var(--y);
 	transition:
@@ -2925,22 +3003,18 @@ a.seam-note:focus-visible .work__all-head {
 .stack__card:nth-child(1) {
 	--r: -5deg;
 	--y: 1rem;
-	background: #7dd3fc;
 }
 .stack__card:nth-child(2) {
 	--r: 3deg;
 	--y: 2rem;
-	background: #f9a8d4;
 }
 .stack__card:nth-child(3) {
 	--r: -2deg;
 	--y: 0rem;
-	background: #fcd34d;
 }
 .stack__card:nth-child(4) {
 	--r: 5deg;
 	--y: 1.5rem;
-	background: #c4b5fd;
 }
 
 /* How far the neighbours of a hovered card slide away. Narrower desktops
@@ -2955,10 +3029,13 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media (hover: hover) and (min-width: 1024px) {
-	.stack__card:hover {
-		z-index: 5;
-		rotate: 0deg;
+.stack__card:is(:hover, :has(:focus-visible)) {
+	z-index: 5;
+}
+
+@media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	.stack__card:is(:hover, :has(:focus-visible)) {
+		rotate: var(--tilt, 0deg);
 		translate: 0 -1rem;
 		scale: 1.04;
 	}
@@ -3031,7 +3108,8 @@ a.seam-note:focus-visible .work__all-head {
 	white-space: nowrap;
 }
 
-.stack__chips li[style]::before {
+.stack__chips li[style]:not(:has(button))::before,
+.stack__chips li[style] button::before {
 	content: "";
 	flex-shrink: 0;
 	width: 1.15em;
