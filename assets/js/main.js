@@ -13,19 +13,6 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-if (document.getElementById("loading-screen")) {
-	lenis.stop();
-	document.addEventListener(
-		"loadingComplete",
-		() => {
-			lenis.start();
-			const homeData = document.querySelector(".home__data");
-			if (homeData) homeData.classList.add("hero-revealed");
-		},
-		{ once: true },
-	);
-}
-
 /*=============== HERO GRID FADE ===============*/
 // Hand the CSS the hero content's box (relative to .home), which the grid
 // fades out around. offsetTop ignores the reveal's translateY.
@@ -424,7 +411,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".agents__foot"),
 		...document.querySelectorAll(".timeline-container"),
 		document.querySelector(".experience-container"),
-		...document.querySelectorAll(".projects-col"),
+		...document.querySelectorAll(".projects-row"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__card"),
 		document.querySelector(".archive__table"),
@@ -437,7 +424,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		".about__content p",
 		".about__content a",
 		".timeline-container",
-		".projects-col",
 	].forEach((sel) => {
 		document.querySelectorAll(sel).forEach((el, i) => {
 			el.style.transitionDelay = `${i * 0.1}s`;
@@ -459,20 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		{ threshold: 0.08, rootMargin: "0px 0px -20px 0px" },
 	);
 
-	function startReveals() {
-		revealEls.forEach((el) => revealObserver.observe(el));
-	}
-
-	if (document.getElementById("loading-screen")) {
-		document.addEventListener("loadingComplete", startReveals, {
-			once: true,
-		});
-	} else {
-		startReveals();
-		document
-			.getElementById("header")
-			.classList.remove("header--pre-reveal");
-	}
+	revealEls.forEach((el) => revealObserver.observe(el));
 
 	/*=============== SCROLL PROGRESS BAR ===============*/
 	const scrollProgress = document.getElementById("scroll-progress");

@@ -70,7 +70,15 @@
     <div id="scroll-progress"></div>
 
     <!--=============== HEADER ===============-->
-    <header class="header header--pre-reveal" id="header">
+    <header class="header" id="header">
+        <script>
+            try {
+                if (sessionStorage.getItem('intro-seen')) {
+                    document.getElementById('header').classList.add('header--logo-drawn');
+                }
+                sessionStorage.setItem('intro-seen', '1');
+            } catch (e) { }
+        </script>
         <nav class="nav container">
             <a href="index.html" class="nav__logo" aria-label="Nauqh">
                 <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
@@ -95,112 +103,6 @@
             </button>
         </nav>
     </header>
-
-    <!--=============== LOADING SCREEN ===============-->
-    <!-- The nav logo is cloned in, drawn large, then flown into its spot in the nav. -->
-    <div id="loading-screen" aria-hidden="true">
-        <div class="loading__top">
-            <div class="loading__logo"></div>
-            <div class="loading__track"><div class="loading__fill" id="loading-fill"></div></div>
-        </div>
-        <div class="loading__counter"><span class="loading__digits" id="loading-pct"></span></div>
-    </div>
-    <script>
-        (function () {
-            var screen = document.getElementById('loading-screen');
-            var header = document.getElementById('header');
-            var navSvg = header.querySelector('.nav__logo-svg');
-            var logo = screen.querySelector('.loading__logo');
-            var DRAW_MS = 1400, FLIGHT_MS = 800, HEADER_FADE_MS = 600;
-            var skip = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            try {
-                skip = skip || sessionStorage.getItem('intro-seen') === '1';
-                sessionStorage.setItem('intro-seen', '1');
-            } catch (e) { }
-
-            // main.js listens for loadingComplete, so never fire it before main.js has run
-            function whenReady(fn) {
-                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn, { once: true });
-                else fn();
-            }
-
-            if (skip) {
-                screen.style.display = 'none';
-                whenReady(function () {
-                    document.dispatchEvent(new CustomEvent('loadingComplete'));
-                    header.classList.remove('header--pre-reveal');
-                    screen.remove();
-                });
-                return;
-            }
-
-            logo.appendChild(navSvg.cloneNode(true));
-
-            var pct = document.getElementById('loading-pct');
-            var fill = document.getElementById('loading-fill');
-            var GIVE_UP_MS = 8000, t0 = performance.now(), last = t0, v = 0, done = 0, TOTAL = 4;
-
-            // odometer: one rolling strip per digit, blank cells hide the leading zeros.
-            // the ones strip ends on a second 0 so 9 rolls forward into it
-            var cols = [['', '1'], ['', 1, 2, 3, 4, 5, 6, 7, 8, 9, 0], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]];
-            var strips = cols.map(function (cells) {
-                var strip = document.createElement('span');
-                strip.className = 'loading__strip';
-                strip.innerHTML = cells.map(function (c) { return '<span>' + c + '</span>'; }).join('');
-                pct.appendChild(strip);
-                return strip;
-            });
-            pct.insertAdjacentHTML('beforeend', '<span>%</span>');
-
-            // the counter is real: four things the page waits on, a quarter each
-            function settle() { done++; }
-            // only show the counter once Poppins is in, so it never swaps font mid-count
-            document.fonts.load('300 1em Poppins').finally(function () { pct.classList.add('is-ready'); settle(); });
-            document.fonts.load('400 1em "Shantell Sans"').finally(settle);
-            whenReady(function () { document.fonts.ready.then(settle); });
-            addEventListener('load', settle, { once: true });
-
-            function show(v) {
-                var ones = v % 10, carry = Math.max(0, ones - 9);
-                var tens = Math.floor(v / 10);
-                [Math.floor(v / 100) + (tens === 9 ? carry : 0), tens + carry, ones].forEach(function (y, i) {
-                    strips[i].style.transform = 'translateY(' + -y + 'em)';
-                });
-                fill.style.width = v + '%';
-            }
-
-            function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
-
-            // glides toward the real progress, never ahead of it and never faster than
-            // the logo draws; on a slow network it flies anyway after GIVE_UP_MS
-            requestAnimationFrame(function tick(now) {
-                var target = Math.min(done / TOTAL, easeOut(Math.min((now - t0) / DRAW_MS, 1))) * 100;
-                v += (target - v) * (1 - Math.exp((last - now) / 150));
-                last = now;
-                if (target === 100 && v > 99.5) { show(100); setTimeout(fly, 250); }
-                else if (now - t0 > GIVE_UP_MS) fly();
-                else { show(v); requestAnimationFrame(tick); }
-            });
-
-            function fly() {
-                var from = logo.getBoundingClientRect();
-                var to = navSvg.getBoundingClientRect();
-                var dx = to.left + to.width / 2 - (from.left + from.width / 2);
-                var dy = to.top + to.height / 2 - (from.top + from.height / 2);
-                logo.style.color = getComputedStyle(navSvg).color;
-                logo.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + to.width / from.width + ')';
-                screen.classList.add('loading--exit');
-                document.dispatchEvent(new CustomEvent('loadingComplete'));
-
-                setTimeout(function () {
-                    // the nav logo fades in already drawn, underneath the landed copy
-                    header.classList.add('header--logo-drawn');
-                    header.classList.remove('header--pre-reveal');
-                    setTimeout(function () { screen.remove(); }, HEADER_FADE_MS);
-                }, FLIGHT_MS);
-            }
-        })();
-    </script>
 
     <!--=============== NAV BACKDROP ===============-->
     <div class="nav-backdrop" id="navBackdrop"></div>
@@ -240,24 +142,12 @@
             <div class="home__container container">
                 <div class="home__data">
                     <h1 class="home__name">
-                        <span class="home__name-light" data-hero style="--hero-delay: 0.1s">hi, i'm</span>
-                        <span class="home__name-bold home__name-indent home__name-hand" data-hero
-                            style="--hero-delay: 0.22s"><span>Minh Quan</span></span>
-                        <span class="home__name-bold" data-hero style="--hero-delay: 0.34s">a software engineer</span>
+                        <span class="home__name-light">hi, i'm</span>
+                        <span class="home__name-bold home__name-indent home__name-hand"><span>Minh Quan</span></span>
+                        <span class="home__name-bold">a software engineer</span>
                     </h1>
-                    <p class="home__quote" data-hero style="--hero-delay: 0.5s">I build scalable data pipelines &amp;
-                        intelligent workflows</p>
-                    <div class="home__stack" data-hero style="--hero-delay: 0.58s">
-                        <span class="home__stack-tag">llms</span>
-                        <span class="home__stack-tag">python</span>
-                        <span class="home__stack-tag">fastapi</span>
-                        <span class="home__stack-tag">next.js</span>
-                        <span class="home__stack-tag">postgresql</span>
-                        <span class="home__stack-tag">metabase</span>
-                        <span class="home__stack-tag">google cloud run</span>
-                        <span class="home__stack-tag">docker</span>
-                    </div>
-                    <div class="about__quick-links" data-hero style="--hero-delay: 0.72s">
+                    <p class="home__quote">I build scalable data pipelines &amp; <a href="#tierra">intelligent workflows</a></p>
+                    <div class="about__quick-links">
                         <div class="stack-btn-wrapper stack-btn-wrapper--dark">
                             <div class="stack-btn__shadow-back"></div>
                             <div class="stack-btn__shadow-mid"></div>
@@ -821,22 +711,26 @@
             <h2 class="section__title">things I've <em>built</em></h2>
 
             <div class="projects-grid container">
-                <div class="projects-col">
-                    <a href="https://tierra-agent.vercel.app" class="project-card" data-cursor="view project" target="_blank"
+                <a id="tierra" href="https://tierra-agent.vercel.app" class="project-card project-card--featured"
+                        data-cursor="view project" target="_blank"
                         data-description="A customer service agent for Tierra, a diamond jewelry brand - it answers policy and product questions with hybrid search (pgvector + BM25) over 1,300+ products and hands complex cases to staff. This is an English demo of the Vietnamese production bot."
                         data-tech="Python, FastAPI, Pydantic AI, OpenRouter, Postgres, pgvector">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">ai / agent</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra customer service agent">
-                            </div>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__tag">ai / agent</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra customer service agent">
                         </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title">Customer Service Chatbot</h3>
-                            <span class="project-card__year">2025</span>
-                        </div>
-                    </a>
+                    </div>
+                    <div class="project-card__info">
+                        <h3 class="project-card__title"><span>Tierra Chatbot</span></h3>
+                        <span class="project-card__year">2025</span>
+                        <p class="project-card__question">How do you find the right ring without knowing what to search for?</p>
+                        <p>It searches 1,300+ products, answers policy questions and passes complex cases to Tierra’s staff.</p>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
 
+                <div class="projects-row">
                     <a href="https://eassess.vercel.app/" class="project-card" data-cursor="view project" target="_blank"
                         data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
                         data-description="A full-stack platform for running automated computer science assessments, featuring real-time code execution and instant grading."
@@ -848,7 +742,7 @@
                             </div>
                         </div>
                         <div class="project-card__info">
-                            <h3 class="project-card__title">Online Assessment Platform</h3>
+                            <h3 class="project-card__title"><span>Online Assessment Platform</span></h3>
                             <span class="project-card__year">2024</span>
                         </div>
                     </a>
@@ -864,14 +758,14 @@
                             </div>
                         </div>
                         <div class="project-card__info">
-                            <h3 class="project-card__title">AI Teaching Assistant</h3>
+                            <h3 class="project-card__title"><span>AI Teaching Assistant</span></h3>
                             <span class="project-card__year">2024</span>
                         </div>
                     </a>
 
                 </div>
 
-                <div class="projects-col">
+                <div class="projects-row">
                     <a href="https://nauqh.github.io/alfred/" class="project-card" data-cursor="view project" target="_blank"
                         data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
                         data-description="A self-hosted Discord music bot backed by a dedicated Lavalink server - queues and playback on your own always-on infra."
@@ -883,7 +777,7 @@
                             </div>
                         </div>
                         <div class="project-card__info">
-                            <h3 class="project-card__title">alfred</h3>
+                            <h3 class="project-card__title"><span>alfred</span></h3>
                             <span class="project-card__year">2026</span>
                         </div>
                     </a>
@@ -899,7 +793,7 @@
                             </div>
                         </div>
                         <div class="project-card__info">
-                            <h3 class="project-card__title">Facebook Pages Automation</h3>
+                            <h3 class="project-card__title"><span>Facebook Pages Automation</span></h3>
                             <span class="project-card__year">2026</span>
                         </div>
                     </a>
@@ -913,7 +807,7 @@
                             </div>
                         </div>
                         <div class="project-card__info">
-                            <h3 class="project-card__title">Minuri</h3>
+                            <h3 class="project-card__title"><span>Minuri</span></h3>
                             <span class="project-card__year">2025</span>
                         </div>
                     </a>
