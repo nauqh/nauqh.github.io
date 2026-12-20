@@ -721,6 +721,101 @@ function setupStack(stack, projects, openDrawer) {
 	};
 }
 
+/*=============== GREYFALL SCREENSHOTS ===============*/
+const shots = document.getElementById("greyfall-shots");
+if (shots) {
+	const gallery = shots.closest(".building__gallery");
+	const mount = gallery.parentElement;
+	const viewer = document.querySelector(".building__viewer");
+	const controls = gallery.querySelector(".building__controls");
+	const [previous, next, expand] = controls.querySelectorAll("button");
+	const caption = controls.querySelector('[role="status"]');
+	const strip = gallery.querySelector(".building__thumbs");
+	const slides = [...shots.children];
+	let active = 0;
+
+	const select = (index) => {
+		active = index;
+		caption.textContent = slides[index].querySelector("strong").textContent;
+		viewer.querySelector("a").href = slides[index].querySelector("img").dataset.full;
+		for (const thumb of strip.children) {
+			thumb.setAttribute("aria-current", String(thumb === strip.children[index]));
+		}
+	};
+
+	const show = (index, animate = true) => {
+		const target = (index + slides.length) % slides.length;
+		const adjacent = Math.abs(target - active) === 1;
+		shots.scrollTo({
+			left: target * shots.clientWidth,
+			behavior: !calm && animate && adjacent ? "smooth" : "instant",
+		});
+		select(target);
+	};
+
+	slides.forEach((slide, index) => {
+		const thumb = document.createElement("button");
+		thumb.type = "button";
+		thumb.setAttribute("aria-label", slide.querySelector("strong").textContent);
+		const image = slide.querySelector("img").cloneNode();
+		image.alt = "";
+		thumb.append(image);
+		thumb.onclick = () => show(index);
+		strip.append(thumb);
+	});
+
+	controls.hidden = false;
+	select(0);
+	previous.onclick = () => show(active - 1);
+	next.onclick = () => show(active + 1);
+	const navigate = (event) => {
+		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+		event.preventDefault();
+		show(active + (event.key === "ArrowLeft" ? -1 : 1));
+	};
+	mount.onkeydown = viewer.onkeydown = navigate;
+
+	// Keep the same swipe track and reserve its place while enlarged.
+	expand.onclick = () => {
+		mount.style.height = `${mount.offsetHeight}px`;
+		viewer.append(gallery);
+		viewer.showModal();
+		lenis.stop();
+		show(active, false);
+	};
+	viewer.onclose = () => {
+		mount.append(gallery);
+		mount.style.height = "";
+		show(active, false);
+		lenis.start();
+		expand.focus({ preventScroll: true });
+	};
+
+	let settled;
+	shots.onscroll = () => {
+		clearTimeout(settled);
+		settled = setTimeout(() => {
+			const index = Math.round(shots.scrollLeft / shots.clientWidth);
+			if (slides[index] && index !== active) select(index);
+		}, 100);
+	};
+
+	// Touch and trackpads already scroll natively. Only a mouse needs drag handling.
+	shots.onpointerdown = (event) => {
+		if (event.pointerType !== "mouse" || event.button !== 0 || event.target.tagName !== "IMG") return;
+		const start = event.clientX + shots.scrollLeft;
+		shots.setPointerCapture(event.pointerId);
+		shots.classList.add("is-dragging");
+		shots.onpointermove = (move) => {
+			shots.scrollLeft = start - move.clientX;
+		};
+	};
+	shots.onlostpointercapture = () => {
+		shots.onpointermove = null;
+		shots.classList.remove("is-dragging");
+	};
+}
+
 /*=============== FOOTER SIGNATURE DRAW-IN ===============*/
 // Plays the hand-drawn write-in on the footer “nauqh.” once the footer
 // starts rising into view (so it draws as it slides up).

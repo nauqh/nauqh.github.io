@@ -637,69 +637,86 @@
 
         <!--=============== BUILDING (NOW) ===============-->
         <section class="building section section--card" id="building" data-header-color="#FFFFFF" data-header-accent="#0D9488">
-            <h2 class="section__title">what I'm <em>building</em> now</h2>
-
-            <div class="building container">
-                <div class="building__card">
-                    <div class="building__grid">
-                        <div class="building__media">
-                            <img class="building__frame" src="assets/img/greyfall.png" width="2460" height="2004" alt="Lanternport island from above: cliffs, cottages and knights around a bonfire" loading="lazy">
-                            <div class="building__notes" id="greyfall-notes" aria-hidden="true">
-                                <figure class="building__note">
-                                    <img src="assets/img/greyfall1.png" width="3492" height="2106" alt="Map of Lanternport, from the Burg Gate down to the Old Bridge" loading="lazy">
-                                    <figcaption>lanternport</figcaption>
-                                </figure>
-                                <figure class="building__note">
-                                    <img src="assets/img/greyfall2.png" width="3810" height="2073" alt="Map of Emberwood, a forest of pine and burnt trees" loading="lazy">
-                                    <figcaption>emberwood</figcaption>
-                                </figure>
-                                <figure class="building__note">
-                                    <img src="assets/img/greyfall3.png" width="3672" height="2082" alt="Class select screen showing the Warrior's stats" loading="lazy">
-                                    <figcaption>pick a class</figcaption>
-                                </figure>
-                                <figure class="building__note">
-                                    <img src="assets/img/greyfall4.png" width="3831" height="2136" alt="Overview of the Greyfall world, from the Grey Gate to the lantern-lit village" loading="lazy">
-                                    <figcaption>the greyfall</figcaption>
-                                </figure>
-                            </div>
+            <div class="building__card container">
+                <div class="building__body">
+                    <p class="building__genre">a souls-like action RPG</p>
+                    <h2 class="building__name">Greyfall</h2>
+                    <p class="building__pitch">You wash ashore in Lanternport with no name.
+                        Follow the bonfires across the dying land of Aurum to uncover
+                        what happened to the Grey Warlord’s crown.</p>
+                    <div class="building__tech">
+                        <span>phaser</span><span>typescript</span><span>trpc</span><span>tiny swords</span>
+                    </div>
+                    <div class="building__actions">
+                        <div class="stack-btn-wrapper stack-btn-wrapper--dark">
+                            <div class="stack-btn__shadow-back"></div>
+                            <div class="stack-btn__shadow-mid"></div>
+                            <a href="https://www.greyfall.online/" target="_blank" rel="noopener"
+                                class="stack-btn stack-btn--dark">play greyfall</a>
                         </div>
-
-                        <div class="building__body">
-                            <div class="building__status">
-                                <span class="building__live"><i></i> in progress</span>
-                            </div>
-                            <h3 class="building__name">Greyfall</h3>
-                            <p class="building__pitch">
-                                A souls-like action RPG set in the dying land of Aurum, where a nameless survivor
-                                washed ashore at Lanternport rises from bonfire to bonfire to uncover the origins of
-                                the Grey and the gold crown of the Grey Warlord.
-                            </p>
-
-                            <div class="building__demo-controls">
-                                <span class="building__demo-label">see it</span>
-                                <button type="button" data-notes="greyfall-notes" aria-pressed="false"
-                                    aria-controls="greyfall-notes">gameplay</button>
-                            </div>
-
-                            <div class="building__tech">
-                                <span>phaser</span><span>typescript</span><span>trpc</span><span>tiny swords</span>
-                            </div>
-
-                            <div class="building__actions">
-                                <div class="stack-btn-wrapper stack-btn-wrapper--dark">
-                                    <div class="stack-btn__shadow-back"></div>
-                                    <div class="stack-btn__shadow-mid"></div>
-                                    <a href="https://www.greyfall.online/" target="_blank"
-                                        class="stack-btn stack-btn--dark">play greyfall</a>
-                                </div>
-                                <a href="https://github.com/nauqh/greyfall" target="_blank" rel="noopener"
-                                    class="building__link">view source</a>
-                            </div>
-                        </div>
+                        <a href="https://github.com/nauqh/greyfall" target="_blank" rel="noopener"
+                            class="building__link">view source</a>
                     </div>
                 </div>
-
+                <div class="building__mount">
+                    <div class="building__gallery" role="region" aria-roledescription="carousel" aria-label="Greyfall screenshots">
+                        <div class="building__print">
+                            <div class="building__shots" id="greyfall-shots" tabindex="0" aria-label="Game screenshots" role="group">
+                                <figure role="group" aria-roledescription="slide" aria-label="1 of 7">
+                                    <img src="assets/img/greyfall-title.webp" data-full="assets/img/greyfall-title.png"
+                                        width="1440" height="802" alt="Greyfall title screen with the Journey, War and Versus menu beside an island" loading="lazy" draggable="false">
+                                    <figcaption><strong>Journey begins</strong> A boat waits on the southern shore. Just above it, a bonfire lights the way up to the cottages.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="2 of 7">
+                                    <img src="assets/img/greyfall-classes.webp" data-full="assets/img/greyfall-classes.png"
+                                        width="1440" height="802" alt="Warrior selected beside the Archer, Lancer and Monk options" loading="lazy" draggable="false">
+                                    <figcaption><strong>Choose a class</strong> The Warrior carries a sword and shield. The class book pairs a character preview with seven attributes.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="3 of 7">
+                                    <img src="assets/img/greyfall-harbor.webp" data-full="assets/img/greyfall-harbor.png"
+                                        width="1440" height="802" alt="A coastal town of stone terraces, docks and wooden bridges" loading="lazy" draggable="false">
+                                    <figcaption><strong>Harbor town</strong> Follow the stairs down through the town. The stone terraces give way to wooden docks at the water’s edge.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="4 of 7">
+                                    <img src="assets/img/greyfall-forest.webp" data-full="assets/img/greyfall-forest.png"
+                                        width="1440" height="800" alt="A trail through yellow pines and patches of charred forest" loading="lazy" draggable="false">
+                                    <figcaption><strong>The burned woods</strong> Look for the blackened trees. They cut a path through the bright pines toward the eastern clearing.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="5 of 7">
+                                    <img src="assets/img/greyfall-crossings.webp" data-full="assets/img/greyfall-crossings.png"
+                                        width="1440" height="800" alt="Woodland settlements connected by bridges across a narrow channel" loading="lazy" draggable="false">
+                                    <figcaption><strong>The crossings</strong> Two bridges cross the same stretch of water. The paths meet again along the southern tree line.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="6 of 7">
+                                    <img src="assets/img/greyfall-caverns.webp" data-full="assets/img/greyfall-caverns.png"
+                                        width="1440" height="800" alt="Dark caverns with blue chambers and green pools of light" loading="lazy" draggable="false">
+                                    <figcaption><strong>Below ground</strong> The tunnels disappear into darkness between the blue chambers. Look to the east for the first green glow.</figcaption>
+                                </figure>
+                                <figure role="group" aria-roledescription="slide" aria-label="7 of 7">
+                                    <img src="assets/img/greyfall-equipment.webp" data-full="assets/img/greyfall-equipment.png"
+                                        width="1440" height="802" alt="Warrior equipment screen with the Drowned Locket equipped" loading="lazy" draggable="false">
+                                    <figcaption><strong>The Drowned Locket</strong> The Drowned Locket adds 20 to max health. It sits in the first charm slot beside the Warrior.</figcaption>
+                                </figure>
+                            </div>
+                            <div class="building__controls" hidden>
+                                <button type="button" aria-label="Previous screenshot"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
+                                <span role="status"></span>
+                                <button type="button" aria-label="Next screenshot"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
+                                <button type="button" class="building__expand" aria-label="Enlarge screenshot and read field notes" aria-haspopup="dialog">
+                                    <i class="bx bx-expand" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="building__thumbs" aria-label="Choose a screenshot" role="group"></div>
+                    </div>
+                </div>
             </div>
+            <dialog class="building__viewer" aria-label="Greyfall field notes" closedby="any" data-lenis-prevent>
+                <form method="dialog">
+                    <a class="building__link" target="_blank" rel="noopener">open full size</a>
+                    <button autofocus aria-label="Close Greyfall viewer"><span aria-hidden="true">×</span></button>
+                </form>
+            </dialog>
             <a href="#work" class="seam-note">
                 <span>there's more below</span>
                 <svg aria-hidden="true" viewBox="0 0 110 52" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -963,33 +980,6 @@
     <!--=============== LENIS SMOOTH SCROLL ===============-->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" integrity="sha256-4zbSsdOY69AlX+PsJusvzqybrhW9PdS5GTgB4b0hRaM=" crossorigin="anonymous"></script>
-
-    <!--=============== GREYFALL NOTES ===============-->
-    <script>
-        // Greyfall's gameplay notes open once the card has sat on screen for 5s,
-        // unless the button got there first. Scrolling away resets the wait.
-        document.querySelectorAll("[data-notes]").forEach((button) => {
-            const notes = document.getElementById(button.dataset.notes);
-            let timer;
-            const set = (open) => {
-                button.setAttribute("aria-pressed", String(open));
-                notes.setAttribute("aria-hidden", String(!open));
-            };
-            const seen = new IntersectionObserver(([entry]) => {
-                clearTimeout(timer);
-                if (entry.isIntersecting) timer = setTimeout(() => {
-                    seen.disconnect();
-                    set(true);
-                }, 5000);
-            }, { threshold: 0.6 });
-            button.addEventListener("click", () => {
-                clearTimeout(timer);
-                seen.disconnect();
-                set(button.getAttribute("aria-pressed") !== "true");
-            });
-            seen.observe(notes.parentElement);
-        });
-    </script>
 
     <!--=============== MAIN JS ===============-->
     <script src="assets/js/main.js"></script>
