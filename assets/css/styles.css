@@ -456,7 +456,8 @@ a.seam-note {
 }
 .work.section {
 	--cursor-tag: #1d4ed8;
-	background-color: #d4e5ff;
+	--marker-paper: #d4e5ff;
+	background-color: var(--marker-paper);
 	--section-accent: #3b82f6;
 }
 .contact.section {
@@ -1555,41 +1556,33 @@ a.seam-note {
 	padding: 0.05em 0.3em;
 }
 
-/* Clone the marker on each line instead of stretching it across the heading. */
-.project-card__title span {
+/* Each wrapped line gets a full stroke. Only the paper covering the ink moves. */
+.project-card__title span,
+.timeline-position span {
+	--paper: var(--marker-paper, white);
+	--ink: color-mix(in srgb, var(--section-accent) 26%, var(--paper));
+	--streak: color-mix(in srgb, var(--section-accent) 18%, var(--paper));
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='%2360a5fa' opacity='.55' d='M2 5.5C18 4 40 5.2 62 4.3 78 3.7 90 3.2 98.5 4.6L99.5 9.5 97.8 16.2C80 17.4 58 15.6 34 16.6 20 17.2 9 17.8 1.6 16.1L.4 10.8Z'/%3E%3C/svg%3E")
-		left bottom / 0% 1.15em no-repeat;
-	transition: background-size 0.45s cubic-bezier(0.33, 0, 0.2, 1);
+	padding-inline: 0.22em;
+	margin-inline: -0.22em;
+	background:
+		linear-gradient(103deg, transparent 50%, var(--paper) 50%) right center / 220% 100% no-repeat,
+		linear-gradient(103deg, var(--paper) 0.22em, transparent 0.23em calc(100% - 0.23em), var(--paper) calc(100% - 0.22em)),
+		linear-gradient(179deg, transparent 10%, var(--streak) 11% 18%, var(--ink) 19% 40%,
+			var(--streak) 41% 46%, var(--ink) 47% 82%, var(--streak) 83% 90%, transparent 91%)
+			left bottom 0.18em / 100% 0.96em no-repeat;
 }
 
-.project-card:is(:hover, :focus-visible) .project-card__title span {
-	background-size: 100% 1.15em;
+.project-card:is(:hover, :focus-visible) .project-card__title span,
+.timeline-container .content:hover .timeline-position span {
+	background-position-x: left;
 }
 
-.timeline-position::before {
-	content: "";
-	position: absolute;
-	top: 0.15em;
-	bottom: -0.08em;
-	left: -0.15em;
-	right: -0.25em;
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C18 4 40 5.2 62 4.3 78 3.7 90 3.2 98.5 4.6L99.5 9.5 97.8 16.2C80 17.4 58 15.6 34 16.6 20 17.2 9 17.8 1.6 16.1L.4 10.8Z'/%3E%3C/svg%3E")
-		center / 100% 100% no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C18 4 40 5.2 62 4.3 78 3.7 90 3.2 98.5 4.6L99.5 9.5 97.8 16.2C80 17.4 58 15.6 34 16.6 20 17.2 9 17.8 1.6 16.1L.4 10.8Z'/%3E%3C/svg%3E")
-		center / 100% 100% no-repeat;
-	rotate: -1deg;
-	clip-path: inset(0 100% 0 0);
-	transition: clip-path 0.45s cubic-bezier(0.33, 0, 0.2, 1);
-	z-index: -1;
-	pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.project-card__title span,
-	.timeline-position::before {
-		transition: none;
+@media (prefers-reduced-motion: no-preference) {
+	.project-card:is(:hover, :focus-visible) .project-card__title span,
+	.timeline-container .content:hover .timeline-position span {
+		transition: background-position-x 360ms cubic-bezier(0.3, 0, 0.55, 1);
 	}
 }
 
@@ -2375,15 +2368,6 @@ a.seam-note:focus-visible .work__all-head {
 	margin: 0.5rem 0;
 	width: fit-content;
 	padding: 0.05em 0.3em;
-	position: relative;
-}
-
-.timeline-position::before {
-	background-color: rgba(244, 114, 182, 0.45);
-}
-
-.timeline-container .content:hover .timeline-position::before {
-	clip-path: inset(0 0 0 0);
 }
 
 .timeline-subtitle2 {
