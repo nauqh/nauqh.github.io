@@ -3574,46 +3574,49 @@ a.seam-note:focus-visible .work__all-head {
 	opacity: 1;
 }
 
-/* Sliding highlight bar */
-.company-list::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 2px;
-	height: 3rem;
-	background: var(--title-color);
-	transition: top 0.3s ease;
-	z-index: 2;
-}
+@media (width > 768px) {
+	.experience-container {
+		width: calc(100% - 2rem);
+	}
 
-/* Position the highlight bar for each company */
-.company-list[data-active="coderschool"]::after {
-	top: 0;
-}
+	.company-list {
+		isolation: isolate;
+		background: #fff1b8;
+	}
 
-.company-list[data-active="curriculum"]::after {
-	top: 3.5rem;
-}
+	.company-list::after {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto 1rem;
+		height: 3rem;
+		background: var(--title-color);
+		transform: translateY(var(--ink-y, 0));
+		z-index: -1;
+	}
 
-.company-list[data-active="gdg"]::after {
-	top: 7rem;
-}
+	.company-list[data-active="curriculum"] { --ink-y: 3.5rem; }
+	.company-list[data-active="gdg"] { --ink-y: 7rem; }
+	.company-list[data-active="monash"] { --ink-y: 10.5rem; }
 
-.company-list[data-active="monash"]::after {
-	top: 10.5rem;
+	/* Keep each letter readable even as the ink crosses a row. */
+	.company-tab {
+		color: white;
+		mix-blend-mode: difference;
+	}
+
+	.company-tab:is(:hover, :focus-visible):not(.active) {
+		translate: 0.35rem 0;
+	}
 }
 
 .company-tab {
 	background: transparent;
 	border: none;
-	color: var(--text-color);
 	padding: 1rem 1.5rem;
 	text-align: left;
 	font-size: 0.9rem;
 	font-weight: 500;
 	cursor: pointer;
-	transition: all 0.3s ease;
 	position: relative;
 	height: 3rem;
 	display: flex;
@@ -3621,35 +3624,38 @@ a.seam-note:focus-visible .work__all-head {
 	margin-left: 1rem;
 }
 
-.company-tab:hover {
-	color: var(--text-color);
-	background: rgba(0, 0, 0, 0.06);
-}
-
-.company-tab.active {
-	color: #fff;
-	background: var(--title-color);
-}
-
 .company-tab__role {
 	margin-left: 0.4rem;
 	font-size: 0.75rem;
 	font-weight: 400;
-	opacity: 0.6;
+	opacity: 0.75;
 }
 
-/* Job Details Styling */
-.job-details {
-	position: relative;
-	background: #fff;
-	border: 1px solid var(--title-color);
+@media (forced-colors: active) {
+	.company-tab {
+		mix-blend-mode: normal;
+	}
+
+	.company-tab.active {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+
+/* The flipping note carries its own border on each face. */
+.job-content:not(#coderschool),
+.job-flip {
 	box-shadow: 10px 10px 0 var(--title-color);
+}
+
+.job-content:not(#coderschool) {
+	background: white;
+	border: 1px solid var(--title-color);
 	padding: 1.5rem 2rem;
 }
 
 .job-content {
 	display: none;
-	animation: fadeIn 0.5s ease;
 }
 
 .job-content.active {
@@ -3738,21 +3744,11 @@ a.seam-note:focus-visible .work__all-head {
 	margin: 1.5rem 0 1rem 0;
 }
 
-/* The flipping role is its own two-sided card: the chrome moves from the
-   frame onto each face, so the whole note turns over, not just its text. */
-.job-details:has(> #coderschool.active) {
-	background: none;
-	border: 0;
-	box-shadow: none;
-	padding: 0;
-}
-
 /* A pad of two notes stacked in one grid cell, as tall as the taller one so
    the card never resizes. The pad carries the shadow; the notes peel off it. */
 .job-flip {
 	display: grid;
 	position: relative;
-	box-shadow: 10px 10px 0 var(--title-color);
 }
 
 .job-face--front,
@@ -3819,21 +3815,32 @@ a.seam-note:focus-visible .work__all-head {
 	transform: rotate(180deg);
 }
 
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
+@media (prefers-reduced-motion: no-preference) {
+	.company-list::after {
+		transition: transform 300ms cubic-bezier(0.22, 0.85, 0.28, 1.06);
 	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
+
+	.company-tab {
+		transition: translate 180ms ease-out;
+	}
+
+	.job-content.active {
+		animation: settle-sheet 320ms cubic-bezier(0.2, 0.8, 0.25, 1);
+		transform-origin: top left;
+	}
+}
+
+@keyframes settle-sheet {
+	from {
+		transform: translate(6px, -8px) rotate(-0.8deg);
+		opacity: 0.55;
 	}
 }
 
 /* Responsive Design */
 @media screen and (max-width: 768px) {
 	.experience-container {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2rem;
 		padding: 0 1rem;
 	}
@@ -3842,7 +3849,6 @@ a.seam-note:focus-visible .work__all-head {
 		flex-direction: row;
 		overflow-x: auto;
 		padding: 0.5rem 0 0.75rem;
-		margin-bottom: 2rem;
 		height: auto;
 		flex-wrap: nowrap;
 		gap: 0.75rem;
@@ -3873,10 +3879,6 @@ a.seam-note:focus-visible .work__all-head {
 		border: 1px solid var(--title-color);
 		box-shadow: 2px 2px 0 var(--title-color);
 		padding: 0.4rem 1.25rem;
-		transition:
-			background 0.2s ease,
-			color 0.2s ease,
-			box-shadow 0.2s ease;
 	}
 
 	.company-tab.active {
@@ -3885,12 +3887,7 @@ a.seam-note:focus-visible .work__all-head {
 		box-shadow: none;
 	}
 
-	/* Narrower column makes every panel taller — let the card size to content */
-	.job-details {
-		min-height: 0;
-		padding: 1.25rem 1.25rem;
-	}
-
+	.job-content:not(#coderschool),
 	.job-face--front,
 	.job-face--back {
 		padding: 1.25rem;
