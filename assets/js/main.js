@@ -652,10 +652,52 @@ function setupStack(stack, projects, openDrawer) {
 				const tilt = (event.clientX - bounds.left) / bounds.width - 0.5;
 				card.style.setProperty("--tilt", `${tilt * 4}deg`);
 			};
-			card.onpointerleave = () => card.style.removeProperty("--tilt");
 		}
-		panel.onkeydown = (event) => {
-			if (event.key === "Escape") back.click();
+		const label = card.querySelector(".stack__label");
+		const toggle = document.createElement("button");
+		toggle.type = "button";
+		const top = document.createElement("span");
+		const bottom = document.createElement("span");
+		top.className = "stack__cover-top";
+		bottom.className = "stack__cover-bottom";
+		top.setAttribute("aria-hidden", "true");
+		bottom.setAttribute("aria-hidden", "true");
+		top.append(label.querySelector("i").cloneNode(true), label.textContent.trim());
+		bottom.textContent = card.querySelector(".stack__headline").textContent;
+		toggle.setAttribute("aria-description", bottom.textContent);
+		toggle.append(...label.childNodes, top, bottom);
+		label.append(toggle);
+
+		const details = card.querySelectorAll(".stack__headline, .stack__tier");
+		let hoverTimer;
+		function reveal(open) {
+			clearTimeout(hoverTimer);
+			toggle.setAttribute("aria-expanded", String(open));
+			for (const detail of details) detail.inert = !open;
+		}
+
+		reveal(false);
+		card.onclick = (event) => {
+			if (event.target === card || toggle.contains(event.target)) {
+				reveal(toggle.getAttribute("aria-expanded") !== "true");
+			}
+		};
+		card.onpointerenter = (event) => {
+			if (event.pointerType === "mouse") hoverTimer = setTimeout(reveal, 250, true);
+		};
+		card.onpointerleave = (event) => {
+			clearTimeout(hoverTimer);
+			card.style.removeProperty("--tilt");
+			if (event.pointerType === "mouse" && !card.matches(":focus-within")) reveal(false);
+		};
+		card.onfocusout = (event) => {
+			if (event.relatedTarget && !card.contains(event.relatedTarget) && !panel.isConnected) reveal(false);
+		};
+		card.onkeydown = (event) => {
+			if (event.key !== "Escape") return;
+			if (panel.isConnected) return back.click();
+			toggle.focus({ preventScroll: true });
+			reveal(false);
 		};
 
 		for (const item of card.querySelectorAll(".stack__chips li")) {
@@ -704,7 +746,8 @@ function setupStack(stack, projects, openDrawer) {
 	controls.querySelector("button").onclick = () => {
 		stack.querySelectorAll(".stack__projects").forEach((panel) => panel.remove());
 		stack.querySelectorAll('[aria-expanded="true"]').forEach((button) => {
-			button.setAttribute("aria-expanded", "false");
+			if (button.closest(".stack__label")) button.click();
+			else button.setAttribute("aria-expanded", "false");
 		});
 		// Exclude i so every card moves, even on repeated shuffles.
 		for (let i = cards.length - 1; i > 0; i--) {
