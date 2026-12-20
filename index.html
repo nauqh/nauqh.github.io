@@ -20,7 +20,7 @@
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css" />
 
-    <title>Ho Do Minh Quan | Software Engineer</title>
+    <title>Ho Do Minh Quan | Portfolio</title>
 
     <meta name="description"
         content="Software engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
@@ -93,6 +93,10 @@
                     </g>
                 </svg>
             </a>
+            <div class="nav__identity">
+                <p>Minh Quan <span>Software Engineer</span></p>
+                <p>Melbourne, Australia <time id="melbourne-time"></time></p>
+            </div>
             <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
                 <span class="nav__menu-btn-text"><span
                         class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
@@ -141,31 +145,70 @@
         <section class="home section" id="home" data-header-color="#FFFFFF" data-header-accent="#6B7280">
             <div class="home__container container">
                 <div class="home__data">
+                    <div class="home__intro">
+                        <p class="home__label">(Introduction)</p>
+                        <p class="home__quote">Software engineer specialising in data systems, applied AI and workflow automation, with a focus on helping teams make sense of their data and reduce manual work.</p>
+                    </div>
                     <h1 class="home__name">
-                        <span class="home__name-light">hi, i'm</span>
-                        <span class="home__name-bold home__name-indent home__name-hand"><span>Minh Quan</span></span>
-                        <span class="home__name-bold">a software engineer</span>
+                        Ideas into
+                        <span class="home__name-hand"><span>Systems</span></span>
                     </h1>
-                    <p class="home__quote">I build scalable data pipelines &amp; <a href="#tierra">intelligent workflows</a></p>
-                    <div class="about__quick-links">
-                        <div class="stack-btn-wrapper stack-btn-wrapper--dark">
-                            <div class="stack-btn__shadow-back"></div>
-                            <div class="stack-btn__shadow-mid"></div>
-                            <a href="https://www.linkedin.com/in/nauqh/" class="stack-btn stack-btn--dark">
-                                connect with me
-                            </a>
-                        </div>
-                        <div class="stack-btn-wrapper">
-                            <div class="stack-btn__shadow-back"></div>
-                            <div class="stack-btn__shadow-mid"></div>
-                            <a href="assets/pdf/resume.pdf" class="stack-btn" data-cursor="open pdf">
-                                resume
-                            </a>
+                    <div class="home__desk">
+                        <div class="desk__setup">
+                            <button class="desk__computer" type="button" aria-label="Show Hello, World! on the computer" aria-pressed="false" data-cursor="click me">
+                                <svg viewBox="0 0 560 430" width="560" height="430" aria-hidden="true" fill="#d4e5ff" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+                                    <!-- Cables and contact shadows -->
+                                    <path fill="none" d="M137 253C36 232 20 278 53 296C78 310 94 273 51 281C8 289 5 325 92 359M437 247C554 238 541 321 498 295C463 274 553 256 539 309C531 336 470 305 456 341"/>
+                                    <path fill="#111" stroke="none" d="M116 298L208 254L478 280L374 332Z"/>
+                                    <path d="M143 278V301L351 322L437 280V264Z"/>
+                                    <path d="M351 322V302L437 261V280Z" fill="#2563eb"/>
+                                    <!-- Case and vents -->
+                                    <path d="M132 51L205 15Q214 11 226 12L440 34Q457 36 457 54V244Q457 260 446 266L367 304Z" fill="#f6f9ff"/>
+                                    <path d="M369 80L451 40Q457 45 457 55V244Q457 260 446 266L364 306Z" fill="#2563eb"/>
+                                    <path d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
+                                    <g transform="matrix(1 .1 0 1 124 47)">
+                                        <rect width="252" height="248" rx="18"/>
+                                        <path d="M8 71V20Q8 8 20 8H126" stroke="white" stroke-width="5" fill="none"/>
+                                        <rect x="17" y="20" width="218" height="166" rx="21" fill="#2563eb"/>
+                                        <path d="M31 54Q31 35 49 33Q128 27 204 33Q222 35 222 54Q227 102 222 152Q221 169 204 171Q125 178 49 171Q32 169 31 152Q26 104 31 54Z" fill="#111"/>
+                                        <g class="desk__face">
+                                            <g fill="white" stroke="none">
+                                                <rect x="71" y="61" width="41" height="62" rx="20"/>
+                                                <rect x="142" y="61" width="41" height="62" rx="20"/>
+                                            </g>
+                                            <g class="desk__pupils" fill="#111" stroke="none">
+                                                <ellipse cx="91" cy="92" rx="11" ry="18"/>
+                                                <ellipse cx="162" cy="92" rx="11" ry="18"/>
+                                            </g>
+                                            <path d="M110 136Q127 152 144 136" stroke="white" stroke-width="5" fill="none"/>
+                                        </g>
+                                        <g class="desk__hello" fill="#fff1b8" stroke="none" font-family="monospace" font-size="38" font-weight="bold">
+                                            <text x="57" y="94">Hello,</text>
+                                            <text x="57" y="137">World!</text>
+                                        </g>
+                                        <path d="M120 210H220" stroke-width="9"/>
+                                        <rect class="desk__light" x="201" y="224" width="22" height="6" rx="3" fill="white" stroke-width="2"/>
+                                        <g transform="translate(22 203) rotate(-7)">
+                                            <rect width="64" height="34" rx="7" fill="#fff1b8" stroke-width="2.5"/>
+                                            <path d="M19 11L11 17L19 23M36 7L28 27M45 11L53 17L45 23" fill="none"/>
+                                        </g>
+                                    </g>
+                                    <!-- Mouse -->
+                                    <g transform="translate(446 328) rotate(18)">
+                                        <ellipse cx="26" cy="57" rx="37" ry="18" fill="#111"/>
+                                        <rect width="56" height="71" rx="26"/>
+                                        <path d="M0 30H56M28 0V30"/>
+                                        <rect x="23" y="9" width="10" height="16" rx="5" fill="#fff1b8" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                            </button>
+                            <div class="desk__keys">
+                                <a href="https://www.linkedin.com/in/nauqh/" aria-label="Connect on LinkedIn">Connect</a>
+                                <a href="assets/pdf/resume.pdf" data-cursor="open pdf">Resume</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-
             </div>
         </section>
 
@@ -231,7 +274,7 @@
                 </div>
             </template>
             <div class="stack container">
-                <article class="stack__card" style="--paper: #7dd3fc">
+                <article class="stack__card" style="--paper: #7dd3fc" data-cover="assets/img/stack-ai.svg">
                     <h3 class="stack__label"><i class="bx bx-brain" aria-hidden="true"></i>ai &amp; llms</h3>
                     <p class="stack__headline">I wire LLMs into products people use.</p>
                     <div class="stack__tier">
@@ -250,7 +293,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #f9a8d4">
+                <article class="stack__card" style="--paper: #f9a8d4" data-cover="assets/img/stack-data.svg">
                     <h3 class="stack__label"><i class="bx bx-data" aria-hidden="true"></i>data</h3>
                     <p class="stack__headline">I move data from raw to usable.</p>
                     <div class="stack__tier">
@@ -272,7 +315,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #fcd34d">
+                <article class="stack__card" style="--paper: #fcd34d" data-cover="assets/img/stack-backend.svg">
                     <h3 class="stack__label"><i class="bx bx-server" aria-hidden="true"></i>backend &amp; infra</h3>
                     <p class="stack__headline">I build and ship the services behind it.</p>
                     <div class="stack__tier">
@@ -293,7 +336,7 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #c4b5fd">
+                <article class="stack__card" style="--paper: #c4b5fd" data-cover="assets/img/stack-frontend.svg">
                     <h3 class="stack__label"><i class="bx bx-layout" aria-hidden="true"></i>frontend</h3>
                     <p class="stack__headline">I build the interfaces on top.</p>
                     <div class="stack__tier">

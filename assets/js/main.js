@@ -13,25 +13,63 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-/*=============== HERO GRID FADE ===============*/
-// Hand the CSS the hero content's box (relative to .home), which the grid
-// fades out around. offsetTop ignores the reveal's translateY.
-const home = document.querySelector(".home");
-const heroData = home?.querySelector(".home__data");
-if (heroData) {
-	const container = heroData.parentElement;
-	const fitHeroGrid = () => {
-		const box = {
-			top: container.offsetTop + heroData.offsetTop,
-			left: container.offsetLeft + heroData.offsetLeft,
-		};
-		box.bottom = box.top + heroData.offsetHeight;
-		box.right = box.left + heroData.offsetWidth;
-		for (const side in box) home.style.setProperty(`--grid-${side}`, `${box[side]}px`);
-	};
-	fitHeroGrid();
-	document.fonts.ready.then(fitHeroGrid);
-	addEventListener("resize", fitHeroGrid);
+const clock = document.querySelector("#melbourne-time");
+if (clock) {
+	const melbourne = new Intl.DateTimeFormat("en-AU", {
+		timeZone: "Australia/Melbourne",
+		hour: "2-digit",
+		minute: "2-digit",
+		hourCycle: "h23",
+		timeZoneName: "short",
+	});
+	function updateClock() {
+		const now = new Date();
+		clock.dateTime = now.toISOString();
+		clock.textContent = melbourne.format(now);
+		setTimeout(updateClock, 60000 - Date.now() % 60000);
+	}
+	updateClock();
+}
+
+/*=============== HERO COMPUTER ===============*/
+const computer = document.querySelector(".desk__computer");
+if (computer) {
+	computer.addEventListener("click", () => {
+		const running = computer.getAttribute("aria-pressed") === "true";
+		computer.setAttribute("aria-pressed", String(!running));
+	});
+
+	const hero = computer.closest(".home");
+	const face = computer.querySelector(".desk__face");
+	const pupils = computer.querySelector(".desk__pupils");
+	const eyes = pupils.getBBox();
+	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+	let frame;
+	let pointer;
+
+	function lookAtPointer() {
+		frame = null;
+		const point = pointer.matrixTransform(face.getScreenCTM().inverse());
+		const x = point.x - eyes.x - eyes.width / 2;
+		const y = point.y - eyes.y - eyes.height / 2;
+		// Ease into the travel limit without delaying or snapping near the centre.
+		const distance = Math.hypot(x, y, eyes.width / 2);
+		pupils.setAttribute("transform", `translate(${7 * x / distance} ${10 * y / distance})`);
+	}
+
+	function resetGaze() {
+		cancelAnimationFrame(frame);
+		frame = null;
+		pupils.removeAttribute("transform");
+	}
+
+	hero.addEventListener("pointermove", (event) => {
+		if (event.pointerType === "touch" || reducedMotion.matches) return;
+		pointer = new DOMPoint(event.clientX, event.clientY);
+		frame ??= requestAnimationFrame(lookAtPointer);
+	});
+	hero.addEventListener("pointerleave", resetGaze);
+	reducedMotion.addEventListener("change", resetGaze);
 }
 
 /*=============== SEAM NOTE LINKS ===============*/
@@ -662,7 +700,10 @@ function setupStack(stack, projects, openDrawer) {
 		bottom.className = "stack__cover-bottom";
 		top.setAttribute("aria-hidden", "true");
 		bottom.setAttribute("aria-hidden", "true");
-		top.append(label.querySelector("i").cloneNode(true), label.textContent.trim());
+		const illustration = new Image(180, 138);
+		illustration.alt = "";
+		illustration.src = card.dataset.cover;
+		top.append(label.textContent.trim(), illustration);
 		bottom.textContent = card.querySelector(".stack__headline").textContent;
 		toggle.setAttribute("aria-description", bottom.textContent);
 		toggle.append(...label.childNodes, top, bottom);

@@ -148,10 +148,6 @@ mark::before {
 	transform: skewX(-8deg) scaleX(1);
 }
 
-.home__name-bold mark {
-	font-weight: 400;
-}
-
 .about mark {
 	font-weight: var(--font-semibold);
 }
@@ -215,7 +211,7 @@ img {
 }
 
 .home.section {
-	padding-top: 0;
+	padding-block: 0;
 }
 
 /*=============== SECTION RHYTHM ===============*/
@@ -312,43 +308,6 @@ a.seam-note {
 	pointer-events: none;
 }
 
-/* The hero sits on graph paper, a nod to the handwritten name: even
-   hairline grey squares, solid behind the hero
-   content and fading out on every side (main.js sets the content box as
-   --grid-top/right/bottom/left). */
-.home::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background-image:
-		linear-gradient(#ececec 1px, transparent 1px),
-		linear-gradient(90deg, #ececec 1px, transparent 1px);
-	--grid-size: 64px;
-	background-size: var(--grid-size) var(--grid-size);
-	/* a vertical line runs down the hero text's left edge (.home__container
-	   is 936px of content centred, or 1rem in from the edge when narrower).
-	   A percentage here resolves against (width - tile), hence the
-	   half-tile in the offset. */
-	background-position: max(1rem, 50% - 468px + var(--grid-size) / 2) 0;
-	/* where the content runs to the hero's edge (phones), the fade moves
-	   inside so the grid never stops at a hard line */
-	--grid-fade: 160px;
-	mask-image:
-		linear-gradient(to bottom,
-			transparent max(0px, var(--grid-top, 0px) - var(--grid-fade)),
-			#000 max(var(--grid-top, 0px), var(--grid-fade)),
-			#000 min(var(--grid-bottom, 100%), 100% - var(--grid-fade)),
-			transparent min(100%, var(--grid-bottom, 100%) + var(--grid-fade))),
-		linear-gradient(to right,
-			transparent max(0px, var(--grid-left, 0px) - var(--grid-fade)),
-			#000 max(var(--grid-left, 0px), var(--grid-fade)),
-			#000 min(var(--grid-right, 100%), 100% - var(--grid-fade)),
-			transparent min(100%, var(--grid-right, 100%) + var(--grid-fade)));
-	mask-composite: intersect;
-}
-
 /* Keep the drift inside the section. */
 .section:has(> .section-blob) {
 	overflow: clip;
@@ -383,12 +342,6 @@ a.seam-note {
 	   the corner, and the coloured cards carry the section on their own */
 	.section-blob--skills {
 		display: none;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.home::before {
-		transition: none;
 	}
 }
 
@@ -536,6 +489,59 @@ a.seam-note {
 	margin-right: auto;
 }
 
+.nav__identity {
+	display: grid;
+	font-size: 0.9375rem;
+	grid-template-columns: repeat(2, 1fr);
+	gap: clamp(1rem, 4vw, 4rem);
+	min-height: var(--nav-control-height);
+	align-items: center;
+	color: var(--header-fg);
+	font-weight: 400;
+	line-height: 1.25;
+	opacity: 0.9;
+}
+
+.nav__identity :is(span, time) {
+	opacity: 0.68;
+}
+
+.nav__identity :is(span, time):not(:empty)::before {
+	content: "- ";
+}
+
+.nav__identity time {
+	font-variant-numeric: tabular-nums;
+}
+
+@media (width < 992px) {
+	.nav__identity {
+		grid-template-columns: 1fr;
+		gap: 0.125rem;
+	}
+}
+
+@media (width < 768px) {
+	.nav__identity ~ .nav__menu-btn .nav__menu-btn-text {
+		display: none;
+	}
+
+	.nav:has(.nav__identity) {
+		--menu-width: 3.25rem;
+		--menu-bar-scale: 1.2;
+		flex-wrap: wrap;
+		height: auto;
+		padding-block: 0.375rem 0.75rem;
+	}
+
+	.nav__identity {
+		order: 1;
+		width: 100%;
+		margin-top: 1.5rem;
+		gap: 0.5rem;
+	}
+}
+
 /* Ensure the logo aligns nicely within the nav across sizes */
 .nav .nav__logo {
 	align-self: center;
@@ -632,6 +638,15 @@ a.seam-note {
 	}
 }
 
+@media (width >= 768px) {
+	.nav:has(.nav__identity) {
+		--nav-control-height: 2.25rem;
+		--menu-padding: 0 1.75rem;
+		--menu-font-size: 0.8125rem;
+		--menu-width: 2.75rem;
+	}
+}
+
 .nav__menu-btn {
 	display: flex;
 	align-items: stretch;
@@ -668,8 +683,8 @@ a.seam-note {
 	height: var(--nav-control-height);
 	display: flex;
 	align-items: center;
-	padding: 0 4rem 0 1.5rem;
-	font-size: 1rem;
+	padding: var(--menu-padding, 0 4rem 0 1.5rem);
+	font-size: var(--menu-font-size, 1rem);
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	flex-shrink: 0;
@@ -683,7 +698,7 @@ a.seam-note {
 .nav__menu-btn-icon {
 	display: flex;
 	align-items: center;
-	width: 3.5rem;
+	width: var(--menu-width, 3.5rem);
 	overflow: hidden;
 	transition: background 0s;
 }
@@ -702,8 +717,8 @@ a.seam-note {
 }
 
 .nav__menu-icon-face {
-	width: 3.5rem;
-	height: 2.5rem;
+	width: var(--menu-width, 3.5rem);
+	height: min(var(--nav-control-height) - 2px, 2.5rem);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -712,6 +727,10 @@ a.seam-note {
 
 .nav__menu-icon-face--hover {
 	color: #fff;
+}
+
+.nav__identity ~ .nav__menu-btn .nav__menu-bars {
+	scale: var(--menu-bar-scale, 0.8);
 }
 
 .nav__menu-bars {
@@ -927,94 +946,182 @@ a.seam-note {
 }
 
 /*=============== HOME ===============*/
+.nav.container:has(.nav__identity),
+.home__container.container {
+	max-width: 105rem;
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 3vw, 3.15rem);
+}
+
 .home__container {
 	position: relative;
 	display: flex;
 	align-items: center;
-	min-height: 100vh;
-	max-height: 900px;
-	padding-top: calc(var(--header-height) + 3rem);
-	padding-bottom: 4rem;
-	max-width: 968px;
-	padding-left: 1rem;
-	padding-right: 1rem;
-	margin-left: auto;
-	margin-right: auto;
+	min-height: 100svh;
+	padding-block: calc(4.5rem + 3svh) 4svh;
 }
 
 .home__data {
-	display: flex;
-	flex-direction: column;
-	text-align: left;
+	display: grid;
+	grid-template-columns: 5fr 6fr;
+	grid-template-rows: 1fr auto;
+	align-self: stretch;
+	align-items: start;
 	width: 100%;
-	text-transform: lowercase;
+	gap: 2rem;
 }
 
-
-.home__greeting {
-	margin-bottom: 1rem;
+.home__intro {
+	align-self: center;
+	font-size: 1rem;
 }
 
-.greeting-bubble {
-	display: inline-block;
-	background-color: var(--first-color);
-	color: var(--body-color);
-	padding: 0.75rem 1.5rem;
-	border-radius: 0;
-	font-size: var(--normal-font-size);
-	font-weight: var(--font-medium);
-	position: relative;
+.home__label {
+	color: #666;
+	margin-bottom: 0.6rem;
 }
 
-.greeting-bubble::before {
-	content: "👋";
-	margin-right: 0.5rem;
+.home__desk {
+	grid-area: 1 / 2;
+	container-type: size;
+	align-self: stretch;
+	min-height: 12rem;
+	display: grid;
+	place-items: center;
 }
 
-.home__name {
-	font-size: 5.5rem;
-	font-weight: 800;
-	color: var(--title-color);
-	line-height: 1.2;
-	letter-spacing: -0.03em;
-	text-transform: none;
+.desk__setup {
+	width: min(100%, clamp(12rem, 150cqh - 7.5rem, 38rem));
 }
 
-.home__name-light,
-.home__name-bold {
+.desk__computer {
 	display: block;
+	width: 100%;
+	background: none;
 }
 
-.home__name-light {
-	font-weight: 400;
-	font-style: italic;
-	letter-spacing: 0.2rem;
+.desk__computer svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	pointer-events: none;
 }
 
-.home__name-bold {
+.desk__computer:is(:hover, :focus-visible, [aria-pressed="true"]) .desk__light {
+	fill: #fff1b8;
+}
+
+.desk__computer:active .desk__light {
+	fill: #2563eb;
+}
+
+.desk__keys {
+	display: flex;
+	width: 68%;
+	min-width: min(100%, 9.75rem);
+	/* Keep the right edge clear of the mouse when the keys reach minimum width. */
+	margin: -17% 0 4% min(4%, 72% - 9.75rem);
+	padding: 1.5% 1.5% 2.5%;
+	gap: 2%;
+	rotate: 5.7deg;
+	background: #d4e5ff;
+	border: 2px solid #111;
+	border-radius: 0.5rem;
+	box-shadow: 0 4px #2563eb, 0 7px #111;
+}
+
+.desk__keys a {
+	flex: 1;
+	display: grid;
+	place-items: center;
+	min-height: 2.75rem;
+	border: 2px solid #111;
+	border-radius: 0.375rem;
+	box-shadow: 0 4px #111;
+	background: #fff;
+	color: #111;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
 
-.home__name-bold em {
-	font-style: italic;
-	font-weight: 400;
+.desk__keys a:first-child {
+	background: #fff1b8;
 }
 
-.home__name-indent {
-	margin-left: 4rem;
-	font-size: 1.4em;
+.desk__keys a:is(:hover, :focus-visible) {
+	translate: 0 1px;
+	box-shadow: 0 3px #111;
 }
 
-/* The name is set in a hand-drawn face to echo the drawn logo mark. Its
-   letterforms run wider and lighter than the display font, so it needs its own
-   tracking and a nudge in size to hold the same presence on the line. */
+.desk__keys a:active {
+	translate: 0 4px;
+	box-shadow: 0 0 #111;
+}
+
+.desk__computer[aria-pressed="false"] .desk__hello,
+.desk__computer[aria-pressed="true"] .desk__face {
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.desk__keys a {
+		transition: translate 160ms ease-out, box-shadow 160ms ease-out;
+	}
+
+	.desk__keys a:active {
+		transition-duration: 70ms;
+	}
+
+	.desk__pupils {
+		transition: translate 100ms ease-out;
+	}
+
+	.desk__computer[aria-pressed="true"] text {
+		animation: desk-type 360ms steps(6) backwards;
+	}
+
+	.desk__computer[aria-pressed="true"] text + text {
+		animation-delay: 360ms;
+	}
+}
+
+@keyframes desk-type {
+	from { clip-path: inset(0 100% 0 0) fill-box; }
+	to { clip-path: inset(0) fill-box; }
+}
+
+.home__name {
+	order: 1;
+	grid-column: 1 / -1;
+	width: 100%;
+	font-size: clamp(3.75rem, 0.5rem + 7.08vw, 7.5rem);
+	font-weight: 600;
+	color: var(--title-color);
+	line-height: 1;
+	letter-spacing: -0.065em;
+}
+
 .home__name-hand {
 	font-family: "Shantell Sans", "Segoe Print", cursive;
 	font-weight: 400;
-	font-size: 1.25em;
-	letter-spacing: 0.005em;
-	/* keep the 1.2 line box the display type occupied so the hero doesn't shift */
+	letter-spacing: -0.035em;
 	line-height: 1.2;
+}
+
+@media (width < 768px) {
+	.home__name {
+		font-size: clamp(2rem, 0.25rem + 7.95vw, 4rem);
+	}
+}
+
+@media (width >= 768px) and (max-height: 540px) {
+	.home__container {
+		padding-block: calc(var(--header-height) + 0.5rem) 0.5rem;
+	}
+
+	.home__data {
+		gap: 0.75rem 1rem;
+	}
 }
 
 /* Writes itself on: a soft-edged wipe travelling left to right, which reads as
@@ -1048,36 +1155,10 @@ a.seam-note {
 }
 
 .home__quote {
-	font-size: clamp(1rem, 1.5vw, 1.35rem);
+	max-width: 41ch;
 	color: var(--text-color);
 	line-height: 1.5;
-	margin-top: 1.5rem;
-	margin-bottom: 1.5rem;
-	font-weight: 400;
-	text-transform: none;
-}
-
-.home__quote a {
-	display: inline-block;
-	color: var(--title-color);
-	font-weight: 600;
-	text-decoration: underline;
-	text-underline-offset: 0.18em;
-}
-
-.home__quote a:is(:hover, :focus-visible) {
-	text-underline-offset: 0.3em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.home__quote a {
-		transition: text-underline-offset 0.2s ease-out;
-	}
-}
-
-.about__quick-links {
-	display: flex;
-	gap: 1.5rem;
+	text-wrap: balance;
 }
 
 .quick-link {
@@ -1326,10 +1407,7 @@ a.seam-note {
 	margin-top: 2.5rem;
 }
 
-.about__quick-links {
-	display: flex;
-	gap: 1rem;
-}
+
 
 .quick-link {
 	display: flex;
@@ -2097,22 +2175,8 @@ a.seam-note:focus-visible .work__all-head {
 
 /*=============== BREAKPOINTS ===============*/
 @media screen and (max-width: 500px) {
-	.home__container {
-		padding-top: 0;
-		display: block;
-	}
 
-	.home__data {
-		width: auto;
-		margin-top: 2rem;
-	}
-	.home__name {
-		font-size: 2.5rem;
-	}
 
-	.home__quote {
-		font-size: 1rem;
-	}
 
 	.home__buttons {
 		margin-top: 2rem;
@@ -2127,20 +2191,8 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 @media screen and (min-width: 510px) {
-	.home__data {
-		width: 100%;
-	}
-
-	.home__name {
-		font-size: 3.5rem;
-	}
-
 	.home__education {
 		font-size: 1.5rem;
-	}
-
-	.home__quote {
-		margin-bottom: 2rem;
 	}
 
 	.about__info {
@@ -2210,9 +2262,7 @@ a.seam-note:focus-visible .work__all-head {
 		height: calc(var(--header-height) + 1rem);
 	}
 
-	.home__name {
-		font-size: 5.5rem;
-	}
+
 
 	.home__education {
 		font-size: 0.8rem;
@@ -2736,7 +2786,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== MOBILE RESPONSIVE FIXES ===============*/
-@media screen and (max-width: 480px) {
+@media screen and (width < 768px) {
 	.section__title {
 		text-align: center;
 	}
@@ -2753,40 +2803,12 @@ a.seam-note:focus-visible .work__all-head {
 		display: none !important;
 	}
 
-	.home__container.container {
-		display: flex;
-		flex-direction: column;
-		min-height: 100svh;
-		padding-top: calc(var(--header-height) + 2rem);
-		padding-bottom: 3rem;
-		padding-left: 1rem;
-		padding-right: 1rem;
-		gap: 0;
-		max-width: 100%;
-		margin-left: 0;
-		margin-right: 0;
-	}
-
-	.home__name {
-		font-size: clamp(2rem, 9vw, 4rem);
-	}
-
-	.home__name-indent {
-		margin-left: 1.5rem;
-		font-size: min(1.7em, 15vw);
+	.home__container {
+		padding-top: 10rem;
 	}
 
 	.stack-btn {
 		font-size: 1rem;
-	}
-
-	.home__data {
-		margin-block: auto;
-		width: 100%;
-	}
-
-	.home__quote {
-		text-wrap: balance;
 	}
 
 	/* The menu button's generous desktop padding crowds the bar on a phone,
@@ -2797,7 +2819,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 
 	.nav__menu-btn-icon {
-		width: 2.75rem;
+		width: var(--menu-width, 2.75rem);
 	}
 
 	/* Fix 4: section padding balance */
@@ -2826,32 +2848,15 @@ a.seam-note:focus-visible .work__all-head {
 	margin-bottom: 0;
 }
 
-/* Fix 1: hero buttons stack on small phones */
-@media screen and (max-width: 480px) {
-	.about__quick-links {
-		flex-direction: column;
-		gap: 1rem;
+@media (width < 768px) {
+	.home__data {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto 1fr auto;
+		gap: clamp(1rem, 3svh, 2rem);
 	}
 
-	.about__quick-links .stack-btn-wrapper {
-		width: 70%;
-	}
-
-	.about__quick-links .stack-btn-wrapper:first-child {
-		margin-right: auto;
-	}
-
-	.about__quick-links .stack-btn-wrapper:last-child {
-		margin-left: auto;
-	}
-
-	.about__quick-links .stack-btn {
-		width: 100%;
-		justify-content: center;
-	}
-
-	.home::before {
-		--grid-fade: 80px;
+	.home__desk {
+		grid-area: 2 / 1;
 	}
 }
 
@@ -3067,23 +3072,35 @@ a.seam-note:focus-visible .work__all-head {
 
 .stack__cover-top {
 	top: 0;
-	bottom: calc(58% - 1px);
-	justify-content: flex-end;
-	gap: 0.75rem;
-	padding-bottom: 1rem;
+	bottom: calc(46% - 1px);
+	padding: 1.75rem 1rem 1rem;
+	gap: 0.875rem;
 }
 
-.stack__cover-top i {
-	font-size: 3rem;
+.stack__cover-top img {
+	flex: 1;
+	min-height: 0;
+	width: min(80%, 11rem);
+	object-fit: contain;
 }
 
 .stack__cover-bottom {
-	top: 42%;
+	top: 54%;
 	bottom: 0;
-	padding: 0 1.75rem 2rem;
+	padding: 0 1.75rem 1.5rem;
 	font-family: var(--body-font);
 	text-align: center;
 	text-wrap: balance;
+}
+
+.stack__cover-bottom::after {
+	content: "view tools  +";
+	margin-top: auto;
+	padding-top: 0.65rem;
+	width: 85%;
+	border-top: 1px dashed currentColor;
+	font: 400 1rem/1.3 "Shantell Sans", "Segoe Print", cursive;
+	letter-spacing: normal;
 }
 
 [aria-expanded="true"] > .stack__cover-top {

@@ -10,9 +10,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 - **Notebook motif.** Shantell Sans margin notes, sticker seams between
   sections, hard offset shadows (no blur) and the "verb I *word*" section
-  titles. They tie the page to the handwritten name in the hero.
-- **Hero on graph paper.** A notebook page behind the handwritten name. It
-  fades out around the hero text, so it never sits behind body copy.
+  titles. They tie the page to the handwritten "Systems" in the hero.
+- **Computer sketch.** The blue case borrows the work section's palette.
+  Its eyes follow the pointer to invite a click. Running "Hello, World!"
+  introduces the developer without picking one project to represent him.
+  The two oversized keys keep Connect and Resume part of the drawing.
+- **Responsive scale.** Keep the homepage composition proportional within
+  mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
+  Scale type and spacing together, with limits so browser zoom still works.
 - **One pastel band per section, plus a darker ink of the same hue.** The
   band (`background-color`) tells you where you are, and the header picks it
   up as you scroll. The ink (`--cursor-tag`) is the only one of the two used
