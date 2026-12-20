@@ -4,6 +4,7 @@
 /*=============== VARIABLES CSS ===============*/
 :root {
 	--header-height: 3.5rem;
+	--content-width: 60.5rem;
 	/* Shared height for the nav controls, so the logo and the menu button always
 	   line up as a pair rather than drifting apart per breakpoint. */
 	--nav-control-height: 2.75rem;
@@ -47,8 +48,22 @@
 	--z-modal: 1000;
 }
 
-/* Responsive typography */
-@media screen and (min-width: 968px) {
+/* Scale rem-based type, controls and spacing together, anchored at 390, 834 and 1440px. */
+:root:has(.home__data) {
+	font-size: clamp(100%, 60% + 1.64vw, 120%);
+}
+
+@media (min-width: 768px) {
+	:root:has(.home__data) {
+		font-size: clamp(100%, 50% + 0.96vw, 110%);
+	}
+}
+
+@media (min-width: 992px) {
+	:root:has(.home__data) {
+		font-size: clamp(93.75%, 25% + 0.833333vw, 150%);
+	}
+
 	:root {
 		--biggest-font-size: 2.5rem;
 		--h1-font-size: 2.25rem;
@@ -57,14 +72,6 @@
 		--normal-font-size: 1rem;
 		--small-font-size: 0.875rem;
 		--smaller-font-size: 0.813rem;
-	}
-}
-
-/* Matches where .nav itself grows to header-height + 1rem, so the controls
-   gain height and breathing room at the same breakpoint rather than briefly
-   filling the bar edge to edge. */
-@media screen and (min-width: 992px) {
-	:root {
 		--nav-control-height: 3.25rem;
 	}
 }
@@ -182,7 +189,7 @@ img {
 
 /*=============== REUSABLE CSS CLASSES ===============*/
 .container {
-	max-width: 968px;
+	max-width: var(--content-width);
 	margin-left: 1rem;
 	margin-right: 1rem;
 }
@@ -257,7 +264,7 @@ img {
    lives in the upper section, which stacks above the lower one. */
 .seam-note {
 	position: absolute;
-	right: max(1.5rem, calc((100% - 968px) / 2 + 1rem));
+	right: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
 	bottom: 0;
 	translate: 0 45%;
 	rotate: -4deg;
@@ -283,7 +290,7 @@ a.seam-note {
 	pointer-events: auto;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	.seam-note {
 		right: 1.25rem;
 		font-size: 1.1rem;
@@ -322,7 +329,7 @@ a.seam-note {
 .side-note {
 	position: absolute;
 	top: 7.5rem;
-	right: max(1.5rem, calc((100% - 968px) / 2 + 1rem));
+	right: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
 	rotate: -6deg;
 	margin: 0;
 	font-family: "Shantell Sans", "Segoe Print", cursive;
@@ -333,7 +340,7 @@ a.seam-note {
 	pointer-events: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	.side-note {
 		display: none;
 	}
@@ -350,7 +357,7 @@ a.seam-note {
    the upper section, which stacks above the lower one. */
 .seam-sticker {
 	position: absolute;
-	left: max(1.5rem, calc((100% - 968px) / 2 + 1rem));
+	left: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
 	bottom: 0;
 	translate: 0 calc(50% + var(--card-gutter) / 2);
 	rotate: -4deg;
@@ -366,7 +373,7 @@ a.seam-note {
 	pointer-events: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	.seam-sticker {
 		left: 1.25rem;
 		font-size: 1rem;
@@ -422,7 +429,7 @@ a.seam-note {
 }
 
 .section__title {
-	max-width: 968px;
+	max-width: var(--content-width);
 	margin-left: auto;
 	margin-right: auto;
 	text-align: left;
@@ -484,7 +491,7 @@ a.seam-note {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	max-width: 1200px;
+	max-width: 75rem;
 	margin-left: auto;
 	margin-right: auto;
 }
@@ -754,7 +761,7 @@ a.seam-note {
 	top: 0.5rem;
 	right: 0.5rem;
 	bottom: 0.5rem;
-	width: min(420px, calc(100vw - 2rem));
+	width: min(26.25rem, calc(100vw - 2rem));
 	background: var(--body-color);
 	z-index: var(--z-modal);
 	display: flex;
@@ -973,7 +980,7 @@ a.seam-note {
 
 .home__intro {
 	align-self: center;
-	font-size: 1rem;
+	font-size: 1.125rem;
 }
 
 .home__label {
@@ -1700,7 +1707,7 @@ a.seam-note {
 	top: 1rem;
 	right: 1rem;
 	bottom: 1rem;
-	width: min(500px, calc(100vw - 2rem));
+	width: min(31.25rem, calc(100vw - 2rem));
 	background: var(--body-color);
 	overflow-y: auto;
 	display: flex;
@@ -1709,7 +1716,7 @@ a.seam-note {
 	transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (width < 768px) {
 	.project-drawer__panel {
 		top: 0;
 		right: 0;
@@ -2125,7 +2132,7 @@ a.seam-note:focus-visible .work__all-head {
 	align-items: center;
 	gap: 0.75rem 1.5rem;
 	flex-wrap: wrap;
-	max-width: calc(1200px - 4rem);
+	max-width: calc(75rem - 4rem);
 	width: calc(100% - 4rem);
 	margin: 0 auto;
 	padding: 0.9rem 0;
@@ -2174,9 +2181,9 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== BREAKPOINTS ===============*/
-@media screen and (max-width: 500px) {
 
 
+@media screen and (width < 768px) {
 
 	.home__buttons {
 		margin-top: 2rem;
@@ -2190,7 +2197,7 @@ a.seam-note:focus-visible .work__all-head {
 
 }
 
-@media screen and (min-width: 510px) {
+@media screen and (min-width: 768px) {
 	.home__education {
 		font-size: 1.5rem;
 	}
@@ -2210,7 +2217,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (min-width: 767px) {
+@media screen and (min-width: 768px) {
 	.about__container2 {
 		grid-template-columns: 1fr;
 		align-items: center;
@@ -2294,7 +2301,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 
 	.qualification__info {
-		width: 700px;
+		width: clamp(43.75rem, 67vw, 50rem);
 	}
 
 	#feature__container {
@@ -2309,18 +2316,12 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (min-width: 1200px) {
-	.qualification__info {
-		width: 800px;
-	}
-}
-
 /*========================
    MINIMAL EDUCATION TIMELINE
 =========================*/
 .timeline {
 	position: relative;
-	max-width: 800px;
+	max-width: 50rem;
 	margin: 2rem auto;
 	padding-left: 2rem;
 }
@@ -2446,11 +2447,11 @@ a.seam-note:focus-visible .work__all-head {
 	color: var(--title-color);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	.timeline {
 		max-width: 100%;
 		margin: 1.5rem auto;
-		padding: 0 1rem;
+		padding: 0 clamp(0.5rem, 2vw, 1rem);
 	}
 
 	.timeline::after {
@@ -2473,7 +2474,7 @@ a.seam-note:focus-visible .work__all-head {
 	.timeline-header {
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.4rem;
+		gap: 0.75rem;
 		margin-bottom: 0.75rem;
 	}
 
@@ -2491,7 +2492,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 
 	.timeline-title img {
-		height: 22px;
+		height: 1.375rem;
 	}
 
 	.timeline-position {
@@ -2513,60 +2514,15 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-/* Additional mobile optimizations for very small screens */
-@media screen and (max-width: 480px) {
-	.timeline {
-		padding: 0 0.5rem;
-		margin: 1rem auto;
-	}
-
-	.timeline-container .content {
-		padding-left: 0.75rem;
-	}
-
-	.timeline-header {
-		gap: 0.5rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.timeline-title {
-		font-size: 0.9rem;
-		gap: 0.3rem;
-	}
-
-	.timeline-title img {
-		height: 20px;
-	}
-
-	.timeline-date {
-		font-size: 0.65rem;
-		padding: 0.15rem 0.5rem;
-	}
-
-	.timeline-position {
-		font-size: 0.85rem;
-		margin: 0.5rem 0 0.4rem 0;
-	}
-
-	.timeline-subtitle2 {
-		font-size: 0.75rem;
-		margin: 0.3rem 0;
-		line-height: 1.5;
-	}
-
-	.timeline-footer {
-		margin-top: 0.5rem;
-		font-size: 0.75rem;
-	}
-
+@media screen and (width < 768px) {
 	.qualification__title {
 		font-size: 1rem;
-		margin: 2rem 0 1rem 0;
+		margin: 2rem 0 1rem;
 	}
 }
 
 /* Landscape mobile optimization */
-@media screen and (max-width: 768px) and (orientation: landscape) {
+@media screen and (width < 768px) and (orientation: landscape) {
 	.timeline {
 		margin: 1rem auto;
 	}
@@ -2624,7 +2580,7 @@ a.seam-note:focus-visible .work__all-head {
 @media screen and (min-width: 768px) {
 	.about__image-container {
 		display: grid;
-		grid-template-columns: 280px 1fr;
+		grid-template-columns: 17.5rem 1fr;
 		align-items: start;
 		gap: 3.5rem;
 	}
@@ -2709,7 +2665,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== ENHANCED RESPONSIVE DESIGN ===============*/
-@media screen and (max-width: 767px) {
+@media screen and (width < 768px) {
 	.about__container2 {
 		grid-template-columns: 1fr;
 		gap: 2rem;
@@ -2724,13 +2680,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 
 	.about__img {
-		width: 220px;
-	}
-}
-
-@media screen and (max-width: 480px) {
-	.about__img {
-		width: 180px;
+		width: clamp(10rem, 46vw, 14rem);
 	}
 
 	.contact-button__roller span {
@@ -2752,20 +2702,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== RESPONSIVE ADJUSTMENTS ===============*/
-@media screen and (max-width: 767px) {
-	.timeline-header {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
-		margin-bottom: 0.75rem;
-	}
-
-	.quick-link {
-		font-size: 1rem;
-	}
-}
-
-@media screen and (max-width: 480px) {
+@media screen and (width < 768px) {
 	.work__tech {
 		font-size: 0.7rem;
 		padding: 0.3rem 0.6rem;
@@ -2773,15 +2710,6 @@ a.seam-note:focus-visible .work__all-head {
 
 	.quick-link {
 		font-size: 0.9rem;
-	}
-
-	.timeline-title {
-		font-size: 0.95rem;
-	}
-
-	.timeline-date {
-		font-size: 0.7rem;
-		padding: 0.2rem 0.6rem;
 	}
 }
 
@@ -2834,7 +2762,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (min-width: 481px) {
+@media screen and (min-width: 768px) {
 	.about .section__title {
 		text-align: left;
 	}
@@ -2860,7 +2788,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (max-width: 767px) {
+@media screen and (width < 768px) {
 	.projects-grid,
 	.projects-row {
 		grid-auto-flow: row;
@@ -3010,20 +2938,14 @@ a.seam-note:focus-visible .work__all-head {
 /* How far the neighbours of a hovered card slide away. Narrower desktops
    keep it smaller so the outer cards don't push past the viewport edge. */
 .stack {
-	--spread: 2.5rem;
-}
-
-@media screen and (min-width: 1100px) {
-	.stack {
-		--spread: 3.5rem;
-	}
+	--spread: clamp(2.5rem, 10vw - 4rem, 3.5rem);
 }
 
 .stack__card:is(:hover, :has(:focus-visible)) {
 	z-index: 5;
 }
 
-@media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (min-width: 992px) and (prefers-reduced-motion: no-preference) {
 	.stack__card:is(:hover, :has(:focus-visible)) {
 		rotate: var(--tilt, 0deg);
 		translate: 0 -1rem;
@@ -3195,7 +3117,7 @@ a.seam-note:focus-visible .work__all-head {
 
 /* Below desktop the hand can't fan out: lay the cards in a grid, still tilted
    a little, without the overlap. */
-@media screen and (max-width: 1023px) {
+@media screen and (width < 992px) {
 	.stack {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
@@ -3220,7 +3142,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	/* A native swipe carousel: one card per view, snapping to center, with
 	   the next card peeking in from the edge. It bleeds past the container
 	   margins to the screen edges; the vertical padding leaves room for the
@@ -3306,7 +3228,7 @@ a.seam-note:focus-visible .work__all-head {
 	align-content: center;
 	align-items: end;
 	gap: 4rem;
-	max-width: 1200px;
+	max-width: 75rem;
 	width: 100%;
 	margin: 0 auto;
 	padding: 4rem 2rem 3.5rem;
@@ -3454,7 +3376,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 992px) {
 	.contact__body {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2.5rem;
@@ -3483,7 +3405,7 @@ a.seam-note:focus-visible .work__all-head {
 
 /* Phones: cut it down to signature, one line, three links, one strip.
    The labels and handles repeat what the links already say. */
-@media screen and (max-width: 600px) {
+@media screen and (width < 768px) {
 	.contact__tagline,
 	.contact__links-title,
 	.contact__link-handle {
@@ -3562,7 +3484,7 @@ a.seam-note:focus-visible .work__all-head {
 	grid-template-columns: 1fr 2fr;
 	gap: 3rem;
 	margin-top: 2rem;
-	max-width: 1000px;
+	max-width: 62.5rem;
 	margin-left: auto;
 	margin-right: auto;
 }
@@ -3591,7 +3513,7 @@ a.seam-note:focus-visible .work__all-head {
 	opacity: 1;
 }
 
-@media (width > 768px) {
+@media (width >= 768px) {
 	.experience-container {
 		width: calc(100% - 2rem);
 	}
@@ -3855,7 +3777,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /* Responsive Design */
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
 	.experience-container {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2rem;
@@ -3929,7 +3851,7 @@ a.seam-note:focus-visible .work__all-head {
 	grid-template-columns: 2fr 3fr;
 	align-items: center;
 	gap: clamp(2rem, 5vw, 4.5rem);
-	max-width: 1130px;
+	max-width: 70.625rem;
 	padding-inline: 1rem;
 }
 
@@ -4063,7 +3985,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .building__viewer {
-	width: min(94vw, 1200px);
+	width: min(94vw, 75rem);
 	max-width: none;
 	max-height: 94dvh;
 	margin: auto;
@@ -4237,7 +4159,7 @@ a.seam-note:focus-visible .work__all-head {
 	padding: 0 1.5rem;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 992px) {
 	.building__card {
 		grid-template-columns: 1fr;
 		max-width: 38rem;
@@ -4370,7 +4292,7 @@ a.seam-note:focus-visible .work__all-head {
 	color: #c2410c;
 }
 
-@media screen and (max-width: 968px) {
+@media screen and (width < 992px) {
 	.agents__flow {
 		grid-template-columns: repeat(2, 1fr);
 	}
@@ -4380,7 +4302,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media screen and (max-width: 560px) {
+@media screen and (width < 768px) {
 	.agents__flow {
 		grid-template-columns: 1fr;
 	}
@@ -4465,7 +4387,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .github__grid {
-	max-width: 968px;
+	max-width: var(--content-width);
 	margin-top: 3rem;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -4774,7 +4696,7 @@ a.seam-note:focus-visible .work__all-head {
 	font-size: var(--normal-font-size);
 }
 
-@media screen and (max-width: 767px) {
+@media screen and (width < 768px) {
 	.github__grid {
 		margin-top: 2rem;
 		gap: 2rem;
@@ -4813,7 +4735,7 @@ a.seam-note:focus-visible .work__all-head {
 	}
 
 	.gh-kpis {
-		gap: 1.25rem;
+		gap: 0.75rem 1rem;
 		flex-wrap: wrap;
 		width: 100%;
 	}
@@ -4824,12 +4746,6 @@ a.seam-note:focus-visible .work__all-head {
 
 	.gh-kpi-num {
 		font-size: 1.3rem;
-	}
-}
-
-@media screen and (max-width: 480px) {
-	.gh-kpis {
-		gap: 0.75rem 1rem;
 	}
 
 	.gh-kpi-label,
