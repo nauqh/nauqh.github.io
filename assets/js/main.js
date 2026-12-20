@@ -783,7 +783,18 @@ if (shots) {
 		lenis.stop();
 		show(active, false);
 	};
+	// Let the gallery fade out before moving it back into the page.
+	const closeViewer = async (event) => {
+		event.preventDefault();
+		if (viewer.classList.contains("is-closing")) return;
+		viewer.classList.add("is-closing");
+		await Promise.allSettled(viewer.getAnimations().map((animation) => animation.finished));
+		viewer.close();
+	};
+	viewer.oncancel = closeViewer;
+	viewer.onsubmit = closeViewer;
 	viewer.onclose = () => {
+		viewer.classList.remove("is-closing");
 		mount.append(gallery);
 		mount.style.height = "";
 		show(active, false);

@@ -4012,8 +4012,46 @@ a.seam-note:focus-visible .work__all-head {
 	background: rgb(0 0 0 / 75%);
 }
 
+.building__gallery img {
+	filter: brightness(105%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.building__viewer[open] {
+		transition: opacity 180ms ease-out, transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), overlay 260ms;
+		transition-behavior: allow-discrete;
+	}
+
+	.building__viewer[open]::backdrop {
+		transition: opacity 180ms ease-out;
+	}
+	.building__viewer.is-closing,
+	.building__viewer.is-closing::backdrop {
+		opacity: 0;
+		transition-duration: 180ms;
+	}
+
+	.building__viewer.is-closing {
+		transform: translateY(0.75rem) scale(0.96);
+	}
+
+	@starting-style {
+		.building__viewer[open] {
+			opacity: 0;
+			transform: translateY(0.75rem) scale(0.96);
+		}
+
+		.building__viewer[open]::backdrop {
+			opacity: 0;
+		}
+	}
+}
+
 .building__viewer form {
 	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
 	padding-block: 0.4rem;
 	position: sticky;
 	top: 0;
@@ -4022,7 +4060,6 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .building__viewer form button {
-	margin-left: auto;
 	font: 2rem/1 Arial, sans-serif;
 }
 
