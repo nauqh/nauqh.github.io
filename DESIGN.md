@@ -20,8 +20,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   shows what Quan is doing by Melbourne time. It is the boot intro's last
   beat, springing in from the edge just after the keys.
   Hover pulls it out, click fans out the whole day, scrolling, Esc or a
-  click elsewhere folds it back. While the project stack is on screen it
-  springs off the edge, so it never covers a card, and comes back after.
+  click elsewhere folds it back. Past the hero it springs off the edge
+  with the nav as you scroll down, so it never covers the content you are
+  reading, and comes back with the nav when you scroll up.
   The current card is the footer navy
   (#0f172a) with the hard shadow, so it sits on every band; the rest are
   #f4f4f4 outlines so the stack reads as fine lines. Tucked, a 5rem strip

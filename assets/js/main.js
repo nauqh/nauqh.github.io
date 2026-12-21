@@ -34,12 +34,21 @@ if (deck) {
 	addEventListener("scroll", () => toggle(false), { passive: true });
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
-	const projectsGrid = document.querySelector(".projects-grid");
-	if (projectsGrid) {
+	// Past the hero it leaves with the nav on scroll-down and comes back with it on scroll-up.
+	const header = document.getElementById("header");
+	const hero = document.getElementById("home");
+	let pastHero = false;
+	const syncAway = () => {
+		const away = pastHero && header.classList.contains("header--hidden");
+		deck.classList.toggle("is-away", away);
+		deck.inert = away;
+	};
+	if (header && hero) {
 		new IntersectionObserver(([entry]) => {
-			deck.classList.toggle("is-away", entry.isIntersecting);
-			deck.inert = entry.isIntersecting;
-		}).observe(projectsGrid);
+			pastHero = !entry.isIntersecting;
+			syncAway();
+		}).observe(hero);
+		new MutationObserver(syncAway).observe(header, { attributeFilter: ["class"] });
 	}
 }
 

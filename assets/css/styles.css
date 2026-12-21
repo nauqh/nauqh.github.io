@@ -1063,7 +1063,7 @@ a.seam-note {
 }
 
 /* The boot intro only runs with motion allowed: the deck waits past the edge until the computer lands.
-   It also steps off while the project cards are on screen, where it would cover them. */
+   Past the hero it also steps off whenever the nav hides, and returns with it. */
 body:has(#loading-screen) .deck,
 .deck.is-away {
 	translate: calc(100% + 2rem) 0;
