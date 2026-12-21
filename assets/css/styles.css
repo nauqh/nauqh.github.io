@@ -958,6 +958,8 @@ a.seam-note {
 	--h: 8rem;
 	--gap: 0.5rem;
 	--p: 0;
+	/* How much of the tucked card shows; phones keep less of it on screen. */
+	--peek: 3.25rem;
 	position: fixed;
 	right: 0.75rem;
 	bottom: 1.5rem;
@@ -971,8 +973,10 @@ a.seam-note {
 	text-align: left;
 	cursor: pointer;
 	transform-origin: bottom right;
+	/* Phones get the whole deck at 70%, shrinking from its corner. */
+	scale: 0.7;
 	/* Tucked off the edge with a strip showing the icon, so no words read cut off. */
-	transform: translateX(calc(100% - 5rem)) rotate(8deg);
+	transform: translateX(calc(100% - var(--peek))) rotate(8deg);
 }
 
 .deck[aria-expanded="true"] {
@@ -1058,6 +1062,13 @@ a.seam-note {
 
 .deck__card:nth-child(even) {
 	--tilt: 1deg;
+}
+
+@media (min-width: 768px) {
+	.deck {
+		--peek: 5rem;
+		scale: none;
+	}
 }
 
 /* The boot intro only runs with motion allowed: the deck waits past the edge until the computer lands. */

@@ -21,7 +21,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   click elsewhere folds it back. The current card is the footer navy
   (#0f172a) with the hard shadow, so it sits on every band; the rest are
   #f4f4f4 outlines so the stack reads as fine lines. Tucked, a 5rem strip
-  shows just the status icon so no words read cut off.
+  shows just the status icon so no words read cut off. Below 768px the
+  whole deck scales to 70% from its corner and tucks to a 3.25rem strip,
+  just enough to keep the icon.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
