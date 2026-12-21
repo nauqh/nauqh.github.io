@@ -2470,26 +2470,17 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .footer__copy {
-	color: rgba(255, 255, 255, 0.45);
-	font-size: 0.8rem;
+	color: rgba(255, 255, 255, 0.75);
+	font-size: 0.875rem;
 }
 
-/* Credit on the left; year and back-to-top grouped on the right. */
 .footer__copy:first-child {
 	margin-right: auto;
 }
 
-.footer__copy a {
-	color: rgba(255, 255, 255, 0.7);
-	transition: color 0.2s ease;
-}
-
-.footer__copy a:hover {
-	color: #ffffff;
-}
-
 .footer__top {
 	display: inline-flex;
+	min-height: 44px;
 	align-items: center;
 	gap: 0.35rem;
 	color: rgba(255, 255, 255, 0.6);
@@ -3065,27 +3056,21 @@ a.seam-note:focus-visible .work__all-head {
 .contact__body {
 	flex: 1;
 	display: grid;
-	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr) 22%;
 	align-content: center;
-	align-items: end;
-	gap: 4rem;
+	align-items: center;
+	gap: 2rem;
 	max-width: 75rem;
 	width: 100%;
 	margin: 0 auto;
-	padding: 4rem 2rem 3.5rem;
-}
-
-.contact__header {
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
+	padding: calc(var(--sheet-radius) + 3rem) 2rem 2rem;
 }
 
 .contact__signature {
-	/* Match the hero's hand-drawn name (Shantell Sans) so the footer
-	   signature echoes the logo rather than the display face. */
+	position: relative;
+	grid-column: 1 / -1;
 	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: clamp(3.5rem, 9vw, 8rem);
+	font-size: min(21vw, 16rem);
 	font-weight: 400;
 	color: #ffffff;
 	line-height: 1.2;
@@ -3122,200 +3107,104 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-.contact__dot {
-	color: var(--first-color);
+.contact__dot,
+.contact__signature svg,
+.contact__tagline {
+	color: var(--cursor-tag);
+}
+
+.contact__signature svg {
+	position: absolute;
+	right: 0;
+	top: 22%;
+	width: 24%;
 }
 
 .contact__tagline {
-	color: rgba(255, 255, 255, 0.45);
-	font-size: 0.85rem;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font: 500 1.5rem "Shantell Sans", cursive;
+}
+
+.contact__email,
+.contact__link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 44px;
+	color: white;
+	font-weight: 500;
+}
+
+.contact__email {
+	width: fit-content;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	gap: 0.35em;
+	font-size: clamp(1rem, 3.8vw, 3rem);
+	letter-spacing: -0.045em;
+}
+
+.contact__email i,
+.contact__link i {
+	rotate: 45deg;
+	color: var(--cursor-tag);
 }
 
 .contact__lead {
-	max-width: 26rem;
-	margin-top: 0.75rem;
-	color: rgba(255, 255, 255, 0.65);
-	font-size: 1rem;
-	line-height: 1.7;
-}
-
-.contact__links {
-	display: flex;
-	flex-direction: column;
-}
-
-.contact__links-title {
-	padding-bottom: 1rem;
-	color: rgba(255, 255, 255, 0.4);
-	font-size: 0.75rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	margin-top: 0.5rem;
+	color: rgba(255, 255, 255, 0.8);
 }
 
 .contact__link {
-	display: flex;
-	align-items: baseline;
-	gap: 1rem;
-	padding: 1.25rem 0;
-	border-top: 1px solid rgba(255, 255, 255, 0.1);
-	color: rgba(255, 255, 255, 0.6);
-	transition: color 0.2s ease;
+	font-size: 1.125rem;
+	padding: 0.65rem 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.contact__link:last-child {
-	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.contact__link-label {
-	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-	font-weight: 500;
-	letter-spacing: -0.02em;
-	line-height: 1.1;
-}
-
-.contact__link-handle {
-	margin-left: auto;
-	color: rgba(255, 255, 255, 0.35);
-	font-size: 0.85rem;
-	transition: color 0.2s ease;
-}
-
-.contact__link-arrow {
-	align-self: center;
-	/* boxicons 2.1.4 has no diagonal arrow, so tilt the up arrow */
-	rotate: 45deg;
-	font-size: 1.25rem;
-	opacity: 0;
-	transform: translate(-4px, 4px);
-	transition:
-		opacity 0.2s ease,
-		transform 0.2s ease;
-}
-
-.contact__link:hover,
-.contact__link:focus-visible {
-	color: #ffffff;
-}
-
-.contact__link:hover .contact__link-handle,
-.contact__link:focus-visible .contact__link-handle {
-	color: rgba(255, 255, 255, 0.6);
-}
-
-.contact__link:hover .contact__link-arrow,
-.contact__link:focus-visible .contact__link-arrow {
-	opacity: 1;
-	transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.contact__link-arrow {
-		transition: opacity 0.2s ease;
-		transform: none;
-	}
+.contact__body a:is(:hover, :focus-visible) {
+	color: var(--cursor-tag);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
 }
 
 @media screen and (width < 992px) {
 	.contact__body {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
-		padding: 3rem 1.5rem 2rem;
-	}
-
-	.contact__signature {
-		font-size: clamp(3rem, 14vw, 5rem);
-	}
-
-	.contact__link {
-		padding: 1rem 0;
+		padding-inline: 1.5rem;
 	}
 
 	.contact__footer {
-		gap: 0.5rem 1rem;
 		width: calc(100% - 3rem);
-		padding: 0.9rem 0;
-	}
-
-	/* Drop the year so the strip stays one line on phones. */
-	.contact__footer .footer__copy:nth-child(2) {
-		display: none;
+		/* Keep Back to top clear of the tucked status cards. */
+		padding-right: 3rem;
 	}
 }
 
-/* Phones: cut it down to signature, one line, three links, one strip.
-   The labels and handles repeat what the links already say. */
 @media screen and (width < 768px) {
-	.contact__tagline,
-	.contact__links-title,
-	.contact__link-handle {
-		display: none;
-	}
-
 	.contact__body {
-		gap: 2rem;
-		padding-bottom: 3rem;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.contact__lead {
-		margin-top: 0;
+	.contact__signature {
+		font-size: 19vw;
 	}
 
-	/* one row of text links instead of ruled rows */
+	.contact__email {
+		font-size: max(1rem, 5.25vw);
+	}
+
 	.contact__links {
-		flex-direction: row;
+		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1.75rem;
+		justify-content: space-between;
+		column-gap: 0.5rem;
 	}
 
-	.contact__link,
-	.contact__link:last-child {
-		align-items: center;
-		gap: 0.2rem;
-		min-height: 44px;
-		padding: 0;
+	.contact__link {
+		font-size: 1rem;
 		border: 0;
-		color: rgba(255, 255, 255, 0.85);
-	}
-
-	.contact__link-label {
-		font-size: 1.1rem;
-	}
-
-	/* email gets its own line, showing the address itself */
-	.contact__link[href^="mailto:"] {
-		flex-basis: 100%;
-	}
-
-	.contact__link[href^="mailto:"] .contact__link-label {
-		display: none;
-	}
-
-	.contact__link[href^="mailto:"] .contact__link-handle {
-		display: inline;
-		margin-left: 0;
-		color: inherit;
-		font-size: 1.1rem;
-		font-weight: 500;
-		text-decoration: underline;
-		text-decoration-color: var(--first-color);
-		text-underline-offset: 0.3em;
-	}
-
-	.contact__link-arrow {
-		opacity: 0.5;
-		transform: none;
-	}
-
-	/* "© year" instead of the credit line */
-	.contact__footer .footer__copy:first-child {
-		display: none;
 	}
 
 	.contact__footer .footer__copy:nth-child(2) {
-		display: inline;
-		margin-right: auto;
+		display: none;
 	}
 }
 
