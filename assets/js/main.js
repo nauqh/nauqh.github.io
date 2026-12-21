@@ -798,8 +798,8 @@ function setupStack(stack, projects, openDrawer) {
 		stack.append(...cards);
 		stack.scrollLeft = 0;
 		if (motion.matches) cards.forEach((card, i) => {
-			card.animate([{ transform: "translateY(1rem) rotate(-6deg)" }, { transform: "none" }], {
-				duration: 300, delay: i * 45, fill: "backwards",
+			card.animate([{ transform: "translateY(0.5rem)" }, { transform: "none" }], {
+				duration: 300, delay: i * 45, easing: "ease-out", fill: "backwards",
 			});
 		});
 	};
