@@ -19,6 +19,7 @@
 
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/boot.css" />
 
     <title>Ho Do Minh Quan | Portfolio</title>
 
@@ -218,7 +219,9 @@
 
                 const computer = document.querySelector('.desk__computer svg');
                 const intro = document.createElement('div');
+                const timeline = { typeAt: 1050, readyAt: 2400, landAt: 3100 };
                 intro.id = 'loading-screen';
+                intro.style.setProperty('--type-at', timeline.typeAt + 'ms');
                 intro.setAttribute('aria-hidden', 'true');
                 const copy = intro.appendChild(computer.cloneNode(true));
                 const meter = intro.appendChild(document.createElement('div'));
@@ -235,6 +238,10 @@
                 }
 
                 const parts = copy.getAnimations({ subtree: true });
+                if (!parts.length) {
+                    intro.remove();
+                    return;
+                }
                 // Drive the SVG, percentage and bar from one clock, even on slow frames.
                 for (const part of parts) part.pause();
                 const start = performance.now();
@@ -254,13 +261,13 @@
                     elapsed += delta * speed;
                     for (const part of parts) part.currentTime = elapsed;
 
-                    const progress = Math.min(1, elapsed / 2400) ** 1.35;
-                    const label = elapsed < 1050 ? 'Assembling' : progress < 1 ? 'Booting' : 'Ready';
+                    const progress = Math.min(1, elapsed / timeline.readyAt) ** 1.35;
+                    const label = elapsed < timeline.typeAt ? 'Assembling' : progress < 1 ? 'Booting' : 'Ready';
                     if (stage.textContent !== label) stage.textContent = label;
                     counter.textContent = Math.floor(progress * 100) + '%';
                     meter.style.setProperty('--progress', progress);
                     // Let the wink finish before the computer moves into the hero.
-                    if (elapsed < 3100) {
+                    if (elapsed < timeline.landAt) {
                         frame = requestAnimationFrame(boot);
                         return;
                     }

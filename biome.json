@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": ["*.html", "*.css", "*.js", "assets/css/**/*.css", "assets/js/**/*.js", "tests/**/*.js"]
+  },
+  "html": { "experimentalFullSupportEnabled": true },
+  "linter": {
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noDuplicateAttributes": "error",
+        "noInvalidGridAreas": "error",
+        "noUnknownProperty": "error",
+        "noUnknownUnit": "error",
+        "noUnreachable": "error"
+      },
+      "suspicious": {
+        "noDuplicateCase": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noDuplicateSelectorsKeyframeBlock": "error"
+      }
+    }
+  }
+}

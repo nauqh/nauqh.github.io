@@ -1,0 +1,22 @@
+const { test, expect } = require("./portfolio");
+
+for (const width of [390, 1440]) {
+	test(`menu restores focus when dismissed at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto("/");
+		const trigger = page.getByRole("button", { name: "Open menu", includeHidden: true });
+		const menu = page.getByRole("dialog", { name: "Menu" });
+		await trigger.click();
+		await expect(menu).toHaveJSProperty("inert", false);
+		await menu.getByRole("button", { name: "Close menu" }).click({ trial: true });
+		await expect(menu.locator(":focus")).toHaveCount(1);
+		await expect(trigger).toHaveAttribute("aria-expanded", "true");
+		await page.keyboard.press("Escape");
+		// A clipped overlay still has a bounding box, even when closed.
+		await expect(menu).toHaveJSProperty("inert", true);
+		await expect(menu).toHaveCSS("pointer-events", "none");
+		await expect(trigger).toHaveAttribute("aria-expanded", "false");
+		await expect(trigger).toBeFocused();
+		await trigger.click({ trial: true });
+	});
+}
