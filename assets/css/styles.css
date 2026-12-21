@@ -236,19 +236,19 @@ img {
 /* Education: rounded on all four corners and lying one radius over the
    sections above and below, so its corners show their colours. */
 .qualification.section {
-	border-radius: var(--sheet-radius);
-	margin-block: calc(-1 * var(--sheet-radius));
-	padding-block: calc(3rem + var(--sheet-radius) / 2);
+	border-radius: var(--card-radius);
+	margin-block: calc(-1 * var(--card-radius));
+	padding-block: clamp(5.5rem, 7vw, 7rem);
 	z-index: 6;
 }
 
 /* Its neighbours lose one radius under it; give that space back. */
 .section:has(+ .qualification.section) {
-	padding-bottom: calc(7rem + var(--sheet-radius));
+	padding-bottom: calc(7rem + var(--card-radius));
 }
 
 .qualification.section + .section {
-	padding-top: calc(7rem + var(--sheet-radius));
+	padding-top: calc(7rem + var(--card-radius));
 }
 
 /* Sections carrying a seam note stack above the next one so the note's
@@ -381,7 +381,8 @@ a.seam-note {
 }
 .qualification.section {
 	--cursor-tag: #be185d;
-	background-color: #fdd5e6;
+	--marker-paper: #fdd5e6;
+	background-color: var(--marker-paper);
 	--section-accent: #db2777;
 }
 .experience.section {
@@ -1630,10 +1631,88 @@ body:has(#loading-screen) .deck,
 /*=============== QUALIFICATION ===============*/
 .qualification .section__title,
 .timeline {
-	width: min(80rem, 100% - 3rem);
+	width: min(78rem, 100% - 4rem);
 	max-width: none;
 	margin-inline: auto;
 	padding: 0;
+	text-align: left;
+}
+
+.timeline {
+	list-style: none;
+	color: var(--title-color);
+}
+
+.timeline-container {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: 2rem;
+	padding-block: 1.75rem;
+	border-top: 1px solid #2223;
+	line-height: 1.55;
+	color: var(--text-color);
+}
+
+.timeline-container:first-child {
+	border-color: var(--title-color);
+}
+
+.timeline-container:last-child {
+	padding-bottom: 0;
+}
+
+.timeline-school {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.85rem;
+	font-size: var(--small-font-size);
+}
+
+.timeline-school img {
+	width: 2.75rem;
+	height: 2.75rem;
+	object-fit: contain;
+}
+
+.timeline-school strong {
+	display: block;
+	font-size: 1.1rem;
+	color: var(--title-color);
+}
+
+.timeline-date {
+	margin-top: 0.4rem;
+}
+
+.timeline-position {
+	font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+	letter-spacing: -0.045em;
+	line-height: 1.2;
+}
+
+.timeline-study p {
+	margin-top: 0.75rem;
+}
+
+.timeline-study p:not(.timeline-grade) + p {
+	margin-top: 0.35rem;
+}
+
+.timeline-study strong {
+	font-weight: var(--font-medium);
+}
+
+.timeline-study .timeline-grade {
+	margin-top: 0.3rem;
+	font: 1.05rem/1.4 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+}
+
+@media (width < 992px) {
+	.timeline-container {
+		grid-template-columns: 1fr 1.5fr;
+		padding-right: 2rem;
+	}
 }
 
 @media (width < 768px) {
@@ -1641,122 +1720,14 @@ body:has(#loading-screen) .deck,
 		padding-top: 9rem;
 	}
 
-	.qualification .section__title {
-		text-align: left;
-	}
-
-	.timeline-container {
-		padding-right: 1.5rem;
-	}
-}
-
-.timeline {
-	--marker-paper: #fdd5e6;
-	--line: #9d174d;
-	display: grid;
-	list-style: none;
-	color: var(--title-color);
-}
-
-.timeline-container {
-	position: relative;
-	display: grid;
-	gap: 1rem;
-	padding-bottom: 2.5rem;
-	padding-left: 1.75rem;
-}
-
-.timeline-container:last-child {
-	padding-bottom: 0;
-}
-
-.timeline-container:not(:last-child)::before {
-	content: "";
-	position: absolute;
-	top: 0.8rem;
-	left: calc(0.45rem - 1px);
-	height: 100%;
-	border-left: 2px solid var(--line);
-}
-
-.timeline-container::after {
-	content: "";
-	box-sizing: border-box;
-	position: absolute;
-	top: 0.35rem;
-	left: 0;
-	width: 0.9rem;
-	height: 0.9rem;
-	border: 2px solid var(--line);
-	background: var(--marker-paper);
-	border-radius: 50%;
-}
-
-.timeline-container:last-child::after {
-	background: var(--line);
-}
-
-.timeline-date,
-.timeline-grade {
-	font: 1.1rem/1.5 "Shantell Sans", cursive;
-	color: var(--line);
-}
-
-.timeline-position {
-	font-size: clamp(1.75rem, 2.6vw, 2.75rem);
-	letter-spacing: -0.05em;
-	line-height: 1.12;
-	text-wrap: balance;
-}
-
-.timeline strong {
-	display: block;
-	font-weight: 600;
-}
-
-.timeline-school strong {
-	font-size: 1.15rem;
-}
-
-.timeline-courses,
-.timeline-focus {
-	font-size: 0.95rem;
-	line-height: 1.6;
-}
-
-.timeline-courses {
-	padding-top: 1rem;
-	border-top: 1px solid #9d174d55;
-}
-
-@media (min-width: 992px) {
 	.qualification .section__title,
 	.timeline {
-		width: min(80rem, 100% - 8rem);
-	}
-
-	.timeline {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		margin-top: 4rem;
+		width: calc(100% - 2.5rem);
 	}
 
 	.timeline-container {
-		grid-row: 1 / span 6;
-		grid-template-rows: subgrid;
-		padding: 2.5rem 2.5vw 0 0;
-	}
-
-	.timeline-container:not(:last-child)::before {
-		top: calc(0.45rem - 1px);
-		left: 0;
-		width: 100%;
-		height: 0;
-		border: 0;
-		border-top: 2px solid var(--line);
-	}
-
-	.timeline-container::after {
-		top: 0;
+		grid-template-columns: 1fr;
+		gap: 1rem;
 	}
 }
 
