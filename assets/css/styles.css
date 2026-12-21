@@ -952,6 +952,139 @@ a.seam-note {
 	opacity: 1;
 }
 
+/*=============== STATUS DECK ===============*/
+.deck {
+	--w: 9.5rem;
+	--h: 8rem;
+	--gap: 0.5rem;
+	--p: 0;
+	position: fixed;
+	right: 0.75rem;
+	bottom: 1.5rem;
+	z-index: var(--z-fixed);
+	width: var(--w);
+	height: calc(var(--h) + var(--p) * 0.5rem);
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transform-origin: bottom right;
+	/* Tucked off the edge with a strip showing the icon, so no words read cut off. */
+	transform: translateX(calc(100% - 5rem)) rotate(8deg);
+}
+
+.deck[aria-expanded="true"] {
+	height: calc((var(--last) + 1) * (var(--h) + var(--gap)));
+}
+
+.deck:is([aria-expanded="true"], :focus-visible) {
+	transform: none;
+}
+
+.deck__card {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	width: var(--w);
+	height: var(--h);
+	padding: 0.85rem 1rem;
+	border: 1.5px solid var(--text-color);
+	border-radius: 0.6rem;
+	background-color: var(--container-color);
+	color: var(--text-color);
+	font-size: var(--normal-font-size);
+	line-height: 1.25;
+	transform-origin: top center;
+	/* Earlier statuses peek out behind the current one; later ones wait unseen. */
+	transform: translateY(calc((var(--i) - var(--p)) * 0.5rem)) scale(calc(1 - max(0, var(--p) - var(--i)) * 0.05)) rotate(0deg);
+	opacity: clamp(0, var(--p) - var(--i) + 1, 1);
+}
+
+.deck__card.is-now {
+	/* The footer's navy, so the deck matches where the page ends. */
+	background-color: #0f172a;
+	box-shadow: 3px 3px 0 var(--title-color);
+	color: var(--container-color);
+}
+
+.deck__card i {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.9rem;
+	font-size: 1.5rem;
+}
+
+.deck__words {
+	opacity: 0;
+}
+
+.deck__words b {
+	display: block;
+	font-size: var(--h3-font-size);
+	font-weight: var(--font-semibold);
+}
+
+.deck__words small {
+	position: absolute;
+	top: 0.85rem;
+	right: 1rem;
+	font: 400 var(--normal-font-size) / 1.3 "Shantell Sans", "Segoe Print", cursive;
+}
+
+.deck:is([aria-expanded="true"], :focus-visible) .deck__words {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.deck:hover {
+		transform: none;
+	}
+
+	.deck:hover .deck__words {
+		opacity: 1;
+	}
+}
+
+.deck[aria-expanded="true"] .deck__card {
+	/* Rotating after the move tilts each card in place, like index cards laid by hand. */
+	transform: translateY(calc((var(--i) - var(--last)) * (var(--h) + var(--gap)))) scale(1) rotate(var(--tilt, -1deg));
+	opacity: 1;
+}
+
+.deck__card:nth-child(even) {
+	--tilt: 1deg;
+}
+
+/* The boot intro only runs with motion allowed: the deck waits past the edge until the computer lands. */
+body:has(#loading-screen) .deck {
+	translate: calc(100% + 2rem) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Arrives as the intro's last beat, just after the keys. */
+	.deck {
+		transition: transform 600ms linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1), translate 700ms linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1) 250ms;
+	}
+
+	.deck__card {
+		transition: transform 600ms linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1), opacity 250ms ease-out;
+	}
+
+	/* Deal the cards out one after another; folding back stays in step. */
+	.deck[aria-expanded="true"] .deck__card {
+		transition-delay: calc(var(--i) * 35ms);
+	}
+
+	.deck__words {
+		transition: opacity 200ms ease-out;
+	}
+}
+
 /*=============== HOME ===============*/
 .nav.container:has(.nav__identity),
 .home__container.container {

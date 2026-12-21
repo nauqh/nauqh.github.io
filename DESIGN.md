@@ -15,6 +15,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Its eyes follow the pointer to invite a click. Running "Hello, World!"
   introduces the developer without picking one project to represent him.
   The two oversized keys keep Connect and Resume part of the drawing.
+- **Status deck.** A stack of index cards tucked off the bottom-right edge
+  shows what Quan is doing by Melbourne time.
+  Hover pulls it out, click fans out the whole day, scrolling, Esc or a
+  click elsewhere folds it back. The current card is the footer navy
+  (#0f172a) with the hard shadow, so it sits on every band; the rest are
+  #f4f4f4 outlines so the stack reads as fine lines. Tucked, a 5rem strip
+  shows just the status icon so no words read cut off.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
