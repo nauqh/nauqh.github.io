@@ -1991,13 +1991,13 @@ body:has(#loading-screen) .deck,
 			left bottom 0.18em / 100% 0.96em no-repeat;
 }
 
-.project-card:is(:hover, :focus-visible) .project-card__title span,
+:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span,
 .timeline-container:hover .timeline-position span {
 	background-position-x: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.project-card:is(:hover, :focus-visible) .project-card__title span,
+	:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span,
 	.timeline-container:hover .timeline-position span {
 		transition: background-position-x 360ms cubic-bezier(0.3, 0, 0.55, 1);
 	}
