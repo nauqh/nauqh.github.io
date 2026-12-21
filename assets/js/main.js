@@ -15,25 +15,51 @@ requestAnimationFrame(raf);
 
 /*=============== STATUS DECK ===============*/
 const deck = document.querySelector("#deck");
-// Top card first. Melbourne hour each status starts (it runs until the next one starts) and its icon.
+// Each status starts at this Melbourne hour and lasts until the next one.
 const day = [
 	[23, "sleeping", "bx-moon"],
 	[7, "coffee-ing", "bx-coffee"],
 	[9, "working", "bx-laptop"],
-	[18, "at gym", "bx-dumbbell"],
+	[18, "off the clock", "bx-time-five"],
 ];
+function untilTime(i) {
+	const until = day[(i + 1) % day.length][0];
+	return `${until % 12 || 12} ${until < 12 ? "am" : "pm"}`;
+}
+
+function labelDeck() {
+	const current = deck.querySelector(".is-now b")?.textContent;
+	const expanded = deck.getAttribute("aria-expanded") === "true";
+	const action = expanded ? "Hide the whole day." : "Show the whole day.";
+	deck.setAttribute("aria-label", `Quan is ${current}. ${action}`);
+}
+
 if (deck) {
 	deck.style.setProperty("--last", day.length - 1);
 	deck.innerHTML = day.map(([, doing, icon], i) => {
-		const until = day[(i + 1) % day.length][0];
-		return `<span class="deck__card" style="--i: ${i}"><i class="bx ${icon}"></i><span class="deck__words">Quan is <b>${doing}</b><small>til ${until % 12 || 12} ${until < 12 ? "am" : "pm"}</small></span></span>`;
+		return `<span class="deck__card" style="--i: ${i}"><i class="bx ${icon}"></i><span class="deck__words">Quan is <b>${doing}</b><small>til ${untilTime(i)}</small></span></span>`;
 	}).join("");
-	deck.hidden = false;
-	const toggle = (open) => deck.setAttribute("aria-expanded", open);
+	const schedule = day.map(([, doing], i) => `${doing} until ${untilTime(i)}`).join(", ");
+	const toggle = (open) => {
+		if (deck.getAttribute("aria-expanded") === String(open)) return;
+		deck.setAttribute("aria-expanded", open);
+		if (open) deck.setAttribute("aria-description", `Melbourne time: ${schedule}.`);
+		else deck.removeAttribute("aria-description");
+		labelDeck();
+	};
 	deck.addEventListener("click", () => toggle(deck.getAttribute("aria-expanded") !== "true"));
 	addEventListener("scroll", () => toggle(false), { passive: true });
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
+	const projects = document.getElementById("work");
+	if (projects) {
+		new IntersectionObserver(([entry]) => {
+			deck.hidden = entry.isIntersecting;
+			if (deck.hidden) toggle(false);
+		}).observe(projects);
+	} else {
+		deck.hidden = false;
+	}
 	// Past the hero it leaves with the nav on scroll-down and comes back with it on scroll-up.
 	const header = document.getElementById("header");
 	const hero = document.getElementById("home");
@@ -60,7 +86,7 @@ function showStatus(hour) {
 	});
 	deck.style.setProperty("--p", now);
 	deck.querySelectorAll(".deck__card").forEach((card, i) => card.classList.toggle("is-now", i === now));
-	deck.setAttribute("aria-label", `Quan is ${day[now][1]}. Show the whole day.`);
+	labelDeck();
 }
 
 const clock = document.querySelector("#melbourne-time");

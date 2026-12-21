@@ -22,13 +22,12 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Hover pulls it out, click fans out the whole day, scrolling, Esc or a
   click elsewhere folds it back. Past the hero it springs off the edge
   with the nav as you scroll down, so it never covers the content you are
-  reading, and comes back with the nav when you scroll up.
-  The current card is the footer navy
-  (#0f172a) with the hard shadow, so it sits on every band; the rest are
-  #f4f4f4 outlines so the stack reads as fine lines. Tucked, a 5rem strip
-  shows just the status icon so no words read cut off. Below 768px the
-  whole deck scales to 70% from its corner and tucks to a 3.25rem strip,
-  just enough to keep the icon.
+  reading, and comes back with the nav when you scroll up. It stays hidden
+  whenever any part of Projects or its detail drawer is visible.
+  The current card uses the site's charcoal ink and a hard shadow.
+  The others stay white with fine gray outlines so "now" stands out.
+  Tucked, only the centered icon shows. Compact cards keep readable type
+  on phones and open in two rows on short screens to avoid clipping.
 - **Cursor tag.** A small flat handwritten note in the section's ink,
   tilted. It pops from the corner nearest the cursor. Moving
   to another element swaps it like a split-flap: the old words roll up and
