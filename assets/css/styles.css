@@ -3353,6 +3353,8 @@ a.seam-note:focus-visible .work__all-head {
 
 .stack__label button {
 	text-decoration: none;
+	/* The covers opening is the tap feedback; the browser's tap box only flashed over the label. */
+	-webkit-tap-highlight-color: transparent;
 }
 
 .stack__cover-top,
