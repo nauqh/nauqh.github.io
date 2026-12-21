@@ -1134,6 +1134,32 @@ document.addEventListener("DOMContentLoaded", function () {
 	const reposEl = document.getElementById("githubRepos");
 	if (!statsEl || !reposEl) return;
 
+	const cat = document.querySelector(".github__cat");
+	const image = cat.querySelector("img");
+	const speech = document.createElement("output");
+	speech.className = "github__speech";
+	cat.after(speech);
+
+	function speak(link) {
+		if (!link || image.src.endsWith("#nap")) {
+			speech.textContent = "";
+			return;
+		}
+		speech.textContent = link.dataset.comment;
+	}
+
+	document.addEventListener("keydown", event => {
+		if (event.key === "Escape") speak(null);
+	});
+
+	cat.addEventListener("click", () => {
+		speak(null);
+		const src = new URL(image.src);
+		src.hash = src.hash ? "" : "nap";
+		image.src = src.href;
+		cat.title = src.hash ? "Wake the cat" : "Let the cat nap";
+	});
+
 	// The portfolio repo + auto-generated profile repo are excluded. Everything
 	// rendered here comes from PUBLIC GitHub data only - no private work leaks in.
 	const EXCLUDED = new Set(["nauqh", "nauqh.github.io"]);
@@ -1204,11 +1230,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	function dayCol(d) {
 		return (d.getDay() + 6) % 7;
 	} // Mon = 0 … Sun = 6
-	function addDays(d, n) {
-		const c = new Date(d);
-		c.setDate(c.getDate() + n);
-		return c;
-	}
 	function formatDate(iso) {
 		if (!iso) return "";
 		const diff = Date.now() - new Date(iso).getTime();
@@ -1220,54 +1241,31 @@ document.addEventListener("DOMContentLoaded", function () {
 	}
 
 	function buildHeatmap(contributions) {
-		const first = parseDate(contributions[0].date);
-		const firstMonday = addDays(first, -dayCol(first));
 		const weeks = [];
-		let week = new Array(7).fill(null);
-		contributions.forEach((c, i) => {
-			const d = parseDate(c.date);
-			const r = dayCol(d);
-			week[r] = c.level;
-			if (r === 6 || i === contributions.length - 1) {
-				weeks.push(week.slice());
-				week = new Array(7).fill(null);
-			}
-		});
-		const weekCount = weeks.length;
+		for (const day of contributions) {
+			const date = parseDate(day.date);
+			const row = dayCol(date);
+			if (!weeks.length || row === 0) weeks.push([]);
+			weeks.at(-1).push({ date, row, day });
+		}
 
-		const months = [];
-		let prev = -1;
-		weeks.forEach((_, wi) => {
-			const m = addDays(firstMonday, wi * 7).getMonth();
-			if (m !== prev) {
-				months.push({ wi, m });
-				prev = m;
-			}
-		});
-		months.forEach((mo, i) => {
-			const end = i + 1 < months.length ? months[i + 1].wi : weekCount;
-			mo.span = Math.max(1, end - mo.wi);
-		});
-
-		let html = "";
-		months.forEach((mo) => {
-			html += `<span class="gh-heat__month" style="grid-column:${2 + mo.wi} / span ${mo.span};grid-row:1">${MONTHS[mo.m]}</span>`;
-		});
-		[
-			["Mon", 2],
-			["Wed", 4],
-			["Fri", 6],
-		].forEach(([label, row]) => {
-			html += `<span class="gh-heat__day" style="grid-column:1;grid-row:${row}">${label}</span>`;
-		});
-		weeks.forEach((wk, wi) => {
-			wk.forEach((lvl, row) => {
-				if (lvl === null) return;
-				html += `<span class="gh-cell gh-cell--lvl${lvl}" style="grid-column:${2 + wi};grid-row:${2 + row};background:${LEVEL_COLORS[lvl]}"></span>`;
-			});
-		});
-
-		return { html, weekCount };
+		const half = Math.ceil(weeks.length / 2);
+		const columns = weeks.map((week, i) => {
+			const first = week[0].date;
+			const month = first.getDate() <= 7 && week[0].row === 0
+				? MONTHS[first.getMonth()] : "";
+			const cells = week.map(({ date, row, day }) => {
+				const label = `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}: ${day.count} contribution${day.count === 1 ? "" : "s"}`;
+				return `<span class="gh-cell" title="${escapeHtml(label)}" style="grid-row:${row + 2};background:${LEVEL_COLORS[day.level]}"></span>`;
+			}).join("");
+			return `<div class="gh-week${i < half && i >= half - 2 ? " gh-week--edge" : ""}">
+				<span class="gh-month">${month}</span>${cells}
+			</div>`;
+		}).join("");
+		const axis = `<div class="gh-axis"><span>Mon</span><span>Wed</span><span>Fri</span></div>`;
+		return `<div class="gh-heat" aria-hidden="true" style="--half:${half}">
+			${axis}${columns}${axis}
+		</div>`;
 	}
 
 	function computeStats(contributions) {
@@ -1292,57 +1290,70 @@ document.addEventListener("DOMContentLoaded", function () {
 	}
 
 	function renderStats(contributions) {
-		const { html: heatHTML, weekCount } = buildHeatmap(contributions);
 		const s = computeStats(contributions);
-
 		statsEl.innerHTML = `
-			<div class="gh-card">
-				<div class="gh-card__head">
-					<div class="gh-card__head-left">
-						<a class="gh-card__link" href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/${USERNAME} <i class="bx bx-link-external"></i></a>
-					</div>
-					<div class="gh-card__total">
-						<span class="gh-card__total-num">${s.total.toLocaleString()}</span>
-						<span class="gh-card__total-label">contributions · last year</span>
-					</div>
-				</div>
-				<div class="gh-card__grid-wrap">
-					<div class="gh-heat" style="grid-template-columns:30px repeat(${weekCount},12px);grid-template-rows:20px repeat(7,12px)">${heatHTML}</div>
-				</div>
-				<div class="gh-card__foot">
-					<div class="gh-legend">
-						<span class="gh-legend-label">less</span>
-						${LEVEL_COLORS.map((c) => `<span class="gh-legend-cell" style="background:${c}"></span>`).join("")}
-						<span class="gh-legend-label">more</span>
-					</div>
-					<div class="gh-kpis">
-						<div class="gh-kpi"><span class="gh-kpi-num">${s.current}</span><span class="gh-kpi-label">current streak</span></div>
-						<div class="gh-kpi"><span class="gh-kpi-num">${s.longest}</span><span class="gh-kpi-label">longest streak</span></div>
-						<div class="gh-kpi"><span class="gh-kpi-num">${s.active.toLocaleString()}</span><span class="gh-kpi-label">active days</span></div>
-					</div>
-				</div>
+			<div class="gh-stats">
+				<div><strong>${s.total.toLocaleString()}</strong> contributions in the past year</div>
+				<a href="${GITHUB_URL}" target="_blank" rel="noopener">@${USERNAME} <span aria-hidden="true">↗</span></a>
+			</div>
+			${buildHeatmap(contributions)}
+			<div class="gh-legend">
+				less
+				${LEVEL_COLORS.map(c => `<span style="background:${c}"></span>`).join("")}
+				more
+			</div>
+			<div class="gh-streaks">
+				<div><strong>${s.active}</strong> active days</div>
+				<div><strong>${s.longest}d</strong> longest streak</div>
+				<div><strong>${s.current}d</strong> current streak</div>
 			</div>`;
 	}
 
 	function renderRepos(repos) {
-		reposEl.innerHTML = repos
-			.map(
-				(r) => `
-			<a class="github__repo" href="${r.html_url}" target="_blank" rel="noopener">
-				<div class="github__repo-head">
-					<span class="github__repo-name">${escapeHtml(r.name)}</span>
-					<i class="bx bx-right-arrow-alt github__repo-arrow"></i>
+		const summaries = new Map([
+			["greyfall", "An action RPG built with Phaser."],
+			["fb-agent", "Drafts Facebook posts for an editor to review and schedule."],
+			["alfred", "A Discord bot for sharing a music queue with friends."],
+		]);
+		const comments = new Map([
+			["greyfall", "I’d rest at the bonfire before exploring Aurum."],
+			["fb-agent", "I draft Facebook posts. An editor checks them before they go live."],
+			["alfred", "My turn to pick a song for the Discord queue."],
+			["developer-portfolios", "Looking for portfolio ideas? I’d start here."],
+			["ti", "Stuck on a lesson? Ask T.i. in Discord."],
+		]);
+		reposEl.innerHTML = repos.map(r => {
+			const description = r.description || summaries.get(r.name);
+			return `
+			<a class="github__repo" href="${GITHUB_URL}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"
+				data-comment="${escapeHtml(comments.get(r.name) || `Let’s peek inside ${r.name}. Last push: ${formatDate(r.pushed_at)}.`)}">
+				<svg class="github__folder" viewBox="0 0 44 36" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+					<path fill="var(--folder)" d="M3 32V4q0-2 2-2h11l5 5h17q2 0 2 2v23z"/>
+					<path class="github__paper" fill="white" d="M7 30V10h28v20z"/>
+					<path fill="var(--folder)" d="M3 33 1 15h42l-3 18z"/>
+				</svg>
+				<div class="github__repo-info">
+					<strong>${escapeHtml(r.name)}</strong>
+					${r.stargazers_count ? `<span>★ ${Number(r.stargazers_count)}</span>` : ""}
+					${r.forks_count ? `<span>${Number(r.forks_count)} ${r.forks_count === 1 ? "fork" : "forks"}</span>` : ""}
+					${description ? `<p>${escapeHtml(description)}</p>` : ""}
 				</div>
-				<p class="github__repo-desc">${r.description ? escapeHtml(r.description) : ""}</p>
-				<div class="github__repo-meta">
-					${r.language ? `<span><span class="github__repo-langdot" style="--dot:${langColor(r.language)}"></span>${escapeHtml(r.language)}</span>` : ""}
-					<span><i class="bx bxs-star"></i> ${r.stargazers_count || 0}</span>
-					<span><i class="bx bx-git-repo-forked"></i> ${r.forks_count || 0}</span>
-					<span><i class="bx bx-time-five"></i> ${formatDate(r.pushed_at)}</span>
-				</div>
-			</a>`,
-			)
-			.join("");
+				<span class="github__language">${r.language ? `<span style="background:${langColor(r.language)}"></span>${escapeHtml(r.language)}` : ""}</span>
+				<span class="github__updated">${formatDate(r.pushed_at)}</span>
+				<span class="github__repo-arrow" aria-hidden="true">↗</span>
+			</a>`;
+		}).join("");
+
+		for (const link of reposEl.querySelectorAll("a")) {
+			link.addEventListener("pointerenter", event => {
+				if (event.pointerType !== "touch") speak(link);
+			});
+			link.addEventListener("pointerleave", () => speak(reposEl.querySelector(":focus-visible")));
+			link.addEventListener("focus", () => {
+				if (link.matches(":focus-visible")) speak(link);
+			});
+			link.addEventListener("blur", () => speak(null));
+		}
 	}
 
 	const CACHE_KEY = "gh-panel-cache-v1";
@@ -1410,7 +1421,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				renderFrom(cached.contributions, cached.repos);
 				return;
 			}
-			statsEl.innerHTML = `<p class="github__error">Couldn't load GitHub data right now - <a href="${GITHUB_URL}" target="_blank" rel="noopener">view my profile</a>.</p>`;
+			statsEl.textContent = "GitHub activity is unavailable right now.";
 			reposEl.innerHTML = "";
 		}
 	}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 130" fill="none" stroke="#15131a" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+  <style>
+    #nap, #nap:target ~ .awake { display: none; }
+    #nap:target { display: inline; }
+  </style>
+  <path d="M12 116q73 3 187 0" />
+  <path d="M77 109C9 124 6 63 27 65c14 2-8 28 26 31" stroke-width="11"/>
+  <path fill="#15131a" d="M43 113q-8-28 15-48-12-16-6-35l2-22 24 15q12-4 24 0l20-15 1 26q14 27-12 41l15 37z"/>
+  <g id="nap">
+    <path d="M77 49q6 8 13 0m12-2q6 8 13 0" stroke="white"/>
+    <path d="M140 34h10l-10 11h10m7-28h15l-15 16h15m7-28h19l-19 21h19" stroke="#6d28d9" stroke-width="4"/>
+  </g>
+  <g class="awake" fill="white" stroke="none">
+    <ellipse cx="84" cy="48" rx="8" ry="10"/><ellipse cx="108" cy="46" rx="8" ry="10"/>
+  </g>
+  <path class="awake" d="M87 47v5m24-7v5" stroke-width="6"/>
+  <path d="m94 59 3 2 3-3" stroke="#fff" stroke-width="2"/>
+  <path d="m63 51-23-5m23 11-26 3m82-12 17-6m-16 12 19-1" stroke-width="2"/>
+  <path fill="#af94fa" d="M55 68q21 13 58 0l-3 11q-26 12-61-2z"/>
+  <path fill="#fff" d="M78 106q-1-14 11-11 11 2 11 12z"/>
+  <path fill="#bba6ff" d="M80 106h92v9H86q-6 0-6-9z"/>
+  <path fill="#d9ceff" d="M104 109l14-45q1-4 6-4l65-3q6 0 4 6l-14 46z"/>
+  <path d="m142 82-7 5 6 4m13-10 7 4-7 5m-4-12-5 16" stroke-width="2.5"/>
+  <path class="awake" d="m147 42 7-13m3 18 13-8m-34 0-1-11" stroke="#6d28d9" stroke-width="4"/>
+</svg>
