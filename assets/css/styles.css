@@ -5132,6 +5132,12 @@ a.seam-note:focus-visible .work__all-head {
 /*=============== CURSOR TAG ===============*/
 /* each section sets --cursor-tag one shade darker than its accent, so the
    tag holds 4.5:1 for its text and stands clear of the section background */
+
+/* Selected text wears the same pair, so it shifts with each section's ink. */
+::selection {
+	background-color: var(--cursor-tag, var(--title-color));
+	color: var(--cursor-tag-ink, #ffffff);
+}
 .cursor-tag {
 	position: fixed;
 	top: 0;
