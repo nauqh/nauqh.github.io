@@ -4533,7 +4533,7 @@ a.seam-note:focus-visible .work__all-head {
 .building__actions .stack-btn {
 	height: 2.75rem;
 	font-size: 0.9rem;
-	padding: 0 1.5rem;
+	padding: 0 2.25rem;
 }
 
 @media screen and (width < 992px) {
