@@ -750,7 +750,14 @@ function setupStack(stack, projects, openDrawer) {
 		}
 
 		reveal(false);
+		// Touch is the phone's hover: open on contact, then skip the tap that would toggle it shut.
+		let touchOpened = false;
+		card.onpointerdown = (event) => {
+			touchOpened = event.pointerType === "touch" && toggle.getAttribute("aria-expanded") !== "true";
+			if (touchOpened) reveal(true);
+		};
 		card.onclick = (event) => {
+			if (touchOpened) return void (touchOpened = false);
 			if (event.target === card || toggle.contains(event.target)) {
 				reveal(toggle.getAttribute("aria-expanded") !== "true");
 			}

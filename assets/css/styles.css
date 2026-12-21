@@ -2991,7 +2991,9 @@ a.seam-note:focus-visible .work__all-head {
 	text-decoration-thickness: 2px;
 }
 
-.stack :is(button, a):active {
+/* Not the card toggle: a translate would make it the covers' containing block
+   and collapse them into the label, flashing the tools underneath. */
+.stack :is(button, a):not(.stack__label button):active {
 	translate: 0 2px;
 }
 
@@ -3287,14 +3289,17 @@ a.seam-note:focus-visible .work__all-head {
 
 	.stack__card {
 		min-height: 0;
-		--y: 0rem;
 	}
 
+	/* Reset the fan's drop here: a plain .stack__card loses to the nth-child
+	   offsets above, which pushed cards past the carousel and clipped them. */
 	.stack__card:nth-child(odd) {
 		--r: -2deg;
+		--y: 0rem;
 	}
 	.stack__card:nth-child(even) {
 		--r: 2deg;
+		--y: 0rem;
 	}
 }
 
