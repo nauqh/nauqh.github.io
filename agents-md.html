@@ -219,6 +219,8 @@ needs to be.
   guard in the shared function beats a guard per caller.
 - Patch, don't rewrite. Whole-file rewrites hide the real change in the noise.
 - Match the surrounding conventions and density rather than importing your own.
+- Never delete, skip or weaken an existing test to make a check pass. A failing
+  test is evidence; changing it needs the user's say-so.
 
 ### Live services and remote APIs
 
@@ -253,6 +255,11 @@ published account, a paid API.
 - The git index is shared by every session in the working tree. Commit only
   your own paths with nothing pre-staged (`git commit -- &lt;paths&gt;`), and diff
   each path just before: another session may have edited it since.
+- While another session's status file is live, never run `checkout`, `switch`,
+  `stash`, `pull`, `rebase` or `reset`: they move files under its feet. Ask
+  the user.
+- Never merge, cherry-pick or check out another session's branch or worktree.
+  Its work reaches yours through the user or the team lead.
 - Ask before creating a branch (a team request covers the lead's `team/*`
   branches). Commit and push only when asked.
 - No `Co-Authored-By` or other AI-authorship trailers.
