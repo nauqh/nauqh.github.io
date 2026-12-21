@@ -1560,7 +1560,6 @@ body:has(#loading-screen) .deck,
 
 .about__portrait span {
 	font-size: 0.9rem;
-	color: var(--cursor-tag);
 }
 
 .about__content {
@@ -3447,12 +3446,13 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .job-flip__btn {
-	display: grid;
+	display: flex;
 	flex: none;
-	place-items: center;
-	width: 2.25rem;
-	height: 2.25rem;
-	padding: 0;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding-inline: 0.75rem;
 	border: 1px solid var(--title-color);
 	background: var(--body-color);
 	color: var(--title-color);
