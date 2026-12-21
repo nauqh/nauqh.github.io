@@ -15,18 +15,18 @@ requestAnimationFrame(raf);
 
 /*=============== STATUS DECK ===============*/
 const deck = document.querySelector("#deck");
-// Melbourne hour each status starts (it runs until the next one starts) and its icon.
+// Top card first. Melbourne hour each status starts (it runs until the next one starts) and its icon.
 const day = [
+	[23, "sleeping", "bx-moon"],
 	[7, "coffee-ing", "bx-coffee"],
 	[9, "working", "bx-laptop"],
 	[18, "at gym", "bx-dumbbell"],
-	[23, "sleeping", "bx-moon"],
 ];
 if (deck) {
 	deck.style.setProperty("--last", day.length - 1);
 	deck.innerHTML = day.map(([, doing, icon], i) => {
 		const until = day[(i + 1) % day.length][0];
-		return `<span class="deck__card" style="--i: ${i}"><i class="bx ${icon}"></i><span class="deck__words">Quan is <b>${doing}</b><small>until ${until % 12 || 12} ${until < 12 ? "am" : "pm"}</small></span></span>`;
+		return `<span class="deck__card" style="--i: ${i}"><i class="bx ${icon}"></i><span class="deck__words">Quan is <b>${doing}</b><small>til ${until % 12 || 12} ${until < 12 ? "am" : "pm"}</small></span></span>`;
 	}).join("");
 	deck.hidden = false;
 	const toggle = (open) => deck.setAttribute("aria-expanded", open);
@@ -37,8 +37,11 @@ if (deck) {
 }
 
 function showStatus(hour) {
-	const found = day.findLastIndex(([from]) => from <= hour);
-	const now = found < 0 ? day.length - 1 : found;
+	// The slot holding this hour, wrapping past midnight.
+	const now = day.findIndex(([from], i) => {
+		const until = day[(i + 1) % day.length][0];
+		return from < until ? from <= hour && hour < until : from <= hour || hour < until;
+	});
 	deck.style.setProperty("--p", now);
 	deck.querySelectorAll(".deck__card").forEach((card, i) => card.classList.toggle("is-now", i === now));
 	deck.setAttribute("aria-label", `Quan is ${day[now][1]}. Show the whole day.`);

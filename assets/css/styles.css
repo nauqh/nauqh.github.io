@@ -942,7 +942,7 @@ a.seam-note {
 
 /*=============== STATUS DECK ===============*/
 .deck {
-	--w: 9.5rem;
+	--w: 8.5rem;
 	--h: 8rem;
 	--gap: 0.5rem;
 	--p: 0;
@@ -960,6 +960,8 @@ a.seam-note {
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
+	/* The deck's own motion is the tap feedback; the browser's tap box flashed over it. */
+	-webkit-tap-highlight-color: transparent;
 	transform-origin: bottom right;
 	/* Phones get the whole deck at 70%, shrinking from its corner. */
 	scale: 0.7;
@@ -984,12 +986,12 @@ a.seam-note {
 	justify-content: flex-end;
 	width: var(--w);
 	height: var(--h);
-	padding: 0.85rem 1rem;
+	padding: 0.85rem 0.8rem;
 	border: 1.5px solid var(--text-color);
 	border-radius: 0.6rem;
 	background-color: var(--container-color);
 	color: var(--text-color);
-	font-size: var(--normal-font-size);
+	font-size: var(--small-font-size);
 	line-height: 1.25;
 	transform-origin: top center;
 	/* Earlier statuses peek out behind the current one; later ones wait unseen. */
@@ -1007,7 +1009,7 @@ a.seam-note {
 .deck__card i {
 	position: absolute;
 	top: 0.75rem;
-	left: 0.9rem;
+	left: 0.7rem;
 	font-size: 1.5rem;
 }
 
@@ -1017,15 +1019,15 @@ a.seam-note {
 
 .deck__words b {
 	display: block;
-	font-size: var(--h3-font-size);
+	font-size: calc(var(--h3-font-size) * 0.9);
 	font-weight: var(--font-semibold);
 }
 
 .deck__words small {
 	position: absolute;
 	top: 0.85rem;
-	right: 1rem;
-	font: 400 var(--normal-font-size) / 1.3 "Shantell Sans", "Segoe Print", cursive;
+	right: 0.8rem;
+	font: 400 var(--small-font-size) / 1.3 "Shantell Sans", "Segoe Print", cursive;
 }
 
 .deck:is([aria-expanded="true"], :focus-visible) .deck__words {
