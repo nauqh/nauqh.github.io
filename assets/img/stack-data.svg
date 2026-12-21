@@ -15,8 +15,7 @@
     <circle cx="120" cy="73" r="30" fill="#111"/>
     <path d="m139 94 16 22q7 9 14 2t0-12l-20-20Z" fill="#111"/>
     <circle cx="120" cy="73" r="24"/>
-    <path d="M112 66v6m16-6v6" stroke-width="5"/>
-    <path d="M115 79q5 6 10 0" fill="none"/>
+    <path d="M110 82v-8m10 8V68m10 14V62" stroke-width="6"/>
   </g>
   <path d="M16 57h11M22 43l6 4m-7 23 7-4"/>
 </svg>

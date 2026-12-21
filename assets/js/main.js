@@ -46,6 +46,7 @@ function showStatus(hour) {
 
 const clock = document.querySelector("#melbourne-time");
 if (clock) {
+	const deskTime = document.querySelector(".desk__computer .desk__time");
 	const melbourne = new Intl.DateTimeFormat("en-AU", {
 		timeZone: "Australia/Melbourne",
 		hour: "2-digit",
@@ -57,6 +58,7 @@ if (clock) {
 		const now = new Date();
 		clock.dateTime = now.toISOString();
 		clock.textContent = melbourne.format(now);
+		if (deskTime) deskTime.textContent = clock.textContent;
 		if (deck) showStatus(parseInt(clock.textContent));
 		setTimeout(updateClock, 60000 - Date.now() % 60000);
 	}
@@ -66,9 +68,18 @@ if (clock) {
 /*=============== HERO COMPUTER ===============*/
 const computer = document.querySelector(".desk__computer");
 if (computer) {
+	const screens = [
+		["face", "Show Hello, World!"],
+		["hello", "Show Melbourne time"],
+		["clock", "Show smiling face"],
+	];
+	let current = 0;
 	computer.addEventListener("click", () => {
-		const running = computer.getAttribute("aria-pressed") === "true";
-		computer.setAttribute("aria-pressed", String(!running));
+		current = (current + 1) % screens.length;
+		const [screen, nextAction] = screens[current];
+		computer.dataset.screen = screen;
+		computer.setAttribute("aria-label", nextAction);
+		wake();
 	});
 
 	const hero = computer.closest(".home");
@@ -78,6 +89,14 @@ if (computer) {
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 	let frame;
 	let pointer;
+	let idleTimer;
+
+	function wake() {
+		clearTimeout(idleTimer);
+		face.classList.remove("is-sleeping");
+		if (reducedMotion.matches || computer.dataset.screen !== "face") return;
+		idleTimer = setTimeout(() => face.classList.add("is-sleeping"), 12000);
+	}
 
 	function lookAtPointer() {
 		frame = null;
@@ -101,7 +120,14 @@ if (computer) {
 		frame ??= requestAnimationFrame(lookAtPointer);
 	});
 	hero.addEventListener("pointerleave", resetGaze);
-	reducedMotion.addEventListener("change", resetGaze);
+	for (const event of ["pointermove", "pointerdown", "keydown", "scroll"]) {
+		document.addEventListener(event, wake, { passive: true });
+	}
+	reducedMotion.addEventListener("change", () => {
+		resetGaze();
+		wake();
+	});
+	wake();
 }
 
 /*=============== SEAM NOTE LINKS ===============*/

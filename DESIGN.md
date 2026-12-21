@@ -12,11 +12,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   sections, hard offset shadows (no blur) and the "verb I *word*" section
   titles. They tie the page to the handwritten "Systems" in the hero.
 - **Computer sketch.** The blue case borrows the work section's palette.
-  Its eyes follow the pointer to invite a click. Running "Hello, World!"
-  introduces the developer without picking one project to represent him.
+  Its eyes follow the pointer. Click to cycle through “Hello, World!”,
+  the live Melbourne clock and the face without automatic rotation.
+  The computer winks before landing and dozes after 12 seconds of inactivity.
   The two oversized keys keep Connect and Resume part of the drawing.
 - **Status deck.** A stack of index cards tucked off the bottom-right edge
-  shows what Quan is doing by Melbourne time.
+  shows what Quan is doing by Melbourne time. It is the boot intro's last
+  beat, springing in from the edge just after the keys.
   Hover pulls it out, click fans out the whole day, scrolling, Esc or a
   click elsewhere folds it back. The current card is the footer navy
   (#0f172a) with the hard shadow, so it sits on every band; the rest are
@@ -38,10 +40,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   signature, so it stays an accent.
 - **Flat fills only.** No glows, no radial gradients, no blur. Depth comes
   from the hard offset shadow.
-- **Motion has a job or it goes.** The intro draws the logo once per
-  session. Titles get one emphasis pass, the note peel shows there is a
-  second page, and the gallery advances with a pause button. Nothing loops
-  in the background. Everything checks `prefers-reduced-motion`.
+- **Motion has a job or it goes.** On every homepage load, the computer
+  assembles on graph paper, types “Hello, World!” and settles into the hero.
+  First visits and reloads share a slow opening. The parts and counter
+  ease up to speed together once the page loads or after 1.9s.
+  The percentage tracks the boot sequence, not downloaded bytes.
+  Titles get one emphasis pass, the note peel shows there is a second page,
+  and the gallery advances with a pause button. Nothing loops in the
+  background. Everything checks `prefers-reduced-motion`.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
   be backed, it comes off the page.
 - **Title.** "Software Engineer" everywhere except the experience entries,
