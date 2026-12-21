@@ -32,6 +32,21 @@ test.describe("boot sequence", () => {
 		await expect(loader).toHaveCount(0, { timeout: 1000 });
 	});
 
+	test("scrolling during boot keeps the animation and landing in place", async ({ page }) => {
+		const loader = page.locator("#loading-screen");
+		await page.goto("/", { waitUntil: "commit" });
+		await expect(loader).toBeVisible();
+		await page.mouse.wheel(0, 500);
+		await page.dispatchEvent("body", "touchmove");
+		await expect(loader.locator(".boot-meter")).toContainText("100%");
+		await expect(loader).toHaveClass(/loading--exit/);
+		await page.mouse.wheel(0, 500);
+		await expect(loader).toHaveCount(0);
+		expect(await page.evaluate(() => scrollY)).toBe(0);
+		await page.mouse.wheel(0, 500);
+		await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+	});
+
 	test("a mid-page reload preserves the reading position", async ({ page }) => {
 		await page.goto("/");
 		await page.keyboard.press("Escape");

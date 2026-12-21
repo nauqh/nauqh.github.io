@@ -1695,8 +1695,7 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== WORK ===============*/
-/* Projects are index cards. From 992px they file into one stack: each card
-   sticks under the header and its divider tab stays in view. */
+/* Desktop cards stack under the header with their divider tabs exposed. */
 .projects-grid {
 	display: grid;
 	gap: 4rem;
@@ -1717,16 +1716,6 @@ body:has(#loading-screen) .deck,
 	text-decoration: none;
 	cursor: pointer;
 	scroll-margin-top: calc(var(--header-height) + 5rem);
-	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.project-card:hover {
-		transform: translate(8px, 8px);
-		box-shadow: 0 0 0 var(--title-color);
-	}
 }
 
 /* currentColor would sit against the black border and shadow. */
@@ -1756,17 +1745,23 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card__thumbnail {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	align-content: center;
 	min-width: 0;
-	border: 1px solid var(--title-color);
+	padding: 6%;
+	background-color: #e7efff;
+	background-image:
+		linear-gradient(#1d4ed812 1px, transparent 1px),
+		linear-gradient(90deg, #1d4ed812 1px, transparent 1px);
+	background-size: 1.25rem 1.25rem;
 }
 
-/* The address the card opens, so the screenshot can be checked. */
 .project-card__url {
 	padding: 0.4rem 0.75rem;
-	border-bottom: 1px solid var(--title-color);
+	border: 1px solid var(--title-color);
+	border-bottom: 0;
 	background: var(--container-color);
+	box-shadow: 4px 0 var(--title-color);
 	font-size: var(--smaller-font-size);
 	color: var(--text-color);
 	white-space: nowrap;
@@ -1775,19 +1770,14 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card__img {
-	flex: 1;
-	min-height: 0;
-	aspect-ratio: 16 / 10;
-	overflow: hidden;
+	border: 1px solid var(--title-color);
+	box-shadow: 4px 4px var(--title-color);
 }
 
 .project-card__img img {
 	display: block;
 	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	/* --focus: left on a card whose screenshot has text at its left edge. */
-	object-position: var(--focus, center) top;
+	height: auto;
 }
 
 .project-card__info {
@@ -1801,36 +1791,23 @@ body:has(#loading-screen) .deck,
 
 .project-card__meta {
 	display: flex;
-	align-items: center;
+	justify-content: space-between;
+	align-items: baseline;
+	width: 100%;
 	gap: 1rem;
-}
-
-.project-card__tag {
-	padding: 0.15rem 0.65rem;
-	border: 1px solid var(--title-color);
-	box-shadow: 3px 3px 0 var(--title-color);
+	margin-bottom: auto;
+	padding-bottom: 0.8rem;
+	border-bottom: 1px solid #0003;
 	font-size: var(--small-font-size);
 	font-weight: 500;
-	white-space: nowrap;
-	transition:
-		background 0.2s ease,
-		color 0.2s ease,
-		box-shadow 0.2s ease;
-}
-
-.project-card:hover .project-card__tag {
-	background: var(--title-color);
-	color: var(--body-color);
-	box-shadow: 3px 3px 0 var(--body-color);
 }
 
 .project-card__title {
-	font-size: 1.75rem;
+	font-size: clamp(2.25rem, 4vw, 4rem);
 	font-weight: 600;
+	letter-spacing: -0.055em;
+	line-height: 1.1;
 	color: var(--title-color);
-	line-height: 1.2;
-	width: fit-content;
-	padding: 0.05em 0;
 }
 
 .project-card__question {
@@ -1848,27 +1825,44 @@ body:has(#loading-screen) .deck,
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.4rem;
+	font-size: var(--small-font-size);
+	color: #223960;
 	list-style: none;
 }
 
 .project-card__tech li {
-	padding: 0.15rem 0.6rem;
-	border: 1px solid rgba(0, 0, 0, 0.15);
-	background: var(--container-color);
-	font-size: var(--smaller-font-size);
-	font-weight: 500;
-	color: var(--text-color);
+	padding: 0.15rem 0.55rem;
+	border: 1px solid #b8cbe8;
+	border-radius: 0.25rem;
+	background: #edf4ff;
 }
 
 .project-card__action {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-right: 0.25rem;
+	gap: 0.6rem;
+	width: 100%;
+	margin-top: auto;
+	padding-top: 0.8rem;
+	border-top: 1px solid #0003;
 	font-weight: 600;
-	text-decoration: underline;
-	text-underline-offset: 0.25em;
 }
 
-@media (hover: hover) and (pointer: fine) {
-	.project-card__action {
-		display: none;
+.project-card__action span {
+	color: var(--cursor-tag);
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.project-card__action span {
+		transition: transform 0.2s ease;
+	}
+
+	.project-card:is(:hover, :focus-visible) .project-card__action span {
+		transform: translateX(0.25rem);
 	}
 }
 
@@ -1877,36 +1871,46 @@ body:has(#loading-screen) .deck,
 	.projects-grid {
 		max-width: min(78rem, 100% - 4rem);
 	}
-}
 
-/* Side by side needs ~22rem for the text, which 992 to 1199px cannot spare
-   without the descriptions growing every row and over-cropping the shots. */
-@media (min-width: 1200px) {
 	.project-card {
-		grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-		align-items: center;
-		gap: 2.5rem;
-		padding: 1rem 2.5rem 1rem 1rem;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		min-height: min(38rem, 100svh - var(--header-height) - 5.5rem);
+		gap: 2rem;
+		padding: 0.75rem 0.75rem 0.75rem 2rem;
 	}
 
-	/* Alternating the screenshot side makes each card that files in look new. */
-	.project-card:nth-child(even) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-		padding: 1rem 1rem 1rem 2.5rem;
-	}
-
-	.project-card:nth-child(even) .project-card__thumbnail {
+	.project-card__thumbnail {
 		order: 1;
+		padding: 5%;
 	}
 
-	.project-card__title {
-		font-size: 2rem;
+	.project-card__info {
+		padding: 1rem 0;
+		gap: 0.9rem;
 	}
 }
 
-/* Equal rows, or a short card on top would show the one behind it. The text
-   sets the height; screenshots only fill it. */
-@media (min-width: 1200px) and (min-height: 640px) {
+@media (min-width: 992px) and (min-height: 760px) {
+	.project-card__thumbnail {
+		padding: 4%;
+	}
+
+	.project-card__info {
+		padding-block: 1.5rem;
+		gap: 1.15rem;
+	}
+
+	.project-card__question {
+		font-size: 1.4rem;
+	}
+
+	.project-card__desc {
+		font-size: 1.075rem;
+	}
+}
+
+/* Equal heights keep the previous card hidden under the current one. */
+@media (min-width: 1200px) and (min-height: 640px) and (max-aspect-ratio: 2/1) {
 	.projects-grid {
 		--stack-top: calc(var(--header-height) + 4rem);
 		grid-auto-rows: 1fr;
@@ -1918,9 +1922,6 @@ body:has(#loading-screen) .deck,
 		border-radius: 0 0 0.45rem 0.45rem;
 		position: sticky;
 		top: var(--stack-top);
-		/* 30rem against the 1.8fr column of a 78rem card crops screenshots near 1.8:1. */
-		min-height: min(30rem, 100svh - var(--stack-top) - 1.5rem);
-		align-items: stretch;
 	}
 
 	.project-card__tab {
@@ -1932,16 +1933,6 @@ body:has(#loading-screen) .deck,
 	.project-card:focus-visible,
 	.project-card.is-peek {
 		z-index: 1;
-	}
-
-	.project-card__img {
-		aspect-ratio: auto;
-		contain: size;
-	}
-
-	.project-card__info {
-		justify-content: center;
-		padding: 0;
 	}
 }
 
