@@ -18,7 +18,11 @@ test("role tabs fit without swiping and both CoderSchool pages are reachable", a
 			expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 		}
 		await tabs.first().press("ArrowDown");
-		await expect(tabs.nth(width < 768 ? 2 : 1)).toBeFocused();
+		await expect(tabs.nth(1)).toBeFocused();
+		await expect(list).toHaveAttribute("aria-orientation", "vertical");
+		expect(await tabs.evaluateAll(items => items.every((item, i) =>
+			item.offsetHeight >= 44 && (!i || item.offsetTop > items[i - 1].offsetTop)
+		))).toBe(true);
 	}
 
 	await tabs.first().click();
