@@ -4121,21 +4121,73 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .github__heading {
-	position: relative;
-	--cat-width: clamp(5.5rem, 17vw, 12rem);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-	margin-bottom: 1.5rem;
+	margin-bottom: clamp(5rem, 7vw, 6.5rem);
+}
+
+.github__grid {
+	--cat-width: clamp(5rem, 12vw, 10rem);
+	--turn: 0;
+	--climb: 0px;
+	--perch: calc(var(--cat-width) * 0.85);
 }
 
 .github__cat {
-	flex: none;
+	position: absolute;
+	z-index: 2;
+	top: calc(var(--climb) - (1 - var(--turn)) * var(--cat-width) * 0.22);
+	right: calc(var(--perch) * (1 - var(--turn)));
 	width: var(--cat-width);
-	align-self: flex-end;
+	transform: translate(50%, -50%) rotate(calc(90deg * var(--turn))) scale(var(--scale, 1));
 	background: transparent;
 	padding: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.github__grid:is(:hover, :has(:focus-visible)) .github__cat {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.github__cat:focus-visible {
+	outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.github__cat {
+		transition: opacity 220ms ease-in-out, right 140ms ease-out;
+	}
+
+	.github__grid.on-side .github__cat {
+		transition: opacity 220ms ease-in-out, top 160ms ease-out;
+	}
+
+	.github__speech {
+		transition: right 140ms ease-out, left 140ms ease-out, top 160ms ease-out;
+	}
+
+	.github__cat img {
+		translate: 0 28%;
+		transition: translate 280ms cubic-bezier(0.22, 0.7, 0.3, 1);
+	}
+
+	.github__grid:is(:hover, :has(:focus-visible)) .github__cat img {
+		translate: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.github__cat {
+		top: auto;
+		bottom: calc(100% + 3px);
+		transform: translateX(50%);
+	}
+
+	.github__cat::after {
+		content: "";
+		position: absolute;
+		inset: 100% 0 -4px;
+	}
 }
 
 .github__cat img {
@@ -4146,8 +4198,9 @@ a.seam-note:focus-visible .work__all-head {
 
 .github__speech {
 	position: absolute;
-	right: calc(var(--cat-width) + 1rem);
-	width: min(17rem, 100% - var(--cat-width) - 1rem);
+	right: calc(var(--perch) + var(--cat-width) / 2 + 0.5rem);
+	bottom: calc(100% + 0.5rem);
+	width: min(16rem, 50% - var(--cat-width) / 2 - 1rem);
 	padding: 0.65rem 1rem;
 	background: white;
 	border: 1.5px solid black;
@@ -4177,20 +4230,50 @@ a.seam-note:focus-visible .work__all-head {
 	transform: rotate(45deg);
 }
 
-@media (width < 1200px) {
+@media (width >= 720px) {
+	.github__grid.cat-left:not(.on-side) .github__speech {
+		right: auto;
+		left: calc(100% - var(--perch) + var(--cat-width) / 2 + 0.5rem);
+	}
+
+	.github__grid.cat-left:not(.on-side) .github__speech::after {
+		right: auto;
+		left: -0.5rem;
+		transform: rotate(225deg);
+	}
+}
+
+@media (width < 720px) {
 	.github__speech {
-		right: 0;
-		bottom: calc(100% + 0.5rem);
-		width: min(18rem, 100%);
+		--bubble-inset: clamp(0px, var(--perch) - 8rem, 100% - 16rem);
+		right: var(--bubble-inset);
+		bottom: calc(100% + var(--cat-width) * 0.65 + 0.5rem);
+		width: min(16rem, 100%);
 		font-size: 0.875rem;
 	}
 
 	.github__speech::after {
 		top: auto;
 		bottom: -0.5rem;
-		right: calc(var(--cat-width) / 2);
+		right: calc(var(--perch) - var(--bubble-inset) - 0.5rem);
 		transform: rotate(135deg);
 	}
+}
+
+.github__grid.on-side .github__speech {
+	top: var(--climb);
+	font-size: 0.85rem;
+	padding: 0.4rem 0.7rem;
+	bottom: auto;
+	right: calc(var(--cat-width) * var(--scale) * 0.32 + 0.75rem);
+	width: min(16rem, 100% - 3rem);
+	transform: translateY(-50%);
+}
+
+.github__grid.on-side .github__speech::after {
+	top: 45%;
+	right: -0.5rem;
+	transform: rotate(45deg);
 }
 
 .github .section__title {
@@ -4438,7 +4521,7 @@ a.seam-note:focus-visible .work__all-head {
 
 .github__all {
 	margin-top: 1.5rem;
-	align-self: flex-end;
+	align-self: flex-start;
 	font-size: 1rem;
 }
 
@@ -4480,15 +4563,21 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
+@media (width < 720px) and (hover: hover) {
+	.github__heading {
+		margin-bottom: 9rem;
+	}
+}
+
+@media (hover: none) {
+	.github__heading {
+		margin-bottom: 1.5rem;
+	}
+}
+
 @media (width < 480px) {
 	.github .section__title em {
 		display: block;
-	}
-
-	.github__cat {
-		position: absolute;
-		bottom: 0;
-		right: 0;
 	}
 
 	.gh-stats a {
