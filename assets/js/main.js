@@ -375,8 +375,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	if (companyTabs.length > 0 && companyList) {
 		const tabs = [...companyTabs];
+		const compact = matchMedia("(width < 768px)");
+		function setOrientation() {
+			companyList.setAttribute("aria-orientation", compact.matches ? "horizontal" : "vertical");
+		}
+		setOrientation();
+		compact.addEventListener("change", setOrientation);
+
 		companyList.addEventListener("keydown", (e) => {
-			const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+			const columns = compact.matches ? 2 : 1;
+			const step = { ArrowRight: 1, ArrowDown: columns, ArrowLeft: -1, ArrowUp: -columns }[e.key];
 			if (!step) return;
 			e.preventDefault();
 			const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
