@@ -846,108 +846,118 @@
             <h2 class="section__title">things I've <em>built</em></h2>
 
             <div class="projects-grid container">
-                <a id="tierra" href="https://tierra-agent.vercel.app" class="project-card project-card--featured"
+                <a id="tierra" href="https://tierra-agent.vercel.app" class="project-card" style="--i: 0"
                         data-cursor="view project" target="_blank"
                         data-description="A customer service agent for Tierra, a diamond jewelry brand - it answers policy and product questions with hybrid search (pgvector + BM25) over 1,300+ products and hands complex cases to staff. This is an English demo of the Vietnamese production bot."
                         data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
+                    <span class="project-card__tab" aria-hidden="true"><b>01</b> Tierra</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__tag">ai / agent</span>
+                        <span class="project-card__url">tierra-agent.vercel.app</span>
                         <div class="project-card__img">
-                            <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra customer service agent">
+                            <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra customer service agent" loading="lazy">
                         </div>
                     </div>
                     <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">ai / agent</span> <span class="project-card__year">2025</span></p>
                         <h3 class="project-card__title"><span>Tierra Chatbot</span></h3>
-                        <span class="project-card__year">2025</span>
                         <p class="project-card__question">How do you find the right ring without knowing what to search for?</p>
-                        <p>It searches 1,300+ products, answers policy questions and passes complex cases to Tierra’s staff.</p>
+                        <p class="project-card__desc">It searches 1,300+ products, answers policy questions and passes complex cases to Tierra’s staff.</p>
+                        <ul class="project-card__tech"></ul>
                         <span class="project-card__action">view project</span>
                     </div>
                 </a>
 
-                <div class="projects-row">
-                    <a href="https://eassess.vercel.app/" class="project-card" data-cursor="view project" target="_blank"
-                        data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
-                        data-description="A full-stack platform for running automated computer science assessments, featuring real-time code execution and instant grading."
-                        data-tech="FastAPI, React, PostgreSQL, Docker">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">web application</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/exam.png" width="3453" height="1710" alt="Online Assessment Platform">
-                            </div>
+                <a href="https://eassess.vercel.app/" class="project-card" style="--i: 1" data-cursor="view project" target="_blank"
+                    data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
+                    data-tech="FastAPI, React, PostgreSQL, Docker">
+                    <span class="project-card__tab" aria-hidden="true"><b>02</b> eAssess</span>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__url">eassess.vercel.app</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/exam.png" width="3453" height="1710" alt="Online Assessment Platform" loading="lazy">
                         </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title"><span>Online Assessment Platform</span></h3>
-                            <span class="project-card__year">2024</span>
-                        </div>
-                    </a>
+                    </div>
+                    <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">web application</span> <span class="project-card__year">2024</span></p>
+                        <h3 class="project-card__title"><span>Online Assessment Platform</span></h3>
+                        <p class="project-card__desc">A full-stack platform for running automated computer science assessments, featuring real-time code execution and instant grading.</p>
+                        <ul class="project-card__tech"></ul>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
 
-                    <a href="https://github.com/nauqh/ti" class="project-card" data-cursor="view project" target="_blank"
-                        data-images="assets/img/ti-1.png,assets/img/ti-2.png,assets/img/ti-3.png,assets/img/ti-4.png"
-                        data-description="An LLM-powered assistant embedded in student workflows, delivering context-aware Q&amp;A and automated assignment feedback."
-                        data-tech="Python, FastAPI, LangChain, OpenAI" data-github="https://github.com/nauqh/ti">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">ai / tooling</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/ti-thumbnail.png" width="2921" height="1549" alt="AI Teaching Assistant">
-                            </div>
+                <a href="https://github.com/nauqh/ti" class="project-card" style="--i: 2" data-cursor="view project" target="_blank"
+                    data-images="assets/img/ti-1.png,assets/img/ti-2.png,assets/img/ti-3.png,assets/img/ti-4.png"
+                    data-tech="Python, FastAPI, LangChain, OpenAI" data-github="https://github.com/nauqh/ti">
+                    <span class="project-card__tab" aria-hidden="true"><b>03</b> T.i.</span>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__url">github.com/nauqh/ti</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/ti-thumbnail.png" width="2921" height="1549" alt="AI Teaching Assistant" loading="lazy">
                         </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title"><span>AI Teaching Assistant</span></h3>
-                            <span class="project-card__year">2024</span>
-                        </div>
-                    </a>
+                    </div>
+                    <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">ai / tooling</span> <span class="project-card__year">2024</span></p>
+                        <h3 class="project-card__title"><span>AI Teaching Assistant</span></h3>
+                        <p class="project-card__desc">An LLM-powered assistant embedded in student workflows, delivering context-aware Q&amp;A and automated assignment feedback.</p>
+                        <ul class="project-card__tech"></ul>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
 
-                </div>
+                <a href="https://nauqh.github.io/alfred/" class="project-card" style="--i: 3" data-cursor="view project" target="_blank"
+                    data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
+                    data-tech="Python, hikari, lightbulb, Lavalink" data-github="https://github.com/nauqh/alfred">
+                    <span class="project-card__tab" aria-hidden="true"><b>04</b> alfred</span>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__url">nauqh.github.io/alfred</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/alfred.png" width="1733" height="851" alt="alfred" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">self-hosted / service</span> <span class="project-card__year">2026</span></p>
+                        <h3 class="project-card__title"><span>alfred</span></h3>
+                        <p class="project-card__desc">A self-hosted Discord music bot backed by a dedicated Lavalink server - queues and playback on your own always-on infra.</p>
+                        <ul class="project-card__tech"></ul>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
 
-                <div class="projects-row">
-                    <a href="https://nauqh.github.io/alfred/" class="project-card" data-cursor="view project" target="_blank"
-                        data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
-                        data-description="A self-hosted Discord music bot backed by a dedicated Lavalink server - queues and playback on your own always-on infra."
-                        data-tech="Python, hikari, lightbulb, Lavalink" data-github="https://github.com/nauqh/alfred">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">self-hosted / service</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/alfred.png" width="1733" height="851" alt="alfred">
-                            </div>
+                <a href="https://github.com/nauqh/fb-agent" class="project-card" style="--i: 4; --focus: left" data-cursor="view project" target="_blank"
+                    data-images="assets/img/fb-agent-1.png,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
+                    data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
+                    <span class="project-card__tab" aria-hidden="true"><b>05</b> fb-agent</span>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__url">github.com/nauqh/fb-agent</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/fb-agent-hero.png" width="3421" height="1458" alt="Facebook Pages Automation" loading="lazy">
                         </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title"><span>alfred</span></h3>
-                            <span class="project-card__year">2026</span>
-                        </div>
-                    </a>
+                    </div>
+                    <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">ai / automation</span> <span class="project-card__year">2026</span></p>
+                        <h3 class="project-card__title"><span>Facebook Pages Automation</span></h3>
+                        <p class="project-card__desc">An LLM agent that runs social publishing across eight Facebook Pages - it gathers source material, writes a draft in each page's voice, generates the matching image, then hands it to a human to review before Metricool schedules the post.</p>
+                        <ul class="project-card__tech"></ul>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
 
-                    <a href="https://github.com/nauqh/fb-agent" class="project-card" data-cursor="view project" target="_blank"
-                        data-images="assets/img/fb-agent-1.png,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
-                        data-description="An LLM agent that runs social publishing across eight Facebook Pages - it gathers source material, writes a draft in each page's voice, generates the matching image, then hands it to a human to review before Metricool schedules the post."
-                        data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">ai / automation</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/fb-agent-hero.png" width="3421" height="1458" alt="Facebook Pages Automation">
-                            </div>
+                <a href="https://www.minuri.tech/" class="project-card" style="--i: 5" data-cursor="view project">
+                    <span class="project-card__tab" aria-hidden="true"><b>06</b> Minuri</span>
+                    <div class="project-card__thumbnail">
+                        <span class="project-card__url">minuri.tech</span>
+                        <div class="project-card__img">
+                            <img src="assets/img/minuri.png" width="3808" height="1990" alt="Minuri" loading="lazy">
                         </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title"><span>Facebook Pages Automation</span></h3>
-                            <span class="project-card__year">2026</span>
-                        </div>
-                    </a>
-
-                    <a href="https://www.minuri.tech/" class="project-card" data-cursor="view project"
-                        data-description="Minuri is the first friend you make in a new city - the one who knows where to go, what to bring, and what it actually costs. A guide built for young Melburnians, giving you one clear step at a time, starting with whatever you need most right now.">
-                        <div class="project-card__thumbnail">
-                            <span class="project-card__tag">product / mobile</span>
-                            <div class="project-card__img">
-                                <img src="assets/img/minuri.png" width="3808" height="1990" alt="Minuri">
-                            </div>
-                        </div>
-                        <div class="project-card__info">
-                            <h3 class="project-card__title"><span>Minuri</span></h3>
-                            <span class="project-card__year">2025</span>
-                        </div>
-                    </a>
-
-                </div>
+                    </div>
+                    <div class="project-card__info">
+                        <p class="project-card__meta"><span class="project-card__tag">product / mobile</span> <span class="project-card__year">2025</span></p>
+                        <h3 class="project-card__title"><span>Minuri</span></h3>
+                        <p class="project-card__desc">Minuri is the first friend you make in a new city - the one who knows where to go, what to bring, and what it actually costs. A guide built for young Melburnians, giving you one clear step at a time, starting with whatever you need most right now.</p>
+                        <span class="project-card__action">view project</span>
+                    </div>
+                </a>
             </div>
 
             <div class="work__all container">

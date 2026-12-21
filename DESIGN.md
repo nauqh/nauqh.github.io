@@ -20,7 +20,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   shows what Quan is doing by Melbourne time. It is the boot intro's last
   beat, springing in from the edge just after the keys.
   Hover pulls it out, click fans out the whole day, scrolling, Esc or a
-  click elsewhere folds it back. The current card is the footer navy
+  click elsewhere folds it back. While the project stack is on screen it
+  springs off the edge, so it never covers a card, and comes back after.
+  The current card is the footer navy
   (#0f172a) with the hard shadow, so it sits on every band; the rest are
   #f4f4f4 outlines so the stack reads as fine lines. Tucked, a 5rem strip
   shows just the status icon so no words read cut off. Below 768px the
@@ -32,6 +34,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   out, the new ones spring up, the note stretches to fit and re-lands at the
   other tilt, so each project gets its own note. It hides as soon as the
   pointer leaves; a host reached within 150ms still morphs. Mouse only.
+- **Project index.** Projects are index cards filed into one stack. From
+  1200px each card sticks under the header and its handwritten divider tab
+  takes the next slot along the top, so the tabs fill in as you scroll and
+  show how far through you are. Hovering a buried tab pulls its card out;
+  scrolling puts it back. Each screenshot sits under the address it opens,
+  so it can be checked. Below 1200px the text column gets too narrow, so
+  the cards sit in one column with the tab at the left.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.

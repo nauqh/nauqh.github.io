@@ -34,6 +34,13 @@ if (deck) {
 	addEventListener("scroll", () => toggle(false), { passive: true });
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
+	const projectsGrid = document.querySelector(".projects-grid");
+	if (projectsGrid) {
+		new IntersectionObserver(([entry]) => {
+			deck.classList.toggle("is-away", entry.isIntersecting);
+			deck.inert = entry.isIntersecting;
+		}).observe(projectsGrid);
+	}
 }
 
 function showStatus(hour) {
@@ -510,7 +517,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".agents__foot"),
 		...document.querySelectorAll(".timeline-container"),
 		document.querySelector(".experience-container"),
-		...document.querySelectorAll(".projects-row"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__card"),
 		document.querySelector(".archive__table"),
@@ -681,7 +687,10 @@ document.addEventListener("DOMContentLoaded", function () {
 		drawerThumbs.innerHTML = "";
 		stopGalleryAuto();
 	}
-		drawerDesc.textContent = card.dataset.description || "";
+		drawerDesc.textContent =
+			card.dataset.description ||
+			card.querySelector(".project-card__desc")?.textContent ||
+			"";
 		drawerTech.innerHTML = (card.dataset.tech || "")
 			.split(",")
 			.filter(Boolean)
@@ -718,7 +727,34 @@ document.addEventListener("DOMContentLoaded", function () {
 	const stack = document.querySelector(".stack");
 	if (stack) setupStack(stack, projects, openDrawer);
 
+	// Hovering a tab pulls its card out of the stack until the pointer leaves it or the page scrolls.
+	// A tab scrolling under a resting cursor also fires pointerenter, so ignore those.
+	let lastScroll = 0;
+	const unpeek = () =>
+		document.querySelector(".project-card.is-peek")?.classList.remove("is-peek");
+	window.addEventListener(
+		"scroll",
+		() => {
+			lastScroll = performance.now();
+			unpeek();
+		},
+		{ passive: true },
+	);
+
 	projects.forEach((card) => {
+		card.querySelector(".project-card__tab")?.addEventListener("pointerenter", () => {
+			if (performance.now() - lastScroll < 200) return;
+			unpeek();
+			card.classList.add("is-peek");
+		});
+		card.addEventListener("pointerleave", () => card.classList.remove("is-peek"));
+		const tech = card.querySelector(".project-card__tech");
+		if (tech && card.dataset.tech) {
+			tech.innerHTML = card.dataset.tech
+				.split(", ")
+				.map((t) => `<li>${t}</li>`)
+				.join("");
+		}
 		card.addEventListener("click", (e) => {
 			e.preventDefault();
 			openDrawer(card);
