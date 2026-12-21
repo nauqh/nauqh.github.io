@@ -806,78 +806,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /*=============== TECH STACK ===============*/
 function setupStack(stack, projects, openDrawer) {
-	const controls = document.querySelector(".stack-tools");
 	const template = document.getElementById("stack-projects");
 	const cards = [...stack.children];
-	const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 	const building = document.getElementById("building");
 	const buildingTools = [...building.querySelectorAll(".building__tech span")];
 
-	for (const card of cards) {
+	const rows = document.createElement("div");
+	rows.setAttribute("role", "tablist");
+	rows.setAttribute("aria-label", "Technology categories");
+	rows.setAttribute("aria-orientation", "vertical");
+	rows.style.setProperty("--count", cards.length);
+	const preview = document.createElement("div");
+	preview.className = "stack__preview";
+	stack.append(rows, preview);
+	let hoverTimer;
+
+	for (const [index, card] of cards.entries()) {
+		const tab = document.createElement("button");
+		tab.type = "button";
+		tab.id = `category-${index}`;
+		tab.className = "stack__card";
+		tab.setAttribute("role", "tab");
+		const headline = card.querySelector(".stack__headline");
+		for (const source of [card.querySelector(".stack__label"), headline]) {
+			const span = document.createElement("span");
+			span.className = source.className;
+			span.textContent = source.textContent;
+			tab.append(span);
+		}
+		headline.remove();
+		rows.append(tab);
+
+		card.id = `tools-${index}`;
+		card.setAttribute("role", "tabpanel");
+		card.setAttribute("aria-labelledby", tab.id);
+		tab.setAttribute("aria-controls", card.id);
+		card.className = "stack__tools";
+		preview.append(card);
 		const panel = template.content.firstElementChild.cloneNode(true);
 		const back = panel.querySelector("button");
-		if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-			card.onpointermove = (event) => {
-				const bounds = card.getBoundingClientRect();
-				const tilt = (event.clientX - bounds.left) / bounds.width - 0.5;
-				card.style.setProperty("--tilt", `${tilt * 4}deg`);
-			};
-		}
-		const label = card.querySelector(".stack__label");
-		const toggle = document.createElement("button");
-		toggle.type = "button";
-		const top = document.createElement("span");
-		const bottom = document.createElement("span");
-		top.className = "stack__cover-top";
-		bottom.className = "stack__cover-bottom";
-		top.setAttribute("aria-hidden", "true");
-		bottom.setAttribute("aria-hidden", "true");
-		const illustration = new Image(180, 138);
-		illustration.alt = "";
-		illustration.src = card.dataset.cover;
-		top.append(label.textContent.trim(), illustration);
-		bottom.textContent = card.querySelector(".stack__headline").textContent;
-		toggle.setAttribute("aria-description", bottom.textContent);
-		toggle.append(...label.childNodes, top, bottom);
-		label.append(toggle);
 
-		const details = card.querySelectorAll(".stack__headline, .stack__tier");
-		let hoverTimer;
-		function reveal(open) {
+		function select() {
 			clearTimeout(hoverTimer);
-			toggle.setAttribute("aria-expanded", String(open));
-			for (const detail of details) detail.inert = !open;
+			if (panel.isConnected) {
+				panel.remove();
+				card.querySelector('[aria-expanded="true"]').setAttribute("aria-expanded", "false");
+			}
+			rows.style.setProperty("--position", index);
+			for (const button of rows.children) {
+				button.setAttribute("aria-selected", String(button === tab));
+				button.tabIndex = button === tab ? 0 : -1;
+			}
+			for (const list of cards) list.inert = list !== card;
 		}
 
-		reveal(false);
-		// Touch is the phone's hover: open on contact, then skip the tap that would toggle it shut.
-		let touchOpened = false;
-		card.onpointerdown = (event) => {
-			touchOpened = event.pointerType === "touch" && toggle.getAttribute("aria-expanded") !== "true";
-			if (touchOpened) reveal(true);
-		};
-		card.onclick = (event) => {
-			if (touchOpened) return void (touchOpened = false);
-			if (event.target === card || toggle.contains(event.target)) {
-				reveal(toggle.getAttribute("aria-expanded") !== "true");
+		tab.onclick = select;
+		tab.onfocus = select;
+		tab.onpointerenter = (event) => {
+			if (event.pointerType === "mouse" && !preview.querySelector(":focus-visible")) {
+				hoverTimer = setTimeout(select, 55);
 			}
 		};
-		card.onpointerenter = (event) => {
-			if (event.pointerType === "mouse") hoverTimer = setTimeout(reveal, 250, true);
-		};
-		card.onpointerleave = (event) => {
-			clearTimeout(hoverTimer);
-			card.style.removeProperty("--tilt");
-			if (event.pointerType === "mouse" && !card.matches(":focus-within")) reveal(false);
-		};
-		card.onfocusout = (event) => {
-			if (event.relatedTarget && !card.contains(event.relatedTarget) && !panel.isConnected) reveal(false);
+		tab.onpointerleave = () => clearTimeout(hoverTimer);
+		tab.onkeydown = (event) => {
+			const tabs = [...rows.children];
+			const i = tabs.indexOf(tab);
+			const next = {
+				ArrowDown: (i + 1) % tabs.length,
+				ArrowUp: (i + tabs.length - 1) % tabs.length,
+				Home: 0,
+				End: tabs.length - 1,
+			};
+			if (!Object.hasOwn(next, event.key)) return;
+			event.preventDefault();
+			tabs[next[event.key]].focus();
 		};
 		card.onkeydown = (event) => {
-			if (event.key !== "Escape") return;
-			if (panel.isConnected) return back.click();
-			toggle.focus({ preventScroll: true });
-			reveal(false);
+			if (event.key === "Escape" && panel.isConnected) back.click();
 		};
 
 		for (const item of card.querySelectorAll(".stack__chips li")) {
@@ -922,26 +927,7 @@ function setupStack(stack, projects, openDrawer) {
 		}
 	}
 
-	controls.hidden = false;
-	controls.querySelector("button").onclick = () => {
-		stack.querySelectorAll(".stack__projects").forEach((panel) => panel.remove());
-		stack.querySelectorAll('[aria-expanded="true"]').forEach((button) => {
-			if (button.closest(".stack__label")) button.click();
-			else button.setAttribute("aria-expanded", "false");
-		});
-		// Exclude i so every card moves, even on repeated shuffles.
-		for (let i = cards.length - 1; i > 0; i--) {
-			const j = Math.floor(Math.random() * i);
-			[cards[i], cards[j]] = [cards[j], cards[i]];
-		}
-		stack.append(...cards);
-		stack.scrollLeft = 0;
-		if (motion.matches) cards.forEach((card, i) => {
-			card.animate([{ transform: "translateY(0.5rem)" }, { transform: "none" }], {
-				duration: 300, delay: i * 45, easing: "ease-out", fill: "backwards",
-			});
-		});
-	};
+	rows.firstElementChild.click();
 }
 
 /*=============== GREYFALL SCREENSHOTS ===============*/

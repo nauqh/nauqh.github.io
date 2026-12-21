@@ -302,30 +302,6 @@ a.seam-note {
 	}
 }
 
-/* White sections get texture the way the reference does it: big flowing
-   shapes in a very pale tint behind the content (flat fills, no gradients),
-   held still. z-index -1 puts them under the content but over the
-   section background, inside the section's own stacking context. */
-.section-blob {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	z-index: -1;
-	fill: #f1eeff;
-	pointer-events: none;
-}
-
-/* Keep the drift inside the section. */
-.section:has(> .section-blob) {
-	overflow: clip;
-}
-
-.section-blob--skills {
-	/* The blue the Skills section used to be filled with. */
-	fill: #d4e5ff;
-}
-
 /* A handwritten aside next to a section title, like a margin note. */
 .side-note {
 	position: absolute;
@@ -343,12 +319,6 @@ a.seam-note {
 
 @media screen and (width < 768px) {
 	.side-note {
-		display: none;
-	}
-
-	/* the tall, narrow section crops the shapes down to a stray sliver in
-	   the corner, and the coloured cards carry the section on their own */
-	.section-blob--skills {
 		display: none;
 	}
 }
@@ -397,7 +367,11 @@ a.seam-note {
 }
 .skills.section {
 	--cursor-tag: #1d4ed8;
-	background-color: #ffffff;
+	background-color: white;
+	background-image:
+		linear-gradient(#1d4ed80d 1px, transparent 1px),
+		linear-gradient(90deg, #1d4ed80d 1px, transparent 1px);
+	background-size: 1.5rem 1.5rem;
 	--section-accent: #3b82f6;
 }
 .agents.section {
@@ -3117,17 +3091,6 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== TECH STACK ===============*/
-.stack-tools:not([hidden]) {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	font: 1.05rem/1.4 "Shantell Sans", "Segoe Print", cursive;
-	color: var(--title-color);
-}
-
-.stack-tools button,
 .stack button,
 .stack__projects a {
 	display: inline-flex;
@@ -3142,271 +3105,263 @@ a.seam-note:focus-visible .work__all-head {
 	text-underline-offset: 0.2em;
 }
 
-.stack-tools button {
-	padding: 0.45rem 0.8rem;
-	border: 1px solid;
-	box-shadow: 3px 3px var(--title-color);
-	text-decoration: none;
-}
-
-.stack-tools button:is(:hover, :focus-visible) {
-	background: #d4e5ff;
-}
-
-.stack-tools button:active {
-	translate: 3px 3px;
-	box-shadow: none;
-}
-
-.stack :is(button, a):is(:hover, :focus-visible) {
+.stack__preview :is(button, a):is(:hover, :focus-visible) {
 	text-decoration-thickness: 2px;
 }
 
-/* Not the card toggle: a translate would make it the covers' containing block
-   and collapse them into the label, flashing the tools underneath. */
-.stack :is(button, a):not(.stack__label button):active {
+.stack [role="tablist"] {
+	display: grid;
+	grid-auto-rows: 1fr;
+	position: relative;
+	isolation: isolate;
+}
+
+/* Only the moving strip needs white paper behind the inverted ink. */
+.stack [role="tablist"]::before,
+.stack [role="tablist"]::after {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: calc(100% / var(--count));
+	translate: 0 calc(var(--position) * 100%);
+	background: white;
+	pointer-events: none;
+}
+
+.stack [role="tablist"]::before {
+	z-index: -1;
+}
+
+.stack [role="tablist"]::after {
+	mix-blend-mode: difference;
+}
+
+.stack [aria-selected="true"] .stack__label {
+	translate: 0.2em 0;
+}
+
+.stack [role="tab"]:focus-visible {
+	outline-color: var(--cursor-tag);
+}
+
+.stack__preview :is(button, a):active {
 	translate: 0 2px;
 }
 
-.stack__card:has(.stack__projects) > :not(.stack__projects) {
-	visibility: hidden;
+.stack__tools:has(.stack__projects) .stack__tier {
+	display: none;
 }
 
 .stack__projects {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.75rem;
-	padding: 1.5rem;
-	overflow-y: auto;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.stack__projects {
-		animation: deal-note 0.25s ease-out;
-	}
-
-	@keyframes deal-note {
-		from { opacity: 0; transform: translateY(0.5rem); }
-	}
+	display: grid;
+	justify-items: start;
+	gap: 0.5rem;
 }
 
 .stack__projects .stack__back {
 	font: 1rem "Shantell Sans", "Segoe Print", cursive;
 }
 
+.skills .section__title {
+	padding-inline: 0;
+	text-align: left;
+}
+
 @media (min-width: 768px) {
 	.skills .container {
-		max-width: min(72rem, 100% - 4rem);
+		max-width: min(104rem, 100% - 5vw);
 		margin-inline: auto;
 	}
 }
 
-@media (min-width: 992px) {
-	.skills .container {
-		max-width: min(72rem, 100% - 11rem);
-	}
-}
-
-/* A fanned hand of tilted cards. Each card keeps its tilt and offset in
-   --r / --y; hovering one straightens and lifts it while the cards on either
-   side slide out of its way. */
 .stack {
-	display: flex;
-	justify-content: center;
-	align-items: stretch;
-	margin-top: 2rem;
-	padding: 2rem 0 3rem;
-}
-
-.stack__card {
-	overflow: clip;
-	--r: 0deg;
-	--y: 0rem;
-	position: relative;
-	flex: 1 1 0;
-	min-width: 0;
-	min-height: 25rem;
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	padding: 2rem 1.75rem;
-	border: 1px solid var(--title-color);
-	border-radius: 0.5rem;
-	box-shadow: 3px 3px 0 var(--title-color);
-	background: var(--paper);
-	rotate: var(--r);
-	translate: 0 var(--y);
-	transition:
-		rotate 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
-		translate 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
-		scale 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-.stack__card + .stack__card {
-	margin-left: -1.5rem;
-}
-
-.stack__card:nth-child(1) {
-	--r: -5deg;
-	--y: 1rem;
-}
-.stack__card:nth-child(2) {
-	--r: 3deg;
-	--y: 2rem;
-}
-.stack__card:nth-child(3) {
-	--r: -2deg;
-	--y: 0rem;
-}
-.stack__card:nth-child(4) {
-	--r: 5deg;
-	--y: 1.5rem;
-}
-
-/* How far the neighbours of a hovered card slide away. Narrower desktops
-   keep it smaller so the outer cards don't push past the viewport edge. */
-.stack {
-	--spread: clamp(2.5rem, 10vw - 4rem, 3.5rem);
-}
-
-.stack__card:is(:hover, :has(:focus-visible)) {
-	z-index: 5;
-}
-
-@media (hover: hover) and (min-width: 992px) and (prefers-reduced-motion: no-preference) {
-	.stack__card:is(:hover, :has(:focus-visible)) {
-		rotate: var(--tilt, 0deg);
-		translate: 0 -1rem;
-		scale: 1.04;
-	}
-
-	.stack__card:hover ~ .stack__card {
-		translate: var(--spread) var(--y);
-	}
-
-	.stack__card:has(~ .stack__card:hover) {
-		translate: calc(-1 * var(--spread)) var(--y);
-	}
-}
-
-/* Handwritten like the hero name, in the "Step #1" slot. */
-.stack__label {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: 1.35rem;
-	font-weight: 400;
+	margin-top: 1.5rem;
+	counter-reset: category;
 	color: var(--title-color);
 }
 
-.stack__label i {
-	font-size: 1.5rem;
-}
-
-.stack__label button {
+.stack button.stack__card {
+	counter-increment: category;
+	width: 100%;
+	border-top: 1px solid #2223;
+	display: grid;
+	grid-template-columns: 2rem 1fr;
+	align-content: center;
+	gap: 0.35rem 0.75rem;
+	padding: 1rem clamp(0.5rem, 1vw, 1.25rem);
 	text-decoration: none;
-	/* The covers opening is the tap feedback; the browser's tap box only flashed over the label. */
-	-webkit-tap-highlight-color: transparent;
 }
 
-.stack__cover-top,
-.stack__cover-bottom {
-	position: absolute;
-	z-index: 1;
-	inset-inline: 0;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	background: var(--paper);
+.stack button.stack__card:first-child {
+	border-top: 2px solid #222;
 }
 
-.stack__cover-top {
-	top: 0;
-	bottom: calc(46% - 1px);
-	padding: 1.75rem 1rem 1rem;
-	gap: 0.875rem;
+.stack__card:last-child {
+	border-bottom: 1px solid #2223;
 }
 
-.stack__cover-top img {
-	flex: 1;
-	min-height: 0;
-	width: min(80%, 11rem);
-	object-fit: contain;
+.stack button.stack__card[aria-selected="true"] {
+	border-color: transparent;
 }
 
-.stack__cover-bottom {
-	top: 54%;
-	bottom: 0;
-	padding: 0 1.25rem 1.5rem;
-	font-family: var(--body-font);
-	text-align: center;
-	text-wrap: balance;
+.stack [aria-selected="true"] + .stack__card {
+	border-top-color: transparent;
 }
 
-.stack__cover-bottom::after {
-	content: "view tools  +";
-	margin-top: auto;
-	padding-top: 0.65rem;
-	font: 400 1rem/1.3 "Shantell Sans", "Segoe Print", cursive;
-	letter-spacing: normal;
+.stack__card::before {
+	content: counter(category, decimal-leading-zero) / "";
+	font: 1rem "Shantell Sans", cursive;
 }
 
-[aria-expanded="true"] > .stack__cover-top {
-	translate: 0 -100%;
-}
-
-[aria-expanded="true"] > .stack__cover-bottom {
-	translate: 0 100%;
-}
-
-.stack__card:has(.stack__label button:focus-visible) {
-	outline: 3px solid var(--cursor-tag);
-	outline-offset: 6px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.stack__cover-top,
-	.stack__cover-bottom {
-		transition: translate 0.65s cubic-bezier(0.76, 0, 0.24, 1);
-	}
-
-	[aria-expanded="true"] > :is(.stack__cover-top, .stack__cover-bottom) {
-		transition: translate 0.48s cubic-bezier(0.6, 0, 0.8, 0.25);
-	}
+.stack__label {
+	font-size: clamp(1.5rem, 3.45vw, 3.875rem);
+	letter-spacing: -0.055em;
+	line-height: 1.1;
+	font-weight: 600;
 }
 
 .stack__headline {
-	margin-top: 0.5rem;
+	grid-column: 2;
+	font-size: clamp(1rem, 1.25vw, 1.375rem);
+	line-height: 1.45;
 }
 
-.stack__headline,
-.stack__cover-bottom {
-	font-size: clamp(1.2rem, 1.65vw, 1.5rem);
-	font-weight: var(--font-semibold);
-	letter-spacing: -0.02em;
-	line-height: 1.15;
-	color: var(--title-color);
+.stack__preview {
+	display: grid;
+	margin-top: 1.5rem;
+	border: 1px solid var(--title-color);
+	container-type: inline-size;
+	background: white;
 }
 
-/* Push both tiers to the bottom so chips line up across the cards. */
-.stack__headline + .stack__tier {
-	margin-top: auto;
+.stack__tools {
+	--inset: clamp(1rem, 7cqi, 2.5rem);
+	grid-area: 1 / 1;
+	display: grid;
+	grid-template-rows: clamp(9rem, 57cqi, 19rem);
+	align-content: start;
+	padding-bottom: var(--inset);
+	opacity: 1;
+}
+
+.stack__tools::before {
+	content: "";
+	grid-area: 1 / 1;
+	background: var(--paper);
+	border-bottom: 1px solid;
+}
+
+.stack__art {
+	grid-area: 1 / 1;
+	width: 100%;
+	height: 100%;
+	padding: 0.85rem;
+	object-fit: contain;
+}
+
+.stack__tools[inert] {
+	visibility: hidden;
+	opacity: 0;
+}
+
+.stack__tools > :not(.stack__art) {
+	margin-inline: var(--inset);
+}
+
+.stack__tools .stack__label {
+	font-size: clamp(1.6rem, 8cqi, 2.5rem);
+	margin-block: 0.7em;
+}
+
+.stack__tier + .stack__tier {
+	margin-top: 1rem;
+	border-top: 1px solid #2223;
+	padding-top: 1rem;
+}
+
+.stack__tools .stack__chips {
+	gap: 0.25rem 1rem;
+}
+
+@media (width < 768px) {
+	.stack__tools > :not(.stack__art) {
+		margin-right: 3rem;
+	}
+}
+
+.stack__tools .stack__chips li {
+	min-height: 2rem;
+	font-size: clamp(0.9rem, 4.2cqi, 1.15rem);
+}
+
+@container (min-width: 22rem) {
+	.stack__tools .stack__chips {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 768px) {
+	.stack:has(.stack__preview) {
+		display: grid;
+		grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr);
+		gap: min(3vw, 3.25rem);
+	}
+
+	.stack__preview {
+		margin-top: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.stack__card {
+		transition: border-color 120ms ease-out 180ms;
+	}
+
+	.stack__card[aria-selected="true"],
+	.stack [aria-selected="true"] + .stack__card {
+		transition-delay: 0s;
+	}
+
+	.stack [role="tablist"]::before,
+	.stack [role="tablist"]::after,
+	.stack__card .stack__label {
+		transition: translate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.stack__tools {
+		transition: opacity 180ms ease-out, visibility 180ms;
+	}
+
+	.stack__tools:not([inert]) .stack__art {
+		animation: stack-arrive 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes stack-arrive {
+		from { transform: translateY(0.6rem) rotate(-4deg) scale(0.94); }
+	}
+}
+
+@media (min-width: 992px) {
+	.stack button.stack__card {
+		grid-template-columns: 5% 1.15fr 1fr;
+		column-gap: 2%;
+		min-height: clamp(7.5rem, 9.5vw, 10.5rem);
+	}
+
+	.stack__headline {
+		grid-column: 3;
+	}
 }
 
 .stack__tier-label {
 	display: block;
 	margin-bottom: 0.5rem;
-	font-size: var(--tiny-font-size);
+	font-size: 0.8rem;
 	font-weight: var(--font-medium);
 	text-transform: uppercase;
 	letter-spacing: 0.14em;
 	color: var(--title-color);
-	opacity: 0.6;
 }
 
 .stack__chips {
@@ -3415,8 +3370,6 @@ a.seam-note:focus-visible .work__all-head {
 	gap: 0.55rem 1.1rem;
 }
 
-/* Logo + name. Logos are Simple Icons masks so they take the text colour and
-   stay one ink across the coloured cards; tools without one use a boxicon. */
 .stack__chips li {
 	display: inline-flex;
 	align-items: center;
@@ -3443,82 +3396,7 @@ a.seam-note:focus-visible .work__all-head {
 
 .stack__tier--muted .stack__chips li {
 	font-weight: 400;
-	color: rgba(0, 0, 0, 0.6);
-}
-
-/* Below desktop the hand can't fan out: lay the cards in a grid, still tilted
-   a little, without the overlap. */
-@media screen and (width < 992px) {
-	.stack {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 2rem 1.5rem;
-		padding: 1rem 0 2rem;
-	}
-
-	.stack__card + .stack__card {
-		margin-left: 0;
-	}
-
-	.stack__card {
-		min-height: 0;
-	}
-
-	/* Reset the fan's drop here: a plain .stack__card loses to the nth-child
-	   offsets above, which pushed cards past the carousel and clipped them. */
-	.stack__card:nth-child(odd) {
-		--r: -2deg;
-		--y: 0rem;
-	}
-	.stack__card:nth-child(even) {
-		--r: 2deg;
-		--y: 0rem;
-	}
-}
-
-@media screen and (width < 768px) {
-	/* A native swipe carousel: one card per view, snapping to center, with
-	   the next card peeking in from the edge. It bleeds past the container
-	   margins to the screen edges; the vertical padding leaves room for the
-	   tilt and shadow, which overflow-x would otherwise clip. */
-	.stack {
-		display: flex;
-		/* Start-aligned: centered overflow would push card one out of reach. */
-		justify-content: flex-start;
-		gap: 1rem;
-		margin-left: calc(50% - 50vw);
-		margin-right: calc(50% - 50vw);
-		padding: 1.25rem 1.25rem 2rem;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scroll-padding-inline: 1.25rem;
-		overscroll-behavior-x: contain;
-		scrollbar-width: none;
-	}
-
-	.stack::-webkit-scrollbar {
-		display: none;
-	}
-
-	.stack__card {
-		flex: 0 0 72%;
-		min-height: 25rem;
-		padding: 1.5rem 1.25rem;
-		scroll-snap-align: center;
-	}
-
-	.stack__card:nth-child(odd) {
-		--r: -1.5deg;
-	}
-	.stack__card:nth-child(even) {
-		--r: 1.5deg;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.stack__card {
-		transition: none;
-	}
+	color: var(--title-color);
 }
 
 /*=============== CONTACT ===============*/

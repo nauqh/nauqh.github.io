@@ -344,27 +344,20 @@
 
         <!--=============== SKILLS ===============-->
         <section class="skills section" id="skills" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
-            <h2 class="section__title">what I <em>use</em></h2>
-            <svg class="section-blob section-blob--skills" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-                <path d="M-60 120C120 60 250 200 300 360 352 528 300 700 420 800 520 884 660 850 760 920H-60Z" />
-                <path d="M1500 300C1340 250 1200 330 1150 470 1100 610 1180 760 1340 790 1410 804 1460 790 1500 770Z" />
-            </svg>
+            <h2 class="section__title container">what I <em>use</em></h2>
             <p class="side-note" aria-hidden="true">the tools I<br>reach for most</p>
 
-            <div class="stack-tools container" hidden>
-                <p>Pick an underlined tool to see where I used it.</p>
-                <button type="button"><i class="bx bx-shuffle" aria-hidden="true"></i> shuffle cards</button>
-            </div>
             <template id="stack-projects">
                 <div class="stack__projects">
-                    <button type="button" class="stack__back">back to tools</button>
+                    <button type="button" class="stack__back">Back to tools</button>
                     <h4 class="stack__headline"></h4>
                 </div>
             </template>
             <div class="stack container">
-                <article class="stack__card" style="--paper: #7dd3fc" data-cover="assets/img/stack-ai.svg">
-                    <h3 class="stack__label"><i class="bx bx-brain" aria-hidden="true"></i>ai &amp; llms</h3>
-                    <p class="stack__headline">I wire LLMs into products people use.</p>
+                <article class="stack__card" style="--paper: #7dd3fc">
+                    <img class="stack__art" src="assets/img/stack-ai.svg" width="180" height="138" alt="">
+                    <h3 class="stack__label">AI &amp; LLMs</h3>
+                    <p class="stack__headline">I build AI assistants that find relevant information, answer questions and hand off complex requests to people.</p>
                     <div class="stack__tier">
                         <span class="stack__tier-label">core</span>
                         <ul class="stack__chips">
@@ -381,9 +374,10 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #f9a8d4" data-cover="assets/img/stack-data.svg">
-                    <h3 class="stack__label"><i class="bx bx-data" aria-hidden="true"></i>data</h3>
-                    <p class="stack__headline">I move data from raw to usable.</p>
+                <article class="stack__card" style="--paper: #f9a8d4">
+                    <img class="stack__art" src="assets/img/stack-data.svg" width="180" height="138" alt="">
+                    <h3 class="stack__label">Data</h3>
+                    <p class="stack__headline">I build pipelines that combine data from different sources and check its quality before teams use it for reporting.</p>
                     <div class="stack__tier">
                         <span class="stack__tier-label">core</span>
                         <ul class="stack__chips">
@@ -403,9 +397,10 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #fcd34d" data-cover="assets/img/stack-backend.svg">
-                    <h3 class="stack__label"><i class="bx bx-server" aria-hidden="true"></i>backend &amp; infra</h3>
-                    <p class="stack__headline">I build and ship the services behind it.</p>
+                <article class="stack__card" style="--paper: #fcd34d">
+                    <img class="stack__art" src="assets/img/stack-backend.svg" width="180" height="138" alt="">
+                    <h3 class="stack__label">Backend &amp; Infra</h3>
+                    <p class="stack__headline">I design APIs, build the services behind them and manage how those services run in production.</p>
                     <div class="stack__tier">
                         <span class="stack__tier-label">core</span>
                         <ul class="stack__chips">
@@ -424,9 +419,10 @@
                         </ul>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #c4b5fd" data-cover="assets/img/stack-frontend.svg">
-                    <h3 class="stack__label"><i class="bx bx-layout" aria-hidden="true"></i>frontend</h3>
-                    <p class="stack__headline">I build the interfaces on top.</p>
+                <article class="stack__card" style="--paper: #c4b5fd">
+                    <img class="stack__art" src="assets/img/stack-frontend.svg" width="180" height="138" alt="">
+                    <h3 class="stack__label">Frontend</h3>
+                    <p class="stack__headline">I turn designs into responsive interfaces that guide people through tasks and make it clear how to recover from errors.</p>
                     <div class="stack__tier">
                         <span class="stack__tier-label">core</span>
                         <ul class="stack__chips">
