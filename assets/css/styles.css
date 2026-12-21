@@ -1518,93 +1518,92 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== ABOUT ===============*/
-.about__img {
-	width: 220px;
-	border-radius: 0;
-	justify-self: center;
-	margin-left: auto;
-	margin-right: auto;
-}
-.about__info {
+.about__layout {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 0.5rem;
-	margin-bottom: 2rem;
+	gap: 1.75rem;
+	width: min(72rem, 100% - 3rem);
+	margin-inline: auto;
 }
 
-.about__box {
-	background-color: var(--container-color);
-	border-radius: 0;
-	padding: 0.75rem 0.5rem;
+.about__layout .section__title {
+	padding: 0;
+	margin: 0;
 }
 
-.about__icon {
-	font-size: 1.5rem;
-	color: var(--first-color);
-	margin-bottom: 0.5rem;
+.about__portrait {
+	align-self: center;
+	justify-self: center;
+	width: min(100%, 16rem);
+	padding: 0.75rem;
+	background: white;
+	border: 1px solid;
+	box-shadow: 6px 6px var(--title-color);
+	rotate: -2deg;
 }
 
-.about__title {
-	font-size: var(--small-font-size);
+.about__portrait img {
+	display: block;
+	width: 100%;
 }
 
-.about__subtitle {
-	font-size: var(--tiny-font-size);
-}
-
-.about__description {
-	text-align: left;
-	line-height: 1.7;
-	color: var(--text-color);
-	font-size: 0.95rem;
-	position: relative;
-	padding-left: 0;
-	cursor: default;
-}
-
-.about__description::before {
-	display: none;
-}
-
-/*=============== ABOUT SECTION ENHANCEMENTS ===============*/
-.about__image-container {
-	position: relative;
+.about__portrait figcaption {
 	display: flex;
-	flex-direction: column;
-	height: 100%;
-	justify-content: space-around;
-	gap: 1rem;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0 0.5rem;
+	padding-top: 0.75rem;
+	font: 1.2rem/1.4 "Shantell Sans", cursive;
+	color: var(--title-color);
 }
 
-.about__stats {
-	display: flex;
-	gap: 1rem;
-	margin-top: 2rem;
-	border-radius: 0;
-}
-.stat__item {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: var(--text-color);
-}
-
-.stat__item i {
-	color: var(--first-color);
-	font-size: 1.2rem;
+.about__portrait span {
+	font-size: 0.9rem;
+	color: var(--cursor-tag);
 }
 
 .about__content {
+	display: grid;
+	gap: 1.25rem;
+	font-size: clamp(1rem, 1.22vw, 1.125rem);
+	line-height: 1.65;
+}
+
+.about__contact {
 	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+	border-top: 1px solid #04785755;
+	padding-top: 1.25rem;
 }
 
-.about__cta {
-	margin-top: 2.5rem;
+.about__contact p {
+	flex: 1 1 18rem;
 }
 
+@media (width < 768px) {
+	.about.section {
+		padding-top: 9rem;
+	}
 
+	.about__content {
+		padding-right: 1.25rem;
+	}
+}
+
+@media (min-width: 768px) {
+	.about__layout {
+		width: min(72rem, 100% - 6rem);
+		grid-template-columns: 2fr 3fr;
+		column-gap: clamp(2.5rem, 6vw, 6rem);
+	}
+
+	.about__portrait {
+		grid-area: 1 / 1 / 3 / 2;
+		width: min(100%, 23rem);
+	}
+}
 
 .quick-link {
 	display: flex;
@@ -2483,21 +2482,11 @@ a.seam-note:focus-visible .work__all-head {
 		font-size: 0.75rem;
 	}
 
-	.about__info {
-		grid-template-columns: repeat(3, 1fr);
-	}
-
-
 }
 
 @media screen and (min-width: 768px) {
 	.home__education {
 		font-size: 1.5rem;
-	}
-
-	.about__info {
-		grid-template-columns: repeat(3, 140px);
-		justify-content: center;
 	}
 
 	.qualification__container {
@@ -2511,26 +2500,6 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 @media screen and (min-width: 768px) {
-	.about__container2 {
-		grid-template-columns: 1fr;
-		align-items: center;
-		gap: 3rem;
-		min-height: 500px;
-		position: relative;
-	}
-
-	.about__img {
-		width: 350px;
-	}
-	.about__info {
-		justify-content: initial;
-	}
-	.about__box {
-		text-align: center;
-		padding: 1rem 1.25rem;
-	}
-
-
 	.qualification__info {
 		width: 600px;
 	}
@@ -2829,105 +2798,23 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-/*=============== REFINED ABOUT SECTION ===============*/
-.about__container2 {
-	grid-template-columns: 1fr;
-	align-items: center;
-	gap: 3rem;
-	position: relative;
-}
-
-.about__image-container {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	justify-content: center;
-	gap: 2rem;
-	background: transparent;
-	border-radius: 0;
-	padding: 0;
-	border: none;
-	transition: none;
-	cursor: default;
-}
-
-.about__image-container:hover {
-	transform: none;
-	box-shadow: none;
-}
-
-.about__img {
-	width: 280px;
-	aspect-ratio: 3 / 4;
-	object-fit: cover;
-	object-position: 50% 35%;
-	border-radius: 0;
-	margin: 0 auto;
-	border: 1px solid var(--title-color);
-	box-shadow: 8px 8px 0 var(--title-color);
-	filter: saturate(0.75);
-	cursor: default;
-}
-
-@media screen and (min-width: 768px) {
-	.about__image-container {
-		display: grid;
-		grid-template-columns: 17.5rem 1fr;
-		align-items: start;
-		gap: 3.5rem;
-	}
-
-	.about__img {
-		width: 100%;
-		margin: 0.4rem 0 0;
-	}
-}
-
-.about__content {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 1.5rem;
-	flex-grow: 1;
-	cursor: default;
-}
-
-.about__description {
-	text-align: left;
-	line-height: 1.7;
-	color: var(--text-color);
-	font-size: 0.95rem;
-	position: relative;
-	padding-left: 0;
-	cursor: default;
-}
-
-.about__description::before {
-	display: none;
-}
-
 /*=============== ENHANCED CONTACT BUTTON ===============*/
 .contact-button {
 	display: flex;
 	align-items: flex-start;
 	width: fit-content;
 	height: 3.5rem;
-	margin: 0 auto;
 	color: var(--title-color);
 	font-weight: 600;
 	border: 1px solid #000;
 	border-radius: 0;
 	background: var(--body-color);
 	overflow: hidden;
-	transition:
-		background 0s,
-		color 0s;
 	cursor: pointer;
 }
 
-.contact-button:hover {
-	background: var(--first-color);
+.contact-button:is(:hover, :focus-visible) {
+	background: var(--cursor-tag);
 	color: #fff;
 }
 
@@ -2946,39 +2833,16 @@ a.seam-note:focus-visible .work__all-head {
 	align-items: center;
 	justify-content: center;
 	height: 3.5rem;
-	padding: 0 5rem;
+	padding: 0 1.25rem;
 	font-size: 1rem;
 	font-weight: 600;
 	white-space: nowrap;
 	flex-shrink: 0;
 }
 
-.contact-button i {
-	font-size: 1.2rem;
-}
-
-/*=============== ENHANCED RESPONSIVE DESIGN ===============*/
-@media screen and (width < 768px) {
-	.about__container2 {
-		grid-template-columns: 1fr;
-		gap: 2rem;
-		min-height: auto;
-		padding: 0;
-	}
-
-	.about__image-container {
-		order: 1;
-		padding: 0;
-		gap: 1.5rem;
-	}
-
-	.about__img {
-		width: clamp(10rem, 46vw, 14rem);
-	}
-
-	.contact-button__roller span {
-		padding: 0 5rem;
-		font-size: 1rem;
+@media (prefers-reduced-motion: reduce) {
+	.contact-button__roller {
+		transition: none;
 	}
 }
 
@@ -3053,20 +2917,6 @@ a.seam-note:focus-visible .work__all-head {
 		margin-left: 1.25rem;
 		margin-right: 1.25rem;
 	}
-}
-
-@media screen and (min-width: 768px) {
-	.about .section__title {
-		text-align: left;
-	}
-
-	.about__container2 > .section__title {
-		margin-left: 0;
-	}
-}
-
-.about__container2 > .section__title {
-	margin-bottom: 0;
 }
 
 @media (width < 768px) {
