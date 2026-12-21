@@ -1360,20 +1360,40 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 	const tagEl = document.createElement("div");
 	tagEl.className = "cursor-tag";
 	tagEl.setAttribute("aria-hidden", "true");
-	tagEl.innerHTML = "<span></span>";
+	tagEl.innerHTML = "<span><span></span></span>";
 	const label = tagEl.firstChild;
+	const words = label.firstChild;
 	document.body.appendChild(tagEl);
-	let x = 0, y = 0, lastTarget = null;
+	const spring = "cubic-bezier(0.34, 1.4, 0.64, 1)";
+	let x = 0, y = 0, lastHost = null, hiddenAt = -Infinity, tilted = false;
 
 	const update = (target) => {
 		const host = target?.closest?.("[data-cursor]");
-		tagEl.classList.toggle("is-on", !!host);
-		if (!host || target === lastTarget) return;
-		lastTarget = target;
-		label.textContent = host.dataset.cursor;
+		if (!host) {
+			if (tagEl.classList.contains("is-on")) hiddenAt = performance.now();
+			return void tagEl.classList.remove("is-on");
+		}
+		// Hide at once, but a host reached within 150ms (the gap between cards) still morphs.
+		const showing = tagEl.classList.contains("is-on") || performance.now() - hiddenAt < 150;
+		tagEl.classList.add("is-on");
+		if (host === lastHost) return;
+		lastHost = host;
 		const style = getComputedStyle(host);
 		tagEl.style.setProperty("--tag-bg", style.getPropertyValue("--cursor-tag").trim() || null);
 		tagEl.style.setProperty("--tag-ink", style.getPropertyValue("--cursor-tag-ink").trim() || null);
+		if (!showing || calm) return void (words.textContent = host.dataset.cursor);
+
+		// Split-flap swap: the old words roll up and out, the new ones spring up from below,
+		// the note stretches to fit them and lands at a new tilt.
+		const from = label.offsetWidth;
+		const old = words.cloneNode(true);
+		words.textContent = host.dataset.cursor;
+		const to = label.offsetWidth;
+		label.append(old);
+		old.animate({ transform: ["none", "translateY(-150%)"], opacity: [1, 0] }, { duration: 160, easing: "ease-in" }).finished.then(() => old.remove());
+		words.animate({ transform: ["translateY(150%)", "none"], opacity: [0, 1] }, { duration: 380, delay: 50, fill: "backwards", easing: spring });
+		label.animate({ width: [`${from}px`, `${to}px`] }, { duration: 380, easing: spring });
+		tagEl.style.setProperty("--tag-tilt", (tilted = !tilted) ? "2deg" : "-3deg");
 	};
 
 	addEventListener("pointermove", (e) => {

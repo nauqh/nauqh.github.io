@@ -5149,35 +5149,64 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /* offset past the native arrow, which is about 12x19px */
-.cursor-tag span {
+/* A handwritten note in the section's ink, outlined with the same hard
+   shadow as the buttons and tilted like a hand-placed label. */
+.cursor-tag > span {
 	position: absolute;
 	top: 22px;
 	left: 14px;
-	padding: 2px 8px;
-	border-radius: 4px;
+	/* One cell for the outgoing and incoming words; the clip is the flap's window. */
+	display: grid;
+	overflow: clip;
+	padding: 3px 10px 4px;
+	border: 1.5px solid var(--title-color);
+	border-radius: 6px;
+	box-shadow: 2px 2px 0 var(--title-color);
 	white-space: nowrap;
-	font: 500 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+	font: 400 14px/1.3 "Shantell Sans", "Segoe Print", cursive;
 	color: var(--tag-ink, #ffffff);
 	background-color: var(--tag-bg, #000000);
 	opacity: 0;
-	transform: translate(-6px, -4px) scale(0.85);
+	transform: translate(-6px, -4px) scale(0.6);
+	/* Pops from the corner nearest the cursor. */
 	transform-origin: top left;
 	transition:
-		opacity 0.2s ease,
-		transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+		opacity 0.12s ease-out,
+		background-color 0.3s ease,
+		color 0.3s ease;
 }
 
-.cursor-tag.is-on span {
+.cursor-tag > span > span {
+	grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cursor-tag > span {
+		transition:
+			opacity 0.12s ease-out,
+			background-color 0.3s ease,
+			color 0.3s ease,
+			transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+	}
+}
+
+.cursor-tag.is-on > span {
 	opacity: 1;
-	transform: none;
+	transform: rotate(var(--tag-tilt, -3deg));
 }
 
-.cursor-tag.is-up span {
+.cursor-tag.is-up > span {
 	top: auto;
 	bottom: 8px;
+	transform-origin: bottom left;
 }
 
-.cursor-tag.is-left span {
+.cursor-tag.is-left > span {
 	left: auto;
 	right: 8px;
+	transform-origin: top right;
+}
+
+.cursor-tag.is-up.is-left > span {
+	transform-origin: bottom right;
 }

@@ -26,6 +26,12 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   shows just the status icon so no words read cut off. Below 768px the
   whole deck scales to 70% from its corner and tucks to a 3.25rem strip,
   just enough to keep the icon.
+- **Cursor tag.** A handwritten note in the section's ink, outlined with the
+  hard shadow and tilted. It pops from the corner nearest the cursor. Moving
+  to another element swaps it like a split-flap: the old words roll up and
+  out, the new ones spring up, the note stretches to fit and re-lands at the
+  other tilt, so each project gets its own note. It hides as soon as the
+  pointer leaves; a host reached within 150ms still morphs. Mouse only.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
