@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition {
+		background: #222;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		mix-blend-mode: normal;
+		animation: guide-open 680ms cubic-bezier(0.76, 0, 0.24, 1) both;
+	}
+
+	::view-transition-old(root) {
+		animation-name: guide-recede;
+	}
+
+	@keyframes guide-recede {
+		to {
+			transform: scale(0.94);
+			opacity: 0.55;
+			clip-path: inset(0 round 2rem);
+		}
+	}
+
+	@keyframes guide-open {
+		from {
+			transform: translateY(100%);
+			clip-path: inset(0 round 3rem 3rem 0 0);
+		}
+		to {
+			transform: translateY(0);
+			clip-path: inset(0 round 0);
+		}
+	}
+}

@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="assets/css/guide-transition.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--=============== FAVICON ===============-->
@@ -215,7 +217,7 @@
         <script>
             (() => {
                 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-                if (motion.matches) return;
+                if (motion.matches || location.hash === '#agents') return;
 
                 const computer = document.querySelector('.desk__computer svg');
                 const intro = document.createElement('div');
@@ -449,30 +451,74 @@
 
             <div class="agents__wrap container">
                 <p class="agents__lead">
-                    I build agent teams for work too large for a single session. A lead agent splits the
-                    task, assigns each worker its own git worktree and branch, and merges the results.
+                    I used three agents to redesign part of the map and add a shop to <strong>Greyfall</strong>,
+                    my game. Both features landed in one session without a merge conflict.
                 </p>
 
                 <ol class="agents__flow">
                     <li class="agents__step">
-                        <span class="agents__num">01</span>
-                        <h3 class="agents__step-name">plan</h3>
-                        <p>The lead splits the job so no two workers share a file. I approve the split.</p>
+                        <svg viewBox="0 0 160 112" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g transform="rotate(-6 80 55)">
+                                <path fill="currentColor" d="M26 28 64 17 103 29 139 18V91L103 102 64 90 26 101Z"/>
+                                <path fill="white" d="M22 23 60 12 99 24 135 13V86L99 97 60 85 22 96Z"/>
+                                <path fill="#fcd34d" d="M60 12 99 24V97L60 85Z"/>
+                                <path stroke-dasharray="4 6" d="M39 71Q49 29 75 55T117 40"/>
+                                <circle cx="39" cy="71" r="6" fill="#7dd3fc"/>
+                                <path stroke="#c2410c" stroke-width="5" d="m109 31 16 15m-1-16-15 17"/>
+                            </g>
+                        </svg>
+                        <h3><span aria-hidden="true">01</span> split the work</h3>
+                        <p>The lead agent splits the work by file. I check for overlap before we start.</p>
                     </li>
                     <li class="agents__step">
-                        <span class="agents__num">02</span>
-                        <h3 class="agents__step-name">spawn</h3>
-                        <p>Each worker gets its own worktree, branch and terminal.</p>
+                        <svg viewBox="0 0 160 112" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g transform="rotate(-7 55 45)">
+                                <rect x="15" y="20" width="83" height="59" rx="7" fill="currentColor"/>
+                                <rect x="11" y="16" width="83" height="59" rx="7" fill="#7dd3fc"/>
+                                <path d="M11 32H94M20 24h1m7 0h1m7 0h1M36 46v6m18-6v6m-17 8q8 8 16 0"/>
+                            </g>
+                            <g transform="rotate(6 107 66)">
+                                <rect x="67" y="40" width="80" height="58" rx="7" fill="currentColor"/>
+                                <rect x="63" y="36" width="80" height="58" rx="7" fill="white"/>
+                                <path d="M63 52H143M72 44h1m7 0h1m7 0h1M92 65v7m21-7v7m-19 7q9 9 17 0"/>
+                            </g>
+                            <path d="M111 19l4-10m6 16 10-7"/>
+                        </svg>
+                        <h3><span aria-hidden="true">02</span> set up workers</h3>
+                        <p>Each agent gets a terminal, a Git branch and a separate worktree.</p>
                     </li>
                     <li class="agents__step">
-                        <span class="agents__num">03</span>
-                        <h3 class="agents__step-name">brief</h3>
-                        <p>A written brief per worker: the goal, its files, the tests to run.</p>
+                        <svg viewBox="0 0 160 112" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g transform="rotate(-7 76 55)">
+                                <rect x="39" y="18" width="79" height="86" rx="6" fill="currentColor"/>
+                                <rect x="35" y="14" width="79" height="86" rx="6" fill="white"/>
+                                <rect x="58" y="8" width="33" height="15" rx="4" fill="#f9a8d4"/>
+                                <path d="m47 41 4 4 8-10m-12 24 4 4 8-10m9-12h31M68 59h25M47 79h27"/>
+                            </g>
+                            <path fill="#fcd34d" d="m88 87 5-17 38-37q5-5 11 1t1 11l-38 37Z"/>
+                            <path fill="white" d="m88 87 5-17 12 12Z"/>
+                            <path d="m125 39 12 12"/>
+                        </svg>
+                        <h3><span aria-hidden="true">03</span> write the briefs</h3>
+                        <p>Each brief lists the goal, the files to edit and the tests to run.</p>
                     </li>
                     <li class="agents__step">
-                        <span class="agents__num">04</span>
-                        <h3 class="agents__step-name">merge</h3>
-                        <p>The lead reviews the code and merges. I review the feature.</p>
+                        <svg viewBox="0 0 160 112" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M27 24v10c0 25 52 9 52 35m52-45v10c0 25-52 9-52 35M79 21v48"/>
+                            <circle cx="27" cy="23" r="10" fill="#7dd3fc"/>
+                            <circle cx="79" cy="20" r="10" fill="#f9a8d4"/>
+                            <circle cx="131" cy="23" r="10" fill="#fcd34d"/>
+                            <circle cx="83" cy="79" r="25" fill="currentColor"/>
+                            <circle cx="79" cy="75" r="25" fill="white"/>
+                            <path stroke-width="5" d="m67 75 9 9 16-19"/>
+                            <path d="m117 74 11-1m-15 10 9 6m-85-1 9-6m-15-10 10 1"/>
+                        </svg>
+                        <h3><span aria-hidden="true">04</span> review &amp; merge</h3>
+                        <p>The lead reviews, merges and tests the code. I try the finished feature.</p>
                     </li>
                 </ol>
 
@@ -488,7 +534,7 @@
                         <div class="stack-btn-wrapper stack-btn-wrapper--dark">
                             <div class="stack-btn__shadow-back"></div>
                             <div class="stack-btn__shadow-mid"></div>
-                            <a href="agents.html" class="stack-btn stack-btn--dark">how it works</a>
+                            <a href="agents.html" class="stack-btn stack-btn--dark">read the guide</a>
                         </div>
                     </div>
                 </div>

@@ -44,17 +44,14 @@ body {
 	--section-accent: #ea580c;
 }
 
-/* The diagram, cards and table use the full width; running text keeps a
-   readable line length. */
+
 .retro__wrap {
 	max-width: 968px;
 	margin-inline: auto;
 	padding-inline: 1rem;
 }
 
-.retro__intro,
-.retro__block > p,
-.retro__todo {
+.retro__intro {
 	max-width: 44rem;
 }
 
@@ -77,208 +74,150 @@ body {
 	color: var(--title-color);
 }
 
-.retro__block {
-	margin-top: 4rem;
-}
-
-.retro__block p,
-.retro__block li {
-	line-height: 1.65;
-	color: var(--text-color);
-}
-
-.retro__block strong {
+.guide {
+	width: min(78rem, 100% - 4rem);
+	margin-inline: auto;
 	color: var(--title-color);
 }
 
-.retro__heading {
+.guide__nav {
 	display: flex;
-	align-items: baseline;
-	gap: 0.75rem;
-	margin-bottom: 1rem;
-	font-size: clamp(1.4rem, 3vw, 1.85rem);
-	font-weight: var(--font-semibold);
-	letter-spacing: -0.02em;
-	color: var(--title-color);
-}
-
-.retro__heading span {
-	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: 1.1rem;
-	font-weight: 400;
-	color: #c2410c;
-}
-
-/* Me over the lead over the workers, joined by plain rules. */
-.retro__org {
-	display: grid;
-	justify-items: center;
-	gap: 1.5rem;
-	margin-top: 2rem;
-}
-
-.retro__node {
-	position: relative;
-	display: flex;
-	flex-direction: column;
+	justify-content: space-between;
 	align-items: center;
-	min-width: 12rem;
-	padding: 0.85rem 1.25rem;
-	border: 2px solid var(--title-color);
-	box-shadow: 4px 4px 0 var(--title-color);
-	background: #ffffff;
-	font-weight: var(--font-semibold);
-	color: var(--title-color);
-	text-align: center;
-}
-
-.retro__node small {
-	font-size: var(--smaller-font-size);
-	font-weight: 400;
-	color: var(--text-color);
-}
-
-.retro__node--me {
-	background: #fed7aa;
-}
-
-.retro__node--me::after,
-.retro__node--lead::after {
-	content: "";
-	position: absolute;
-	top: 100%;
-	left: 50%;
-	height: calc(1.5rem + 2px);
-	border-left: 2px solid var(--title-color);
-}
-
-.retro__workers {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
 	gap: 1rem;
-	width: 100%;
-	padding-top: 1.5rem;
-	border-top: 2px solid var(--title-color);
+	padding-block: 1.5rem;
+	font-size: 0.95rem;
 }
 
-.retro__workers .retro__node {
-	min-width: 0;
+.guide a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	gap: 0.4em;
+	color: inherit;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
 }
 
-.retro__roles {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1.5rem;
-	margin: 2.5rem 0 1.5rem;
-}
-
-.retro__roles dt {
-	margin-bottom: 0.25rem;
-	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: 1.2rem;
+.guide a:is(:hover, :focus-visible) {
 	color: #c2410c;
 }
 
-.retro__roles dd {
-	font-size: var(--small-font-size);
-	line-height: 1.6;
+.guide__hero,
+.guide__case,
+.guide__chapter {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	align-items: center;
+	gap: clamp(2rem, 6vw, 6rem);
+	padding-block: clamp(3rem, 7vw, 6rem);
+	border-bottom: 2px solid currentColor;
+}
+
+.guide__hero {
+	padding-top: clamp(2rem, 4vw, 4rem);
+}
+
+.guide h1 {
+	font-size: clamp(3rem, 7vw, 6rem);
+	line-height: 1;
+	letter-spacing: -0.065em;
+	margin-bottom: 1.75rem;
+}
+
+.guide em {
+	color: #c2410c;
+	font-weight: 800;
+}
+
+.guide p,
+.guide dd {
+	line-height: 1.7;
 	color: var(--text-color);
 }
 
-.retro code {
-	padding: 0.05em 0.35em;
-	border-radius: 4px;
-	background: rgba(0, 0, 0, 0.07);
-	font-size: 0.9em;
+.guide p + p,
+.guide p + a {
+	margin-top: 1rem;
 }
 
-/* One bordered list: the team practice on the left, the agent version on the right. */
-.retro__map {
-	margin-top: 1.5rem;
-	border: 2px solid var(--title-color);
-	box-shadow: 5px 5px 0 var(--title-color);
-	background: #ffffff;
+.guide__hero p {
+	max-width: 34rem;
+	font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+	font-weight: 500;
 }
 
-.retro__map .retro__card {
-	display: grid;
-	grid-template-columns: 14rem 1fr;
-	gap: 1.5rem;
-	align-items: baseline;
-	padding: 1.1rem 1.5rem;
-	border: 0;
-	box-shadow: none;
-	background: none;
+.guide__team {
+	width: 100%;
+	max-width: 34rem;
+	justify-self: center;
+	font: 500 23px "Shantell Sans", cursive;
 }
 
-.retro__map .retro__card + .retro__card {
-	border-top: 1px solid rgba(0, 0, 0, 0.1);
+.guide h2 {
+	font-size: clamp(2rem, 3.5vw, 3.5rem);
+	letter-spacing: -0.045em;
+	line-height: 1.1;
 }
 
-.retro__map .retro__card h3 {
-	margin: 0;
+.guide__case h2 {
+	margin-bottom: 1.5rem;
 }
 
-.retro__map .retro__card p {
-	font-size: var(--small-font-size);
-	line-height: 1.6;
+.guide figure {
+	padding: 0.75rem;
+	background: white;
+	border: 2px solid currentColor;
+	box-shadow: 5px 5px currentColor;
+	rotate: -2deg;
 }
 
-.retro__card {
-	padding: 1.5rem;
-	border: 2px solid var(--title-color);
-	box-shadow: 5px 5px 0 var(--title-color);
-	background: #ffffff;
+.guide img {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
-.retro__card h3 {
-	display: flex;
-	align-items: center;
-	gap: 0.35rem;
-	margin-bottom: 0.75rem;
-	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: 1.3rem;
-	font-weight: 400;
-	color: var(--title-color);
+.guide figcaption {
+	margin-top: 0.75rem;
+	text-align: center;
+	font: 1.15rem "Shantell Sans", cursive;
 }
 
-.retro__todo {
-	display: grid;
-	gap: 0.75rem;
+.guide__chapter {
+	grid-template-columns: 1fr 1.65fr;
+	align-items: start;
 }
 
-.retro__todo li {
-	position: relative;
-	padding-left: 1.75rem;
+.guide dt {
+	margin-bottom: 0.4rem;
+	font: 500 1.35rem "Shantell Sans", cursive;
+	color: #c2410c;
 }
 
-.retro__todo li::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 0.3em;
-	width: 1rem;
-	height: 1rem;
-	border: 2px solid var(--title-color);
-	background: #ffffff;
+.guide dl div + div {
+	margin-top: 1.75rem;
 }
 
-.retro__verdict {
-	padding: 1.5rem;
-	border: 2px solid var(--title-color);
-	box-shadow: 5px 5px 0 var(--title-color);
-	background: #fed7aa;
-}
+@media (width < 900px) {
+	.guide {
+		width: min(40rem, 100% - 2.5rem);
+	}
 
-@media screen and (max-width: 640px) {
-	.retro__workers,
-	.retro__roles,
-	.retro__map .retro__card {
+	.guide__hero,
+	.guide__case,
+	.guide__chapter {
 		grid-template-columns: 1fr;
 	}
 
-	.retro__map .retro__card {
-		gap: 0.25rem;
+	.guide h1 {
+		font-size: min(13.5vw, 5.5rem);
+	}
+
+	.guide__nav {
+		padding-block: 0.75rem;
+		font-size: clamp(0.75rem, 3.5vw, 0.95rem);
 	}
 }
 
@@ -382,24 +321,4 @@ body {
 		grid-template-columns: 1fr;
 		gap: 0;
 	}
-}
-
-/* An orange underline marks the link at rest; on hover the chip fills orange. */
-.retro__link {
-	color: var(--title-color);
-	text-decoration: none;
-}
-
-.retro__link code {
-	border-bottom: 2px solid #ea580c;
-	border-radius: 4px 4px 0 0;
-	transition:
-		background-color 0.2s ease,
-		color 0.2s ease;
-}
-
-.retro__link:hover code,
-.retro__link:focus-visible code {
-	background: #ea580c;
-	color: #ffffff;
 }

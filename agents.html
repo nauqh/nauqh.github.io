@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="assets/css/guide-transition.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--=============== FAVICON ===============-->
@@ -18,7 +20,6 @@
 
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="assets/css/archive.css" />
     <link rel="stylesheet" href="assets/css/agents.css" />
 
     <title>How My Agent Team Works | Minh Quan</title>
@@ -35,121 +36,116 @@
 </head>
 
 <body>
-    <main class="main">
-        <section class="retro section" id="retro">
-            <div class="container retro__wrap">
-                <a href="index.html#agents" class="retro__back"><i class="bx bx-left-arrow-alt" aria-hidden="true"></i>back</a>
-                <h1 class="section__title is-visible">how my agent <em>team</em> works</h1>
-                <p class="retro__intro">
-                    I work with a small team of AI agents. A lead agent plans the work and hands it to workers,
-                    each on its own git branch. It's the workflow a dev team already uses, run on one machine.
-                </p>
+    <main class="guide">
+        <nav class="guide__nav" aria-label="Guide">
+            <a href="index.html#agents"><span aria-hidden="true">←</span> Back to portfolio</a>
+            <a href="agents-md.html">My AGENTS.md <span aria-hidden="true">→</span></a>
+        </nav>
 
-                <section class="retro__block">
-                    <h2 class="retro__heading"><span>01</span>the problem</h2>
-                    <p>
-                        A single agent works through a job one step at a time. On a big task that's slow, and its
-                        conversation fills up with detail until it loses track of what matters. Putting two agents
-                        in the same folder doesn't help: they overwrite each other's changes.
-                    </p>
-                </section>
+        <header class="guide__hero">
+            <div>
+                <h1>how I run<br>agent <em>teams</em></h1>
+                <p>I decide what to build. A lead agent splits the work and reviews the code.
+                    I test the finished feature.</p>
+            </div>
+            <svg class="guide__team" viewBox="0 0 520 330" role="img" aria-label="I brief the lead agent, who coordinates a researcher, a map builder and a shop builder."
+                stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                <defs>
+                    <g id="terminal">
+                        <rect x="5" y="6" width="124" height="86" rx="10" fill="currentColor"/>
+                        <rect width="124" height="86" rx="10" fill="var(--case, white)"/>
+                        <path d="M0 23H124M12 12h1m9 0h1m9 0h1"/>
+                        <path d="M46 43v10m32-10v10" stroke-width="6"/>
+                        <path d="M51 62q11 12 22 0"/>
+                    </g>
+                </defs>
+                <path d="M260 111v98M72 212v-32q0-15 15-15h346q15 0 15 15v32"/>
+                <circle cx="260" cy="165" r="6" fill="currentColor"/>
+                <use href="#terminal" transform="translate(177 8) scale(1.3)" style="--case:#7dd3fc"/>
+                <path d="M163 30l-16-9m15 25-22 1m28-32-5-11"/>
+                <g stroke="#c2410c">
+                    <path d="M71 66q38 43 92 7m-17-2 18 1-6 16M361 48q35-21 50 8"/>
+                </g>
+                <use href="#terminal" transform="translate(9 203) rotate(-4 62 43)" style="--case:#fcd34d"/>
+                <use href="#terminal" x="197" y="203"/>
+                <use href="#terminal" transform="translate(384 203) rotate(4 62 43)" style="--case:#f9a8d4"/>
+                <g stroke="none" fill="currentColor" text-anchor="middle">
+                    <text x="62" y="54" transform="rotate(-8 62 54)">me</text>
+                    <text x="417" y="88">lead agent</text>
+                    <text x="72" y="324">research</text>
+                    <text x="260" y="324">map</text>
+                    <text x="448" y="324">shop</text>
+                </g>
+            </svg>
+        </header>
 
-                <section class="retro__block">
-                    <h2 class="retro__heading"><span>02</span>the system</h2>
-                    <div class="retro__org" aria-label="Me above the lead agent, the lead above the workers">
-                        <div class="retro__node retro__node--me">me<small>decide what to build, review the feature</small></div>
-                        <div class="retro__node retro__node--lead">lead agent<small>plans, reviews the code, merges</small></div>
-                        <div class="retro__workers">
-                            <div class="retro__node">worker<small>own branch, own files</small></div>
-                            <div class="retro__node">worker<small>own branch, own files</small></div>
-                            <div class="retro__node">worker<small>own branch, own files</small></div>
-                        </div>
-                    </div>
-                    <dl class="retro__roles">
-                        <div>
-                            <dt>me</dt>
-                            <dd>I decide what gets built, approve the plan, and review the finished feature. Every agent runs in its own terminal, so I can watch any of them and step in.</dd>
-                        </div>
-                        <div>
-                            <dt>the lead</dt>
-                            <dd>Reads the code, splits the work, writes each worker's brief, then reviews the code that comes back and merges it.</dd>
-                        </div>
-                        <div>
-                            <dt>workers</dt>
-                            <dd>Each has its own git worktree and branch and owns a set of files. They report back with their test results, and can message each other and the lead.</dd>
-                        </div>
-                    </dl>
-                    <p>
-                        A rules file in each repo, <a href="agents-md.html" class="retro__link"><code>AGENTS.md</code></a>, tells every agent how to behave: how to
-                        claim a file, when to ask, and what it must never do without me, like pushing or deleting.
-                    </p>
-                </section>
-
-                <section class="retro__block">
-                    <h2 class="retro__heading"><span>03</span>why it works</h2>
-                    <p>Each part is borrowed from how a dev team already works.</p>
-                    <div class="retro__map">
-                        <div class="retro__card">
-                            <h3>a branch per developer</h3>
-                            <p>Each worker has its own worktree and branch, so nobody overwrites anyone else's work.</p>
-                        </div>
-                        <div class="retro__card">
-                            <h3>code ownership</h3>
-                            <p>Work is split by file. If two tasks need the same file, they run one after the other, so merges don't conflict.</p>
-                        </div>
-                        <div class="retro__card">
-                            <h3>tickets</h3>
-                            <p>Each worker gets a written brief with the goal, its files and the tests to run. It only needs that, not the lead's whole conversation.</p>
-                        </div>
-                        <div class="retro__card">
-                            <h3>code review</h3>
-                            <p>The lead reads every change without having written it, so it spots what the author missed.</p>
-                        </div>
-                        <div class="retro__card">
-                            <h3>one person merges</h3>
-                            <p>Only the lead merges, and it runs the full test suite on the combined result before anything reaches me.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="retro__block">
-                    <h2 class="retro__heading"><span>04</span>in practice</h2>
-                    <p>
-                        On Greyfall, my game, I asked for a redesigned map area. The lead started a researcher to
-                        study level design and a builder to work from its brief. Partway through I added a shop
-                        system, and the lead brought in a third worker for it instead of squeezing it into someone
-                        else's files. Two features in one session, with no merge conflicts.
-                    </p>
-                </section>
-
-                <section class="retro__block">
-                    <h2 class="retro__heading"><span>05</span>what I'm improving</h2>
-                    <p>It isn't finished. What I'm working on now:</p>
-                    <ul class="retro__todo">
-                        <li>Workers commit to their own branch, so the lead can merge it like a pull request.</li>
-                        <li>A setup script for each new worktree, since a fresh one has no packages, assets or config.</li>
-                        <li>A port per worker, and each worker shuts its servers down before reporting back.</li>
-                        <li>Running the final tests only after every worker has stopped, because a busy machine makes tests fail at random.</li>
-                    </ul>
-                </section>
-
-                <section class="retro__block retro__verdict">
-                    <p>
-                        I use it for two or more pieces of work that don't share files, or research that can run
-                        ahead of the build. For a small fix, one agent is faster.
-                    </p>
-                </section>
+        <section class="guide__case">
+            <figure>
+                <img src="assets/img/greyfall-harbor.webp" width="1440" height="802"
+                    alt="Stone terraces and wooden docks in Greyfall's harbor town">
+                <figcaption>Greyfall, harbor town</figcaption>
+            </figure>
+            <div>
+                <h2>one map, one shop</h2>
+                <p>I asked for a new layout for part of Greyfall, my game. One agent researched level design
+                    and wrote a brief. A second agent used it to rebuild the area.</p>
+                <p>Halfway through, I wanted a shop too. The lead gave it to a third worker with its own files.
+                    We finished both changes in one session without a merge conflict.</p>
+                <a href="https://www.greyfall.online/">Play Greyfall <span aria-hidden="true">↗</span></a>
             </div>
         </section>
-    </main>
 
-    <footer class="footer">
-        <div class="footer__container container">
-            <span class="footer__copy">
-                Designed and Built by <a href="index.html">Nauqh</a>
-            </span>
-        </div>
-    </footer>
+        <section class="guide__chapter">
+            <h2>how I split a task</h2>
+            <dl>
+                <div>
+                    <dt>01 / check for overlap</dt>
+                    <dd>The lead reads the code and proposes who owns each file. I approve the split.
+                        If two changes need the same file, we do them one at a time.</dd>
+                </div>
+                <div>
+                    <dt>02 / give each worker a workspace</dt>
+                    <dd>Each agent runs in its own terminal with a separate Git worktree and branch.
+                        I use Herdr to watch the terminals and step in when a worker gets stuck.</dd>
+                </div>
+                <div>
+                    <dt>03 / write a brief</dt>
+                    <dd>The lead sends each worker the goal, the files it can edit and the tests to run.
+                        That keeps the worker focused without carrying over the lead’s entire conversation.</dd>
+                </div>
+                <div>
+                    <dt>04 / review the result</dt>
+                    <dd>Workers report their changes and test results. Only the lead merges. It reviews the
+                        patches and runs the full suite on the combined code before I try the feature.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="guide__chapter">
+            <h2>what I’d change</h2>
+            <div>
+                <p>A new worktree starts without dependencies. Two workers can also start servers on the
+                    same port, and running every test at once can make timing checks unreliable.</p>
+                <p>Next, I want a setup script per worktree, a dedicated port per worker and a commit on
+                    each branch for review. I’d shut down the workers’ servers before the final test run.</p>
+                <p><strong>For a small fix, I still use one agent.</strong> A team makes sense when the work
+                    can run in parallel or when research can start ahead of the build.</p>
+            </div>
+        </section>
+
+        <section class="guide__chapter">
+            <h2>my ground rules</h2>
+            <div>
+                <p>My AGENTS.md tells workers how to claim files, when to ask for help and which actions
+                    need my approval, including pushing code or deleting files.</p>
+                <a href="agents-md.html">Read and copy AGENTS.md <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+        <footer class="guide__nav">
+            <a href="index.html#agents"><span aria-hidden="true">←</span> Back to portfolio</a>
+            <span>Minh Quan</span>
+        </footer>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
     <script>
