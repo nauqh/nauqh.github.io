@@ -73,10 +73,9 @@
                     </div>
                     <pre class="md__code" id="mdCode"># Agent Working Agreements
 
-Process for any agent in any project, whatever the tool. A project's own facts
-(commands, domain language, traps) live in its `README` and docs, and in its
-own `AGENTS.md` or `CLAUDE.md` when it has one; read those too, and where they
-disagree with this file, the project wins.
+Read the project's README, relevant docs and AGENTS.md or CLAUDE.md. Project
+instructions take precedence. Reuse guidance already in context unless it
+changed or is incomplete. Always refresh live state, including file claims.
 
 ## Commands
 
@@ -88,34 +87,20 @@ disagree with this file, the project wins.
 
 ## Parallel sessions
 
-Other agents may be working in this repo at the same time. Status files live in
-`.agents/status/`, one per session. They stay out of git: live state, not
-history. If the directory is missing, create it, and if git does not ignore
-it, add `.agents/status/` to `.git/info/exclude` (local, nothing to commit).
+Keep one Markdown claim per session in `.agents/status/`. Create the directory
+if missing. If Git tracks no ignore rule for it, add it to `.git/info/exclude`.
+Keep screenshots, traces and scratch files out of this directory.
 
-### Claiming your file
-
-- If the user named your session, use that name.
-- Otherwise name it after your task in kebab-case (`refresh-token-endpoint`,
-  `checkout-retry`) and create `.agents/status/&lt;name&gt;.md`.
-- If that file exists and is not yours, pick another name. Never adopt or
-  overwrite someone else's file.
-- A file whose `Updated:` is more than a day old is a dead session. You may take
-  its name over.
-
-### Protocol
-
-- At the start of a task, read **every** file in `.agents/status/`.
-- Before editing a file, check whether another session lists it under `Files:`.
-  If it does, **leave it alone** until that session releases it. Ask the owner
-  directly (see Herdr); if it does not agree or does not answer, tell the
-  user and stop. Status files hold state, never conversation.
-- Update your own file when you start a task, when you start touching new files,
-  and when you make a decision others need (API shape, renamed function, new env
-  var, new migration). If a live session's `Files:` touch that decision, also
-  message it.
-- **When the task is done, delete your status file, by name.** A file that
-  lingers looks like a live claim on its `Files:`.
+1. Read all claims at task start. Use the user's session name or a kebab-case
+   task name. Create `.agents/status/&lt;name&gt;.md` exclusively. Pick another name
+   on collision. A claim over a day old may be reclaimed after checking that
+   its owner is no longer active.
+2. Refresh claims before editing. If another session lists the file or its
+   directory under `Files:`, ask the owner through Herdr and wait for release.
+   If refused or unanswered, tell the user and stop. Claims hold state, not chat.
+3. Update your claim at the start, before touching new paths and when making
+   shared decisions. Notify affected owners. Release paths when finished.
+4. Delete only your own claim by name when done. Start fresh for the next task.
 
 ### Format
 
@@ -186,9 +171,9 @@ When the user asks for a team, or a lead's brief makes you a worker, load the
 
 ## Linear
 
-Every task is tracked in Linear, through the `linear` MCP server, in the team
-the project's `AGENTS.md` names on its `Linear:` line. No line: ask the user
-for the team key and add the line.
+Read the project's `Linear:` line in AGENTS.md. For `Linear: off`, set
+`Issue: Not configured` and skip tracking. If absent, ask for the team key
+and add the line. For a team key, use the `linear` MCP server as follows:
 
 - **Standing permission:** create issues, comment on them and change their
   state, in that team only. Close, cancel or delete one only when the user asks.
@@ -286,42 +271,16 @@ Prefer what the system tells you now over what you remember.
 
 ## Definition of done
 
-A task is done when:
-
-- the change is implemented, or the question is answered;
-- the checks the change can break have been **run**, not merely mentioned
-  (see "Which checks to run" and "Commands"), and no result is reported
-  that you did not see;
-- anything with a screen or an endpoint has been driven for real. A green suite
-  is not a working screen. No tool to drive it (no browser tool)? Do not build
-  your own: run the checks, then hand the user the exact page and steps to
-  verify;
-- new warnings and errors are fixed, or explicitly listed as out of scope;
-- the impact is stated: what changed, where, and why;
-- anything deliberately left out is named as a follow-up;
-- your status file is deleted, and the user got the summary of what landed.
-
-If a check failed, say so and show the output. Say which checks you ran and
-which you skipped.
-The same check failing twice the same way is a stop: report it, do not keep
-improvising.
-
-### Which checks to run
-
-Checks cost time and tokens. Run the ones the change can break, not all of them
-by reflex.
-
-- **Scope to the change.** Run only the tests for the package, module or file
-  you touched, plus anything that imports it. Skip the full suite unless the
-  change is cross-cutting (shared types, build config, dependencies).
-- **Match the check to the risk.** A type-level change needs the typecheck,
-  logic needs its tests, a build or config change needs the build. Docs,
-  comments and copy need no checks.
-- **Iterate narrow, finish once.** While working, run the single test you are
-  fixing. Run the scoped set once at the end, and never rerun a green check on
-  unchanged code.
-- **Keep output short.** Use the runner's quiet or failures-only mode and read
-  only the failures.
+- Run the checks the change can break. Docs, comments and copy need none.
+  Match types to typecheck, logic to tests and build/config to build. Start
+  with one test, then run the affected module and importers. Reserve the full
+  suite for cross-cutting changes. Don't rerun green checks on unchanged code.
+- Drive changed screens and endpoints for real. Without a suitable tool, run
+  available checks and give exact manual steps instead of building a driver.
+- Use quiet output. Stop on a second identical failure. Report the failure
+  output, fix new warnings and errors or list them as out of scope.
+- Finish the task, remove your claim and report what changed, where, why,
+  checks run or skipped and remaining work. Only claim observed results.
 
 ## Commenting
 
