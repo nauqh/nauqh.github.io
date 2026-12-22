@@ -24,12 +24,12 @@
 
     <title>How My Agent Team Works | Minh Quan</title>
 
-    <meta name="description" content="How I work with a team of AI agents: a lead agent plans and merges, workers each have their own git branch.">
+    <meta name="description" content="How I work with a team of AI agents: a lead agent plans, checks and merges, and each worker has its own Git branch.">
 
     <link rel="canonical" href="https://nauqh.github.io/agents">
 
     <meta property="og:title" content="How My Agent Team Works | Minh Quan">
-    <meta property="og:description" content="How I work with a team of AI agents: a lead agent plans and merges, workers each have their own git branch.">
+    <meta property="og:description" content="How I work with a team of AI agents: a lead agent plans, checks and merges, and each worker has its own Git branch.">
     <meta property="og:url" content="https://nauqh.github.io/agents">
     <meta property="og:image" content="https://nauqh.github.io/assets/img/og-banner.png">
     <meta property="og:type" content="website">
@@ -45,8 +45,8 @@
         <header class="guide__hero">
             <div>
                 <h1>how I run<br>agent <em>teams</em></h1>
-                <p>I decide what to build. A lead agent splits the work and reviews the code.
-                    I test the finished feature.</p>
+                <p>I decide what to build. A lead agent splits the work, checks each worker and merges
+                    the code. I test the finished feature.</p>
             </div>
             <svg class="guide__team" viewBox="0 0 520 330" role="img" aria-label="I brief the lead agent, who coordinates a researcher, a map builder and a shop builder."
                 stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
@@ -96,51 +96,91 @@
         </section>
 
         <section class="guide__chapter">
-            <h2>how I split a task</h2>
-            <dl>
-                <div>
-                    <dt>01 / check for overlap</dt>
-                    <dd>The lead reads the code and proposes who owns each file. I approve the split.
-                        If two changes need the same file, we do them one at a time.</dd>
-                </div>
-                <div>
-                    <dt>02 / give each worker a workspace</dt>
-                    <dd>Each agent runs in its own terminal with a separate Git worktree and branch.
-                        I use Herdr to watch the terminals and step in when a worker gets stuck.</dd>
-                </div>
-                <div>
-                    <dt>03 / write a brief</dt>
-                    <dd>The lead sends each worker the goal, the files it can edit and the tests to run.
-                        That keeps the worker focused without carrying over the lead’s entire conversation.</dd>
-                </div>
-                <div>
-                    <dt>04 / review the result</dt>
-                    <dd>Workers report their changes and test results. The lead checks that each worker stayed in
-                        its files and reruns its tests. Problems go back to the same worker, and after three
-                        failed rounds they come to me. Only the lead merges. It reviews the patches and runs
-                        the full suite on the combined code before I try the feature.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="guide__chapter">
-            <h2>what I’d change</h2>
+            <h2>one agent first</h2>
             <div>
-                <p>A new worktree starts without dependencies. Two workers can also start servers on the
-                    same port, and running every test at once can make timing checks unreliable.</p>
-                <p>Next, I want a setup script per worktree and a dedicated port per worker. I’d shut down
-                    the workers’ servers before the final test run.</p>
-                <p><strong>For a small fix, I still use one agent.</strong> A team makes sense when the work
-                    can run in parallel or when research can start ahead of the build.</p>
+                <p><strong>Most tasks only need one agent.</strong> Before it edits anything, it reads the
+                    notes other sessions have left and writes its own, listing the files it will change.
+                    If a file is already taken, it asks that session or stops and tells me.</p>
+                <p>I use a team when the work can run in parallel or when research can start ahead of
+                    the build.</p>
             </div>
         </section>
 
         <section class="guide__chapter">
-            <h2>my ground rules</h2>
+            <h2>how a team task runs</h2>
+            <dl>
+                <div>
+                    <dt>01 / split the work</dt>
+                    <dd>The lead reads the code and proposes two to four tasks, each with its own files.
+                        I approve the split before any worker starts. If two changes need the same file,
+                        we do them one at a time.</dd>
+                </div>
+                <div>
+                    <dt>02 / brief the workers</dt>
+                    <dd>Each worker gets a terminal, a Git worktree and a branch, plus a brief with the goal,
+                        the files it can edit and the tests to run. I use Herdr to watch the terminals and
+                        step in when a worker gets stuck.</dd>
+                </div>
+                <div>
+                    <dt>03 / check every report</dt>
+                    <dd>When a worker says it’s done, the lead compares the changed files with the brief and
+                        reruns the tests itself. Problems go back to the same worker. After three failed
+                        rounds, they come to me.</dd>
+                </div>
+                <div>
+                    <dt>04 / commit, then merge</dt>
+                    <dd>Workers never commit. The lead commits each checked task to its own branch, squash
+                        merges the branches and tests the combined code.</dd>
+                </div>
+                <div>
+                    <dt>05 / hand it back</dt>
+                    <dd>I try the finished feature and decide when it’s committed and pushed. The lead closes
+                        the terminals and removes the worktrees and branches.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="guide__files">
+            <h2 id="files">the files behind it</h2>
+            <table role="table" aria-labelledby="files">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">file</th>
+                        <th role="columnheader" scope="col">what’s in it</th>
+                        <th role="columnheader" scope="col">when it’s used</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th role="rowheader" scope="row">AGENTS.md</th>
+                        <td role="cell">How to claim files, which checks to run and what needs my approval</td>
+                        <td role="cell">Every session, before any work starts</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">team/SKILL.md</th>
+                        <td role="cell">The five steps above, written for the lead and its workers</td>
+                        <td role="cell">Team tasks only, in Claude Code or Pi</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">.agents/status/</th>
+                        <td role="cell">One note per session with its task and the files it’s changing</td>
+                        <td role="cell">While a session is working, then its note is deleted</td>
+                    </tr>
+                </tbody>
+            </table>
+            <a href="agents-md.html">Read and copy AGENTS.md <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="guide__chapter">
+            <h2>what’s next</h2>
             <div>
-                <p>My AGENTS.md tells workers how to claim files, when to ask for help and which actions
-                    need my approval, including pushing code or deleting files.</p>
-                <a href="agents-md.html">Read and copy AGENTS.md <span aria-hidden="true">→</span></a>
+                <p>I added the lead’s checks and the commit on each branch after the Greyfall session, so
+                    they still need a full team run. The idea of checking reports came from reading
+                    <a href="https://github.com/disler/super-simple-software-factory">Super Simple Software Factory</a>,
+                    which uses scripts to check its agents. Mine are written instructions, and an agent can
+                    still miss one.</p>
+                <p>A new worktree also starts without dependencies, and two workers can start servers on the
+                    same port. I want a setup script per worktree and a dedicated port per worker.</p>
             </div>
         </section>
         <footer class="guide__nav">
