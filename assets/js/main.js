@@ -829,14 +829,12 @@ function setupStack(stack, projects, openDrawer) {
 		tab.id = `category-${index}`;
 		tab.className = "stack__card";
 		tab.setAttribute("role", "tab");
-		const headline = card.querySelector(".stack__headline");
-		for (const source of [card.querySelector(".stack__label"), headline]) {
+		for (const source of card.querySelectorAll(".stack__label, .stack__headline")) {
 			const span = document.createElement("span");
 			span.className = source.className;
 			span.textContent = source.textContent;
 			tab.append(span);
 		}
-		headline.remove();
 		rows.append(tab);
 
 		card.id = `tools-${index}`;

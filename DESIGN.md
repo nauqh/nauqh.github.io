@@ -45,7 +45,15 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   show how far through you are. Hovering a buried tab pulls its card out;
   scrolling puts it back. Each screenshot sits under the address it opens,
   so it can be checked. Below 1200px the text column gets too narrow, so
-  the cards sit in one column with the tab at the left.
+  the cards sit in one column with the tab at the left. Below 768px six
+  full cards took five screens, so they flip sideways and the next card
+  peeks in from the edge. The numbered tabs show the position; no separate
+  picker.
+- **Answers stay near the tap.** On phones the tool categories are short
+  rows and their sentence moves into the panel below, so a tap changes
+  something on the same screen. Controls are at least 44px tall, except the
+  Greyfall thumbnails, which repeat the arrows. Titles align left with the
+  text under them.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.

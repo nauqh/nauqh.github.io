@@ -21,6 +21,7 @@ To keep the browser inside this checkout instead of the shared cache, run `PLAYW
 | Boot, reload or reduced motion | `npm test -- tests/loading.spec.js` |
 | Navigation and keyboard focus | `npm test -- tests/navigation.spec.js` |
 | Layout, scaling or breakpoints | `npm test -- tests/responsive.spec.js` |
+| Phone layout, swipes and tap targets | `npm test -- tests/mobile.spec.js` |
 | Hero screenshots (Windows) | `npm run test:visual` |
 | HTML, CSS and JS lint | `npm run lint` |
 | Site JavaScript syntax | `npm run check:js` |
