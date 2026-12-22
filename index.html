@@ -1017,12 +1017,78 @@
             </div>
 
             <div class="github__grid" data-reveal>
-                <button type="button" class="github__cat" title="Let the cat nap">
-                    <img src="assets/img/github-cat.svg" width="160" height="100" alt="">
-                </button>
                 <div class="github__stats" id="githubStats" aria-live="polite"></div>
                 <div class="github__index">
-                    <h3>recent repos</h3>
+                    <div class="github__host">
+                        <h3>recent repos</h3>
+                        <output class="github__speech">Waiting for GitHub…</output>
+                        <button type="button" class="github__cat" aria-label="Ask the cat about a repo" data-cursor="ask me" disabled>
+                            <svg viewBox="0 -8 160 108" fill="none" stroke="#181520" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true">
+                              <clipPath id="catLedge"><path d="M-40-60h240V88H-40z"/></clipPath>
+                              <g clip-path="url(#catLedge)"><g class="cat__head">
+                              <path d="M43 78C9 80 31 37 12 45Q4 49 10 57" stroke-width="11"/>
+                              <path d="M9 56q-3-5 1-8" stroke="#fff5df" stroke-width="5"/>
+                              <path fill="#292535" d="M32 112V84q1-13 10-20-11-11-4-29Q35 6 41 6q6-1 23 17 16-4 32 0 19-19 24-17 5 2 2 29 8 18-4 29 9 7 10 20v28Z"/>
+                              <path fill="#ffadab" stroke="none" d="M45 32l-1-17 13 12zm70 0 1-17-13 12z"/>
+                              <path fill="#bba1ff" d="M42 66q38 13 76 0l4 10q-42 13-84 0z"/>
+                              <circle cx="80" cy="79" r="6" fill="#ffcf61"/>
+                              <path d="M78 81h4" stroke-width="1.6"/>
+                              <path fill="#fff5df" stroke="none" d="M51 62c17 1 20-11 29-18 9 7 12 19 29 18-9 14-49 14-58 0Z"/>
+                              <g class="cat__nap">
+                                <path d="M52 50q8 10 16 0m24 0q8 10 16 0" stroke="#fff5df" stroke-width="3"/>
+                                <path d="M130 31h8l-8 9h8m1-22h10l-10 11h10" stroke="#6d28d9" stroke-width="3"/>
+                              </g>
+                              <g class="cat__eyes" stroke="none">
+                                <path fill="#fff5df" d="M50 49a10 11 0 0 1 20 0 10 11 0 0 1-20 0m40 0a10 11 0 0 1 20 0 10 11 0 0 1-20 0"/>
+                                <g class="cat__pupils">
+                                  <path fill="#181520" d="M54 49a6 8 0 0 1 12 0 6 8 0 0 1-12 0m40 0a6 8 0 0 1 12 0 6 8 0 0 1-12 0"/>
+                                  <path fill="white" d="M56 46a2 2 0 0 1 4 0 2 2 0 0 1-4 0m40 0a2 2 0 0 1 4 0 2 2 0 0 1-4 0"/>
+                                </g>
+                              </g>
+                              <path d="M74 62q3 4 6-1 3 5 6 1" stroke-width="1.8"/>
+                              <path fill="#ff9a97" d="M76 56h8l-4 4z" stroke-width="1.5"/>
+                              <path d="m48 56-20-6m20 11-18 3m82-8 20-6m-20 11 18 3" stroke-width="2"/>
+                              <g class="cat__look" data-look="greyfall">
+                                <path fill="#ff817c" d="M74 20Q67-6 106 5q-8 8-23 8l1 9z"/>
+                                <path fill="#b5bfd8" d="M39 38Q48 13 79 14q32-1 42 24l-35-3-6 11-6-11z"/>
+                                <path fill="#ffda78" d="M75 13h10l-1 16h-8z"/>
+                                <path d="M40 32q40-10 80 0" stroke-width="4"/>
+                                <circle cx="80" cy="31" r="5" fill="#ffda78"/>
+                              </g>
+                              <g class="cat__look" data-look="alfred">
+                                <path d="M34 48C30-5 130-5 126 48" stroke-width="10"/>
+                                <path d="M34 48C30-5 130-5 126 48" stroke="#a1edce" stroke-width="5"/>
+                                <g fill="#a1edce">
+                                  <rect x="27" y="37" width="16" height="28" rx="7"/>
+                                  <rect x="117" y="37" width="16" height="28" rx="7"/>
+                                </g>
+                                <path d="M140 37V20l13-4v17" stroke-width="3"/>
+                                <g fill="#181520"><ellipse cx="137" cy="38" rx="4" ry="3"/><ellipse cx="150" cy="34" rx="4" ry="3"/></g>
+                              </g>
+                              <g class="cat__look" data-look="developer-portfolios">
+                                <path d="M43 44h74" stroke="#ffbfd9" stroke-width="4"/>
+                                <g stroke="#ffbfd9" stroke-width="4"><circle cx="60" cy="49" r="14"/><circle cx="100" cy="49" r="14"/></g>
+                                <path fill="#ffbfd9" d="M75 78 60 71v15l15-6h10l15 6V71l-15 7z"/>
+                              </g>
+                              <g class="cat__look" data-look="fb-agent">
+                                <path fill="#ffda78" d="M43 35q3-23 36-23 27 0 34 19z"/>
+                                <path fill="#ffda78" d="m43 35 70-4 15 7q-35 4-85-3Z"/>
+                                <path fill="white" d="M69 17h20v13H69z"/>
+                                <path d="m69 18 10 7 10-7" stroke-width="1.6"/>
+                              </g>
+                              <g class="cat__look" data-look="ti">
+                                <path fill="#baa3ff" d="M52 20v12q27 9 56 0V20zM36 16 80 3l44 13-44 12z"/>
+                                <path d="M119 18v17" stroke="#ffda78" stroke-width="4"/>
+                              </g>
+                              <g class="cat__look" data-look="curious" stroke="#6d28d9" stroke-width="4">
+                                <path d="m130 29 6-12m1 20 13-5m-15 12 9 4"/>
+                              </g>
+                              </g></g>
+                              <path fill="#fff5df" d="M34 87c-1-15 29-16 29 0 0 13-29 13-29 0Zm63 0c0-16 30-15 29 0 0 13-29 13-29 0Z"/>
+                              <path d="M44 95v-5m9 5v-5m54 5v-5m9 5v-5" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
                     <div id="githubRepos"></div>
                     <a class="github__all" href="https://github.com/nauqh?tab=repositories" target="_blank" rel="noopener">
                         all repositories <span aria-hidden="true">↗</span>

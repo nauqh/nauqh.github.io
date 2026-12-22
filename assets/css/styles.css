@@ -4121,87 +4121,62 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .github__heading {
-	margin-bottom: clamp(5rem, 7vw, 6.5rem);
+	margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.github__grid {
-	--cat-width: clamp(5rem, 12vw, 10rem);
-	--turn: 0;
-	--climb: 0px;
-	--perch: calc(var(--cat-width) * 0.85);
+/* The rule under this row is the ledge the cat leans on. */
+.github__host {
+	--cat-width: clamp(6.5rem, 11vw, 10rem);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--cat-width);
+	/* Room for the longest comment (three lines), so the list never moves. */
+	grid-template-rows: auto minmax(6.2rem, 1fr);
+	gap: 0.6rem 1.25rem;
+	border-bottom: 2px solid var(--title-color);
 }
 
 .github__cat {
-	position: absolute;
-	z-index: 2;
-	top: calc(var(--climb) - (1 - var(--turn)) * var(--cat-width) * 0.22);
-	right: calc(var(--perch) * (1 - var(--turn)));
-	width: var(--cat-width);
-	transform: translate(50%, -50%) rotate(calc(90deg * var(--turn))) scale(var(--scale, 1));
-	background: transparent;
+	grid-area: 1 / 2 / span 2;
+	align-self: end;
+	/* 12 of the drawing's 160 units hang below the ledge: the paws. */
+	margin-bottom: calc(var(--cat-width) * -0.075 - 1px);
 	padding: 0;
-	opacity: 0;
-	pointer-events: none;
+	background: transparent;
+	cursor: pointer;
 }
 
-.github__grid:is(:hover, :has(:focus-visible)) .github__cat {
-	opacity: 1;
-	pointer-events: auto;
+.github__cat:disabled {
+	cursor: default;
 }
 
-.github__cat:focus-visible {
-	outline-offset: 0;
+.github__cat svg {
+	display: block;
+	width: 100%;
+	overflow: visible;
+}
+
+.cat__look:not(.is-on),
+.github__cat:disabled .cat__eyes,
+.github__cat:enabled .cat__nap {
+	display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.github__cat {
-		transition: opacity 220ms ease-in-out, right 140ms ease-out;
+	.cat__head {
+		transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
 	}
 
-	.github__grid.on-side .github__cat {
-		transition: opacity 220ms ease-in-out, top 160ms ease-out;
+	.is-ducked .cat__head {
+		transform: translateY(100px);
+		transition: transform 130ms ease-in;
 	}
-
-	.github__speech {
-		transition: right 140ms ease-out, left 140ms ease-out, top 160ms ease-out;
-	}
-
-	.github__cat img {
-		translate: 0 28%;
-		transition: translate 280ms cubic-bezier(0.22, 0.7, 0.3, 1);
-	}
-
-	.github__grid:is(:hover, :has(:focus-visible)) .github__cat img {
-		translate: 0;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.github__cat {
-		top: auto;
-		bottom: calc(100% + 3px);
-		transform: translateX(50%);
-	}
-
-	.github__cat::after {
-		content: "";
-		position: absolute;
-		inset: 100% 0 -4px;
-	}
-}
-
-.github__cat img {
-	display: block;
-	width: 100%;
-	height: auto;
 }
 
 .github__speech {
-	position: absolute;
-	right: calc(var(--perch) + var(--cat-width) / 2 + 0.5rem);
-	bottom: calc(100% + 0.5rem);
-	width: min(16rem, 50% - var(--cat-width) / 2 - 1rem);
-	padding: 0.65rem 1rem;
+	position: relative;
+	place-self: center end;
+	margin-bottom: 1rem;
+	padding: 0.55rem 0.9rem;
 	background: white;
 	border: 1.5px solid black;
 	border-radius: 1rem;
@@ -4209,70 +4184,18 @@ a.seam-note:focus-visible .work__all-head {
 	color: black;
 	font: 500 0.95rem/1.4 "Shantell Sans", cursive;
 	overflow-wrap: anywhere;
-	pointer-events: none;
-	z-index: 3;
-}
-
-.github__speech:empty {
-	display: none;
 }
 
 .github__speech::after {
 	content: "";
 	position: absolute;
-	right: -0.5rem;
-	top: 45%;
-	width: 0.85rem;
-	height: 0.85rem;
+	right: -0.45rem;
+	top: calc(50% - 0.4rem);
+	width: 0.8rem;
+	height: 0.8rem;
 	background: white;
 	border-top: inherit;
 	border-right: inherit;
-	transform: rotate(45deg);
-}
-
-@media (width >= 720px) {
-	.github__grid.cat-left:not(.on-side) .github__speech {
-		right: auto;
-		left: calc(100% - var(--perch) + var(--cat-width) / 2 + 0.5rem);
-	}
-
-	.github__grid.cat-left:not(.on-side) .github__speech::after {
-		right: auto;
-		left: -0.5rem;
-		transform: rotate(225deg);
-	}
-}
-
-@media (width < 720px) {
-	.github__speech {
-		--bubble-inset: clamp(0px, var(--perch) - 8rem, 100% - 16rem);
-		right: var(--bubble-inset);
-		bottom: calc(100% + var(--cat-width) * 0.65 + 0.5rem);
-		width: min(16rem, 100%);
-		font-size: 0.875rem;
-	}
-
-	.github__speech::after {
-		top: auto;
-		bottom: -0.5rem;
-		right: calc(var(--perch) - var(--bubble-inset) - 0.5rem);
-		transform: rotate(135deg);
-	}
-}
-
-.github__grid.on-side .github__speech {
-	top: var(--climb);
-	font-size: 0.85rem;
-	padding: 0.4rem 0.7rem;
-	bottom: auto;
-	right: calc(var(--cat-width) * var(--scale) * 0.32 + 0.75rem);
-	width: min(16rem, 100% - 3rem);
-	transform: translateY(-50%);
-}
-
-.github__grid.on-side .github__speech::after {
-	top: 45%;
-	right: -0.5rem;
 	transform: rotate(45deg);
 }
 
@@ -4425,15 +4348,6 @@ a.seam-note:focus-visible .work__all-head {
 	width: 0.75rem;
 }
 
-.github__index:has(#githubRepos:empty) h3 {
-	display: none;
-}
-
-.github__index:has(#githubRepos:empty) .github__all {
-	margin: 0;
-	align-self: center;
-}
-
 .github__index h3 {
 	font-size: clamp(1.6rem, 2.5vw, 2rem);
 	font-weight: var(--font-semibold);
@@ -4502,7 +4416,7 @@ a.seam-note:focus-visible .work__all-head {
 	color: var(--title-color);
 }
 
-.github__repo:is(:hover, :focus-visible) strong {
+.github__repo:is(:hover, :focus-visible, .is-picked) strong {
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 	text-decoration-color: var(--cursor-tag);
@@ -4514,7 +4428,7 @@ a.seam-note:focus-visible .work__all-head {
 		transform-origin: center;
 	}
 
-	.github__repo:is(:hover, :focus-visible) .github__paper {
+	.github__repo:is(:hover, :focus-visible, .is-picked) .github__paper {
 		transform: translateY(-10px) rotate(-9deg);
 	}
 }
@@ -4563,19 +4477,36 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-@media (width < 720px) and (hover: hover) {
-	.github__heading {
-		margin-bottom: 9rem;
-	}
-}
-
-@media (hover: none) {
-	.github__heading {
-		margin-bottom: 1.5rem;
-	}
-}
-
 @media (width < 480px) {
+	.github__host {
+		grid-template-rows: 5.6rem auto;
+	}
+
+	.github__host h3 {
+		grid-area: 2 / 1;
+		align-self: end;
+		margin-bottom: 0.75rem;
+		line-height: 1.1;
+	}
+
+	.github__speech {
+		grid-area: 1 / 1 / auto / span 2;
+		align-self: end;
+		margin: 0;
+		font-size: 0.9rem;
+	}
+
+	.github__speech::after {
+		top: auto;
+		right: calc(var(--cat-width) / 2 - 0.4rem);
+		bottom: -0.45rem;
+		rotate: 90deg;
+	}
+
+	.github__cat {
+		grid-row: 2;
+	}
+
 	.github .section__title em {
 		display: block;
 	}

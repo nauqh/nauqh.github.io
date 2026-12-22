@@ -1129,110 +1129,56 @@ document.addEventListener("DOMContentLoaded", function () {
 	if (!statsEl || !reposEl) return;
 
 	const cat = document.querySelector(".github__cat");
-	const image = cat.querySelector("img");
-	const speech = document.createElement("output");
-	speech.className = "github__speech";
-	cat.after(speech);
-
+	const speech = document.querySelector(".github__speech");
+	const pupils = cat.querySelector(".cat__pupils");
 	const book = cat.closest(".github__grid");
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-	let frame;
-	let speaking;
-	let pointer;
-	function climb() {
-		frame = null;
-		const rect = book.getBoundingClientRect();
-		const progress = reduced.matches ? 0 : Math.max(0, Math.min(1, (210 - rect.top) / 140));
-		// Round the corner before descending, so the cat never crosses the page.
-		const turn = Math.min(1, progress * 2);
-		const width = cat.offsetWidth;
-		const room = Math.max(18, document.documentElement.clientWidth - rect.right - 4);
-		const scale = Math.min(1, room / (width * 0.32));
-		const follow = pointer && !reduced.matches;
-		const inset = width / 2 + 8;
-		const x = follow ? rect.right - pointer.x : width * 0.85;
-		const perch = Math.max(inset, Math.min(rect.width - inset, x));
-		let target = follow ? pointer.y : innerHeight * 0.32;
-		if (speaking?.matches(".github__repo")) {
-			const row = speaking.getBoundingClientRect();
-			target = row.top > innerHeight / 2 ? row.top - 70 : row.bottom + 70;
-			if (follow) target += (pointer.y - row.top - row.height / 2) * 0.4;
-		}
-		const height = Math.min(rect.height - 60, Math.max(70, target - rect.top));
-		book.style.setProperty("--perch", `${perch}px`);
-		book.classList.toggle("cat-left", perch > rect.width / 2);
-		book.style.setProperty("--turn", turn);
-		book.style.setProperty("--climb", `${Math.max(0, progress * 2 - 1) * height}px`);
-		book.style.setProperty("--scale", 1 - turn * (1 - scale));
-		book.classList.toggle("on-side", turn === 1);
-	}
+	const GREETING = "Pick a repo and I’ll tell you about it.";
+	let picked = null;
+	let duck;
 
-	function scheduleClimb() {
-		frame ??= requestAnimationFrame(climb);
+	function lookAt(clientX, clientY) {
+		if (reduced.matches) return;
+		const box = pupils.ownerSVGElement.getBoundingClientRect();
+		const x = clientX - box.left - box.width / 2;
+		const y = clientY - box.top - box.height / 2;
+		const distance = Math.hypot(x, y, box.width / 4);
+		pupils.setAttribute("transform", `translate(${4 * x / distance} ${3 * y / distance})`);
 	}
 
 	book.addEventListener("pointermove", event => {
-		if (event.pointerType === "touch" || reduced.matches || cat.contains(event.target) || image.src.endsWith("#nap")) return;
-		pointer = { x: event.clientX, y: event.clientY };
-		scheduleClimb();
+		if (event.pointerType !== "touch") lookAt(event.clientX, event.clientY);
 	});
-	book.addEventListener("pointerleave", () => {
-		pointer = null;
-	});
-	statsEl.addEventListener("pointerover", event => {
-		if (event.pointerType === "touch") return;
-		const day = event.target.closest(".gh-cell");
-		if (day || (!event.target.closest(".gh-heat") && speaking?.matches(".gh-cell"))) speak(day);
-	});
-	statsEl.addEventListener("pointerleave", () => {
-		if (speaking?.matches(".gh-cell")) speak(null);
-	});
+	book.addEventListener("pointerleave", () => pupils.removeAttribute("transform"));
 
-	new IntersectionObserver(([entry]) => {
-		if (entry.isIntersecting) {
-			window.addEventListener("scroll", scheduleClimb);
-			scheduleClimb();
-		} else {
-			window.removeEventListener("scroll", scheduleClimb);
-		}
-	}).observe(book);
-	new ResizeObserver(scheduleClimb).observe(book);
-	window.addEventListener("resize", scheduleClimb);
-	reduced.addEventListener("change", scheduleClimb);
-
-	let reaction;
 	function speak(link) {
-		if (image.src.endsWith("#nap") || speaking === link) return;
-		speaking = link;
-		speech.textContent = link?.dataset.comment || "";
-		const look = link?.dataset.look;
-		const src = new URL(image.src);
-		if (look || src.hash) {
-			src.hash = look || "";
-			image.src = src.href;
-			reaction?.cancel();
-			if (look && !reduced.matches) {
-				reaction = image.animate([
-					{ transform: "translateY(0)" },
-					{ transform: "translateY(18%) scaleY(0.68)", offset: 0.3 },
-					{ transform: "translateY(-3%) scaleY(1.05)", offset: 0.72 },
-					{ transform: "translateY(0)" },
-				], { duration: 340, easing: "ease-in-out" });
+		if (cat.disabled || picked === link) return;
+		picked?.classList.remove("is-picked");
+		link?.classList.add("is-picked");
+		picked = link;
+		speech.textContent = link?.dataset.comment || GREETING;
+		// Change hats out of sight. Moving on quickly keeps the cat down until you settle.
+		clearTimeout(duck);
+		cat.classList.add("is-ducked");
+		duck = setTimeout(() => {
+			for (const look of cat.querySelectorAll(".cat__look")) {
+				look.classList.toggle("is-on", look.dataset.look === link?.dataset.look);
 			}
-		}
-		scheduleClimb();
+			cat.classList.remove("is-ducked");
+		}, reduced.matches ? 0 : 130);
 	}
 
 	document.addEventListener("keydown", event => {
 		if (event.key === "Escape") speak(null);
 	});
 
+	// Touch has no hover, so tapping the cat walks through the repos.
 	cat.addEventListener("click", () => {
-		speak(null);
-		const src = new URL(image.src);
-		src.hash = src.hash ? "" : "nap";
-		image.src = src.href;
-		cat.title = src.hash ? "Wake the cat" : "Let the cat nap";
+		const link = picked?.nextElementSibling || reposEl.firstElementChild;
+		if (!link) return;
+		speak(link);
+		const row = link.getBoundingClientRect();
+		lookAt(row.left, row.top + row.height / 2);
 	});
 
 	// The portfolio repo + auto-generated profile repo are excluded. Everything
@@ -1331,7 +1277,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				? MONTHS[first.getMonth()] : "";
 			const cells = week.map(({ date, row, day }) => {
 				const label = `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}: ${day.count} contribution${day.count === 1 ? "" : "s"}`;
-				return `<span class="gh-cell" data-comment="${escapeHtml(label)}" style="grid-row:${row + 2};background:${LEVEL_COLORS[day.level]}"></span>`;
+				return `<span class="gh-cell" data-cursor="${escapeHtml(label)}" style="grid-row:${row + 2};background:${LEVEL_COLORS[day.level]}"></span>`;
 			}).join("");
 			return `<div class="gh-week${i < half && i >= half - 2 ? " gh-week--edge" : ""}">
 				<span class="gh-month">${month}</span>${cells}
@@ -1420,6 +1366,9 @@ document.addEventListener("DOMContentLoaded", function () {
 			</a>`;
 		}).join("");
 
+		cat.disabled = !repos.length;
+		if (repos.length) speech.textContent = GREETING;
+
 		for (const link of reposEl.querySelectorAll("a")) {
 			link.addEventListener("pointerenter", event => {
 				if (event.pointerType !== "touch") speak(link);
@@ -1501,6 +1450,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			}
 			statsEl.textContent = "GitHub activity is unavailable right now.";
 			reposEl.innerHTML = "";
+			speech.textContent = "GitHub isn’t answering, so I’m staying in bed.";
 		}
 	}
 

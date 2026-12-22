@@ -34,6 +34,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   out, the new ones spring up, the note stretches to fit and re-lands at the
   other tilt, so each project gets its own note. It hides as soon as the
   pointer leaves; a host reached within 150ms still morphs. Mouse only.
+- **GitHub cat.** It leans on the rule above the repo list, always visible,
+  so it never covers the text. Its eyes follow the pointer. Picking a repo
+  makes it duck behind the rule and come back in that repo's outfit with a
+  one-line comment; clicking or tapping the cat walks through the repos.
+  It sleeps until GitHub answers. Day counts use the cursor tag.
 - **Project index.** Projects are index cards filed into one stack. From
   1200px each card sticks under the header and its handwritten divider tab
   takes the next slot along the top, so the tabs fill in as you scroll and

@@ -17,16 +17,11 @@ test("GitHub shows the full year and links to recent public repos", async ({ pag
 	await page.goto("/");
 	const section = page.locator("#github");
 	const cat = section.getByRole("button", { name: /cat/ });
+	const speech = section.locator(".github__speech");
+	const look = cat.locator(".cat__look.is-on");
 	const book = section.locator(".github__grid");
-	await expect(cat).toHaveCSS("opacity", "0");
-	await book.hover();
+	await expect(cat).toBeEnabled();
 	await expect(cat).toHaveCSS("opacity", "1");
-	await cat.click();
-	await expect(cat).toHaveAccessibleName("Wake the cat");
-	await expect(cat.locator("img")).toHaveAttribute("src", /#nap$/);
-	await cat.press("Enter");
-	await expect(cat).toHaveAccessibleName("Let the cat nap");
-	await expect(cat.locator("img")).toHaveAttribute("src", /github-cat\.svg$/);
 
 	const repos = section.locator(".github__repo");
 	await expect(repos).toHaveCount(2);
@@ -35,30 +30,30 @@ test("GitHub shows the full year and links to recent public repos", async ({ pag
 	await expect(section.locator(".gh-cell")).toHaveCount(365);
 	await expect(section.locator(".gh-stats")).toContainText("365 contributions");
 
-	const speech = section.locator(".github__speech");
+	await expect(speech).toContainText("Pick a repo");
+	await expect(look).toHaveCount(0);
 	await repos.first().hover();
 	await expect(speech).toContainText("Discord queue");
-	await expect(cat.locator("img")).toHaveAttribute("src", /#alfred$/);
-	await repos.last().hover();
-	await expect(cat.locator("img")).toHaveAttribute("src", /#curious$/);
-	await repos.last().evaluate(link => {
-		window.scrollBy({ top: link.getBoundingClientRect().top - 160, behavior: "instant" });
-	});
+	await expect(look).toHaveAttribute("data-look", "alfred");
 	await repos.last().hover();
 	await expect(speech).toContainText("a-repo-with-a-long-name");
-	await expect(cat).not.toBeInViewport();
-	await expect(speech).not.toBeInViewport();
+	await expect(look).toHaveAttribute("data-look", "curious");
 	await page.keyboard.press("Escape");
-	await expect(speech).toBeHidden();
-	await expect(cat.locator("img")).toHaveAttribute("src", /github-cat\.svg$/);
+	await expect(speech).toContainText("Pick a repo");
+	await expect(look).toHaveCount(0);
+
+	// Without hover, the cat itself walks through the repos and wraps around.
 	await cat.focus();
-	await page.keyboard.press("Tab");
+	for (const comment of ["Discord queue", "a-repo-with-a-long-name", "Discord queue"]) {
+		await cat.press("Enter");
+		await expect(speech).toContainText(comment);
+	}
+	await expect(repos.first()).toHaveClass(/is-picked/);
 	await page.keyboard.press("Tab");
 	await expect(repos.first()).toBeFocused();
 	await expect(speech).toContainText("Discord queue");
-	await cat.click();
-	await repos.first().hover();
-	await expect(speech).toBeHidden();
+	await page.keyboard.press("Tab");
+	await expect(speech).toContainText("a-repo-with-a-long-name");
 
 	for (const width of [320, 390, 768, 960, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
@@ -69,53 +64,47 @@ test("GitHub shows the full year and links to recent public repos", async ({ pag
 		const rows = await chart.locator(".gh-week").evaluateAll(weeks =>
 			new Set(weeks.map(week => week.offsetTop)).size);
 		expect(rows).toBe(2);
-		const button = await cat.boundingBox();
 		const stats = await section.locator(".github__stats").boundingBox();
-		expect(button.y + button.height).toBeLessThan(stats.y);
 		const index = await section.locator(".github__index").boundingBox();
 		if (width < 960) {
 			expect(index.y).toBeCloseTo(stats.y + stats.height, 0);
 		} else {
 			expect(index.x).toBeCloseTo(stats.x + stats.width, 0);
 		}
+
+		// The cat stays on the ledge, clear of its bubble, and no comment moves the list.
+		const tops = new Set();
+		for (const repo of await repos.all()) {
+			await repo.hover();
+			tops.add(await repos.first().evaluate(el => Math.round(el.offsetTop)));
+			const [button, bubble, ledge] = await Promise.all([cat, speech, section.locator(".github__host")]
+				.map(el => el.boundingBox()));
+			expect(button.x + button.width).toBeLessThanOrEqual(ledge.x + ledge.width + 1);
+			expect(Math.abs(button.y + button.height - ledge.y - ledge.height)).toBeLessThan(15);
+			expect(bubble.x + bubble.width <= button.x || bubble.y + bubble.height <= button.y).toBe(true);
+			expect(bubble.y).toBeGreaterThanOrEqual(ledge.y - 1);
+		}
+		expect(tops.size).toBe(1);
 	}
 
 	await page.emulateMedia({ reducedMotion: "no-preference" });
-	await book.hover();
-	await cat.click();
-	for (const width of [1440, 390]) {
-		await page.setViewportSize({ width, height: 720 });
-		await book.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
-		await expect(book).toHaveClass(/on-side/);
-		await expect.poll(async () => {
-			const box = await book.boundingBox();
-			const button = await cat.boundingBox();
-			return Math.abs(button.x + button.width / 2 - box.x - box.width);
-		}).toBeLessThan(4);
-		await expect(cat).toBeInViewport({ ratio: 0.95 });
-		await section.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
-		await expect(book).not.toHaveClass(/on-side/);
-		await book.hover();
-		await expect(cat).toHaveCSS("opacity", "1");
-		await page.mouse.move(0, 0);
-		await expect(cat).toHaveCSS("opacity", "0");
-	}
-
 	await page.setViewportSize({ width: 1440, height: 1000 });
-	await expect.poll(async () => {
-		await section.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
-		return (await book.boundingBox()).y;
-	}).toBeGreaterThan(210);
-	await expect(book).not.toHaveClass(/on-side/);
-	const days = section.locator(".gh-cell");
-	for (const [index, date] of [[0, "1 Jan"], [145, "26 May"]]) {
-		const day = days.nth(index);
-		await day.hover();
-		await expect(speech).toHaveText(`${date} 2025: 1 contribution`);
-		await expect.poll(async () => {
-			const cell = await day.boundingBox();
-			const button = await cat.boundingBox();
-			return Math.abs(button.x + button.width / 2 - cell.x - cell.width / 2);
-		}).toBeLessThan(5);
-	}
+	const pupils = cat.locator(".cat__pupils");
+	await section.locator(".gh-cell").nth(145).hover();
+	await expect(pupils).toHaveAttribute("transform", /translate\(-/);
+	await expect(page.locator(".cursor-tag")).toContainText("26 May 2025: 1 contribution");
+	await repos.first().hover();
+	await expect(look).toHaveAttribute("data-look", "alfred");
+	await expect(cat).not.toHaveClass(/is-ducked/);
+	await page.mouse.move(0, 0);
+	await expect(pupils).not.toHaveAttribute("transform");
+});
+
+test("the GitHub cat stays asleep when GitHub is unavailable", async ({ page }) => {
+	await page.goto("/");
+	const cat = page.locator(".github__cat");
+	await expect(page.locator(".github__speech")).toContainText("staying in bed");
+	await expect(cat).toBeDisabled();
+	await expect(cat.locator(".cat__nap")).toBeVisible();
+	await expect(cat.locator(".cat__eyes")).toBeHidden();
 });
