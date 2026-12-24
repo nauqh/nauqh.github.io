@@ -944,9 +944,10 @@ if (shots) {
 	let active = 0;
 
 	const select = (index) => {
+		if (index !== active) slides[active].querySelector("video")?.pause();
 		active = index;
 		caption.textContent = slides[index].querySelector("strong").textContent;
-		viewer.querySelector("a").href = slides[index].querySelector("img").dataset.full;
+		viewer.querySelector("a").href = slides[index].querySelector("[data-full]").dataset.full;
 		for (const thumb of strip.children) {
 			thumb.setAttribute("aria-current", String(thumb === strip.children[index]));
 		}
@@ -966,8 +967,12 @@ if (shots) {
 		const thumb = document.createElement("button");
 		thumb.type = "button";
 		thumb.setAttribute("aria-label", slide.querySelector("strong").textContent);
-		const image = slide.querySelector("img").cloneNode();
+		const media = slide.querySelector("[data-full]");
+		const image = new Image();
+		image.loading = "lazy";
+		image.draggable = false;
 		image.alt = "";
+		image.src = media.poster || media.src;
 		thumb.append(image);
 		thumb.onclick = () => show(index);
 		strip.append(thumb);

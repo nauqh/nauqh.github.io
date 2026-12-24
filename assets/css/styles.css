@@ -3683,6 +3683,24 @@ a.seam-note:focus-visible .work__all-head {
 	box-shadow: 3px 3px;
 }
 
+/* Touch screens have no hover, so the button stays visible there. */
+@media (hover: hover) {
+	.building__controls .building__expand {
+		opacity: 0;
+	}
+
+	.building__shots:hover ~ .building__controls .building__expand,
+	.building__controls .building__expand:is(:hover, :focus-visible) {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.building__controls .building__expand {
+		transition: opacity 0.18s ease;
+	}
+}
+
 .building__controls button:is(:hover, :focus-visible) {
 	background: #c6f1ec;
 }
@@ -3706,13 +3724,16 @@ a.seam-note:focus-visible .work__all-head {
 	scroll-snap-align: start;
 }
 
-.building__shots img {
+.building__shots :is(img, video) {
 	display: block;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 16 / 9;
 	background: #60aaa9;
 	object-fit: contain;
+}
+
+.building__shots img {
 	cursor: grab;
 	user-select: none;
 }
@@ -3854,7 +3875,7 @@ a.seam-note:focus-visible .work__all-head {
 	box-shadow: none;
 }
 
-.building__viewer .building__shots img {
+.building__viewer .building__shots :is(img, video) {
 	background: var(--title-color);
 	max-height: 60dvh;
 }
