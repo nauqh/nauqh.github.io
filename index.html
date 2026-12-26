@@ -150,7 +150,7 @@
                     </h1>
                     <div class="home__desk">
                         <div class="desk__setup">
-                            <button class="desk__computer" type="button" aria-label="Show Hello, World!" data-screen="face" data-cursor="click me">
+                            <button class="desk__computer" type="button" aria-label="Show Melbourne time" data-screen="hello" data-cursor="click me">
                                 <svg viewBox="0 0 560 430" width="560" height="430" aria-hidden="true" fill="#d4e5ff" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
                                     <!-- Cables and contact shadows -->
                                     <path class="desk__key-cable" pathLength="1" fill="none" d="M137 253C36 232 20 278 53 296C78 310 94 273 51 281C8 289 13 318 49 309C69 304 84 301 82 321.78"/>
@@ -167,18 +167,6 @@
                                         <path d="M8 71V20Q8 8 20 8H126" stroke="white" stroke-width="5" fill="none"/>
                                         <rect x="17" y="20" width="218" height="166" rx="21" fill="#2563eb"/>
                                         <path d="M31 54Q31 35 49 33Q128 27 204 33Q222 35 222 54Q227 102 222 152Q221 169 204 171Q125 178 49 171Q32 169 31 152Q26 104 31 54Z" fill="#111"/>
-                                        <g class="desk__face">
-                                            <g fill="white" stroke="none">
-                                                <rect x="71" y="61" width="41" height="62" rx="20"/>
-                                                <rect x="142" y="61" width="41" height="62" rx="20"/>
-                                            </g>
-                                            <g class="desk__pupils" fill="#111" stroke="none">
-                                                <ellipse cx="91" cy="92" rx="11" ry="18"/>
-                                                <ellipse cx="162" cy="92" rx="11" ry="18"/>
-                                            </g>
-                                            <text class="desk__snore" x="154" y="70" fill="#fff1b8" stroke="none" font-family="monospace" font-size="22" font-weight="bold" transform="rotate(-12 154 70)">Zzz</text>
-                                            <path d="M110 136Q127 152 144 136" stroke="white" stroke-width="5" fill="none"/>
-                                        </g>
                                         <g class="desk__hello" fill="#fff1b8" stroke="none" font-family="monospace" font-size="38" font-weight="bold">
                                             <text x="57" y="94">Hello,</text>
                                             <text x="57" y="137">World!</text>
@@ -221,7 +209,7 @@
 
                 const computer = document.querySelector('.desk__computer svg');
                 const intro = document.createElement('div');
-                const timeline = { typeAt: 1050, readyAt: 2400, landAt: 3100 };
+                const timeline = { typeAt: 1050, readyAt: 2400, landAt: 2700 };
                 intro.id = 'loading-screen';
                 intro.style.setProperty('--type-at', timeline.typeAt + 'ms');
                 intro.setAttribute('aria-hidden', 'true');
@@ -268,7 +256,7 @@
                     if (stage.textContent !== label) stage.textContent = label;
                     counter.textContent = Math.floor(progress * 100) + '%';
                     meter.style.setProperty('--progress', progress);
-                    // Let the wink finish before the computer moves into the hero.
+                    // Show Ready for a moment before the computer moves into the hero.
                     if (elapsed < timeline.landAt) {
                         frame = requestAnimationFrame(boot);
                         return;
@@ -477,12 +465,12 @@
                             <g transform="rotate(-7 55 45)">
                                 <rect x="15" y="20" width="83" height="59" rx="7" fill="currentColor"/>
                                 <rect x="11" y="16" width="83" height="59" rx="7" fill="#7dd3fc"/>
-                                <path d="M11 32H94M20 24h1m7 0h1m7 0h1M36 46v6m18-6v6m-17 8q8 8 16 0"/>
+                                <path d="M11 32H94M20 24h1m7 0h1m7 0h1M22 43l7 6-7 6m12 0h14"/>
                             </g>
                             <g transform="rotate(6 107 66)">
                                 <rect x="67" y="40" width="80" height="58" rx="7" fill="currentColor"/>
                                 <rect x="63" y="36" width="80" height="58" rx="7" fill="white"/>
-                                <path d="M63 52H143M72 44h1m7 0h1m7 0h1M92 65v7m21-7v7m-19 7q9 9 17 0"/>
+                                <path d="M63 52H143M72 44h1m7 0h1m7 0h1M75 65l8 7-8 7m13 0h17"/>
                             </g>
                             <path d="M111 19l4-10m6 16 10-7"/>
                         </svg>
@@ -581,7 +569,7 @@
                                     <rect x="52" y="28" width="64" height="64" rx="5" fill="currentColor"/>
                                     <rect x="48" y="24" width="64" height="64" rx="5" fill="#f9a8d4"/>
                                     <rect x="61" y="37" width="38" height="38" rx="3" fill="white"/>
-                                    <path d="M73 50v6m14-6v6m-14 7q7 6 14 0"/>
+                                    <path d="M70 46h1" stroke-width="6"/>
                                 </g>
                             </svg>
                             <p>first, circuits</p>
@@ -719,7 +707,7 @@
                                 <path fill="currentColor" d="M244 88v130c0 11 28 20 62 20s62-9 62-20V88z"/>
                                 <path fill="#fcd34d" d="M238 82v130c0 11 28 20 62 20s62-9 62-20V82z"/>
                                 <ellipse cx="300" cy="82" rx="62" ry="20" fill="white"/>
-                                <path d="M238 124c0 11 28 20 62 20s62-9 62-20M281 166v9m38-9v9m-36 15q17 14 34 0"/>
+                                <path d="M238 124c0 11 28 20 62 20s62-9 62-20M238 168c0 11 28 20 62 20s62-9 62-20"/>
                                 <path fill="currentColor" d="M454 32h134v96H454z"/>
                                 <path fill="white" d="M448 26h134v96H448z"/>
                                 <path d="M448 46h134M460 36h1m9 0h1m9 0h1"/>

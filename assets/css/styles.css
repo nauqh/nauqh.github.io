@@ -1191,7 +1191,7 @@ body:has(#loading-screen) .deck,
 	pointer-events: none;
 }
 
-.desk__computer:is(:hover, :focus-visible, :not([data-screen="face"])) .desk__light {
+.desk__computer:is(:hover, :focus-visible, [data-screen="clock"]) .desk__light {
 	fill: #fff1b8;
 }
 
@@ -1243,31 +1243,12 @@ body:has(#loading-screen) .deck,
 	box-shadow: 0 0 #111;
 }
 
-.desk__computer:not([data-screen="hello"]) .desk__hello,
-.desk__computer:not([data-screen="face"]) .desk__face {
+.desk__computer[data-screen="clock"] .desk__hello {
 	visibility: hidden;
 }
 
 .desk__computer[data-screen="clock"] .desk__clock {
 	display: inline;
-}
-
-.desk__face :is(rect, ellipse) {
-	transform-box: fill-box;
-	transform-origin: center;
-}
-
-.desk__face.is-sleeping rect {
-	scale: 1 0.1;
-}
-
-.desk__face.is-sleeping .desk__pupils,
-.desk__snore {
-	opacity: 0;
-}
-
-.desk__face.is-sleeping .desk__snore {
-	opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1277,18 +1258,6 @@ body:has(#loading-screen) .deck,
 
 	.desk__keys a:active {
 		transition-duration: 70ms;
-	}
-
-	.desk__pupils {
-		transition: translate 100ms ease-out, opacity 120ms;
-	}
-
-	.desk__face rect {
-		transition: scale 280ms ease-in-out;
-	}
-
-	.desk__snore {
-		transition: opacity 280ms;
 	}
 
 	.desk__computer[data-screen="hello"] text {

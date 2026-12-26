@@ -7,7 +7,6 @@
 	place-items: center;
 	overflow: hidden;
 	cursor: pointer;
-	--wake-at: 1950ms;
 	--landing: 850ms cubic-bezier(0.55, 0, 0.25, 1);
 }
 
@@ -132,32 +131,6 @@
 #loading-screen .desk__hello text + text {
 	animation-delay: calc(var(--type-at) + 320ms);
 	animation-duration: 220ms;
-}
-
-#loading-screen .desk__face {
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: desk-wake 320ms ease-out var(--wake-at) backwards;
-}
-
-#loading-screen .desk__face :is(rect, ellipse):last-child {
-	animation: desk-wink 480ms ease-in-out 2350ms;
-}
-
-@keyframes desk-wink {
-	35%, 60% { scale: 1 0.1; }
-}
-
-@keyframes desk-wake {
-	from { transform: scaleY(0); }
-}
-
-#loading-screen .desk__hello {
-	animation: desk-signoff var(--wake-at) step-end forwards;
-}
-
-@keyframes desk-signoff {
-	to { visibility: hidden; }
 }
 
 #loading-screen.loading--exit {

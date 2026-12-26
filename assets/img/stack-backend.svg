@@ -13,8 +13,8 @@
     <path d="M0 4l37-23h86v34L87 38Z" fill="#fff1b8"/>
     <path d="M87 4l36-23M99 6l14-10M99 15l14-10"/>
     <rect y="4" width="87" height="34" rx="6"/>
-    <path d="M27 16v8m33-8v8" stroke-width="6"/>
-    <path d="M38 25q5 7 11 0" fill="none"/>
+    <path d="M13 17h20m-20 8h20"/>
+    <path d="M63 21h1m10 0h1" stroke-width="6"/>
   </g>
   <path d="m154 15 4-8m5 17 9-3"/>
 </svg>

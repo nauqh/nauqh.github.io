@@ -113,66 +113,11 @@ if (clock) {
 /*=============== HERO COMPUTER ===============*/
 const computer = document.querySelector(".desk__computer");
 if (computer) {
-	const screens = [
-		["face", "Show Hello, World!"],
-		["hello", "Show Melbourne time"],
-		["clock", "Show smiling face"],
-	];
-	let current = 0;
 	computer.addEventListener("click", () => {
-		current = (current + 1) % screens.length;
-		const [screen, nextAction] = screens[current];
-		computer.dataset.screen = screen;
-		computer.setAttribute("aria-label", nextAction);
-		wake();
+		const showClock = computer.dataset.screen === "hello";
+		computer.dataset.screen = showClock ? "clock" : "hello";
+		computer.setAttribute("aria-label", showClock ? "Show Hello, World!" : "Show Melbourne time");
 	});
-
-	const hero = computer.closest(".home");
-	const face = computer.querySelector(".desk__face");
-	const pupils = computer.querySelector(".desk__pupils");
-	const eyes = pupils.getBBox();
-	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-	let frame;
-	let pointer;
-	let idleTimer;
-
-	function wake() {
-		clearTimeout(idleTimer);
-		face.classList.remove("is-sleeping");
-		if (reducedMotion.matches || computer.dataset.screen !== "face") return;
-		idleTimer = setTimeout(() => face.classList.add("is-sleeping"), 12000);
-	}
-
-	function lookAtPointer() {
-		frame = null;
-		const point = pointer.matrixTransform(face.getScreenCTM().inverse());
-		const x = point.x - eyes.x - eyes.width / 2;
-		const y = point.y - eyes.y - eyes.height / 2;
-		// Ease into the travel limit without delaying or snapping near the centre.
-		const distance = Math.hypot(x, y, eyes.width / 2);
-		pupils.setAttribute("transform", `translate(${7 * x / distance} ${10 * y / distance})`);
-	}
-
-	function resetGaze() {
-		cancelAnimationFrame(frame);
-		frame = null;
-		pupils.removeAttribute("transform");
-	}
-
-	hero.addEventListener("pointermove", (event) => {
-		if (event.pointerType === "touch" || reducedMotion.matches) return;
-		pointer = new DOMPoint(event.clientX, event.clientY);
-		frame ??= requestAnimationFrame(lookAtPointer);
-	});
-	hero.addEventListener("pointerleave", resetGaze);
-	for (const event of ["pointermove", "pointerdown", "keydown", "scroll"]) {
-		document.addEventListener(event, wake, { passive: true });
-	}
-	reducedMotion.addEventListener("change", () => {
-		resetGaze();
-		wake();
-	});
-	wake();
 }
 
 /*=============== SEAM NOTE LINKS ===============*/

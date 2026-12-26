@@ -14,7 +14,7 @@ test.describe("boot sequence", () => {
 		await page.goto("/");
 		await expect(page.locator("#loading-screen")).toHaveCount(0, { timeout: 500 });
 		await page.locator(".desk__computer").click();
-		await expect(page.locator(".desk__computer .desk__hello")).toBeVisible();
+		await expect(page.locator(".desk__computer .desk__clock")).toBeVisible();
 	});
 
 	test("lands on the hero and can be skipped on reload", async ({ page }) => {

@@ -4,8 +4,8 @@
     <rect x="24" y="15" width="122" height="96" rx="10"/>
     <path d="M24 38V25q0-10 10-10h102q10 0 10 10v13Z" fill="#ede9fe"/>
     <path d="M36 27h1m9 0h1m9 0h1" stroke-width="5"/>
-    <path d="M64 59v14m32-12 10 5-10 5" stroke-width="6" fill="none"/>
-    <path d="M74 83q9 11 19 0" fill="none"/>
+    <path d="M40 53h56M40 96h34" stroke-width="5"/>
+    <rect x="40" y="65" width="76" height="19" rx="5" fill="#ede9fe"/>
   </g>
   <g transform="rotate(-12 138 99)">
     <path d="m117 69 48 27-20 5 12 22-13 6-11-23-16 14Z" fill="#111"/>

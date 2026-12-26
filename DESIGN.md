@@ -12,10 +12,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   sections, hard offset shadows (no blur) and the "verb I *word*" section
   titles. They tie the page to the handwritten "Systems" in the hero.
 - **Computer sketch.** The blue case borrows the work section's palette.
-  Its eyes follow the pointer. Click to cycle through “Hello, World!”,
-  the live Melbourne clock and the face without automatic rotation.
-  The computer winks before landing and dozes after 12 seconds of inactivity.
+  It types "Hello, World!" while the page opens and keeps it on screen.
+  A click swaps it for the live Melbourne time.
   The two oversized keys keep Connect and Resume part of the drawing.
+- **No smileys.** The same two eyes and a smile sat on the computer, the tool
+  cards, the agent windows, the chip and the database, and looked like any
+  robot mascot. A portrait of Quan on the computer screen looked worse. Each
+  drawing now shows what the object does: message lines, a prompt, a button.
+  The GitHub cat is the only character.
 - **Status deck.** A stack of index cards tucked off the bottom-right edge
   shows what Quan is doing by Melbourne time. It is the boot intro's last
   beat, springing in from the edge just after the keys.
