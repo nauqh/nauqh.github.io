@@ -1681,7 +1681,7 @@ body:has(#loading-screen) .deck,
 	position: relative;
 	display: flex;
 	align-items: center;
-	height: 2.25rem;
+	height: 2.75rem;
 	margin-right: 2px;
 	padding-inline: 0.8rem;
 	overflow: hidden;
@@ -1707,6 +1707,8 @@ body:has(#loading-screen) .deck,
 
 .ruler i {
 	font-style: normal;
+	line-height: 1.2;
+	text-align: center;
 }
 
 .ruler em {
@@ -1826,6 +1828,7 @@ body:has(#loading-screen) .deck,
 	.ruler i {
 		position: absolute;
 		right: calc(100% + 0.4rem);
+		text-align: right;
 		white-space: nowrap;
 	}
 
