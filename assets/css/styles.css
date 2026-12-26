@@ -1736,10 +1736,6 @@ body:has(#loading-screen) .deck,
 	letter-spacing: -0.03em;
 }
 
-.ruler .ruler__open {
-	border-right: 0;
-}
-
 .ruler i {
 	font-style: normal;
 }
@@ -1811,7 +1807,7 @@ body:has(#loading-screen) .deck,
 		clip-path: inset(0 100% 0 0);
 	}
 	to {
-		clip-path: inset(0 -2rem 0 0);
+		clip-path: inset(0);
 	}
 }
 
@@ -1841,6 +1837,8 @@ body:has(#loading-screen) .deck,
 	}
 
 	.ruler span {
+		height: auto;
+		min-height: 2.25rem;
 		padding-inline: 0.3rem;
 		overflow: visible;
 		white-space: normal;
@@ -1860,12 +1858,6 @@ body:has(#loading-screen) .deck,
 		position: absolute;
 		right: calc(100% + 0.4rem);
 		white-space: nowrap;
-	}
-
-	/* The job still going runs off the page. */
-	.ruler .ruler__open {
-		margin-right: -1.25rem;
-		padding-right: 0;
 	}
 
 	.ruler em {

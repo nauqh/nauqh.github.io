@@ -42,10 +42,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 - **Study ruler.** Study and work ran side by side for years, and a list hides
   that. Paper strips lie under a ruler, to scale, one track per month. Study
   strips use the section's ink, work strips the yellow of the Worked band
-  below. Labels sit on the strips and the cursor tag gives the dates. On
-  phones the ruler stays across the page, so all the overlaps show on one
-  screen: labels wrap, ticks mark quarters and the current job runs off the
-  edge. Running it down the page tilted every label and squeezed the degrees.
+  below. Labels sit on the strips and the cursor tag gives the dates. Every
+  strip closes at both ends, the current job too. On phones the ruler stays
+  across the page, so all the overlaps show on one screen: labels wrap and
+  ticks mark quarters. Running it down the page tilted every label and
+  squeezed the degrees.
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
