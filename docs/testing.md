@@ -23,6 +23,7 @@ To keep the browser inside this checkout instead of the shared cache, run `PLAYW
 | Layout, scaling or breakpoints | `npm test -- tests/responsive.spec.js` |
 | Phone layout, swipes and tap targets | `npm test -- tests/mobile.spec.js` |
 | Worked pages and role list | `npm test -- tests/experience.spec.js` |
+| Section entrances, project pictures and opening a project | `npm test -- tests/motion.spec.js` |
 | Study ruler and its dates | `npm test -- tests/qualification.spec.js` |
 | Hero screenshots (Windows) | `npm run test:visual` |
 | HTML, CSS and JS lint | `npm run lint` |
@@ -59,7 +60,7 @@ Boot styles are in `assets/css/boot.css`. The inline script in `index.html` cont
 the virtual timeline and passes the typing start to CSS. The landing waits for
 the actual animations rather than a second timer.
 
-Tests use Chromium. Motion is reduced except for boot tests. Geometry checks cover the layout edges at 767/768 and 991/992 CSS pixels. Resizing a viewport does not test native browser zoom.
+Tests use Chromium. Motion is reduced except in the boot, page peel and motion tests. Geometry checks cover the layout edges at 767/768 and 991/992 CSS pixels. Resizing a viewport does not test native browser zoom.
 
 `tests/portfolio.js` serves the homepage's CDN scripts from locked npm packages, keeping the HTML integrity checks. It substitutes local Latin fonts and blocks other external HTTPS requests, including icons and GitHub statistics. When changing a CDN script, update its test mapping and pinned package together.
 

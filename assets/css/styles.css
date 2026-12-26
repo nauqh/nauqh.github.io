@@ -49,9 +49,17 @@
 	--z-modal: 1000;
 }
 
-/* Scale rem-based type, controls and spacing together, anchored at 390, 834 and 1440px. */
+/* Scale rem-based type, controls and spacing together, anchored at 390, 834 and 1440px.
+   The header and every section share one column, so their left edges line up. */
 :root:has(.home__data) {
 	font-size: clamp(100%, 60% + 1.64vw, 120%);
+	--content-width: min(70rem, 100vw - 2 * clamp(1.25rem, 5vw, 4rem));
+	--section-space: 6rem;
+	--section-title: clamp(2rem, 8vw, 2.75rem);
+}
+
+:root:has(.home__data) .section__title {
+	padding-inline: 0;
 }
 
 @media (width < 768px) {
@@ -65,6 +73,10 @@
 @media (min-width: 768px) {
 	:root:has(.home__data) {
 		font-size: clamp(100%, 50% + 0.96vw, 110%);
+	}
+
+	:root:has(.home__data) .container {
+		margin-inline: auto;
 	}
 }
 
@@ -242,12 +254,19 @@ img {
 	border-radius: var(--card-radius);
 }
 
+/* On phones the cards reach both edges, so their text keeps the shared left edge. */
+@media (width < 768px) {
+	.section--card {
+		margin-inline: 0;
+	}
+}
+
 /* Education: rounded on all four corners and lying one radius over the
    sections above and below, so its corners show their colours. */
 .qualification.section {
 	border-radius: var(--card-radius);
 	margin-block: calc(-1 * var(--card-radius));
-	padding-block: clamp(5.5rem, 7vw, 7rem);
+	padding-block: var(--section-space);
 	z-index: 6;
 }
 
@@ -260,55 +279,9 @@ img {
 	padding-top: calc(var(--section-space) + var(--card-radius));
 }
 
-/* Sections carrying a seam note stack above the next one so the note's
-   arrow crosses the edge on top. */
+/* Stacks above the next section so its sticker crosses the edge on top. */
 .experience.section {
 	z-index: 5;
-}
-.building.section {
-	z-index: 4;
-}
-
-/* A handwritten note with a pen-drawn arrow, straddling the seam where a
-   section lies over the next one, so the eye carries across the edge. It
-   lives in the upper section, which stacks above the lower one. */
-.seam-note {
-	position: absolute;
-	right: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
-	bottom: 0;
-	translate: 0 45%;
-	rotate: -4deg;
-	display: flex;
-	align-items: flex-start;
-	gap: 0.25rem;
-	margin: 0;
-	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: 1.7rem;
-	color: var(--title-color);
-	pointer-events: none;
-}
-
-.seam-note svg {
-	width: 86px;
-	height: auto;
-	margin-top: 0.55em;
-}
-
-/* A linked note scrolls on to the next section. Its arrow retraces on
-   hover like the "all works" links (it shares their classes and rules). */
-a.seam-note {
-	pointer-events: auto;
-}
-
-@media screen and (width < 768px) {
-	.seam-note {
-		right: 1.25rem;
-		font-size: 1.1rem;
-	}
-
-	.seam-note svg {
-		width: 48px;
-	}
 }
 
 /* A handwritten aside next to a section title, like a margin note. */
@@ -419,7 +392,7 @@ a.seam-note {
 	margin-left: auto;
 	margin-right: auto;
 	text-align: left;
-	font-size: clamp(2.2rem, 8.5vw, 4rem);
+	font-size: var(--section-title, clamp(2.2rem, 8.5vw, 4rem));
 	color: var(--title-color);
 	margin-bottom: 2rem;
 	padding-left: 0.5rem;
@@ -1127,9 +1100,9 @@ body:has(#loading-screen) .deck,
 /*=============== HOME ===============*/
 .nav.container:has(.nav__identity),
 .home__container.container {
-	max-width: 105rem;
+	max-width: var(--content-width);
 	margin-inline: auto;
-	padding-inline: clamp(1rem, 3vw, 3.15rem);
+	padding-inline: 0;
 }
 
 .home__container {
@@ -1501,7 +1474,7 @@ body:has(#loading-screen) .deck,
 .about__layout {
 	display: grid;
 	gap: 1.75rem;
-	width: min(72rem, 100% - 3rem);
+	width: var(--content-width);
 	margin-inline: auto;
 }
 
@@ -1596,14 +1569,14 @@ body:has(#loading-screen) .deck,
 
 @media (min-width: 768px) {
 	.about__layout {
-		width: min(72rem, 100% - 6rem);
-		grid-template-columns: 2fr 3fr;
+		grid-template-columns: 3fr 2fr;
 		column-gap: clamp(2.5rem, 6vw, 6rem);
 	}
 
 	.about__portrait {
-		grid-area: 1 / 1 / 3 / 2;
-		width: min(100%, 23rem);
+		grid-area: 1 / 2 / 3;
+		justify-self: end;
+		width: min(100%, 18rem);
 	}
 }
 
@@ -1632,7 +1605,7 @@ body:has(#loading-screen) .deck,
 /*=============== QUALIFICATION ===============*/
 .qualification .section__title,
 .studied {
-	width: min(78rem, 100% - 4rem);
+	width: var(--content-width);
 	max-width: none;
 	margin-inline: auto;
 	padding: 0;
@@ -1645,7 +1618,7 @@ body:has(#loading-screen) .deck,
 	--tracks: 75;
 	display: grid;
 	gap: 0.75rem;
-	margin-block: 2.25rem 2.75rem;
+	margin-block: 2rem 2.5rem;
 	font-size: clamp(0.72rem, 1.4vw, var(--small-font-size));
 	color: var(--title-color);
 }
@@ -1714,7 +1687,7 @@ body:has(#loading-screen) .deck,
 .ruler em {
 	place-self: center start;
 	rotate: -2deg;
-	font: clamp(1.35rem, 2.2vw, 1.75rem) "Shantell Sans", "Segoe Print", cursive;
+	font: 1.3rem "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
 
@@ -1740,19 +1713,19 @@ body:has(#loading-screen) .deck,
 }
 
 .degrees svg {
-	height: clamp(4.5rem, 7vw, 6.25rem);
+	height: 4.25rem;
 	color: var(--title-color);
 }
 
 .degrees__art p {
 	rotate: -3deg;
-	font: clamp(1.25rem, 1.8vw, 1.6rem)/1.2 "Shantell Sans", "Segoe Print", cursive;
+	font: 1.2rem/1.2 "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
 
 .degrees h3 {
 	margin-block: 0.75rem 0.35rem;
-	font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+	font-size: 1.15rem;
 	letter-spacing: -0.04em;
 	line-height: 1.25;
 }
@@ -1926,6 +1899,11 @@ body:has(#loading-screen) .deck,
 	background-size: 1.25rem 1.25rem;
 }
 
+.project-card__window {
+	display: grid;
+	min-width: 0;
+}
+
 .project-card__url {
 	padding: 0.4rem 0.75rem;
 	border: 1px solid var(--title-color);
@@ -1973,9 +1951,9 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card__title {
-	font-size: clamp(2.25rem, 4vw, 4rem);
+	font-size: clamp(1.75rem, 2.75vw, 2.5rem);
 	font-weight: 600;
-	letter-spacing: -0.055em;
+	letter-spacing: -0.05em;
 	line-height: 1.1;
 	color: var(--title-color);
 }
@@ -2039,13 +2017,13 @@ body:has(#loading-screen) .deck,
 /* Phones flip through the cards sideways. The next one peeks in from the edge. */
 @media (width < 768px) {
 	.work .section__title {
-		padding-inline: 1.25rem;
 		text-align: left;
 	}
 
 	.work .projects-grid {
 		display: flex;
 		gap: 1.1rem;
+		max-width: none;
 		margin: 0;
 		/* Scrollers clip, so leave room for the tabs above and the shadow below. */
 		padding: 2.5rem 1.25rem 0.75rem;
@@ -2077,14 +2055,9 @@ body:has(#loading-screen) .deck,
 }
 
 @media (min-width: 992px) {
-	.work .section__title,
-	.projects-grid {
-		max-width: min(78rem, 100% - 4rem);
-	}
-
 	.project-card {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		min-height: min(38rem, 100svh - var(--header-height) - 5.5rem);
+		min-height: min(27rem, 100svh - var(--header-height) - 5.5rem);
 		gap: 2rem;
 		padding: 0.75rem 0.75rem 0.75rem 2rem;
 	}
@@ -2097,25 +2070,6 @@ body:has(#loading-screen) .deck,
 	.project-card__info {
 		padding: 1rem 0;
 		gap: 0.9rem;
-	}
-}
-
-@media (min-width: 992px) and (min-height: 760px) {
-	.project-card__thumbnail {
-		padding: 4%;
-	}
-
-	.project-card__info {
-		padding-block: 1.5rem;
-		gap: 1.15rem;
-	}
-
-	.project-card__question {
-		font-size: 1.4rem;
-	}
-
-	.project-card__desc {
-		font-size: 1.075rem;
 	}
 }
 
@@ -2143,6 +2097,62 @@ body:has(#loading-screen) .deck,
 	.project-card:focus-visible,
 	.project-card.is-peek {
 		z-index: 1;
+	}
+}
+
+/* Tied to the scroll: a card's picture grows from its corner as the card
+   arrives and shrinks away as the next card covers it. */
+@keyframes window-arrive {
+	from {
+		scale: 0.45;
+	}
+}
+
+@keyframes window-leave {
+	from {
+		scale: 1;
+		transform-origin: 100% 0;
+	}
+	to {
+		scale: 0.6;
+		transform-origin: 100% 0;
+	}
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.project-card .project-card__window {
+			transform-origin: 100% 100%;
+			animation: window-arrive linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+		.project-card .project-card__window {
+			animation-timeline: view(inline);
+			animation-range: entry 20% entry 100%;
+		}
+	}
+
+	/* Sticky cards stop moving, so their progress is read from the whole grid:
+	   card --i arrives one row pitch after the card before it. The 6 is the card count. */
+	@media (prefers-reduced-motion: no-preference) and (min-width: 1200px) and (min-height: 640px) and (max-aspect-ratio: 2/1) {
+		.projects-grid {
+			view-timeline: --stack;
+		}
+
+		.project-card .project-card__window {
+			--pitch: calc((100% - 100vh + 4rem) / 6);
+			--travel: calc(100vh - var(--stack-top));
+			--start: calc(var(--i) * var(--pitch));
+			animation: window-arrive linear both, window-leave linear forwards;
+			animation-timeline: --stack;
+			animation-range:
+				cover var(--start) cover calc(var(--start) + min(0.85 * var(--travel), var(--pitch))),
+				cover calc(var(--start) + var(--pitch) + 0.3 * var(--travel)) cover calc(var(--start) + var(--pitch) + var(--travel));
+		}
 	}
 }
 
@@ -2180,140 +2190,181 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== PROJECT DRAWER ===============*/
+/* The opened project is its own index card, grown: same column, same parts. */
 #project-drawer {
+	--cursor-tag: #1d4ed8;
 	position: fixed;
 	inset: 0;
 	z-index: var(--z-modal);
-	pointer-events: none;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	visibility: hidden;
 }
 
 #project-drawer.active {
-	pointer-events: all;
+	visibility: visible;
 }
 
 .project-drawer__backdrop {
 	position: absolute;
 	inset: 0;
-	background: rgba(0, 0, 0, 0);
-	transition: background 0.45s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-#project-drawer.active .project-drawer__backdrop {
-	background: rgba(0, 0, 0, 0.45);
+	background: rgb(0 0 0 / 45%);
 }
 
 .project-drawer__panel {
-	position: absolute;
-	top: 1rem;
-	right: 1rem;
-	bottom: 1rem;
-	width: min(31.25rem, calc(100vw - 2rem));
+	position: relative;
+	display: grid;
+	width: 100%;
+	max-width: var(--content-width);
+	max-height: 100%;
 	background: var(--body-color);
+	border: 1px solid var(--title-color);
+	border-radius: 0.45rem;
+	box-shadow: 6px 6px 0 var(--title-color);
+}
+
+.project-drawer__body {
+	display: grid;
+	gap: 1.25rem;
+	padding: 0.75rem;
 	overflow-y: auto;
-	display: flex;
-	flex-direction: column;
-	transform: translateX(calc(100% + 1rem));
-	transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+	overscroll-behavior: contain;
 }
 
-@media screen and (width < 768px) {
-	.project-drawer__panel {
-		top: 0;
-		right: 0;
-		bottom: 0;
-		width: 100vw;
-		transform: translateX(100%);
-	}
-}
-
-#project-drawer.active .project-drawer__panel {
-	transform: translateX(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.project-drawer__backdrop,
-	.project-drawer__panel {
-		transition: opacity 0.2s ease, background 0.2s ease;
-	}
-	.project-drawer__panel {
-		transform: none;
-		opacity: 0;
-		pointer-events: none;
-	}
-	#project-drawer.active .project-drawer__panel {
-		opacity: 1;
-		pointer-events: all;
-	}
-}
-
-.project-drawer__head {
-	position: sticky;
-	top: 0;
-	z-index: 1;
-	background: var(--body-color);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 1.25rem 1.5rem;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.project-drawer__tag {
-	font-size: 0.75rem;
-	font-weight: 500;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: var(--title-color);
+.project-drawer__body > .project-card__thumbnail {
+	order: -1;
+	gap: 1.25rem;
 }
 
 .project-drawer__close {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 1;
 	width: 2.75rem;
 	height: 2.75rem;
-	background: none;
-	border: none;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	border: 1px solid var(--title-color);
+	background: var(--body-color);
 	color: var(--title-color);
 	font-size: 1rem;
-	transition:
-		background 0.12s,
-		color 0.12s;
 }
 
-.project-drawer__close:hover {
+.project-drawer__close:is(:hover, :focus-visible) {
 	background: var(--title-color);
-	color: #fff;
+	color: var(--body-color);
 }
 
-.project-drawer__img-wrap {
-	width: 100%;
-	/* taller than 16:9 so wide desktop-screenshot shots get more room */
-	aspect-ratio: 3 / 2;
-	overflow: hidden;
-	background: var(--container-color);
-	flex-shrink: 0;
-	padding: 1rem;
-}
-
-.project-drawer__gallery {
-	flex-shrink: 0;
-	background: var(--container-color);
-	/* full-bleed image: no top/left/right padding, only a little below */
-	padding: 0 0 0.5rem;
-}
-
-.project-drawer__gallery .project-drawer__img-wrap {
-	padding: 0;
-}
-
+/* contain (not cover): never crop a screenshot of another shape. */
 .project-drawer__img {
-	width: 100%;
-	height: 100%;
-	/* contain (not cover): never crop the screenshot, letterbox in the
-	   container background instead */
 	object-fit: contain;
+	background: var(--container-color);
+}
+
+.project-card__tech:empty {
+	display: none;
+}
+
+@media (width < 768px) {
+	#project-drawer {
+		padding: 0;
+	}
+
+	.project-drawer__panel {
+		max-width: none;
+		height: 100%;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.project-drawer__body {
+		align-content: start;
+		padding-top: 4.25rem;
+	}
+}
+
+@media (min-width: 992px) {
+	.project-drawer__body {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 2rem;
+		padding-left: 2rem;
+	}
+
+	.project-drawer__body > .project-card__thumbnail {
+		order: 1;
+	}
+}
+
+/* The clicked card grows into the sheet; its picture, address and title travel on their own. */
+.project-card.is-open,
+#project-drawer.active .project-drawer__panel {
+	view-transition-name: project-sheet;
+}
+
+:is(.project-card.is-open, #project-drawer.active) .project-card__img {
+	view-transition-name: project-picture;
+}
+
+:is(.project-card.is-open, #project-drawer.active) .project-card__url {
+	view-transition-name: project-url;
+}
+
+:is(.project-card.is-open, #project-drawer.active) .project-card__title {
+	view-transition-name: project-title;
+}
+
+.is-turning::view-transition-group(*) {
+	animation-duration: 0.65s;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-turning::view-transition-group(project-sheet) {
+	overflow: clip;
+	background: var(--body-color);
+	border-radius: 0.45rem;
+	box-shadow: 6px 6px 0 var(--title-color);
+}
+
+/* One text leaves before the other arrives, so the two never overlap. */
+.is-turning::view-transition-old(project-sheet) {
+	animation-duration: 0.15s;
+}
+
+.is-turning::view-transition-new(project-sheet) {
+	animation-duration: 0.3s;
+	animation-delay: 0.12s;
+}
+
+/* Overrides the page turn in guide-transition.css: here the page only dims. */
+.is-turning::view-transition-old(root) {
+	animation: none;
+}
+
+.is-turning::view-transition-new(root) {
+	animation: sheet-dim 0.4s ease-out both;
+}
+
+@keyframes sheet-dim {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	#project-drawer.active :is(.project-card__question, .project-card__desc, .project-card__tech, .project-drawer__actions) {
+		animation: sheet-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+	}
+
+	#project-drawer.active :is(.project-card__tech, .project-drawer__actions) {
+		animation-delay: 0.25s;
+	}
+}
+
+@keyframes sheet-rise {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem);
+	}
 }
 
 /* Subtle transition when the preview switches (autoplay or thumbnail click). */
@@ -2361,9 +2412,8 @@ body:has(#loading-screen) .deck,
 .project-drawer__thumbs {
 	display: flex;
 	gap: 0.5rem;
-	margin-top: 0;
 	overflow-x: auto;
-	padding: 0.5rem;
+	padding: 3px;
 	scrollbar-width: thin;
 }
 
@@ -2457,60 +2507,12 @@ body:has(#loading-screen) .deck,
 	}
 }
 
-.project-drawer__content {
-	padding: 1.75rem 1.5rem 2.5rem;
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-}
-
-.project-drawer__meta {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 1rem;
-}
-
-.project-drawer__title {
-	font-size: clamp(1.25rem, 3vw, 1.75rem);
-	font-weight: 600;
-	color: var(--title-color);
-	line-height: 1.2;
-}
-
-.project-drawer__year {
-	font-size: 0.875rem;
-	color: var(--text-color-light);
-	font-style: italic;
-	flex-shrink: 0;
-}
-
-.project-drawer__desc {
-	font-size: 0.9375rem;
-	color: var(--text-color);
-	line-height: 1.65;
-}
-
-.project-drawer__tech {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-
-.project-drawer__chip {
-	font-size: 0.75rem;
-	font-weight: 500;
-	padding: 0.3rem 0.75rem;
-	border: 1px solid rgba(0, 0, 0, 0.15);
-	color: var(--text-color);
-	background: var(--container-color);
-}
-
 .project-drawer__actions {
 	display: flex;
 	gap: 1.25rem;
 	flex-wrap: wrap;
-	padding-top: 0.25rem;
+	margin-top: auto;
+	padding-block: 0.5rem;
 }
 
 .project-drawer__actions .stack-btn {
@@ -2531,7 +2533,7 @@ body:has(#loading-screen) .deck,
 	flex-direction: column;
 	align-items: center;
 	gap: 0;
-	font-size: 1.5rem;
+	font-size: 1.2rem;
 	font-weight: 400;
 	font-style: italic;
 	color: var(--title-color);
@@ -2565,16 +2567,12 @@ body:has(#loading-screen) .deck,
 /* On hover or keyboard focus the pen retraces the arrow: the curve eases in
    and out, then the head is drawn in the same stroke, no pop. */
 .work__all-link:hover .work__all-curve,
-.work__all-link:focus-visible .work__all-curve,
-a.seam-note:hover .work__all-curve,
-a.seam-note:focus-visible .work__all-curve {
+.work__all-link:focus-visible .work__all-curve {
 	animation: work-arrow-draw 0.45s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
 
 .work__all-link:hover .work__all-head,
-.work__all-link:focus-visible .work__all-head,
-a.seam-note:hover .work__all-head,
-a.seam-note:focus-visible .work__all-head {
+.work__all-link:focus-visible .work__all-head {
 	animation: work-arrow-draw 0.2s cubic-bezier(0.2, 0, 0.2, 1) 0.4s both;
 }
 
@@ -2591,11 +2589,7 @@ a.seam-note:focus-visible .work__all-head {
 	.work__all-link:hover .work__all-curve,
 	.work__all-link:focus-visible .work__all-curve,
 	.work__all-link:hover .work__all-head,
-	.work__all-link:focus-visible .work__all-head,
-	a.seam-note:hover .work__all-curve,
-	a.seam-note:focus-visible .work__all-curve,
-	a.seam-note:hover .work__all-head,
-	a.seam-note:focus-visible .work__all-head {
+	.work__all-link:focus-visible .work__all-head {
 		animation: none;
 	}
 }
@@ -2632,8 +2626,7 @@ a.seam-note:focus-visible .work__all-head {
 	align-items: center;
 	gap: 0.75rem 1.5rem;
 	flex-wrap: wrap;
-	max-width: calc(75rem - 4rem);
-	width: calc(100% - 4rem);
+	width: var(--content-width);
 	margin: 0 auto;
 	padding: 0.9rem 0;
 	border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -2951,13 +2944,6 @@ a.seam-note:focus-visible .work__all-head {
 	text-align: left;
 }
 
-@media (min-width: 768px) {
-	.skills .container {
-		max-width: min(104rem, 100% - 5vw);
-		margin-inline: auto;
-	}
-}
-
 .stack {
 	margin-top: 1.5rem;
 	counter-reset: category;
@@ -3265,17 +3251,16 @@ a.seam-note:focus-visible .work__all-head {
 	align-content: center;
 	align-items: center;
 	gap: 2rem;
-	max-width: 75rem;
-	width: 100%;
+	width: var(--content-width);
 	margin: 0 auto;
-	padding: calc(var(--sheet-radius) + 3rem) 2rem 2rem;
+	padding-block: calc(var(--sheet-radius) + 3rem) 2rem;
 }
 
 .contact__signature {
 	position: relative;
 	grid-column: 1 / -1;
 	font-family: "Shantell Sans", "Segoe Print", cursive;
-	font-size: min(21vw, 16rem);
+	font-size: min(16vw, 11rem);
 	font-weight: 400;
 	color: #ffffff;
 	line-height: 1.2;
@@ -3344,7 +3329,7 @@ a.seam-note:focus-visible .work__all-head {
 	max-width: 100%;
 	overflow-wrap: anywhere;
 	gap: 0.35em;
-	font-size: clamp(1rem, 3.8vw, 3rem);
+	font-size: clamp(1rem, 2.6vw, 2.1rem);
 	letter-spacing: -0.045em;
 }
 
@@ -3372,12 +3357,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 @media screen and (width < 992px) {
-	.contact__body {
-		padding-inline: 1.5rem;
-	}
-
 	.contact__footer {
-		width: calc(100% - 3rem);
 		/* Keep Back to top clear of the tucked status cards. */
 		padding-right: 3rem;
 	}
@@ -3417,7 +3397,7 @@ a.seam-note:focus-visible .work__all-head {
 .experience .section__title,
 .job,
 .roles {
-	width: min(78rem, 100% - 4rem);
+	width: var(--content-width);
 	max-width: none;
 	margin-inline: auto;
 	padding: 0;
@@ -3450,7 +3430,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .job-title {
-	font-size: clamp(1.15rem, 2.6vw, 2.25rem);
+	font-size: clamp(1.15rem, 2vw, 1.6rem);
 	letter-spacing: -0.05em;
 	line-height: 1.2;
 }
@@ -3560,20 +3540,20 @@ a.seam-note:focus-visible .work__all-head {
 .job-figure {
 	display: grid;
 	justify-items: start;
-	font: 1.35rem/1.3 "Shantell Sans", "Segoe Print", cursive;
+	font: 1.2rem/1.3 "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
 
 .job-figure strong {
 	margin-bottom: 0.06em;
-	font: 600 clamp(4.5rem, 9vw, 8.5rem) / 0.95 var(--body-font);
+	font: 600 clamp(3.5rem, 5vw, 4.5rem) / 0.95 var(--body-font);
 	letter-spacing: -0.075em;
 	color: var(--title-color);
 }
 
 .job-figure del {
 	position: relative;
-	font-size: 2.1rem;
+	font-size: 1.5rem;
 	text-decoration: none;
 	color: var(--text-color-light);
 }
@@ -3600,7 +3580,7 @@ a.seam-note:focus-visible .work__all-head {
 /* An answer on ruled paper: every line of text sits on a rule, the work is
    typed and the marks are in pen, with ticks in the margin. */
 .marking {
-	--rule: 2rem;
+	--rule: 1.8rem;
 	--gutter: 0.9rem;
 	--margin: clamp(2.75rem, 5vw, 4rem);
 	position: relative;
@@ -3624,7 +3604,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .marking :is(pre, b, .marking__tests) {
-	font-size: clamp(0.8rem, 1.2vw, 1rem);
+	font-size: clamp(0.8rem, 1.1vw, 0.9rem);
 }
 
 .marking pre {
@@ -3639,7 +3619,7 @@ a.seam-note:focus-visible .work__all-head {
 
 .marking__note {
 	margin-bottom: var(--rule);
-	font: 1.25rem / var(--rule) "Shantell Sans", "Segoe Print", cursive;
+	font: 1.1rem / var(--rule) "Shantell Sans", "Segoe Print", cursive;
 	text-align: right;
 	color: var(--cursor-tag);
 }
@@ -3682,7 +3662,7 @@ a.seam-note:focus-visible .work__all-head {
 	right: 1rem;
 	rotate: 6deg;
 	padding: 0.35rem 1.2rem;
-	font: 500 2rem/1.4 "Shantell Sans", "Segoe Print", cursive;
+	font: 500 1.6rem/1.4 "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
 
@@ -3729,7 +3709,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .thread__note {
-	font: 1.25rem "Shantell Sans", "Segoe Print", cursive;
+	font: 1.1rem "Shantell Sans", "Segoe Print", cursive;
 	text-align: right;
 	color: var(--cursor-tag);
 }
@@ -3766,7 +3746,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .roles h3 {
-	font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+	font-size: 1.1rem;
 	letter-spacing: -0.03em;
 }
 
@@ -3913,8 +3893,6 @@ a.seam-note:focus-visible .work__all-head {
 	grid-template-columns: 1fr 2fr;
 	align-items: center;
 	gap: clamp(2rem, 4vw, 3.5rem);
-	max-width: 73rem;
-	padding-inline: 1rem;
 }
 
 .building__mount {
@@ -4237,13 +4215,13 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .building__genre {
-	font: 1.35rem "Shantell Sans", "Segoe Print", cursive;
+	font: 1.2rem "Shantell Sans", "Segoe Print", cursive;
 	color: var(--title-color);
 	rotate: -3deg;
 }
 
 .building__name {
-	font-size: clamp(3.5rem, 8vw, 6.5rem);
+	font-size: clamp(2.75rem, 5vw, 4rem);
 	letter-spacing: -0.07em;
 	color: var(--title-color);
 	line-height: 1.1;
@@ -4286,9 +4264,6 @@ a.seam-note:focus-visible .work__all-head {
 @media screen and (width < 992px) {
 	.building__card {
 		grid-template-columns: 1fr;
-		max-width: 38rem;
-		margin-inline: auto;
-		padding-inline: clamp(1rem, 5vw, 1.5rem);
 	}
 
 	.building__tech {
@@ -4328,14 +4303,10 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 /*=============== AGENTS ===============*/
-.side-note--agents {
-	color: #c2410c;
-}
-
 .agents__lead,
 .studied__lead {
-	max-width: 46rem;
-	font-size: clamp(1.1rem, 2vw, 1.35rem);
+	max-width: 54rem;
+	font-size: clamp(1.05rem, 1.5vw, 1.2rem);
 	font-weight: var(--font-medium);
 	line-height: 1.5;
 	color: var(--title-color);
@@ -4398,20 +4369,11 @@ a.seam-note:focus-visible .work__all-head {
 
 @media screen and (width >= 992px) {
 	.agents.section {
-		--content-width: min(78rem, 100% - 4rem);
-		--step-art: clamp(9rem, 13vw, 12rem);
+		--step-art: 8.5rem;
 	}
 
 	.agents__step svg {
 		width: var(--step-art);
-	}
-
-	.agents__step h3 {
-		font-size: clamp(1.2rem, 1.7vw, 1.5rem);
-	}
-
-	.agents__step p {
-		font-size: 1rem;
 	}
 
 	.agents__step:not(:last-child)::after {
@@ -4431,10 +4393,6 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 @media screen and (width < 992px) {
-	.side-note--agents {
-		display: none;
-	}
-
 	.agents__foot {
 		padding-right: 3rem;
 	}
@@ -4446,7 +4404,6 @@ a.seam-note:focus-visible .work__all-head {
 
 @media screen and (width < 768px) {
 	.agents .section__title {
-		padding-inline: 1.25rem;
 		text-align: left;
 	}
 
@@ -4513,8 +4470,37 @@ a.seam-note:focus-visible .work__all-head {
 	transition-duration: 0.9s;
 }
 
+/* Titles rise word by word, each from behind its own line. */
+[data-reveal="words"] {
+	opacity: 1;
+	transform: none;
+}
+
+.word {
+	display: inline-block;
+	clip-path: inset(-0.3em -0.15em -0.12em);
+}
+
+.word > span {
+	display: inline-block;
+	transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 60ms);
+}
+
+[data-reveal="words"]:not(.revealed) .word > span {
+	translate: 0 120%;
+}
+
+/* Paper is laid on the page at a slant and settles straight. */
+[data-reveal="paper"]:not(.revealed) {
+	transform: translateY(5rem) rotate(2.5deg);
+}
+
+[data-reveal="paper"] {
+	transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+}
+
 @media (prefers-reduced-motion: reduce) {
-	[data-reveal] {
+	[data-reveal]:not(.revealed) {
 		opacity: 1;
 		transform: none;
 		transition: none;
@@ -4573,7 +4559,7 @@ a.seam-note:focus-visible .work__all-head {
 
 .github__heading,
 .github__grid {
-	width: min(78rem, 100% - 4rem);
+	width: var(--content-width);
 	margin-inline: auto;
 }
 
@@ -4583,7 +4569,7 @@ a.seam-note:focus-visible .work__all-head {
 
 /* The rule under this row is the ledge the cat leans on. */
 .github__host {
-	--cat-width: clamp(6.5rem, 11vw, 10rem);
+	--cat-width: clamp(6rem, 9vw, 7.5rem);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) var(--cat-width);
 	/* Room for the longest comment (three lines), so the list never moves. */
@@ -4732,7 +4718,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .gh-stats strong {
-	font-size: clamp(3rem, 5vw, 4.5rem);
+	font-size: clamp(2.25rem, 3.5vw, 3rem);
 	color: var(--cursor-tag);
 }
 
@@ -4743,7 +4729,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .gh-streaks strong {
-	font-size: 1.65rem;
+	font-size: 1.35rem;
 }
 
 .gh-heat {
@@ -4806,7 +4792,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .github__index h3 {
-	font-size: clamp(1.6rem, 2.5vw, 2rem);
+	font-size: 1.35rem;
 	font-weight: var(--font-semibold);
 	letter-spacing: -0.04em;
 }
@@ -4817,7 +4803,7 @@ a.seam-note:focus-visible .work__all-head {
 	grid-template-columns: 2.25rem auto 1fr auto;
 	align-items: center;
 	gap: 0.35rem 0.8rem;
-	padding-block: 1.1rem;
+	padding-block: 0.8rem;
 	border-bottom: 1px solid #c8c5d4;
 	font-size: var(--small-font-size);
 	color: var(--text-color);
@@ -4840,7 +4826,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .github__repo-info strong {
-	font-size: 1.2rem;
+	font-size: 1.05rem;
 	font-weight: var(--font-semibold);
 	letter-spacing: -0.025em;
 	color: var(--title-color);

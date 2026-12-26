@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
     <link rel="stylesheet" href="assets/css/boot.css" />
 
-    <title>Minh Quan - Portfolio</title>
+    <title>Minh Quan (Wan) - Portfolio</title>
 
     <meta name="description"
         content="Software engineer with a focus on data. I build production systems end to end: intelligent backends, data pipelines, and automated workflows that help businesses run more efficiently.">
@@ -435,7 +435,6 @@
         <!--=============== AGENTS ===============-->
         <section class="agents section" id="agents" data-header-color="#FFE4CC" data-header-accent="#EA580C">
             <h2 class="section__title">how I run agent <em>teams</em></h2>
-            <p class="side-note side-note--agents" aria-hidden="true">a small dev team<br>on one machine</p>
 
             <div class="agents__wrap container">
                 <p class="agents__lead">
@@ -883,18 +882,6 @@
                     <button autofocus aria-label="Close Greyfall viewer"><span aria-hidden="true">×</span></button>
                 </form>
             </dialog>
-            <a href="#work" class="seam-note">
-                <span>there's more below</span>
-                <svg aria-hidden="true" viewBox="0 0 110 52" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <g class="work__all-ghost">
-                        <path d="M 12 22 C 16 2 90 2 82 44" />
-                        <path d="M 75 36 C 77 40 79 43 82 46 C 85 42 88 38 90 36" />
-                    </g>
-                    <path class="work__all-curve" pathLength="1" d="M 12 22 C 16 2 90 2 82 44" />
-                    <path class="work__all-head" pathLength="1" d="M 75 36 C 77 40 79 43 82 46 C 85 42 88 38 90 36" />
-                </svg>
-            </a>
         </section>
 
         <!--=============== WORK ===============-->
@@ -908,9 +895,11 @@
                         data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
                     <span class="project-card__tab" aria-hidden="true"><b>01</b> Tierra Chatbot</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">tierra-agent.vercel.app</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra Chatbot showing a jewellery recommendation" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">tierra-agent.vercel.app</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/tierra-agent.png" width="3672" height="2103" alt="Tierra Chatbot showing a jewellery recommendation" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -928,9 +917,11 @@
                     data-tech="FastAPI, React, PostgreSQL, Docker">
                     <span class="project-card__tab" aria-hidden="true"><b>02</b> eAssess</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">eassess.vercel.app</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/exam.png" width="3783" height="2070" alt="Online Assessment Platform" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">eassess.vercel.app</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/exam.png" width="3783" height="2070" alt="Online Assessment Platform" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -948,9 +939,11 @@
                     data-tech="Python, FastAPI, LangChain, OpenAI" data-github="https://github.com/nauqh/ti">
                     <span class="project-card__tab" aria-hidden="true"><b>03</b> T.i.</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">github.com/nauqh/ti</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/ti-thumbnail.png" width="2921" height="1549" alt="AI Teaching Assistant" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">github.com/nauqh/ti</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/ti-thumbnail.png" width="2921" height="1549" alt="AI Teaching Assistant" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -968,9 +961,11 @@
                     data-tech="Python, hikari, lightbulb, Lavalink" data-github="https://github.com/nauqh/alfred">
                     <span class="project-card__tab" aria-hidden="true"><b>04</b> alfred</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">nauqh.github.io/alfred</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/alfred.png" width="3780" height="1956" alt="alfred" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">nauqh.github.io/alfred</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/alfred.png" width="3780" height="1956" alt="alfred" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -984,13 +979,15 @@
                 </a>
 
                 <a href="https://github.com/nauqh/fb-agent" class="project-card" aria-label="fb-agent: Publishing automation, view project" style="--i: 4" target="_blank"
-                    data-images="assets/img/fb-agent-1.png,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
+                    data-images="assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
                     data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
                     <span class="project-card__tab" aria-hidden="true"><b>05</b> fb-agent</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">github.com/nauqh/fb-agent</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/fb-agent-1.webp" width="1600" height="985" alt="fb-agent overview of posts, reach and engagement for one Facebook Page" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">github.com/nauqh/fb-agent</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/fb-agent-1.webp" width="1600" height="985" alt="fb-agent overview of posts, reach and engagement for one Facebook Page" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -1006,9 +1003,11 @@
                 <a href="https://www.minuri.tech/" class="project-card" aria-label="Minuri: Mobile city guide, view project" style="--i: 5">
                     <span class="project-card__tab" aria-hidden="true"><b>06</b> Minuri</span>
                     <div class="project-card__thumbnail">
-                        <span class="project-card__url">minuri.tech</span>
-                        <div class="project-card__img">
-                            <img src="assets/img/minuri.png" width="3808" height="1990" alt="Minuri" loading="lazy">
+                        <div class="project-card__window">
+                            <span class="project-card__url">minuri.tech</span>
+                            <div class="project-card__img">
+                                <img src="assets/img/minuri.png" width="3808" height="1990" alt="Minuri" loading="lazy">
+                            </div>
                         </div>
                     </div>
                     <div class="project-card__info" data-cursor="view project">
@@ -1170,34 +1169,35 @@
     <div id="project-drawer" aria-hidden="true">
         <div class="project-drawer__backdrop" id="drawerBackdrop"></div>
         <aside class="project-drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-            <div class="project-drawer__head">
-                <span class="project-drawer__tag" id="drawerTag"></span>
-                <button class="project-drawer__close" id="drawerClose" aria-label="Close">✕</button>
-            </div>
-            <div class="project-drawer__gallery">
-                <div class="project-drawer__img-wrap">
-                    <img class="project-drawer__img" id="drawerImg" src="" alt="">
-                </div>
-                <div class="project-drawer__thumbs" id="drawerThumbs" hidden></div>
-            </div>
-            <div class="project-drawer__content">
-                <div class="project-drawer__meta">
-                    <h2 class="project-drawer__title" id="drawerTitle"></h2>
-                    <span class="project-drawer__year" id="drawerYear"></span>
-                </div>
-                <p class="project-drawer__desc" id="drawerDesc"></p>
-                <div class="project-drawer__tech" id="drawerTech"></div>
-                <div class="project-drawer__actions">
-                    <div class="stack-btn-wrapper stack-btn-wrapper--dark">
-                        <div class="stack-btn__shadow-back"></div>
-                        <div class="stack-btn__shadow-mid"></div>
-                        <a id="drawerLink" href="#" target="_blank" class="stack-btn stack-btn--dark">visit project</a>
+            <button class="project-drawer__close" id="drawerClose" aria-label="Close">✕</button>
+            <div class="project-drawer__body">
+                <div class="project-card__info">
+                    <p class="project-card__meta"><span id="drawerTag"></span> <span class="project-card__year" id="drawerYear"></span></p>
+                    <h2 class="project-card__title" id="drawerTitle"></h2>
+                    <p class="project-card__question" id="drawerQuestion"></p>
+                    <p class="project-card__desc" id="drawerDesc"></p>
+                    <ul class="project-card__tech" id="drawerTech"></ul>
+                    <div class="project-drawer__actions">
+                        <div class="stack-btn-wrapper stack-btn-wrapper--dark">
+                            <div class="stack-btn__shadow-back"></div>
+                            <div class="stack-btn__shadow-mid"></div>
+                            <a id="drawerLink" href="#" target="_blank" class="stack-btn stack-btn--dark">visit project</a>
+                        </div>
+                        <div class="stack-btn-wrapper" id="drawerGithubWrapper">
+                            <div class="stack-btn__shadow-back"></div>
+                            <div class="stack-btn__shadow-mid"></div>
+                            <a id="drawerGithub" href="#" target="_blank" class="stack-btn">github</a>
+                        </div>
                     </div>
-                    <div class="stack-btn-wrapper" id="drawerGithubWrapper">
-                        <div class="stack-btn__shadow-back"></div>
-                        <div class="stack-btn__shadow-mid"></div>
-                        <a id="drawerGithub" href="#" target="_blank" class="stack-btn">github</a>
+                </div>
+                <div class="project-card__thumbnail">
+                    <div class="project-card__window">
+                        <span class="project-card__url" id="drawerUrl"></span>
+                        <div class="project-card__img">
+                            <img class="project-drawer__img" id="drawerImg" src="" alt="">
+                        </div>
                     </div>
+                    <div class="project-drawer__thumbs" id="drawerThumbs" hidden></div>
                 </div>
             </div>
         </aside>

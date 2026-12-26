@@ -11,6 +11,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 - **Notebook motif.** Shantell Sans margin notes, sticker seams between
   sections, hard offset shadows (no blur) and the "verb I *word*" section
   titles. They tie the page to the handwritten "Systems" in the hero.
+- **One column.** Every section starts on the same left edge and shares one
+  width (`--content-width`, 70rem) and one title size (`--section-title`).
+  Sections used to have seven widths and start on six different lines, and most
+  put a second giant under a 60px title, so the page felt scattered and
+  crowded in a 1280x680 window. Now each section has one big thing and its
+  main block fits that window. A margin note must sit beside what it
+  explains; the free-floating ones were removed.
 - **Computer sketch.** The blue case borrows the work section's palette.
   It types "Hello, World!" while the page opens and keeps it on screen.
   A click swaps it for the live Melbourne time.
@@ -27,7 +34,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   click elsewhere folds it back. Past the hero it springs off the edge
   with the nav as you scroll down, so it never covers the content you are
   reading, and comes back with the nav when you scroll up. It stays hidden
-  whenever any part of Projects or its detail drawer is visible.
+  whenever any part of Projects or an opened project is visible.
   The current card uses the site's charcoal ink and a hard shadow.
   The others stay white with fine gray outlines so "now" stands out.
   Tucked, only the centered icon shows. Compact cards keep readable type
@@ -75,6 +82,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   full cards took five screens, so they flip sideways and the next card
   peeks in from the edge. The numbered tabs show the position; no separate
   picker.
+  Each picture grows from its corner as its card arrives and shrinks as the
+  next one covers it, tied to the scroll. A clicked card grows into the
+  opened project: the picture, address and title travel, the rest swaps.
+  Closing puts it back in its slot. A side panel broke that link.
 - **Answers stay near the tap.** On phones the tool categories are short
   rows and their sentence moves into the panel below, so a tap changes
   something on the same screen. Controls are at least 44px tall, except the
@@ -99,7 +110,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   First visits and reloads share a slow opening. The parts and counter
   ease up to speed together once the page loads or after 1.9s.
   The percentage tracks the boot sequence, not downloaded bytes.
-  Titles get one emphasis pass, the note peel shows there are more pages,
+  Titles rise word by word and get one emphasis pass, papers land at a slant
+  and settle straight, the note peel shows there are more pages,
   the ruler's strips grow in date order so the overlaps appear as they
   happened, the answer is marked line by line, and the gallery advances with a pause button. Nothing loops in the
   background. Everything checks `prefers-reduced-motion`.

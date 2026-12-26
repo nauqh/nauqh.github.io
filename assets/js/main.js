@@ -120,16 +120,6 @@ if (computer) {
 	});
 }
 
-/*=============== SEAM NOTE LINKS ===============*/
-// In-page links on the seam notes glide to their section through Lenis
-// instead of the browser's instant jump.
-document.querySelectorAll('a.seam-note[href^="#"]').forEach((link) => {
-	link.addEventListener("click", (e) => {
-		e.preventDefault();
-		lenis.scrollTo(link.hash, { immediate: calm });
-	});
-});
-
 /*=============== MODAL FOCUS ===============*/
 // While a modal is open the rest of the page goes inert, so Tab stays inside it.
 // Returns the undo, which also hands focus back to whatever opened the modal.
@@ -460,13 +450,39 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".degrees li"),
 		document.querySelector(".job"),
 		document.querySelector(".roles"),
+		document.querySelector(".about__portrait"),
 		document.querySelector(".github__grid"),
-		document.querySelector(".building__card"),
+		document.querySelector(".building__name"),
+		document.querySelector(".building__mount"),
 		document.querySelector(".archive__table"),
 		document.querySelector(".error__card"),
 	].filter(Boolean);
 
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
+
+	// Titles rise word by word, each from behind its own line.
+	const titles = calm ? [] : document.querySelectorAll(".section__title, .building__name");
+	for (const title of titles) {
+		title.dataset.reveal = "words";
+		const texts = [];
+		const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+		while (walker.nextNode()) texts.push(walker.currentNode);
+		let i = 0;
+		for (const text of texts) {
+			text.replaceWith(...text.data.split(/(\s+)/).map((part) => {
+				if (!part.trim()) return part;
+				const word = document.createElement("span");
+				word.className = "word";
+				word.style.setProperty("--i", i++);
+				word.append(document.createElement("span"));
+				word.firstChild.textContent = part;
+				return word;
+			}));
+		}
+	}
+	for (const paper of document.querySelectorAll(".about__portrait, .job, .building__mount, .github__grid, .error__card")) {
+		paper.dataset.reveal = "paper";
+	}
 
 	[
 		".about__content p",
@@ -547,33 +563,76 @@ document.addEventListener("DOMContentLoaded", function () {
 		void btn.offsetWidth;
 		btn.style.animation = "";
 	}
+	const drawerQuestion = document.getElementById("drawerQuestion");
+	const drawerUrl = document.getElementById("drawerUrl");
 	const drawerDesc = document.getElementById("drawerDesc");
 	const drawerTech = document.getElementById("drawerTech");
 	const drawerLink = document.getElementById("drawerLink");
 	const drawerGithub = document.getElementById("drawerGithub");
 	const drawerGithubWrapper = document.getElementById("drawerGithubWrapper");
 
+	// The card on screen grows into the sheet and shrinks back into its place.
+	// Without motion, support or a card in view, the sheet just appears.
+	let openCard = null;
+	let turning = null;
+	function morph(card, update, closing) {
+		const root = document.documentElement;
+		const box = card.getBoundingClientRect();
+		const inView = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+		if (calm || !document.startViewTransition || !inView) return update();
+		document.querySelector(".project-card.is-open")?.classList.remove("is-open");
+		root.classList.add("is-turning");
+		card.classList.toggle("is-open", !closing);
+		const turn = document.startViewTransition(() => {
+			update();
+			card.classList.toggle("is-open", closing);
+		});
+		turning = turn;
+		// Rejects when a newer turn cuts this one short, which is fine.
+		turn.ready.catch(() => {});
+		turn.finished.finally(() => {
+			if (turning !== turn) return;
+			card.classList.remove("is-open");
+			root.classList.remove("is-turning");
+		});
+	}
+
 	function openDrawer(card) {
+		if (openCard) return;
+		openCard = card;
+		const opener = document.activeElement;
+		morph(card, () => {
+			// The second press of a double click can take the focus first.
+			opener.focus({ preventScroll: true });
+			showDrawer(card);
+		}, false);
+	}
+
+	function closeDrawer() {
+		if (openCard) morph(openCard, hideDrawer, true);
+		openCard = null;
+	}
+
+	function showDrawer(card) {
 		drawerTag.textContent =
 			card.querySelector(".project-card__tag")?.textContent || "";
 		drawerTitle.textContent =
 			card.querySelector(".project-card__title")?.textContent || "";
 		drawerYear.textContent =
 			card.querySelector(".project-card__year")?.textContent || "";
+		drawerQuestion.textContent = card.querySelector(".project-card__question").textContent;
+		drawerUrl.textContent = card.querySelector(".project-card__url").textContent;
 	const cardImg = card.querySelector(".project-card__img img");
-	// Multi-image gallery: a card can carry data-images="a.png,b.png" and the
-	// drawer shows a main shot plus clickable thumbnails. Without it, the
-	// single card thumbnail is used as before.
-	const images = (card.dataset.images || "")
-		.split(",")
-		.map((s) => s.trim())
-		.filter(Boolean);
+	// The sheet opens on the picture that was clicked and keeps its shape.
+	// A card can carry data-images="a.png,b.png" for more shots with thumbnails.
+	drawerImg.src = cardImg.src;
+	drawerImg.alt = cardImg.alt;
+	drawerImg.style.aspectRatio = `${cardImg.getAttribute("width")} / ${cardImg.getAttribute("height")}`;
+	const images = card.dataset.images ? [cardImg.getAttribute("src"), ...card.dataset.images.split(",")] : [];
 	if (images.length > 0) {
-		drawerImg.src = images[0];
-		drawerImg.alt = cardImg?.alt || drawerTitle.textContent;
 		drawerImg.onerror = () => {
 			// Gallery files may not exist yet - fall back to the card shot.
-			if (cardImg?.src) drawerImg.src = cardImg.src;
+			if (drawerImg.src !== cardImg.src) drawerImg.src = cardImg.src;
 			drawerThumbs.hidden = true;
 		};
 		drawerThumbs.hidden = false;
@@ -639,8 +698,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		});
 		startAuto();
 	} else {
-		drawerImg.src = cardImg?.src || "";
-		drawerImg.alt = cardImg?.alt || "";
 		drawerImg.onerror = null;
 		drawerThumbs.hidden = true;
 		drawerThumbs.innerHTML = "";
@@ -653,7 +710,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		drawerTech.innerHTML = (card.dataset.tech || "")
 			.split(",")
 			.filter(Boolean)
-			.map((t) => `<span class="project-drawer__chip">${t.trim()}</span>`)
+			.map((t) => `<li>${t.trim()}</li>`)
 			.join("");
 		drawerLink.href = card.href;
 		const github = card.dataset.github;
@@ -667,11 +724,12 @@ document.addEventListener("DOMContentLoaded", function () {
 		projectDrawer.setAttribute("aria-hidden", "false");
 		projectDrawer.inert = false;
 		releaseDrawer = holdFocus(projectDrawer);
+		document.querySelector(".cursor-tag")?.classList.remove("is-on");
 		lenis.stop();
 		document.body.style.overflow = "hidden";
 	}
 
-	function closeDrawer() {
+	function hideDrawer() {
 		releaseDrawer?.();
 		releaseDrawer = null;
 		projectDrawer.classList.remove("active");
@@ -723,8 +781,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	drawerBackdrop.addEventListener("click", closeDrawer);
 	drawerClose.addEventListener("click", closeDrawer);
 	document.addEventListener("keydown", (e) => {
-		if (e.key === "Escape" && projectDrawer.classList.contains("active"))
-			closeDrawer();
+		if (e.key === "Escape") closeDrawer();
 	});
 });
 
