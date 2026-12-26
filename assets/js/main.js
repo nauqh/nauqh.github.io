@@ -240,6 +240,7 @@ navClose.addEventListener("click", closeNav);
 document.querySelectorAll("[data-close]").forEach((link) => {
 	link.addEventListener("click", (e) => {
 		closeNav();
+		lastScroll = Infinity;
 		// The footer is the last thing on the page: go to the end.
 		if (link.hash === "#contact" && link.pathname === location.pathname) {
 			e.preventDefault();
@@ -255,7 +256,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 /*=============== HIDE/SHOW HEADER ON SCROLL ===============*/
-let lastScroll = 0;
+// Infinity makes the next scroll count as upward, so a jump to a section keeps the header.
+let lastScroll = Infinity;
 const _header = document.getElementById("header");
 const _colorSections = Array.from(
 	document.querySelectorAll("section[data-header-color]"),
@@ -325,7 +327,8 @@ lenis.on("scroll", ({ scroll, limit }) => {
 		_header.classList.add("header--hidden");
 	} else if (scroll > lastScroll) {
 		_header.classList.add("header--hidden");
-	} else {
+	} else if (scroll < lastScroll) {
+		// Lenis emits again, without moving, once a scroll settles.
 		_header.classList.remove("header--hidden");
 	}
 	lastScroll = scroll;

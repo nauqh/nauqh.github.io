@@ -20,3 +20,14 @@ for (const width of [390, 1440]) {
 		await trigger.click({ trial: true });
 	});
 }
+
+test("keyboard focus brings back a header that scrolled away", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/");
+	const header = page.locator("#header");
+	await page.mouse.wheel(0, 700);
+	await page.mouse.wheel(0, 700);
+	await expect(header).not.toBeInViewport();
+	await page.keyboard.press("Tab");
+	await expect(header.locator(":focus-visible")).toBeInViewport();
+});
