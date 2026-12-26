@@ -28,27 +28,6 @@ test("projects flip sideways with a swipe", async ({ page }) => {
 	expect(await track.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
-test("a tapped tool category changes a panel on the same screen", async ({ page }) => {
-	await page.goto("/");
-	for (const width of [320, 390]) {
-		await page.setViewportSize({ width, height: 640 });
-		for (const tab of await page.locator(".stack").getByRole("tab").all()) {
-			await tab.tap();
-			const layout = await page.locator(".stack__tools:not([inert])").evaluate((panel) => {
-				const box = panel.getBoundingClientRect();
-				const rows = document.querySelector(".stack [role=tablist]").getBoundingClientRect();
-				return {
-					reach: box.top - rows.top,
-					// .main clips, so page overflow never reveals this.
-					spill: [...panel.querySelectorAll("*")].filter(el => el.getBoundingClientRect().right > box.right + 1).length,
-				};
-			});
-			expect(layout.reach).toBeLessThan(320);
-			expect(layout.spill).toBe(0);
-		}
-	}
-});
-
 test("the header and status deck stay away while you read", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/#agents");

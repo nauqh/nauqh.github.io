@@ -86,11 +86,16 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   next one covers it, tied to the scroll. A clicked card grows into the
   opened project: the picture, address and title travel, the rest swaps.
   Closing puts it back in its slot. A side panel broke that link.
-- **Answers stay near the tap.** On phones the tool categories are short
-  rows and their sentence moves into the panel below, so a tap changes
-  something on the same screen. Controls are at least 44px tall, except the
-  Greyfall thumbnails, which repeat the arrows. Titles align left with the
-  text under them.
+- **Topics are things.** Each topic in what I use sits in the thing it is
+  about: a message, a database, a server, a browser window. All four are open,
+  because the hover list hid three of them. The drawing beside each one does
+  its job once as you reach it, and the pipe's shelf runs into the database.
+  The section is two windows tall at 1280x680, so each topic and its drawing
+  fit in one.
+- **Answers stay near the tap.** A tapped tool swaps in its projects inside
+  its own card, which keeps its height, so nothing else on the screen moves.
+  Controls are at least 44px tall, except the Greyfall thumbnails, which
+  repeat the arrows. Titles align left with the text under them.
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.

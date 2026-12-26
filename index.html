@@ -327,7 +327,7 @@
         <!--=============== SKILLS ===============-->
         <section class="skills section" id="skills" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
             <h2 class="section__title container">what I <em>use</em></h2>
-            <p class="side-note" aria-hidden="true">the tools I<br>reach for most</p>
+            <p class="side-note" aria-hidden="true">the tools I reach for most</p>
 
             <template id="stack-projects">
                 <div class="stack__projects">
@@ -336,97 +336,174 @@
                 </div>
             </template>
             <div class="stack container">
-                <article class="stack__card" style="--paper: #7dd3fc">
-                    <img class="stack__art" src="assets/img/stack-ai.svg" width="180" height="138" alt="">
-                    <h3 class="stack__label">AI &amp; LLMs</h3>
-                    <p class="stack__headline">I build AI assistants that find relevant information, answer questions and hand off complex requests to people.</p>
-                    <div class="stack__tier">
-                        <span class="stack__tier-label">core</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langchain.svg)">LangChain</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pydantic.svg)">Pydantic AI</li>
-                            <li><i class="bx bx-vector" aria-hidden="true"></i>pgvector</li>
-                        </ul>
-                    </div>
-                    <div class="stack__tier stack__tier--muted">
-                        <span class="stack__tier-label">familiar</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/qdrant.svg)">Qdrant</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langgraph.svg)">LangGraph</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/openai.svg)">OpenAI</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlegemini.svg)">Gemini</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/openrouter.svg)">OpenRouter</li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="stack__card" style="--paper: #f9a8d4">
-                    <img class="stack__art" src="assets/img/stack-data.svg" width="180" height="138" alt="">
-                    <h3 class="stack__label">Data</h3>
-                    <p class="stack__headline">I build pipelines that combine data from different sources and check its quality before teams use it for reporting.</p>
-                    <div class="stack__tier">
-                        <span class="stack__tier-label">core</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/python.svg)">Python</li>
-                            <li><i class="bx bx-data" aria-hidden="true"></i>SQL</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pandas.svg)">Pandas</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apacheairflow.svg)">Airflow</li>
-                        </ul>
-                    </div>
-                    <div class="stack__tier stack__tier--muted">
-                        <span class="stack__tier-label">familiar</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachespark.svg)">PySpark</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachekafka.svg)">Kafka</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/dbt.svg)">dbt</li>
-                            <li><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Power BI</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/metabase.svg)">Metabase</li>
-                        </ul>
+                <article class="stack__item" style="--card: 1; --art: 1">
+                    <svg class="stack__art" viewBox="38 12 276 188" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <g transform="rotate(-9 108 114)">
+                            <path fill="#111" d="M58 44h100v142H58z"/>
+                            <path fill="#d4e5ff" d="M52 38h100v142H52z"/>
+                            <path d="M68 62h50M68 78h66M68 94h66"/>
+                        </g>
+                        <g transform="rotate(5 186 108)">
+                            <path fill="#111" d="M127 26h118v166H127z"/>
+                            <path d="M121 20h118v166H121z"/>
+                            <path class="art-mark" pathLength="1" stroke="#fcd34d" stroke-width="15" stroke-linecap="butt" d="M136 104h88"/>
+                            <path d="M138 44h52M138 64h84M138 84h84M138 104h84M138 124h84M138 144h84M138 164h48"/>
+                        </g>
+                        <g class="art-lens">
+                            <path stroke-width="15" d="m250 146 36 40"/>
+                            <circle cx="222" cy="114" r="42" fill="#7dd3fc"/>
+                            <path class="art-mark" pathLength="1" stroke="#fcd34d" stroke-width="24" stroke-linecap="butt" d="M185 114h74"/>
+                            <path stroke-width="6" d="M194 114h56M201 90h42M201 138h42"/>
+                        </g>
+                        <path d="m284 58 11-9m-19-6 4-14m16 48h14"/>
+                    </svg>
+                    <div class="stack__card stack__card--message">
+                        <h3 class="stack__label">AI &amp; LLMs</h3>
+                        <p class="stack__headline">I build AI assistants that find relevant information, answer questions and hand off complex requests to people.</p>
+                        <div class="stack__tier">
+                            <span class="stack__tier-label">core</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langchain.svg)">LangChain</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pydantic.svg)">Pydantic AI</li>
+                                <li><i class="bx bx-vector" aria-hidden="true"></i>pgvector</li>
+                            </ul>
+                        </div>
+                        <div class="stack__tier stack__tier--muted">
+                            <span class="stack__tier-label">familiar</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/qdrant.svg)">Qdrant</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langgraph.svg)">LangGraph</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/openai.svg)">OpenAI</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlegemini.svg)">Gemini</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/openrouter.svg)">OpenRouter</li>
+                            </ul>
+                        </div>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #fcd34d">
-                    <img class="stack__art" src="assets/img/stack-backend.svg" width="180" height="138" alt="">
-                    <h3 class="stack__label">Backend &amp; Infra</h3>
-                    <p class="stack__headline">I design APIs, build the services behind them and manage how those services run in production.</p>
-                    <div class="stack__tier">
-                        <span class="stack__tier-label">core</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/fastapi.svg)">FastAPI</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/postgresql.svg)">PostgreSQL</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/docker.svg)">Docker</li>
-                        </ul>
-                    </div>
-                    <div class="stack__tier stack__tier--muted">
-                        <span class="stack__tier-label">familiar</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nestjs.svg)">NestJS</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/supabase.svg)">Supabase</li>
-                            <li style="--logo: url(https://unpkg.com/boxicons@2.1.4/svg/logos/bxl-aws.svg)">AWS</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/terraform.svg)">Terraform</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlecloud.svg)">Google Cloud</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/githubactions.svg)">GitHub Actions</li>
-                        </ul>
+                <article class="stack__item" style="--card: 3; --art: 4">
+                    <svg class="stack__art" viewBox="25 4 292 190" preserveAspectRatio="xMaxYMid" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <g class="art-drop">
+                            <circle style="--i: 0" cx="44" cy="30" r="12" fill="#fcd34d"/>
+                            <path style="--i: 1" fill="#7dd3fc" d="m78 6 15 25H63z"/>
+                            <path style="--i: 2" fill="#c4b5fd" d="m100 26 20-6 6 20-20 6z"/>
+                        </g>
+                        <path fill="none" d="M212 176h200"/>
+                        <g class="art-blocks" fill="#f9a8d4">
+                            <path style="--i: 0" d="M354 148h24v24h-24z"/>
+                            <path style="--i: 1" d="M321 148h24v24h-24z"/>
+                            <path style="--i: 2" d="M288 148h24v24h-24z"/>
+                            <path style="--i: 3" d="M255 148h24v24h-24z"/>
+                            <path style="--i: 4" d="M222 148h24v24h-24z"/>
+                        </g>
+                        <g fill="none" stroke-linecap="butt">
+                            <path stroke-width="50" d="M87 98v24q0 44 44 44h73"/>
+                            <path stroke-width="50" d="M81 92v24q0 44 44 44h75"/>
+                            <path stroke="#f9a8d4" stroke-width="44" d="M81 92v24q0 44 44 44h75"/>
+                        </g>
+                        <path d="M36 62h90l-18 28H54z"/>
+                        <path d="M28 52h106v12H28zM50 90h62v13H50zM124 129h13v62h-13zM196 129h13v62h-13z"/>
+                    </svg>
+                    <div class="stack__card stack__card--database">
+                        <h3 class="stack__label">Data</h3>
+                        <p class="stack__headline">I build pipelines that combine data from different sources and check its quality before teams use it for reporting.</p>
+                        <div class="stack__tier">
+                            <span class="stack__tier-label">core</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/python.svg)">Python</li>
+                                <li><i class="bx bx-data" aria-hidden="true"></i>SQL</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pandas.svg)">Pandas</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apacheairflow.svg)">Airflow</li>
+                            </ul>
+                        </div>
+                        <div class="stack__tier stack__tier--muted">
+                            <span class="stack__tier-label">familiar</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachespark.svg)">PySpark</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachekafka.svg)">Kafka</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/dbt.svg)">dbt</li>
+                                <li><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Power BI</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/metabase.svg)">Metabase</li>
+                            </ul>
+                        </div>
                     </div>
                 </article>
-                <article class="stack__card" style="--paper: #c4b5fd">
-                    <img class="stack__art" src="assets/img/stack-frontend.svg" width="180" height="138" alt="">
-                    <h3 class="stack__label">Frontend</h3>
-                    <p class="stack__headline">I turn designs into responsive interfaces that guide people through tasks and make it clear how to recover from errors.</p>
-                    <div class="stack__tier">
-                        <span class="stack__tier-label">core</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/typescript.svg)">TypeScript</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/react.svg)">React</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nextdotjs.svg)">Next.js</li>
-                        </ul>
+                <article class="stack__item" style="--card: 6; --art: 6">
+                    <svg class="stack__art" viewBox="4 6 322 206" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path fill="#111" d="M12 154h98v56H12zM118 154h98v56h-98zM224 154h98v56h-98z"/>
+                        <path d="M6 148h98v56H6zM218 148h98v56h-98z"/>
+                        <path fill="#7dd3fc" d="M112 148h98v56h-98z"/>
+                        <path d="M20 158v36m14-36v36m14-36v36m14-36v36m14-36v36m14-36v36m36-36v36m14-36v36m14-36v36m14-36v36m14-36v36m14-36v36m36-36v36m14-36v36m14-36v36m14-36v36m14-36v36m14-36v36"/>
+                        <g class="art-crate">
+                            <path fill="none" d="M214 24v24m0 14-42 28m42-28 42 28"/>
+                            <path fill="#111" d="M205 46h18v16h-18z"/>
+                            <path fill="#111" d="M167 96h106v52H167z"/>
+                            <path fill="#fcd34d" d="M161 90h106v56H161z"/>
+                            <path d="M175 100v36m13-36v36m13-36v36m13-36v36m13-36v36m13-36v36m13-36v36"/>
+                        </g>
+                        <path fill="#fcd34d" d="M6 8h316v14H6z"/>
+                        <path d="m20 22 14-14m16 14 14-14m16 14 14-14m16 14 14-14m16 14 14-14m74 14 14-14m16 14 14-14"/>
+                        <path fill="#111" d="M198 18h32v12h-32z"/>
+                    </svg>
+                    <div class="stack__card stack__card--server">
+                        <h3 class="stack__label">Backend &amp; Infra</h3>
+                        <p class="stack__headline">I design APIs, build the services behind them and manage how those services run in production.</p>
+                        <div class="stack__tier">
+                            <span class="stack__tier-label">core</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/fastapi.svg)">FastAPI</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/postgresql.svg)">PostgreSQL</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/docker.svg)">Docker</li>
+                            </ul>
+                        </div>
+                        <div class="stack__tier stack__tier--muted">
+                            <span class="stack__tier-label">familiar</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nestjs.svg)">NestJS</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/supabase.svg)">Supabase</li>
+                                <li style="--logo: url(https://unpkg.com/boxicons@2.1.4/svg/logos/bxl-aws.svg)">AWS</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/terraform.svg)">Terraform</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlecloud.svg)">Google Cloud</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/githubactions.svg)">GitHub Actions</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="stack__tier stack__tier--muted">
-                        <span class="stack__tier-label">familiar</span>
-                        <ul class="stack__chips">
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tailwindcss.svg)">Tailwind</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tanstack.svg)">TanStack Query</li>
-                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/shadcnui.svg)">shadcn/ui</li>
-                            <li><i class="bx bx-test-tube" aria-hidden="true"></i>Playwright</li>
-                        </ul>
+                </article>
+                <article class="stack__item" style="--card: 8; --art: 9">
+                    <svg class="stack__art" viewBox="8 18 318 202" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <rect x="16" y="26" width="226" height="142" rx="8" fill="#111"/>
+                        <rect x="10" y="20" width="226" height="142" rx="8"/>
+                        <path fill="#c4b5fd" d="M10 44V28q0-8 8-8h210q8 0 8 8v16z"/>
+                        <path fill="#ede9fe" d="M26 60h92v52H26z"/>
+                        <path fill="none" d="m30 108 27-29 19 19 14-11 24 21M134 66h74M134 84h74M134 102h46"/>
+                        <rect x="26" y="126" width="64" height="21" rx="5" fill="#fcd34d"/>
+                        <rect x="228" y="58" width="88" height="154" rx="13" fill="#111"/>
+                        <rect x="222" y="52" width="88" height="154" rx="13"/>
+                        <path d="M256 64h20"/>
+                        <path fill="#ede9fe" d="M235 76h62v42h-62z"/>
+                        <path fill="none" d="m239 114 17-20 13 13 9-7 15 14M235 132h62M235 147h38"/>
+                        <rect class="art-button" x="235" y="162" width="62" height="24" rx="6" fill="#fcd34d"/>
+                        <path class="art-cursor" d="m278 172 46 20-19 6-7 19z"/>
+                    </svg>
+                    <div class="stack__card stack__card--browser">
+                        <h3 class="stack__label">Frontend</h3>
+                        <p class="stack__headline">I turn designs into responsive interfaces that guide people through tasks and make it clear how to recover from errors.</p>
+                        <div class="stack__tier">
+                            <span class="stack__tier-label">core</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/typescript.svg)">TypeScript</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/react.svg)">React</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nextdotjs.svg)">Next.js</li>
+                            </ul>
+                        </div>
+                        <div class="stack__tier stack__tier--muted">
+                            <span class="stack__tier-label">familiar</span>
+                            <ul class="stack__chips">
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tailwindcss.svg)">Tailwind</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tanstack.svg)">TanStack Query</li>
+                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/shadcnui.svg)">shadcn/ui</li>
+                                <li><i class="bx bx-test-tube" aria-hidden="true"></i>Playwright</li>
+                            </ul>
+                        </div>
                     </div>
                 </article>
             </div>

@@ -1,42 +1,50 @@
 const { test, expect } = require("./portfolio");
 
-test("categories switch the tool list without expanding the rows", async ({ page }) => {
+test("a tool swaps in its projects without moving the page", async ({ page }) => {
 	await page.goto("/");
-	const stack = page.locator(".stack");
-	const tabs = stack.getByRole("tab");
-	const pane = stack.getByRole("tabpanel");
-	await expect(pane).toContainText("LangChain");
-	await tabs.nth(1).hover();
-	await expect(pane).toContainText("Python");
-	const hovered = await tabs.nth(1).boundingBox();
-	await page.mouse.down();
-	expect(await tabs.nth(1).boundingBox()).toEqual(hovered);
-	await page.mouse.up();
-	await tabs.nth(1).press("ArrowDown");
-	await expect(pane).toContainText("Docker");
-	await page.keyboard.press("Tab");
-	await expect(pane.getByRole("button", { name: "FastAPI" })).toBeFocused();
-	await page.keyboard.press("Enter");
-	await expect(pane).toContainText("FastAPI projects");
-	await page.keyboard.press("Escape");
-	await expect(pane).toContainText("Docker");
+	const cards = page.locator(".stack__card");
+	await expect(cards).toHaveCount(4);
 	for (const width of [320, 834, 992, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.evaluate(() => document.fonts.ready);
-		const rows = stack.getByRole("tablist");
-		const box = await rows.boundingBox();
-		for (const [i, tool] of ["LangChain", "Python", "Docker", "React"].entries()) {
-			await tabs.nth(i).click();
-			await expect(pane).toContainText(tool);
-			await expect(pane.locator("img")).toHaveJSProperty("complete", true);
-			expect(await pane.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-			expect((await rows.boundingBox()).height).toBe(box.height);
-			expect(await stack.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+		for (const [i, tool] of ["LangChain", "Python", "FastAPI", "React"].entries()) {
+			const card = cards.nth(i);
+			const trigger = card.locator("button", { hasText: tool }).first();
+			const { height } = await card.boundingBox();
+			await trigger.press("Enter");
+			await expect(card.getByRole("heading", { name: `${tool} projects` })).toBeVisible();
+			await expect(trigger).toBeHidden();
+			expect((await card.boundingBox()).height).toBe(height);
+			await page.keyboard.press("Escape");
+			await expect(trigger).toBeFocused();
 		}
-		const tools = await pane.boundingBox();
-		if (width >= 768) expect(tools.x).toBeGreaterThanOrEqual(box.x + box.width);
-		else expect(tools.y).toBeGreaterThanOrEqual((await rows.boundingBox()).y + box.height);
 	}
-	await expect(page.getByRole("button", { name: "Shuffle" })).toHaveCount(0);
-	await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+});
+
+test("each topic stands beside its drawing and keeps its text inside", async ({ page }) => {
+	await page.goto("/");
+	for (const width of [320, 390, 768, 1440]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.evaluate(() => document.fonts.ready);
+		const topics = await page.locator(".stack__item").evaluateAll((items) => items.map((item) => {
+			const card = item.querySelector(".stack__card").getBoundingClientRect();
+			const art = item.querySelector(".stack__art").getBoundingClientRect();
+			return {
+				beside: art.right <= card.left || art.left >= card.right,
+				above: art.top < card.top,
+				// .main clips, so page overflow never reveals this.
+				spill: [...item.querySelectorAll(".stack__card *")].filter((el) => {
+					const box = el.getBoundingClientRect();
+					return box.right > card.right || box.bottom > card.bottom;
+				}).length,
+				smallest: Math.min(...[...item.querySelectorAll("button")].map((el) => el.getBoundingClientRect().height)),
+			};
+		}));
+		expect(topics).toHaveLength(4);
+		for (const topic of topics) {
+			expect(width < 768 ? topic.above : topic.beside).toBe(true);
+			expect(topic.spill).toBe(0);
+			if (width < 768) expect(topic.smallest).toBeGreaterThanOrEqual(44);
+		}
+	}
 });

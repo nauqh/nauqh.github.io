@@ -522,7 +522,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".ruler, .job-figure, .marking").forEach((el) => {
+	document.querySelectorAll(".ruler, .job-figure, .marking, .stack__art").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
@@ -788,78 +788,13 @@ document.addEventListener("DOMContentLoaded", function () {
 /*=============== TECH STACK ===============*/
 function setupStack(stack, projects, openDrawer) {
 	const template = document.getElementById("stack-projects");
-	const cards = [...stack.children];
 	const building = document.getElementById("building");
 	const buildingTools = [...building.querySelectorAll(".building__tech span")];
 
-	const rows = document.createElement("div");
-	rows.setAttribute("role", "tablist");
-	rows.setAttribute("aria-label", "Technology categories");
-	rows.setAttribute("aria-orientation", "vertical");
-	rows.style.setProperty("--count", cards.length);
-	const preview = document.createElement("div");
-	preview.className = "stack__preview";
-	stack.append(rows, preview);
-	let hoverTimer;
-
-	for (const [index, card] of cards.entries()) {
-		const tab = document.createElement("button");
-		tab.type = "button";
-		tab.id = `category-${index}`;
-		tab.className = "stack__card";
-		tab.setAttribute("role", "tab");
-		for (const source of card.querySelectorAll(".stack__label, .stack__headline")) {
-			const span = document.createElement("span");
-			span.className = source.className;
-			span.textContent = source.textContent;
-			tab.append(span);
-		}
-		rows.append(tab);
-
-		card.id = `tools-${index}`;
-		card.setAttribute("role", "tabpanel");
-		card.setAttribute("aria-labelledby", tab.id);
-		tab.setAttribute("aria-controls", card.id);
-		card.className = "stack__tools";
-		preview.append(card);
+	for (const card of stack.querySelectorAll(".stack__card")) {
 		const panel = template.content.firstElementChild.cloneNode(true);
 		const back = panel.querySelector("button");
 
-		function select() {
-			clearTimeout(hoverTimer);
-			if (panel.isConnected) {
-				panel.remove();
-				card.querySelector('[aria-expanded="true"]').setAttribute("aria-expanded", "false");
-			}
-			rows.style.setProperty("--position", index);
-			for (const button of rows.children) {
-				button.setAttribute("aria-selected", String(button === tab));
-				button.tabIndex = button === tab ? 0 : -1;
-			}
-			for (const list of cards) list.inert = list !== card;
-		}
-
-		tab.onclick = select;
-		tab.onfocus = select;
-		tab.onpointerenter = (event) => {
-			if (event.pointerType === "mouse" && !preview.querySelector(":focus-visible")) {
-				hoverTimer = setTimeout(select, 55);
-			}
-		};
-		tab.onpointerleave = () => clearTimeout(hoverTimer);
-		tab.onkeydown = (event) => {
-			const tabs = [...rows.children];
-			const i = tabs.indexOf(tab);
-			const next = {
-				ArrowDown: (i + 1) % tabs.length,
-				ArrowUp: (i + tabs.length - 1) % tabs.length,
-				Home: 0,
-				End: tabs.length - 1,
-			};
-			if (!Object.hasOwn(next, event.key)) return;
-			event.preventDefault();
-			tabs[next[event.key]].focus();
-		};
 		card.onkeydown = (event) => {
 			if (event.key === "Escape" && panel.isConnected) back.click();
 		};
@@ -905,8 +840,6 @@ function setupStack(stack, projects, openDrawer) {
 			};
 		}
 	}
-
-	rows.firstElementChild.click();
 }
 
 /*=============== GREYFALL SCREENSHOTS ===============*/
