@@ -59,9 +59,13 @@ test("a page peels away with motion on and a second press puts it back", async (
 	const peel = page.locator(".job-peel");
 	await turn.scrollIntoViewIfNeeded();
 
-	await turn.click();
-	await expect(peel).toBeVisible();
-	await turn.click();
+	// Both presses run in the page: a slow runner can outlast the 1.1s turn between two clicks.
+	await turn.evaluate(async (button) => {
+		const sheet = document.querySelector(".job-peel");
+		button.click();
+		while (getComputedStyle(sheet).visibility === "hidden") await new Promise(requestAnimationFrame);
+		button.click();
+	});
 	await expect(peel).toBeHidden();
 	await expect(count).toHaveText("1 of 3");
 
