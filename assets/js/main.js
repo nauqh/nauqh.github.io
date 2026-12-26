@@ -957,6 +957,26 @@ if (shots) {
 
 	controls.hidden = false;
 	select(0);
+
+	// The browser's player bar darkens the poster, so it waits for the first play or keyboard focus.
+	const demo = shots.querySelector("video");
+	const watch = shots.querySelector(".building__play");
+	const showBar = (on) => {
+		demo.controls = on;
+		watch.hidden = on;
+	};
+	const start = () => {
+		if (demo.controls) return;
+		// Changing the slide before it loads rejects the play.
+		demo.play().catch(() => {});
+		demo.focus();
+	};
+	showBar(false);
+	demo.tabIndex = 0;
+	demo.onplay = () => showBar(true);
+	demo.onfocus = () => demo.matches(":focus-visible") && showBar(true);
+	demo.onclick = watch.onclick = start;
+
 	previous.onclick = () => show(active - 1);
 	next.onclick = () => show(active + 1);
 	const navigate = (event) => {

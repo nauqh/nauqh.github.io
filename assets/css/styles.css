@@ -3935,12 +3935,13 @@ a.seam-note:focus-visible .work__all-head {
 	--building-accent-ink: #0f766e;
 }
 
+/* Keeps the picture at 720px or less: its files are 1440px wide and look soft any larger. */
 .building__card {
 	display: grid;
-	grid-template-columns: 2fr 3fr;
+	grid-template-columns: 1fr 2fr;
 	align-items: center;
-	gap: clamp(2rem, 5vw, 4.5rem);
-	max-width: 70.625rem;
+	gap: clamp(2rem, 4vw, 3.5rem);
+	max-width: 73rem;
 	padding-inline: 1rem;
 }
 
@@ -3948,16 +3949,24 @@ a.seam-note:focus-visible .work__all-head {
 	min-width: 0;
 }
 
-.building__print {
+.building__gallery {
 	position: relative;
-	padding: 0.75rem 0.75rem 0;
-	background: white;
-	border: 2px solid var(--title-color);
-	box-shadow: 7px 7px var(--title-color);
+}
+
+/* The picture, the arrows and the thumbnails share one grid. */
+.building__mount .building__gallery {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.9rem;
 }
 
 .building__mount .building__print {
-	rotate: 1.5deg;
+	display: contents;
+}
+
+.building__mount .building__shots {
+	border: 2px solid var(--title-color);
+	box-shadow: 8px 8px var(--title-color);
 }
 
 .building__controls:not([hidden]) {
@@ -3981,17 +3990,53 @@ a.seam-note:focus-visible .work__all-head {
 	font-size: 1.6rem;
 }
 
+.building__controls button,
+.building__play {
+	border: 1px solid var(--title-color);
+}
+
 .building__controls .building__expand {
 	position: absolute;
 	top: 1.5rem;
 	right: 1.5rem;
 	font-size: 1.25rem;
-	border: 1px solid;
-	box-shadow: 3px 3px;
+	box-shadow: 3px 3px var(--title-color);
+}
+
+.building__shots .building__play {
+	grid-area: 1 / 1;
+	place-self: end start;
+	grid-auto-flow: column;
+	gap: 0.2rem;
+	margin: clamp(0.75rem, 2vw, 1.5rem);
+	padding-inline: 0.5rem 0.9rem;
+	border-width: 2px;
+	box-shadow: 4px 4px var(--title-color);
+	font: clamp(1.05rem, 2.5vw, 1.35rem) "Shantell Sans", "Segoe Print", cursive;
+}
+
+.building__play[hidden] {
+	display: none;
+}
+
+.building__play i {
+	font-size: 1.6em;
+}
+
+.building__controls button:focus-visible,
+.building__play:focus-visible {
+	background: var(--title-color);
+	color: white;
 }
 
 /* Touch screens have no hover, so the button stays visible there. */
 @media (hover: hover) {
+	.building__controls button:hover,
+	.building__play:hover {
+		background: var(--title-color);
+		color: white;
+	}
+
 	.building__controls .building__expand {
 		opacity: 0;
 	}
@@ -4008,10 +4053,6 @@ a.seam-note:focus-visible .work__all-head {
 	}
 }
 
-.building__controls button:is(:hover, :focus-visible) {
-	background: #c6f1ec;
-}
-
 .building__gallery button:active,
 .building__viewer button:active {
 	translate: 0 2px;
@@ -4026,6 +4067,7 @@ a.seam-note:focus-visible .work__all-head {
 }
 
 .building__shots figure {
+	display: grid;
 	flex: 0 0 100%;
 	min-width: 0;
 	scroll-snap-align: start;
@@ -4033,11 +4075,18 @@ a.seam-note:focus-visible .work__all-head {
 
 .building__shots :is(img, video) {
 	display: block;
+	grid-area: 1 / 1;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 16 / 9;
 	background: #60aaa9;
 	object-fit: contain;
+}
+
+/* The demo's own shape, so it shows whole and the screenshots lose a sliver. */
+.building__mount .building__shots :is(img, video) {
+	aspect-ratio: 1440 / 746;
+	object-fit: cover;
 }
 
 .building__shots img {
@@ -4061,7 +4110,6 @@ a.seam-note:focus-visible .work__all-head {
 	grid-auto-flow: column;
 	grid-auto-columns: minmax(0, 1fr);
 	gap: clamp(0.3rem, 1vw, 0.8rem);
-	margin: 2rem 0.25rem 0;
 }
 
 .building__thumbs button {
@@ -4176,12 +4224,6 @@ a.seam-note:focus-visible .work__all-head {
 	text-underline-offset: 0.4em;
 }
 
-.building__viewer .building__print {
-	padding: 0;
-	border: none;
-	box-shadow: none;
-}
-
 .building__viewer .building__shots :is(img, video) {
 	background: var(--title-color);
 	max-height: 60dvh;
@@ -4290,8 +4332,7 @@ a.seam-note:focus-visible .work__all-head {
 		text-wrap: balance;
 	}
 
-	.building__print {
-		padding: 0.45rem 0.45rem 0;
+	.building__mount .building__shots {
 		box-shadow: 4px 4px var(--title-color);
 	}
 
@@ -4302,7 +4343,6 @@ a.seam-note:focus-visible .work__all-head {
 
 	.building__thumbs {
 		gap: 0.25rem;
-		margin: 1.35rem 0 0;
 	}
 
 	.building__thumbs button {

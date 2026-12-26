@@ -50,6 +50,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
+- **Greyfall demo.** The picture sits straight on the band with an ink
+  outline and no card around it. It stays at 720px or less, because the clip
+  and screenshots are 1440px wide and look soft any larger. The browser's
+  player bar waits for the first play, so the poster stays clean.
 - **Marked answer.** The current role is a notepad that shows the work: a
   sample answer is ticked, corrected and scored, with a link to try the real
   thing. One result per page: marking, data, teaching assistant. The header

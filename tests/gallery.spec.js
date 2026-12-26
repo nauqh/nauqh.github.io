@@ -17,6 +17,21 @@ test("Greyfall demo plays, then pauses when the slide changes", async ({ page })
 	await expect(page.getByRole("link", { name: "open full size" })).toHaveAttribute("href", /greyfall-gameplay\.mp4$/);
 });
 
+for (const target of [".building__play", "video"]) {
+	test(`Greyfall demo starts from ${target} and shows the player bar only then`, async ({ page }) => {
+		await page.goto("/");
+		const gallery = page.getByRole("region", { name: "Greyfall demo and screenshots" });
+		const video = gallery.locator("video");
+		await expect(video).toHaveJSProperty("controls", false);
+		await expect(gallery.getByRole("button", { name: "watch the demo" })).toBeVisible();
+		await gallery.locator(target).click();
+		await expect(video).toHaveJSProperty("paused", false);
+		await expect(video).toHaveJSProperty("controls", true);
+		await expect(video).toBeFocused();
+		await expect(gallery.locator(".building__play")).toBeHidden();
+	});
+}
+
 test("Greyfall expand button appears on hover and keyboard focus", async ({ page }) => {
 	await page.goto("/");
 	const gallery = page.getByRole("region", { name: "Greyfall demo and screenshots" });
