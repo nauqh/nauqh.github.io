@@ -370,64 +370,18 @@ document.addEventListener("DOMContentLoaded", function () {
 	}
 });
 
-// Experience tab functionality with sliding highlight
 document.addEventListener("DOMContentLoaded", function () {
-	const companyTabs = document.querySelectorAll(".company-tab");
-	const jobContents = document.querySelectorAll(".job-content");
-	const companyList = document.querySelector(".company-list");
-
-	if (companyTabs.length > 0 && companyList) {
-		const tabs = [...companyTabs];
-		companyList.setAttribute("aria-orientation", "vertical");
-
-		companyList.addEventListener("keydown", (e) => {
-			const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-			if (!step) return;
-			e.preventDefault();
-			const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
-			next.focus();
-			next.click();
-		});
-
-		companyTabs.forEach((tab) => {
-			tab.addEventListener("click", () => {
-				// Remove active class from all tabs and contents
-				companyTabs.forEach((t) => {
-					t.classList.remove("active");
-					t.setAttribute("aria-selected", "false");
-					t.tabIndex = -1;
-				});
-				jobContents.forEach((content) =>
-					content.classList.remove("active"),
-				);
-
-				// Add active class to clicked tab
-				tab.classList.add("active");
-				tab.setAttribute("aria-selected", "true");
-				tab.tabIndex = 0;
-
-				// Update the data-active attribute to move the highlight bar
-				const companyId = tab.getAttribute("data-company");
-				companyList.setAttribute("data-active", companyId);
-
-				// Show corresponding content
-				const content = document.getElementById(companyId);
-				if (content) {
-					content.classList.add("active");
-				}
-			});
-		});
-	}
-
 	/*=============== RESUME NOTE PEEL ===============*/
-	// The Automation Engineer card is a pad of two notes. Pressing the arrow
-	// peels the top note off from its bottom-right corner toward the top-left:
-	// the sheet is clipped along a moving crease and the peeled part is drawn
-	// folded back over it, then the note lifts away and the other page is on
-	// top. A press mid-peel sticks the note back down.
-	document.querySelectorAll(".job-flip").forEach((pad) => {
-		const faces = [pad.querySelector(".job-face--front"), pad.querySelector(".job-face--back")];
-		const flipBtns = pad.querySelectorAll(".job-flip__btn");
+	// The current role is a pad of pages. Pressing the arrow peels the top page
+	// off from its bottom-right corner toward the top-left: the sheet is clipped
+	// along a moving crease and the peeled part is drawn folded back over it,
+	// then the page lifts away and the next one is on top. The first page
+	// follows the last. A press mid-peel sticks the page back down.
+	document.querySelectorAll(".job").forEach((job) => {
+		const pad = job.querySelector(".job-flip");
+		const faces = [...pad.querySelectorAll(".job-face")];
+		const flipBtn = job.querySelector(".job-flip__btn");
+		const count = job.querySelector(".job-count");
 		const svg = pad.querySelector(".job-peel");
 		const fade = svg.querySelector(".job-peel__fade");
 		const lift = svg.querySelector(".job-peel__lift");
@@ -437,21 +391,22 @@ document.addEventListener("DOMContentLoaded", function () {
 		const [shadeGrad, paperGrad] = svg.querySelectorAll("linearGradient");
 		const Motion = window.Motion;
 		const t = Motion?.motionValue(0);
-		let flipped = false;
+		let page = 0;
 		let target = 0;
 		let W = 0;
 		let H = 0;
 
 		const sync = () => {
-			const handOff = pad.contains(document.activeElement);
+			const next = (page + 1) % faces.length;
 			faces.forEach((face, i) => {
-				const hidden = i !== Number(flipped);
-				face.setAttribute("aria-hidden", String(hidden));
-				face.inert = hidden;
+				face.setAttribute("aria-hidden", String(i !== page));
+				face.inert = i !== page;
+				// The next page lies right under the top one, so the peel uncovers it.
+				face.style.zIndex = i === page ? 2 : Number(i === next);
 			});
-			flipBtns.forEach((b) => b.setAttribute("aria-pressed", String(flipped)));
-			if (handOff) flipBtns[Number(flipped)].focus({ preventScroll: true });
+			count.textContent = `${page + 1} of ${faces.length}`;
 		};
+		sync();
 
 		// Keeps the part of a convex polygon where f(p) >= 0.
 		const cut = (pts, f) => {
@@ -477,7 +432,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		};
 
 		const render = (v) => {
-			const top = faces[Number(flipped)];
+			const top = faces[page];
 			if (v <= 0) {
 				faces.forEach((face) => (face.style.clipPath = ""));
 				svg.style.visibility = "hidden";
@@ -519,7 +474,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		const flip = () => {
 			if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				flipped = !flipped;
+				page = (page + 1) % faces.length;
 				sync();
 				return;
 			}
@@ -537,13 +492,13 @@ document.addEventListener("DOMContentLoaded", function () {
 				onComplete: () => {
 					if (target !== 1 || t.get() < 0.999) return;
 					target = 0;
-					flipped = !flipped;
+					page = (page + 1) % faces.length;
 					t.set(0);
 					sync();
 				},
 			});
 		};
-		flipBtns.forEach((b) => b.addEventListener("click", flip));
+		flipBtn.addEventListener("click", flip);
 	});
 
 	/*=============== SCROLL REVEAL ===============*/
@@ -555,8 +510,11 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".agents__lead"),
 		document.querySelector(".agents__flow"),
 		document.querySelector(".agents__foot"),
-		...document.querySelectorAll(".timeline-container"),
-		document.querySelector(".experience-container"),
+		document.querySelector(".studied__lead"),
+		document.querySelector(".ruler"),
+		...document.querySelectorAll(".degrees li"),
+		document.querySelector(".job"),
+		document.querySelector(".roles"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__card"),
 		document.querySelector(".archive__table"),
@@ -568,7 +526,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	[
 		".about__content p",
 		".about__content a",
-		".timeline-container",
+		".degrees li",
 	].forEach((sel) => {
 		document.querySelectorAll(sel).forEach((el, i) => {
 			el.style.transitionDelay = `${i * 0.1}s`;
@@ -591,6 +549,22 @@ document.addEventListener("DOMContentLoaded", function () {
 	);
 
 	revealEls.forEach((el) => revealObserver.observe(el));
+
+	// Drawings that play once, as their top rises past the lower third.
+	const playObserver = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				entry.target.dataset.play = "on";
+				playObserver.unobserve(entry.target);
+			});
+		},
+		{ rootMargin: "0px 0px -35% 0px" },
+	);
+	document.querySelectorAll(".ruler, .job-figure, .marking").forEach((el) => {
+		el.dataset.play = "";
+		playObserver.observe(el);
+	});
 
 	/*=============== SCROLL PROGRESS BAR ===============*/
 	const scrollProgress = document.getElementById("scroll-progress");

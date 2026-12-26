@@ -1,5 +1,7 @@
 # Experience motion references
 
+The company tabs were replaced on 2026-12-26. See Study ruler and Marked answer in [DESIGN.md](../DESIGN.md).
+
 Reviewed Awwwards video examples on 2026-12-20. Both are from Babs Vakwerkhuis.
 
 - [Playful pill navigation hovers](https://www.awwwards.com/inspiration/playful-pill-navigation-hovers-babs-vakwerkhuis): hovering gives the target a small movement while the selected item remains distinct. Keep the portfolio's square black selection, slide it between rows, and nudge only the hovered label.

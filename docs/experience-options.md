@@ -1,6 +1,6 @@
 # Experience: showing concurrent roles
 
-Exploration only. After review, the original company tabs stayed. See [the final motion choices](awwwards-experience.md).
+Exploration only. The company tabs were replaced on 2026-12-26. See Study ruler and Marked answer in [DESIGN.md](../DESIGN.md).
 
 Reviewed 2026-12-20. Design options only. Keep the company tabs, white detail card, metric chips and arrow-only page flip.
 

@@ -1,6 +1,6 @@
 # Work history layout
 
-Exploration only. After review, the original company tabs stayed. See [the final motion choices](awwwards-experience.md).
+Exploration only. The company tabs were replaced on 2026-12-26. See Study ruler and Marked answer in [DESIGN.md](../DESIGN.md).
 
 Reviewed 2026-12-20. The two CoderSchool roles overlap, so show the role and dates before visitors choose an entry. The dates in [the resume](../assets/pdf/resume.pdf) are October 2024 to present for Automation Engineer and September 2023 to July 2026 for Operations Executive.
 

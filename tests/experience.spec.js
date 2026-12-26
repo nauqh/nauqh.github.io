@@ -1,37 +1,72 @@
 const { test, expect } = require("./portfolio");
 
-test("role tabs fit without swiping and both CoderSchool pages are reachable", async ({ page }) => {
+test("every role shows without a click and all three pages of the current one are reachable", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#experience");
-	const list = section.getByRole("tablist");
-	const tabs = list.getByRole("tab");
-	const panel = section.getByRole("tabpanel");
-	await expect(tabs).toHaveCount(4);
+	const turn = section.getByRole("button", { name: "Turn the page" });
+	const count = section.getByRole("status");
+	const face = section.locator(".job-face:not([inert])");
+	const pages = [
+		["5 min", ["https://eassess.vercel.app/"]],
+		["90%", []],
+		["80%", ["https://github.com/nauqh/ti"]],
+	];
+	await expect(section.locator(".job-head")).toContainText("data management");
 
 	for (const width of [320, 390, 768, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.evaluate(() => document.fonts.ready);
-		expect(await list.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-		for (const tab of await tabs.all()) {
-			await tab.click();
-			await expect(panel).toHaveAttribute("id", await tab.getAttribute("aria-controls"));
-			expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+		for (const role of ["Automation Engineer", "Operations Executive", "Operations Lead", "Peer Mentor"]) {
+			await expect(section.getByRole("heading", { name: role })).toBeVisible();
 		}
-		await tabs.first().press("ArrowDown");
-		await expect(tabs.nth(1)).toBeFocused();
-		await expect(list).toHaveAttribute("aria-orientation", "vertical");
-		expect(await tabs.evaluateAll(items => items.every((item, i) =>
-			item.offsetHeight >= 44 && (!i || item.offsetTop > items[i - 1].offsetTop)
-		))).toBe(true);
+		expect(await turn.evaluate(el => Math.min(el.offsetWidth, el.offsetHeight))).toBeGreaterThanOrEqual(44);
+		const sheet = await section.locator(".marking").evaluate(el => {
+			const code = el.querySelector("pre");
+			return {
+				spills: el.scrollWidth > el.clientWidth,
+				lines: Math.round(code.offsetHeight / parseFloat(getComputedStyle(code).lineHeight)),
+			};
+		});
+		expect(sheet, `the marked answer at ${width}px`).toEqual({ spills: false, lines: 3 });
+
+		const heights = new Set();
+		for (const [i, [figure, links]] of pages.entries()) {
+			await expect(count).toHaveText(`${i + 1} of 3`);
+			await expect(face).toHaveCount(1);
+			await expect(face.locator(".job-figure")).toContainText(figure);
+			expect(await face.getByRole("link").evaluateAll(els => els.map(el => el.href))).toEqual(links);
+			expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+			const depth = await section.locator(".job-face").evaluateAll(els => els.map(el => getComputedStyle(el).zIndex));
+			expect([depth[i], depth[(i + 1) % 3]], "the next page lies right under the top one").toEqual(["2", "1"]);
+			heights.add(await section.locator(".job").evaluate(el => el.offsetHeight));
+			await turn.click();
+		}
+		expect(heights.size, `the pad resizes at ${width}px`).toBe(1);
 	}
 
-	await tabs.first().click();
-	await expect(panel.locator(".job-face:not([inert]) .job-metrics")).toContainText("learning platform");
-	await expect(panel.locator(".job-face:not([inert]) .job-description")).toContainText("grading");
-	await panel.getByRole("button", { name: /BI platform/ }).click();
-	await expect(panel.getByRole("button", { name: /learning platform/ })).toBeFocused();
-	await expect(panel.locator(".job-face:not([inert]) .job-metrics")).toContainText("business intelligence");
-	await expect(panel.locator(".job-face:not([inert]) .job-description")).toContainText("Metabase");
+	await turn.focus();
 	await page.keyboard.press("Enter");
-	await expect(panel.getByRole("button", { name: /BI platform/ })).toBeFocused();
+	await expect(count).toHaveText("2 of 3");
+	await expect(turn).toBeFocused();
+});
+
+test("a page peels away with motion on and a second press puts it back", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await page.goto("/");
+	await page.keyboard.press("Escape");
+	const turn = page.getByRole("button", { name: "Turn the page" });
+	const count = page.locator("#experience").getByRole("status");
+	const peel = page.locator(".job-peel");
+	await turn.scrollIntoViewIfNeeded();
+
+	await turn.click();
+	await expect(peel).toBeVisible();
+	await turn.click();
+	await expect(peel).toBeHidden();
+	await expect(count).toHaveText("1 of 3");
+
+	await turn.click();
+	await expect(count).toHaveText("2 of 3");
+	await expect(peel).toBeHidden();
+	await expect(page.locator(".job-face:not([inert]) .job-figure")).toContainText("90%");
 });

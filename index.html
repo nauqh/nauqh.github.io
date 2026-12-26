@@ -545,228 +545,267 @@
         <section class="qualification section" id="qualification" data-header-color="#FDD5E6"
             data-header-accent="#DB2777">
             <h2 class="section__title">where I've <em>studied</em></h2>
-            <ol class="timeline" aria-label="Education">
-                <li class="timeline-container">
-                    <div class="timeline-school">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Arms_of_Monash_University.svg" width="60" height="60" alt="" loading="lazy">
-                        <div>
-                            <p><strong>Monash University</strong>Melbourne, Australia</p>
-                            <p class="timeline-date"><time datetime="2024-07">Jul 2024</time> - <time datetime="2026-06">Jun 2026</time></p>
+            <div class="studied">
+                <p class="studied__lead">I’ve always worked while studying. I was at CoderSchool all the way through my
+                    Master’s.</p>
+
+                <!-- One track per month from October 2020 (1) to December 2026 (75). -->
+                <div class="ruler" aria-hidden="true">
+                    <div class="ruler__scale">
+                        <b style="--from: 4">2021</b>
+                        <b style="--from: 16">2022</b>
+                        <b style="--from: 28">2023</b>
+                        <b style="--from: 40">2024</b>
+                        <b style="--from: 52">2025</b>
+                        <b style="--from: 64">2026</b>
+                    </div>
+                    <div class="ruler__strips">
+                        <span class="ruler__study ruler__short" style="--lane: 1; --from: 1; --months: 5" data-cursor="Oct 2020 - Feb 2021">HCMUT</span>
+                        <span class="ruler__study" style="--lane: 1; --from: 6; --months: 40" data-cursor="Mar 2021 - Jun 2024">Monash, Bachelor’s</span>
+                        <span class="ruler__study" style="--lane: 1; --from: 46; --months: 24" data-cursor="Jul 2024 - Jun 2026">Monash, Master’s</span>
+                        <span style="--lane: 2; --from: 1; --months: 49" data-cursor="Oct 2020 - Oct 2024">Operations Lead @ Google Developer Group on Campus</span>
+                        <em style="--lane: 3; --lanes: 2; --from: 1; --months: 28">meanwhile, at work</em>
+                        <span class="ruler__short" style="--lane: 3; --from: 30; --months: 9" data-cursor="Mar - Nov 2023"><i>Peer Mentor</i></span>
+                        <span class="ruler__open" style="--lane: 3; --from: 49; --months: 27" data-cursor="Oct 2024 - Present">Automation Engineer @&nbsp;CoderSchool</span>
+                        <span style="--lane: 4; --from: 36; --months: 35" data-cursor="Sep 2023 - Jul 2026">Operations Executive @&nbsp;CoderSchool</span>
+                    </div>
+                </div>
+
+                <ol class="degrees" aria-label="Education">
+                    <li>
+                        <div class="degrees__art">
+                            <svg viewBox="26 2 108 108" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <g transform="rotate(-6 80 56)">
+                                    <path d="M62 24V9m18 15V9m18 15V9M62 88v15m18-15v15m18-15v15M48 38H33m15 18H33m15 18H33M112 38h15m-15 18h15m-15 18h15"/>
+                                    <rect x="52" y="28" width="64" height="64" rx="5" fill="currentColor"/>
+                                    <rect x="48" y="24" width="64" height="64" rx="5" fill="#f9a8d4"/>
+                                    <rect x="61" y="37" width="38" height="38" rx="3" fill="white"/>
+                                    <path d="M73 50v6m14-6v6m-14 7q7 6 14 0"/>
+                                </g>
+                            </svg>
+                            <p>first, circuits</p>
                         </div>
-                    </div>
-                    <div class="timeline-study">
-                        <h3 class="timeline-position"><span>Master of Data Science</span></h3>
-                        <p class="timeline-grade">Graduated with Distinction</p>
-                        <p><strong>Specialisation:</strong> Applied Data Analysis</p>
-                        <p><strong>Coursework:</strong> Advanced Database Technology, Data Wrangling, Data Processing for Big Data</p>
-                    </div>
-                </li>
-                <li class="timeline-container">
-                    <div class="timeline-school">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Arms_of_Monash_University.svg" width="60" height="60" alt="" loading="lazy">
-                        <div>
-                            <p><strong>Monash University</strong>Melbourne, Australia</p>
-                            <p class="timeline-date"><time datetime="2021-03">Mar 2021</time> - <time datetime="2024-06">Jun 2024</time></p>
+                        <h3>Bachelor of Computer Engineering</h3>
+                        <p>OISP - HCMUT, Ho Chi Minh City</p>
+                        <p class="degrees__dates"><time datetime="2020-10">Oct 2020</time> - <time datetime="2021-02">Feb 2021</time></p>
+                        <p>I studied digital systems, computer architecture and networking.</p>
+                    </li>
+                    <li>
+                        <div class="degrees__art">
+                            <svg viewBox="8 2 148 108" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <g transform="rotate(4 80 56)">
+                                    <path fill="currentColor" d="M38 16h92v64H38ZM24 84h120l7 14H17Z"/>
+                                    <rect x="34" y="12" width="92" height="64" rx="5" fill="white"/>
+                                    <path fill="#f9a8d4" d="M20 80h120l7 14H13Z"/>
+                                    <path d="m62 33-12 11 12 11m36-22 12 11-12 11M86 29 74 59"/>
+                                </g>
+                            </svg>
+                            <p>then code</p>
                         </div>
-                    </div>
-                    <div class="timeline-study">
-                        <h3 class="timeline-position"><span>Bachelor of Computer Science</span></h3>
-                        <p class="timeline-grade">Graduated with Distinction</p>
-                        <p><strong>Specialisation:</strong> Data Science and Software Development</p>
-                        <p><strong>Coursework:</strong> Software Engineering, Theory of Computation, Data Warehouse and Business Intelligence</p>
-                    </div>
-                </li>
-                <li class="timeline-container">
-                    <div class="timeline-school">
-                        <img src="https://keystoneacademic-res.cloudinary.com/image/upload/c_limit,w_640/dpr_1/f_auto/q_auto/v1/element/19/197425_OISP_official_logo-041.png" width="60" height="60" alt="" loading="lazy">
-                        <div>
-                            <p><strong>OISP - HCMUT</strong>Ho Chi Minh City, Vietnam</p>
-                            <p class="timeline-date"><time datetime="2020-10">Oct 2020</time> - <time datetime="2021-02">Feb 2021</time></p>
+                        <h3>Bachelor of Computer Science</h3>
+                        <p>Monash University, Melbourne</p>
+                        <p class="degrees__dates"><time datetime="2021-03">Mar 2021</time> - <time datetime="2024-06">Jun 2024</time>, Distinction</p>
+                        <p>I specialised in data science and software development.</p>
+                        <a href="https://nauqh.github.io/FIT3179-Data-Visualization-II/" target="_blank" rel="noopener"
+                            class="building__link">see my Netflix charts</a>
+                        <a href="visualisation.html" class="building__link">see a century of music, charted</a>
+                    </li>
+                    <li>
+                        <div class="degrees__art">
+                            <svg viewBox="22 2 120 108" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <g transform="rotate(-4 80 56)">
+                                    <rect x="31" y="14" width="106" height="88" rx="5" fill="currentColor"/>
+                                    <rect x="27" y="10" width="106" height="88" rx="5" fill="white"/>
+                                    <path d="M43 24v58h76"/>
+                                    <path stroke="#be185d" stroke-width="4" d="M51 73Q84 58 114 27"/>
+                                    <path fill="#f9a8d4" d="M52 60a5 5 0 1 0 10 0 5 5 0 1 0-10 0m15 9a5 5 0 1 0 10 0 5 5 0 1 0-10 0m5-25a5 5 0 1 0 10 0 5 5 0 1 0-10 0m18 13a5 5 0 1 0 10 0 5 5 0 1 0-10 0m0-25a5 5 0 1 0 10 0 5 5 0 1 0-10 0m18 11a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/>
+                                </g>
+                            </svg>
+                            <p>then data</p>
                         </div>
-                    </div>
-                    <div class="timeline-study">
-                        <h3 class="timeline-position"><span>Bachelor of Computer Engineering</span></h3>
-                        <p><strong>Coursework:</strong> Digital Systems, Computer Architecture and Networking</p>
-                    </div>
-                </li>
-            </ol>
+                        <h3>Master of Data Science</h3>
+                        <p>Monash University, Melbourne</p>
+                        <p class="degrees__dates"><time datetime="2024-07">Jul 2024</time> - <time datetime="2026-06">Jun 2026</time>, Distinction</p>
+                        <p>I specialised in applied data analysis.</p>
+                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener"
+                            class="building__link">see Minuri, my team’s capstone</a>
+                    </li>
+                </ol>
+            </div>
         </section>
 
         <!--=============== EXPERIENCE ===============-->
         <section class="experience section" id="experience" data-header-color="#FFF1B8" data-header-accent="#D97706">
             <h2 class="section__title">where I've <em>worked</em></h2>
 
-            <div class="experience-container">
-                <!-- Left Column: Company List -->
-                <div class="company-list" data-active="coderschool" role="tablist" aria-label="Roles">
-                    <button class="company-tab active" data-company="coderschool" role="tab" id="tab-coderschool" aria-controls="coderschool" aria-selected="true">
-                        CoderSchool <span class="company-tab__role">Automation Engineer</span>
+            <article class="job">
+                <header class="job-head">
+                    <div>
+                        <h3 class="job-title">Automation Engineer</h3>
+                        <p class="job-org">@&nbsp;CoderSchool</p>
+                        <p class="job-dates"><time datetime="2024-10">Oct 2024</time> - Present</p>
+                    </div>
+                    <p class="job-scope">Learning platform, exam marking, data management, AI teaching assistant</p>
+                    <p class="job-count" role="status">1 of 3</p>
+                    <button type="button" class="job-flip__btn" aria-label="Turn the page" data-cursor="turn the page">
+                        <svg class="job-flip__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                            <path d="M3 12h16" />
+                            <path d="M13 6l6 6-6 6" />
+                        </svg>
                     </button>
-                    <button class="company-tab" data-company="curriculum" role="tab" id="tab-curriculum" aria-controls="curriculum" aria-selected="false" tabindex="-1">
-                        CoderSchool <span class="company-tab__role">Operations Executive</span>
-                    </button>
-                    <button class="company-tab" data-company="gdg" role="tab" id="tab-gdg" aria-controls="gdg" aria-selected="false" tabindex="-1">
-                        GDG on Campus <span class="company-tab__role">Operations Lead</span>
-                    </button>
-                    <button class="company-tab" data-company="monash" role="tab" id="tab-monash" aria-controls="monash" aria-selected="false" tabindex="-1">
-                        Monash IT <span class="company-tab__role">Peer Mentor</span>
-                    </button>
-                </div>
-
-                <!-- Right Column: Job Details -->
-                <div class="job-details">
-                    <!-- CoderSchool - Automation Engineer -->
-                    <div class="job-content active" id="coderschool" role="tabpanel" aria-labelledby="tab-coderschool">
-                        <div class="job-flip">
-                            <div class="job-face job-face--front">
-                                <div class="job-head">
-                                    <h3 class="job-title">Automation Engineer <span class="job-title__at">@
-                                            CoderSchool</span></h3>
-                                    <button type="button" class="job-flip__btn" aria-pressed="false"
-                                        aria-label="Show the BI platform side of this role">
-                                        <svg class="job-flip__arrow" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="square"
-                                            aria-hidden="true">
-                                            <path d="M3 12h16" />
-                                            <path d="M13 6l6 6-6 6" />
-                                        </svg>
-                                    </button>
-                                </div>
-                                <p class="job-dates">Oct 2024 - Present</p>
-                                <ul class="job-metrics">
-                                    <li class="job-metric">learning platform</li>
-                                    <li class="job-metric">automated grading</li>
-                                    <li class="job-metric">AI teaching assistant</li>
-                                </ul>
-                                <ul class="job-description">
-                                    <li>Built a learning platform for 500+ students across five courses. Students
-                                        could write and run Python and SQL in their browsers.</li>
-                                    <li>Automated grading for assignments and exams. The system used fixed rules
-                                        to score answers and AI to write feedback. Students received results in
-                                        5 minutes instead of 24 hours.</li>
-                                    <li>Built an AI teaching assistant that searched course materials to answer
-                                        questions. It handled 80% of general questions without help from staff.</li>
-                                </ul>
-                            </div>
-                            <div class="job-face job-face--back" aria-hidden="true" inert>
-                                <div class="job-head">
-                                    <h3 class="job-title">Automation Engineer <span class="job-title__at">@
-                                            CoderSchool</span></h3>
-                                    <button type="button" class="job-flip__btn" aria-pressed="false"
-                                        aria-label="Show the learning platform side of this role">
-                                        <svg class="job-flip__arrow" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="square"
-                                            aria-hidden="true">
-                                            <path d="M3 12h16" />
-                                            <path d="M13 6l6 6-6 6" />
-                                        </svg>
-                                    </button>
-                                </div>
-                                <p class="job-dates">Oct 2024 - Present</p>
-                                <ul class="job-metrics">
-                                    <li class="job-metric">business intelligence</li>
-                                    <li class="job-metric">ETL pipelines</li>
-                                    <li class="job-metric">cloud automation</li>
-                                    <li class="job-metric">data management</li>
-                                </ul>
-                                <ul class="job-description">
-                                    <li>Built and maintained ETL pipelines that brought data from CoderSchool’s internal
-                                        systems into a single PostgreSQL database.</li>
-                                    <li>Created Metabase dashboards for staff to track enrolment and learner progress
-                                        across courses.</li>
-                                    <li>Automated monthly reports with scheduled jobs on Google Cloud Run, cutting
-                                        preparation time by 90%.</li>
-                                </ul>
-                            </div>
-                            <svg class="job-peel" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="peel-shade" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0" stop-color="#000" stop-opacity="0.22" />
-                                        <stop offset="1" stop-color="#000" stop-opacity="0" />
-                                    </linearGradient>
-                                    <linearGradient id="peel-paper" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0" stop-color="#e4e4e4" />
-                                        <stop offset="0.3" stop-color="#fff" />
-                                        <stop offset="1" stop-color="#f3f3f3" />
-                                    </linearGradient>
-                                    <filter id="peel-blur" x="-50%" y="-50%" width="200%" height="200%">
-                                        <feGaussianBlur stdDeviation="6" />
-                                    </filter>
-                                </defs>
-                                <g class="job-peel__fade">
-                                    <polygon class="job-peel__shade" fill="url(#peel-shade)" />
-                                    <g class="job-peel__lift">
-                                        <polygon class="job-peel__cast" fill="#000" fill-opacity="0.25"
-                                            filter="url(#peel-blur)" transform="translate(4 8)" />
-                                        <polygon class="job-peel__flap" fill="url(#peel-paper)"
-                                            stroke="currentColor" stroke-width="1" />
-                                    </g>
-                                </g>
-                            </svg>
+                </header>
+                <div class="job-flip">
+                    <div class="job-face">
+                        <div class="job-copy">
+                            <p class="job-figure" role="img" aria-label="5 minutes to get an exam back, down from 24 hours"><del>24 hours</del>
+                                <strong>5 min</strong> <span>to get an exam back</span></p>
+                            <p>I built the learning platform 500+ students use across five courses. They write and run
+                                Python and SQL in the browser. Fixed tests score each answer and AI writes the feedback.</p>
+                            <a href="https://eassess.vercel.app/" target="_blank" rel="noopener" class="building__link"
+                                data-cursor="no account needed">sit the demo exam</a>
                         </div>
+                        <figure>
+                            <figcaption>a sample answer, marked</figcaption>
+                            <div class="marking">
+                                <b>churn_rate.py</b>
+                                <pre><code>def churn_rate(df):
+	gone = df.status == "churned"
+	return <span>gone.sum() / len(df)</span></code></pre>
+                                <p class="marking__note">close! round to 4 decimals</p>
+                                <ul class="marking__tests">
+                                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l6 7L21 3" /></svg>
+                                        test_all_active <span>passed</span></li>
+                                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 12l6 8L20 5" /></svg>
+                                        test_partial_churn <span>passed</span></li>
+                                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4l14 16M20 5L4 19" /></svg>
+                                        test_precision <span>failed</span></li>
+                                </ul>
+                                <p class="marking__score">2/3
+                                    <svg viewBox="0 0 96 66" aria-hidden="true"><path pathLength="1" d="M60 7C34 1 7 11 5 31c-2 19 21 30 47 28 25-2 41-14 38-31C87 12 66 5 39 9" /></svg>
+                                </p>
+                            </div>
+                        </figure>
                     </div>
 
-                    <!-- CoderSchool - Course Coordinator -->
-                    <div class="job-content" id="curriculum" role="tabpanel" aria-labelledby="tab-curriculum">
-                        <h3 class="job-title">Operations Executive <span class="job-title__at">@
-                                CoderSchool</span></h3>
-                        <p class="job-dates">Sep 2023 - Jul 2026</p>
-                        <ul class="job-metrics">
-                            <li class="job-metric">2 course tracks</li>
-                            <li class="job-metric">50+ graduates</li>
-                            <li class="job-metric">CS50x and CS50P</li>
-                        </ul>
-                        <ul class="job-description">
-                            <li>Coordinated the Data Science and Full Stack Web Development tracks at
-                                CoderSchool.</li>
-                            <li>Served as the main contact for curriculum questions, data quality issues, access
-                                requests and reporting.</li>
-                            <li>Mentored learners in data science and computer science through graduation,
-                                including 20 who earned CS50x and CS50P certificates.</li>
-                        </ul>
+                    <div class="job-face" aria-hidden="true" inert>
+                        <div class="job-copy">
+                            <p class="job-figure"><strong>90%</strong> <span>less time spent on monthly reports</span></p>
+                            <p>I set up and maintain CoderSchool’s data platform. Pipelines bring data from internal systems
+                                into one PostgreSQL database. Staff follow enrolment, learner progress and operations in
+                                Metabase, and scheduled jobs on Google Cloud Run prepare the reports.</p>
+                        </div>
+                        <figure>
+                            <figcaption>how the data moves</figcaption>
+                            <svg class="dataflow" viewBox="0 0 620 320" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" role="img"
+                                aria-label="Internal systems feed one database, which feeds dashboards and monthly reports">
+                                <g transform="rotate(-8 62 90)">
+                                    <path fill="currentColor" d="M29 45h84v96H29z"/>
+                                    <path fill="white" d="M23 39h84v96H23z"/>
+                                    <path d="M37 59h56M37 77h56M37 95h56M37 113h32"/>
+                                </g>
+                                <g transform="rotate(6 120 150)">
+                                    <path fill="currentColor" d="M84 114h92v82H84z"/>
+                                    <path fill="#fff1b8" d="M78 108h92v82H78z"/>
+                                    <path d="M78 132h92M109 108v82M139 108v82M78 161h92"/>
+                                </g>
+                                <g transform="rotate(-5 52 200)">
+                                    <path fill="currentColor" d="M26 168h72v66H26z"/>
+                                    <path fill="#fcd34d" d="M20 162h72v66H20z"/>
+                                    <path d="m33 212 13-20 12 10 19-25"/>
+                                </g>
+                                <path fill="currentColor" d="M244 88v130c0 11 28 20 62 20s62-9 62-20V88z"/>
+                                <path fill="#fcd34d" d="M238 82v130c0 11 28 20 62 20s62-9 62-20V82z"/>
+                                <ellipse cx="300" cy="82" rx="62" ry="20" fill="white"/>
+                                <path d="M238 124c0 11 28 20 62 20s62-9 62-20M281 166v9m38-9v9m-36 15q17 14 34 0"/>
+                                <path fill="currentColor" d="M454 32h134v96H454z"/>
+                                <path fill="white" d="M448 26h134v96H448z"/>
+                                <path d="M448 46h134M460 36h1m9 0h1m9 0h1"/>
+                                <path fill="#fcd34d" d="M466 109V88h16v21zm28 0V72h16v37zm28 0V80h16v29zm28 0V60h16v49z"/>
+                                <path fill="currentColor" d="M481 189h80v88h-80z"/>
+                                <path fill="white" d="M475 183h80v88h-80z"/>
+                                <path d="M489 203h38M489 219h52M489 235h52"/>
+                                <g stroke="#b45309" stroke-width="4">
+                                    <path d="m500 251 8 8 17-18M188 150q18-12 34-3m-12-10 13 10-14 10M378 126q22-34 54-40m-15-6 16 5-9 14M378 184q22 30 78 40m-12-13 13 13-17 8"/>
+                                </g>
+                                <text x="101" y="272">internal systems</text>
+                                <text x="302" y="272">one database</text>
+                                <text x="518" y="158">dashboards</text>
+                                <text x="518" y="307">monthly reports</text>
+                            </svg>
+                        </figure>
                     </div>
 
-                    <!-- GDG Details -->
-                    <div class="job-content" id="gdg" role="tabpanel" aria-labelledby="tab-gdg">
-                        <h3 class="job-title">Operations Lead <span class="job-title__at">@ Google
-                                Developer Group
-                                on Campus</span></h3>
-                        <p class="job-dates">Oct 2020 - Oct 2024</p>
-                        <ul class="job-metrics">
-                            <li class="job-metric">12 events</li>
-                            <li class="job-metric">100+ attendees on average</li>
-                            <li class="job-metric">Vietnam and Australia</li>
-                        </ul>
-                        <ul class="job-description">
-                            <li>Led the operations team for workshops and community events on Google
-                                technologies.</li>
-                            <li>Managed speaker logistics with the marketing, content and technical leads.</li>
-                            <li>Organised a hackathon for more than 300 participants from seven institutions,
-                                coordinating sponsors and mentors across campuses.</li>
-                        </ul>
+                    <div class="job-face" aria-hidden="true" inert>
+                        <div class="job-copy">
+                            <p class="job-figure"><strong>80%</strong> <span>of general questions answered without staff</span></p>
+                            <p>T.i. is an AI teaching assistant I built for Discord. It answers from the course materials
+                                and reviews students’ code.</p>
+                            <a href="https://github.com/nauqh/ti" target="_blank" rel="noopener" class="building__link">read the code</a>
+                        </div>
+                        <figure class="thread">
+                            <figcaption>a sample question, answered</figcaption>
+                            <blockquote><b>student</b> I’m using map() to render the genres of a movie, but I’m
+                                encountering an error.</blockquote>
+                            <blockquote><b>T.i.</b> This is often because the data hasn’t been fetched yet. Try
+                                <code>itemDetail.genres?.map()</code></blockquote>
+                            <p class="thread__note">the rest go to a human TA</p>
+                        </figure>
                     </div>
 
-                    <!-- Monash Details -->
-                    <div class="job-content" id="monash" role="tabpanel" aria-labelledby="tab-monash">
-                        <h3 class="job-title">Peer Mentor <span class="job-title__at">@ Monash IT
-                                Faculty</span></h3>
-                        <p class="job-dates">Mar - Nov 2023</p>
-                        <ul class="job-metrics">
-                            <li class="job-metric">peer mentoring</li>
-                            <li class="job-metric">study planning</li>
-                            <li class="job-metric">academic support</li>
-                        </ul>
-                        <ul class="job-description">
-                            <li>Met regularly with new IT students to plan their study schedules and manage their
-                                workload.</li>
-                            <li>Helped students choose units and explore career options in data science and
-                                computer science.</li>
-                            <li>Referred students who needed help with coursework to Peer Assisted Study Sessions
-                                (PASS) and other university support services.</li>
-                        </ul>
-                    </div>
+                    <svg class="job-peel" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="peel-shade" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#000" stop-opacity="0.22" />
+                                <stop offset="1" stop-color="#000" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="peel-paper" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#e4e4e4" />
+                                <stop offset="0.3" stop-color="#fff" />
+                                <stop offset="1" stop-color="#f3f3f3" />
+                            </linearGradient>
+                            <filter id="peel-blur" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="6" />
+                            </filter>
+                        </defs>
+                        <g class="job-peel__fade">
+                            <polygon class="job-peel__shade" fill="url(#peel-shade)" />
+                            <g class="job-peel__lift">
+                                <polygon class="job-peel__cast" fill="#000" fill-opacity="0.25"
+                                    filter="url(#peel-blur)" transform="translate(4 8)" />
+                                <polygon class="job-peel__flap" fill="url(#peel-paper)"
+                                    stroke="currentColor" stroke-width="1" />
+                            </g>
+                        </g>
+                    </svg>
                 </div>
-            </div>
+            </article>
+
+            <ul class="roles">
+                <li>
+                    <h3>Operations Executive</h3>
+                    <p class="job-org">@ CoderSchool</p>
+                    <p class="job-dates"><time datetime="2023-09">Sep 2023</time> - <time datetime="2026-07">Jul 2026</time></p>
+                    <p>Coordinated two course tracks and was the main contact for curriculum, data quality, access and
+                        reporting. Mentored 50+ graduates, 20 with CS50 certificates.</p>
+                </li>
+                <li>
+                    <h3>Operations Lead</h3>
+                    <p class="job-org">@ Google Developer Group on Campus</p>
+                    <p class="job-dates"><time datetime="2020-10">Oct 2020</time> - <time datetime="2024-10">Oct 2024</time></p>
+                    <p>Led operations for 12 events across Vietnam and Australia, averaging 100+ people.</p>
+                </li>
+                <li>
+                    <h3>Peer Mentor</h3>
+                    <p class="job-org">@ Monash IT Faculty</p>
+                    <p class="job-dates"><time datetime="2023-03">Mar</time> - <time datetime="2023-11">Nov 2023</time></p>
+                    <p>Helped new IT students choose units, plan their schedules and manage their workload.</p>
+                </li>
+            </ul>
             <p class="seam-sticker" aria-hidden="true">currently building</p>
         </section>
 

@@ -39,6 +39,23 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   makes it duck behind the rule and come back in that repo's outfit with a
   one-line comment; clicking or tapping the cat walks through the repos.
   It sleeps until GitHub answers. Day counts use the cursor tag.
+- **Study ruler.** Study and work ran side by side for years, and a list hides
+  that. Paper strips lie under a ruler, to scale, one track per month. Study
+  strips use the section's ink, work strips the yellow of the Worked band
+  below. Labels sit on the strips and the cursor tag gives the dates. On
+  phones the ruler stays across the page, so all the overlaps show on one
+  screen: labels wrap, ticks mark quarters and the current job runs off the
+  edge. Running it down the page tilted every label and squeezed the degrees.
+  Screen readers skip it, because the education and role lists hold the same
+  facts.
+  `tests/qualification.spec.js` checks every strip against those dates.
+- **Marked answer.** The current role is a notepad that shows the work: a
+  sample answer is ticked, corrected and scored, with a link to try the real
+  thing. One result per page: marking, data, teaching assistant. The header
+  is the binding, so the arrow stays put while pages peel, and it names the
+  whole role so nothing waits unseen behind the arrow. The other roles are
+  plain rows, because tabs hid three of the four. Samples say they are
+  samples.
 - **Project index.** Projects are index cards filed into one stack. From
   1200px each card sticks under the header and its handwritten divider tab
   takes the next slot along the top, so the tabs fill in as you scroll and
@@ -73,8 +90,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   First visits and reloads share a slow opening. The parts and counter
   ease up to speed together once the page loads or after 1.9s.
   The percentage tracks the boot sequence, not downloaded bytes.
-  Titles get one emphasis pass, the note peel shows there is a second page,
-  and the gallery advances with a pause button. Nothing loops in the
+  Titles get one emphasis pass, the note peel shows there are more pages,
+  the ruler's strips grow in date order so the overlaps appear as they
+  happened, the answer is marked line by line, and the gallery advances with a pause button. Nothing loops in the
   background. Everything checks `prefers-reduced-motion`.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
   be backed, it comes off the page.

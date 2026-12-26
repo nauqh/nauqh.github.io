@@ -1662,7 +1662,7 @@ body:has(#loading-screen) .deck,
 
 /*=============== QUALIFICATION ===============*/
 .qualification .section__title,
-.timeline {
+.studied {
 	width: min(78rem, 100% - 4rem);
 	max-width: none;
 	margin-inline: auto;
@@ -1670,92 +1670,233 @@ body:has(#loading-screen) .deck,
 	text-align: left;
 }
 
-.timeline {
-	list-style: none;
-	color: var(--title-color);
-}
-
-.timeline-container {
+/* A ruler with paper strips laid under it, one grid track per month.
+   shortcut: ends in December 2026, raise --tracks when a 2027 date needs a place. */
+.ruler {
+	--tracks: 75;
 	display: grid;
-	grid-template-columns: 1fr 2fr;
-	gap: 2rem;
-	padding-block: 1.75rem;
-	border-top: 1px solid #2223;
-	line-height: 1.55;
-	color: var(--text-color);
-}
-
-.timeline-container:first-child {
-	border-color: var(--title-color);
-}
-
-.timeline-container:last-child {
-	padding-bottom: 0;
-}
-
-.timeline-school {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.85rem;
-	font-size: var(--small-font-size);
-}
-
-.timeline-school img {
-	width: 2.75rem;
-	height: 2.75rem;
-	object-fit: contain;
-}
-
-.timeline-school strong {
-	display: block;
-	font-size: 1.1rem;
+	gap: 0.75rem;
+	margin-block: 2.25rem 2.75rem;
+	font-size: clamp(0.72rem, 1.4vw, var(--small-font-size));
 	color: var(--title-color);
 }
 
-.timeline-date {
-	margin-top: 0.4rem;
+.ruler > div {
+	display: grid;
+	grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+	gap: 0.4rem 0;
 }
 
-.timeline-position {
-	font-size: clamp(1.5rem, 2.2vw, 2.25rem);
-	letter-spacing: -0.045em;
-	line-height: 1.2;
+.ruler :is(b, span, em) {
+	grid-area: var(--lane, 1) / var(--from) / span var(--lanes, 1) / span var(--months, 12);
 }
 
-.timeline-study p {
-	margin-top: 0.75rem;
+/* The first January is 3 tracks in, then one every 12. */
+.ruler__scale {
+	--month: calc(100% / var(--tracks));
+	--tick: var(--month);
+	height: 3rem;
+	background:
+		repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--month)), currentColor 0 calc(3 * var(--month) + 2px), transparent 0 calc(12 * var(--month))) bottom / 100% 1.5rem no-repeat,
+		repeating-linear-gradient(90deg, currentColor 0 1px, transparent 0 var(--tick)) bottom / 100% 0.6rem no-repeat,
+		var(--body-color);
+	box-shadow: inset 0 0 0 2px var(--title-color), 5px 5px var(--title-color);
 }
 
-.timeline-study p:not(.timeline-grade) + p {
-	margin-top: 0.35rem;
+.ruler b {
+	padding: 0.3rem 0.5rem;
+	font: 1.15rem/1.2 "Shantell Sans", "Segoe Print", cursive;
 }
 
-.timeline-study strong {
+.ruler span {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 2.25rem;
+	margin-right: 2px;
+	padding-inline: 0.8rem;
+	overflow: hidden;
+	white-space: nowrap;
 	font-weight: var(--font-medium);
+	background: #fff1b8;
+	border: 2px solid var(--title-color);
 }
 
-.timeline-study .timeline-grade {
-	margin-top: 0.3rem;
-	font: 1.05rem/1.4 "Shantell Sans", "Segoe Print", cursive;
+.ruler .ruler__study {
+	height: 3.25rem;
+	font-size: clamp(0.7rem, 1.25vw, 1rem);
+	font-weight: var(--font-semibold);
+	color: white;
+	background: var(--cursor-tag);
+}
+
+.ruler .ruler__short {
+	justify-content: center;
+	padding-inline: 0;
+	letter-spacing: -0.03em;
+}
+
+.ruler .ruler__open {
+	border-right: 0;
+}
+
+.ruler i {
+	font-style: normal;
+}
+
+.ruler em {
+	place-self: center start;
+	rotate: -2deg;
+	font: clamp(1.35rem, 2.2vw, 1.75rem) "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
 
-@media (width < 992px) {
-	.timeline-container {
-		grid-template-columns: 1fr 1.5fr;
-		padding-right: 2rem;
+.degrees {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+	list-style: none;
+	line-height: 1.6;
+}
+
+.degrees li {
+	display: grid;
+	align-content: start;
+	justify-items: start;
+}
+
+.degrees__art {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+}
+
+.degrees svg {
+	height: clamp(4.5rem, 7vw, 6.25rem);
+	color: var(--title-color);
+}
+
+.degrees__art p {
+	rotate: -3deg;
+	font: clamp(1.25rem, 1.8vw, 1.6rem)/1.2 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+}
+
+.degrees h3 {
+	margin-block: 0.75rem 0.35rem;
+	font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+	letter-spacing: -0.04em;
+	line-height: 1.25;
+}
+
+.degrees__dates {
+	margin-bottom: 0.6rem;
+	font-size: var(--small-font-size);
+}
+
+.degrees .building__link {
+	margin-top: 0.6rem;
+}
+
+/* Time passes once, left to right, so the overlaps appear as they happened. */
+@media (prefers-reduced-motion: no-preference) {
+	.ruler[data-play] .ruler__strips {
+		animation: ruler-sweep 1.8s linear 0.2s both var(--play, running);
+	}
+}
+
+@keyframes ruler-sweep {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 -2rem 0 0);
 	}
 }
 
 @media (width < 768px) {
 	.qualification .section__title,
-	.timeline {
+	.studied {
 		width: calc(100% - 2.5rem);
 	}
 
-	.timeline-container {
-		grid-template-columns: 1fr;
-		gap: 1rem;
+	/* Labels wrap and ticks mark quarters, so the whole ruler fits one screen. */
+	.ruler {
+		gap: 0.5rem;
+		margin-block: 1.75rem 2.25rem;
+		font-size: min(3.1vw, 0.8rem);
+	}
+
+	.ruler__scale {
+		--tick: calc(3 * var(--month));
+		height: 2.25rem;
+		background-size: 100% 1.1rem, 100% 0.45rem, auto;
+		box-shadow: inset 0 0 0 2px var(--title-color), 3px 3px var(--title-color);
+	}
+
+	.ruler b {
+		padding: 0.25rem 0.35rem;
+		font-size: min(3.7vw, 0.95rem);
+	}
+
+	.ruler span {
+		padding-inline: 0.3rem;
+		overflow: visible;
+		white-space: normal;
+		line-height: 1.2;
+	}
+
+	.ruler .ruler__study {
+		font-size: inherit;
+	}
+
+	.ruler__study.ruler__short {
+		writing-mode: vertical-rl;
+	}
+
+	/* Its strip is too short for the name, so the name sits beside it. */
+	.ruler i {
+		position: absolute;
+		right: calc(100% + 0.4rem);
+		white-space: nowrap;
+	}
+
+	/* The job still going runs off the page. */
+	.ruler .ruler__open {
+		margin-right: -1.25rem;
+		padding-right: 0;
+	}
+
+	.ruler em {
+		grid-area: 4 / 1 / auto / span 35;
+		font-size: min(4vw, 1.3rem);
+	}
+
+	.degrees {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	/* The drawing sits beside the text, as in the agents steps. */
+	.degrees li {
+		grid-template-columns: minmax(0, 1fr) min(21vw, 7rem);
+		column-gap: 1rem;
+	}
+
+	.degrees__art {
+		display: contents;
+	}
+
+	.degrees svg {
+		grid-area: 1 / 2 / span 4;
+		align-self: center;
+		width: 100%;
+		height: auto;
+	}
+
+	.degrees__dates ~ * {
+		grid-column: 1 / -1;
 	}
 }
 
@@ -2042,8 +2183,7 @@ body:has(#loading-screen) .deck,
 }
 
 /* Each wrapped line gets a full stroke. Only the paper covering the ink moves. */
-.project-card__title span,
-.timeline-position span {
+.project-card__title span {
 	--paper: var(--marker-paper, white);
 	--ink: color-mix(in srgb, var(--section-accent) 26%, var(--paper));
 	--streak: color-mix(in srgb, var(--section-accent) 18%, var(--paper));
@@ -2059,14 +2199,12 @@ body:has(#loading-screen) .deck,
 			left bottom 0.18em / 100% 0.96em no-repeat;
 }
 
-:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span,
-.timeline-container:hover .timeline-position span {
+:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span {
 	background-position-x: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span,
-	.timeline-container:hover .timeline-position span {
+	:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span {
 		transition: background-position-x 360ms cubic-bezier(0.3, 0, 0.55, 1);
 	}
 }
@@ -2700,7 +2838,6 @@ a.seam-note:focus-visible .work__all-head {
 
 /* Cursor defaults */
 .section__title,
-.timeline-container,
 .footer__copy {
 	cursor: default;
 }
@@ -3314,7 +3451,8 @@ a.seam-note:focus-visible .work__all-head {
 
 /*=============== EXPERIENCE SECTION ===============*/
 .experience .section__title,
-.experience-container {
+.job,
+.roles {
 	width: min(78rem, 100% - 4rem);
 	max-width: none;
 	margin-inline: auto;
@@ -3322,176 +3460,61 @@ a.seam-note:focus-visible .work__all-head {
 	text-align: left;
 }
 
-.experience-container {
-	display: grid;
-	grid-template-columns: 1fr 2.2fr;
-	gap: clamp(2rem, 4vw, 4rem);
-	align-items: start;
-}
-
-.company-list {
-	display: grid;
-	background: var(--experience-paper);
-	grid-auto-rows: 1fr;
-	position: relative;
-	isolation: isolate;
-}
-
-.company-tab {
-	display: grid;
-	align-content: center;
-	gap: 0.2rem;
-	background: transparent;
-	padding: 1.25rem;
-	text-align: left;
-	font-size: clamp(1.1rem, 1.5vw, 1.5rem);
-	font-weight: var(--font-semibold);
-	letter-spacing: -0.035em;
-}
-
-.company-tab__role {
-	font-size: 0.9rem;
-	font-weight: 400;
-	letter-spacing: normal;
-}
-
-@media (min-width: 768px) {
-	.company-list::after {
-		content: "";
-		position: absolute;
-		inset: 0 0 auto;
-		height: 25%;
-		background: var(--title-color);
-		transform: translateY(var(--ink-y, 0));
-		z-index: -1;
-	}
-
-	.company-list[data-active="curriculum"] { --ink-y: 100%; }
-	.company-list[data-active="gdg"] { --ink-y: 200%; }
-	.company-list[data-active="monash"] { --ink-y: 300%; }
-
-	.company-tab {
-		color: white;
-		mix-blend-mode: difference;
-	}
-
-	.company-tab:is(:hover, :focus-visible):not(.active) {
-		padding-inline: 1.6rem 0.9rem;
-	}
-}
-
-.company-tab:focus-visible {
-	outline-color: var(--title-color);
-}
-
-@media (forced-colors: active) {
-	.company-tab {
-		mix-blend-mode: normal;
-	}
-
-	.company-tab.active {
-		outline: 2px solid Highlight;
-		outline-offset: -2px;
-	}
-}
-
-.job-content:not(#coderschool),
-.job-flip {
-	box-shadow: 6px 6px var(--title-color);
-}
-
-.job-content:not(#coderschool),
-.job-face {
-	background: var(--body-color);
+/* The current role is a notepad. Its header is the binding, so the arrow stays
+   put while the pages peel off below the perforation. */
+.job {
 	border: 1px solid var(--title-color);
-	padding: clamp(1.5rem, 3vw, 3rem);
-}
-
-.job-content:not(.active) {
-	display: none;
+	background: var(--body-color);
+	box-shadow: 6px 6px var(--title-color);
 }
 
 .job-head {
 	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 1rem;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem 1.25rem;
+	padding: 1rem clamp(1rem, 3vw, 3rem);
+	border-bottom: 2px dashed var(--title-color);
+}
+
+.job-head > div {
+	flex: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 1rem;
 }
 
 .job-title {
-	font-size: clamp(1.6rem, 2.6vw, 2.75rem);
-	font-weight: var(--font-semibold);
+	font-size: clamp(1.15rem, 2.6vw, 2.25rem);
 	letter-spacing: -0.05em;
-	line-height: 1.15;
+	line-height: 1.2;
 }
 
-.job-title__at {
-	display: block;
-	text-wrap: balance;
-	margin-top: 0.5rem;
-	font: 1.15rem/1.4 "Shantell Sans", cursive;
+.job-org {
+	font: 1.15rem/1.4 "Shantell Sans", "Segoe Print", cursive;
 	letter-spacing: normal;
 	color: var(--cursor-tag);
 }
 
 .job-dates {
-	margin-top: 0.25rem;
 	font-size: var(--small-font-size);
 	color: var(--text-color-light);
 }
 
-.job-metrics {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem 1rem;
-	margin-block: 1.25rem;
-	padding-block: 0.8rem;
-	border-block: 1px solid #2223;
-	color: var(--cursor-tag);
-	font-size: var(--small-font-size);
-	font-weight: var(--font-medium);
+/* The whole role in one line, so nothing waits unseen behind the arrow. */
+.job-scope {
+	order: 1;
+	flex-basis: 100%;
+	line-height: 1.5;
 }
 
-.job-description {
-	display: grid;
-	gap: 0.85rem;
-	padding-left: 1.1rem;
-	list-style: disc;
-	color: var(--text-color);
-	line-height: 1.6;
-}
-
-.job-description li::marker {
-	color: var(--cursor-tag);
-}
-
-/* A pad of two notes stacked in one grid cell, as tall as the taller one so
-   the card never resizes. The pad carries the shadow; the notes peel off it. */
-.job-flip {
-	display: grid;
-	position: relative;
-}
-
-.job-face {
-	grid-area: 1 / 1;
-	z-index: 1;
-}
-
-.job-face[aria-hidden="true"] {
-	z-index: 0;
-}
-
-/* The folded-back flap and its shadows, drawn over the pad while peeling. */
-.job-peel {
-	position: absolute;
-	inset: 0;
-	z-index: 2;
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-	pointer-events: none;
-	visibility: hidden;
-	color: var(--title-color);
+/* A fixed width, so the title never rewraps as the digit changes. */
+.job-count {
+	min-width: 3.5rem;
+	font: 1.15rem "Shantell Sans", "Segoe Print", cursive;
+	text-align: right;
+	white-space: nowrap;
 }
 
 .job-flip__btn {
@@ -3511,111 +3534,403 @@ a.seam-note:focus-visible .work__all-head {
 	height: 1.1rem;
 }
 
-.job-flip__btn:hover,
 .job-flip__btn:focus-visible {
 	background: var(--title-color);
 	color: var(--body-color);
+}
+
+/* A tap would leave the hover fill behind on touch screens. */
+@media (hover: hover) {
+	.job-flip__btn:hover {
+		background: var(--title-color);
+		color: var(--body-color);
+	}
 }
 
 .job-flip__btn:active {
 	background: var(--cursor-tag);
 }
 
-.job-flip__btn[aria-pressed="true"] .job-flip__arrow {
-	transform: rotate(180deg);
+/* Pages share one grid cell, as tall as the tallest, so the pad never resizes. */
+.job-flip {
+	display: grid;
+	position: relative;
+	isolation: isolate;
 }
 
+.job-face {
+	grid-area: 1 / 1;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: 5fr 6fr;
+	align-items: center;
+	gap: clamp(2rem, 5vw, 5rem);
+	padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1rem, 3vw, 3rem);
+	background: var(--body-color);
+}
+
+.job-face[aria-hidden="true"] {
+	z-index: 0;
+}
+
+/* The folded-back flap and its shadows, drawn over the pad while peeling. */
+.job-peel {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+	visibility: hidden;
+	color: var(--title-color);
+}
+
+.job-copy {
+	display: grid;
+	justify-items: start;
+	gap: 1.25rem;
+	line-height: 1.65;
+}
+
+.job-figure {
+	display: grid;
+	justify-items: start;
+	font: 1.35rem/1.3 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+}
+
+.job-figure strong {
+	margin-bottom: 0.06em;
+	font: 600 clamp(4.5rem, 9vw, 8.5rem) / 0.95 var(--body-font);
+	letter-spacing: -0.075em;
+	color: var(--title-color);
+}
+
+.job-figure del {
+	position: relative;
+	font-size: 2.1rem;
+	text-decoration: none;
+	color: var(--text-color-light);
+}
+
+/* The old number, crossed out by pen. */
+.job-figure del::after {
+	content: "";
+	position: absolute;
+	inset: 25% -0.35em 20%;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none' fill='none' stroke='%23b45309' stroke-width='3' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M3 14Q34 9 58 9T117 3'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.job-face figure {
+	min-width: 0;
+	color: var(--title-color);
+}
+
+.job-face figcaption {
+	margin-bottom: 0.75rem;
+	font-size: var(--small-font-size);
+	color: var(--text-color-light);
+}
+
+/* An answer on ruled paper: every line of text sits on a rule, the work is
+   typed and the marks are in pen, with ticks in the margin. */
+.marking {
+	--rule: 2rem;
+	--gutter: 0.9rem;
+	--margin: clamp(2.75rem, 5vw, 4rem);
+	position: relative;
+	rotate: 1.5deg;
+	padding: 1rem 1.25rem 1rem calc(var(--margin) + var(--gutter));
+	border: 2px solid var(--title-color);
+	background:
+		linear-gradient(90deg, transparent var(--margin), #b4530980 0 calc(var(--margin) + 1px), transparent 0),
+		repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), #b4530930 0 var(--rule)) 0 1rem,
+		var(--body-color);
+	box-shadow: 7px 7px var(--title-color);
+	line-height: var(--rule);
+}
+
+.marking pre,
+.marking code,
+.marking b,
+.marking__tests,
+.thread code {
+	font-family: ui-monospace, Consolas, Menlo, monospace;
+}
+
+.marking :is(pre, b, .marking__tests) {
+	font-size: clamp(0.8rem, 1.2vw, 1rem);
+}
+
+.marking pre {
+	white-space: pre-wrap;
+	tab-size: 4;
+}
+
+.marking pre span {
+	text-decoration: underline wavy var(--cursor-tag) 1.5px;
+	text-underline-offset: 0.3em;
+}
+
+.marking__note {
+	margin-bottom: var(--rule);
+	font: 1.25rem / var(--rule) "Shantell Sans", "Segoe Print", cursive;
+	text-align: right;
+	color: var(--cursor-tag);
+}
+
+.marking__tests li {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.marking__tests span {
+	color: var(--text-color-light);
+}
+
+.marking svg {
+	overflow: visible;
+	fill: none;
+	stroke: var(--cursor-tag);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.marking__tests svg {
+	position: absolute;
+	right: calc(100% + var(--gutter) + var(--margin) / 2);
+	top: calc(var(--rule) / 2 - 0.8rem);
+	width: 1.5rem;
+	translate: 50%;
+}
+
+.marking path {
+	stroke-dasharray: 1 2;
+}
+
+.marking__score {
+	position: absolute;
+	top: 0.75rem;
+	right: 1rem;
+	rotate: 6deg;
+	padding: 0.35rem 1.2rem;
+	font: 500 2rem/1.4 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+}
+
+.marking__score svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.thread {
+	display: grid;
+	gap: 1rem;
+}
+
+.thread figcaption {
+	margin: 0;
+}
+
+.thread blockquote {
+	max-width: 88%;
+	padding: 1rem 1.25rem;
+	border: 2px solid var(--title-color);
+	border-radius: 1.1rem 1.1rem 1.1rem 0;
+	box-shadow: 4px 4px var(--title-color);
+	line-height: 1.6;
+}
+
+.thread blockquote + blockquote {
+	justify-self: end;
+	border-radius: 1.1rem 1.1rem 0;
+	background: var(--experience-paper);
+}
+
+.thread blockquote b {
+	display: block;
+	font-size: var(--small-font-size);
+	font-weight: var(--font-semibold);
+}
+
+.thread code {
+	font-size: 0.95em;
+	overflow-wrap: anywhere;
+}
+
+.thread__note {
+	font: 1.25rem "Shantell Sans", "Segoe Print", cursive;
+	text-align: right;
+	color: var(--cursor-tag);
+}
+
+.dataflow {
+	display: block;
+	width: 100%;
+}
+
+/* Sized in the drawing's own units, so labels scale with it. */
+.dataflow text {
+	font: 25px "Shantell Sans", "Segoe Print", cursive;
+	text-anchor: middle;
+	fill: currentColor;
+	stroke: none;
+}
+
+.roles {
+	margin-top: 2rem;
+}
+
+.roles li {
+	display: grid;
+	grid-template: auto 1fr / 5fr 7fr auto;
+	align-items: baseline;
+	column-gap: 2rem;
+	padding-block: 0.85rem;
+	border-top: 1px solid #2223;
+	line-height: 1.55;
+}
+
+.roles li:first-child {
+	border-color: var(--title-color);
+}
+
+.roles h3 {
+	font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+	letter-spacing: -0.03em;
+}
+
+.roles .job-org {
+	font-size: 1rem;
+	color: var(--text-color);
+}
+
+.roles .job-dates {
+	grid-area: 1 / 3;
+	min-width: 9.5rem;
+	text-align: right;
+}
+
+.roles p:last-child {
+	grid-area: 1 / 2 / span 2;
+	text-wrap: balance;
+}
+
+/* The marker's pen: cross out the old time, then mark the answer line by line. */
 @media (prefers-reduced-motion: no-preference) {
-	.company-list::after {
-		transition: transform 300ms cubic-bezier(0.22, 0.85, 0.28, 1.06);
+	[data-play=""] {
+		--play: paused;
 	}
 
-	.company-tab {
-		transition: padding-inline 180ms ease-out;
+	[data-play] del::after,
+	[data-play] .marking__note {
+		animation: pen-wipe 0.5s ease-in-out both var(--play, running);
 	}
 
-	.job-content.active {
-		animation: settle-sheet 320ms cubic-bezier(0.2, 0.8, 0.25, 1);
-		transform-origin: top left;
+	[data-play] del::after {
+		animation-delay: 0.4s;
+	}
+
+	[data-play] .marking__note {
+		animation-delay: 1.9s;
+	}
+
+	.marking[data-play] path {
+		animation: work-arrow-draw 0.3s ease-out calc(0.3s + var(--i, 0) * 0.45s) both var(--play, running);
+	}
+
+	.marking__tests li:nth-child(2) {
+		--i: 1;
+	}
+
+	.marking__tests li:nth-child(3) {
+		--i: 2;
+	}
+
+	.marking__score {
+		--i: 5;
 	}
 }
 
-@keyframes settle-sheet {
+@keyframes pen-wipe {
 	from {
-		transform: translate(6px, -8px) rotate(-0.8deg);
-		opacity: 0.55;
+		clip-path: inset(-0.5em 100% -0.5em 0);
+	}
+	to {
+		clip-path: inset(-0.5em -0.5em -0.5em 0);
 	}
 }
 
 @media (width < 768px) {
 	.experience .section__title,
-	.experience-container {
+	.job,
+	.roles {
 		width: calc(100% - 2.5rem);
 	}
 
-	.experience-container {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.25rem;
-	}
-
-	.company-list {
-		grid-auto-rows: auto;
-	}
-
-	.company-tab {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 3rem;
-		padding: 0.5rem 0;
-		color: var(--title-color);
-		font-size: 0.9rem;
-		line-height: 1.35;
-	}
-
-	.company-tab__role {
-		font-size: 0.875rem;
-		text-align: right;
-		text-wrap: balance;
-	}
-
-	.company-tab:is(:hover, :active) {
-		color: var(--cursor-tag);
-	}
-
-	.company-tab.active .company-tab__role {
-		text-decoration: underline 2px var(--cursor-tag);
-		text-underline-offset: 0.25em;
-	}
-
-	.job-content:not(#coderschool),
-	.job-face {
-		padding: clamp(1rem, 4vw, 1.5rem);
-	}
-
 	.job-head {
-		gap: 0.5rem;
-		flex-wrap: wrap;
+		gap: 0.35rem 0.75rem;
 	}
 
-	.job-title {
-		flex: 1;
-		text-wrap: balance;
+	.job-head .job-org {
+		font-size: 1.05rem;
 	}
 
-	.job-title__at {
-		margin-top: 0.25rem;
+	/* Shorter pages share out the height the tallest one sets. */
+	.job-face {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: space-evenly;
+		gap: 2rem;
 	}
 
-	.job-metrics {
-		margin-block: 0.875rem;
-		padding-block: 0.5rem;
-		gap: 0.125rem 0.75rem;
+	.job-copy {
+		gap: 1rem;
 	}
 
-	.job-description {
-		padding-right: 1rem;
-		text-wrap: pretty;
+	.marking {
+		--rule: 1.7rem;
+		--gutter: 0.6rem;
+		--margin: 2.25rem;
+		padding-right: 0.5rem;
+	}
+
+	/* The longest line of code has to fit on one rule at 320px. */
+	.marking :is(pre, b, .marking__tests) {
+		font-size: clamp(0.62rem, 3.1vw, 0.8rem);
+		tab-size: 2;
+	}
+
+	.marking__score {
+		right: 0.6rem;
+		padding: 0.25rem 0.9rem;
+		font-size: 1.6rem;
+	}
+
+	.marking__note {
+		margin-bottom: 0;
+		font-size: 1.1rem;
+	}
+
+	/* Role and dates on one line, then the employer, then what it was. */
+	.roles li {
+		grid-template: none / 1fr auto;
+		column-gap: 1rem;
+	}
+
+	.roles .job-dates {
+		grid-area: 1 / 2;
+		min-width: 0;
+	}
+
+	.roles .job-org,
+	.roles p:last-child {
+		grid-area: auto / 1 / auto / -1;
 	}
 }
 
@@ -3905,7 +4220,7 @@ a.seam-note:focus-visible .work__all-head {
 
 .building__link:hover,
 .building__link:focus-visible {
-	color: var(--building-accent-ink);
+	color: var(--building-accent-ink, var(--cursor-tag));
 }
 
 .building__body {
@@ -4013,7 +4328,8 @@ a.seam-note:focus-visible .work__all-head {
 	color: #c2410c;
 }
 
-.agents__lead {
+.agents__lead,
+.studied__lead {
 	max-width: 46rem;
 	font-size: clamp(1.1rem, 2vw, 1.35rem);
 	font-weight: var(--font-medium);
@@ -4074,11 +4390,6 @@ a.seam-note:focus-visible .work__all-head {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 1.25rem 1.75rem;
-}
-
-.agents__actions .building__link:hover,
-.agents__actions .building__link:focus-visible {
-	color: #c2410c;
 }
 
 @media screen and (width >= 992px) {
