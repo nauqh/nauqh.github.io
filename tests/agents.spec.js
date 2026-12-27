@@ -107,7 +107,7 @@ const steps = [
 ];
 
 for (const [width, height] of [[1280, 680], [1920, 950], [834, 1112], [844, 560], [390, 664], [320, 568]]) {
-	test(`three threads leave a tangle and end as one tick at ${width} x ${height}`, async ({ page }) => {
+	test(`three threads leave a tangle and end in one coil at ${width} x ${height}`, async ({ page }) => {
 		await page.clock.install();
 		await page.setViewportSize({ width, height });
 		await open(page);

@@ -70,24 +70,27 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   and screenshots are 1440px wide and look soft any larger. The browser's
   player bar waits for the first play, so the poster stays clean.
 - **Agent scene.** Three threads in one ink draw all four steps: a tangle, a
-  loop each, handwriting, then a braid that ends in a tick. One flat sun moves
-  behind them from left to right. Terminal windows with cards and taped briefs
-  stood here before and were too much, so no boxes, no outlines and no second
-  ink. The section holds still while its steps go by in giant type. It states
-  the process and tells no story. Text always sits on a thread: the sentence on
-  the loose ends of the tangle, the branch names, the parts of a brief, and at
-  the end the two links, where the thread grows heavier as their underline.
-  Phones have no room for that last one, so the links keep a line of their own,
-  and the ball sits at the right with its threads turning back under it. The
-  line is a pen stroke, heavy on the way down and light on the way up. It is a
-  canvas because SVG paths took half as long again per frame, and a canvas can
-  cut a thread where another lies on it. Each drawing is the same number of
-  points, so any step turns into any other, also from halfway. The scroll only
-  picks the step, and the change then runs along the threads from the left and
-  plays to its end. Nothing may cross the column or the padding, and the space
-  under the scene stays, because the studied sheet lies one radius over it.
-  Without motion, or in a low window, the last drawing stands under all four
-  steps.
+  loop each, handwriting, then a braid that flows into one heavy line and winds
+  up on the sun, the answer to the tangle. That coil stays one line with wide
+  gaps: three thin threads looked messy, and a tick looked like a stock icon.
+  One flat sun moves behind them from left to right. Terminal windows with cards
+  and taped briefs stood here before and were too much, so no boxes, no outlines
+  and no second ink. The section holds still while its steps go by in giant
+  type. It states the process and tells no story. Text always sits on a thread:
+  the sentence on the loose ends of the tangle, the branch names, the parts of a
+  brief, and at the end the two links, where the thread grows heavier as their
+  underline. Phones have no room for that last one, so the links keep a line of
+  their own, and the ball sits at the right with its threads turning back under
+  it. The line is a pen stroke, heavy on the way down and light on the way up.
+  It is a canvas because SVG paths took half as long again per frame, and a
+  canvas can cut a thread where another lies on it. Each drawing is the same
+  number of points, so any step turns into any other, also from halfway. Only
+  handwriting and coil do not blend, because that crumples the letters: their
+  loops shrink into the thread, then it twists and winds. The scroll only picks
+  the step, and the change then runs along the threads from the left and plays
+  to its end. Nothing may cross the column or the padding, and the space under
+  the scene stays, because the studied sheet lies one radius over it. Without
+  motion, or in a low window, the last drawing stands under all four steps.
 - **Staff passes.** Each job is the staff pass it came with, hung on one rail.
   The colour is the employer, so the two CoderSchool jobs share one. A pass
   shows only the job, employer and dates, because even one line of detail per

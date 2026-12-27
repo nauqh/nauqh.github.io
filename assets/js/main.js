@@ -669,7 +669,7 @@ const heldStep = (section, count, pace = 0.45) => {
 };
 
 /*=============== AGENT SCENE ===============*/
-// Three threads draw every step: a tangle, a loop each, handwriting, then a braid that ends in a tick.
+// Three threads draw every step: a tangle, a loop each, handwriting, then a braid that flows into one line and winds up.
 // The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
 const team = document.getElementById("agents");
 if (team) {
@@ -692,8 +692,12 @@ if (team) {
 		return t * t * (3 - 2 * t);
 	};
 	const trace = (count, at) => Array.from({ length: count + 1 }, (_, i) => at(i / count));
-	const curve = (a, b, c, d) =>
-		trace(30, (t) => a.map((_, i) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i]));
+	const curve = (...points) =>
+		trace(60, (t) => {
+			let left = points;
+			while (left.length > 1) left = left.slice(1).map((to, i) => to.map((at, k) => left[i][k] + (at - left[i][k]) * t));
+			return left[0];
+		});
 	// Points at equal distances along a line, so any drawing can turn into any other.
 	const even = (line) => {
 		const far = [0];
@@ -761,14 +765,16 @@ if (team) {
 
 		const letter = Math.min(H * 0.1, W * 0.052);
 		const line = (s) => lane(s) + letter * 1.15;
-		const writing = (s) => {
+		// done takes the letters to the coil, from 0 to 1. First their loops are pulled into the line, from the right.
+		const writing = (done) => (s) => {
 			const points = [[0, line(s)]];
 			let x = type * 3;
 			for (const word of [["1121", "21112", "111", "2112"], ["2111", "112", "1211"], ["1112", "121", "21111", "211"]][s]) {
 				if (x + word.length * letter > W * [0.9, 0.7, 0.8][s]) break;
 				for (const c of word) {
-					const high = letter * (c === "2" ? 2.2 : 1);
-					points.push(...curl(x, line(s), high, letter * 0.92, letter * 0.5, high * 0.32));
+					const size = letter * (1 - ramp(0, 0.16, done - 0.1 * (1 - x / W)));
+					const high = size * (c === "2" ? 2.2 : 1);
+					points.push(...curl(x + (letter - size) * 0.46, line(s), high, size * 0.92, size * 0.5, high * 0.32));
 					x += letter * 0.92;
 				}
 				x += letter * 0.92;
@@ -776,38 +782,75 @@ if (team) {
 			return [...points, [W, line(s)]];
 		};
 
-		// Three threads become one, as heavy as all of them.
+		// Then the threads twist, and flow into one heavy line that winds up on the sun.
 		const last = [W - halo, H * (tall ? 0.4 : 0.5)];
-		const braid = (s) => {
-			const [x, mid] = last;
+		const merge = (done) => (s) => {
+			const [sun, mid] = last;
+			const tight = ramp(0.1, 0.45, done);
+			const wound = ramp(0.36, 1, done);
+			const heavy = 1 + ((R * 0.09) / nib - 1) * ramp(0.35, 0.6, done);
 			const from = tall ? 0 : links[0] + say;
+			const end = sun - R * 1.6;
+			const apart = tall ? (s - 1) * H * 0.2 : lane(s) - mid;
 			// The thread is the underline of the link it carries.
 			const under = (px) => (tall || s > 1 ? 1 : 1.8 - 0.8 * ramp(links[s], links[s] + say, px));
-			const end = x - R * 0.95;
-			const plait = Math.min(H * (tall ? 0.42 : 0.74), (end - from) * 0.42);
-			const apart = tall ? (s - 1) * H * 0.2 : lane(s) - mid;
-			const sweep = Math.min(H * 0.15, plait * 0.34);
-			const heavy = (px, py, weight = 2.6) => [x + px * R, mid + py * R, false, weight];
-			return [
-				...trace(1000, (t) => {
-					const px = end * t;
-					const a = TURN * ((px - from) / plait + s / 3);
-					const near = ramp(from, from + (end - from) * 0.4, px);
-					const slack = 1 - ramp(end - plait * 1.05, end - plait * 0.1, px);
-					return [px, mid + apart * (1 - near) + near * sweep * slack * Math.sin(a), near > 0.3 && slack > 0.4 && Math.sin(2 * a) > 0, under(px) + 1.6 * (1 - slack)];
-				}),
-				...curve(heavy(-0.95, 0), heavy(-0.5, 0), heavy(-0.38, 0.14), heavy(-0.2, 0.44)),
-				...curve(heavy(-0.2, 0.44), heavy(-0.16, 0.52), heavy(-0.13, 0.52), heavy(-0.09, 0.44, 2.4)),
-				...curve(heavy(-0.09, 0.44, 2.4), heavy(0.08, 0.1), heavy(0.38, -0.34, 2.2), heavy(0.8, -0.68, 0.8)),
+			// The twist slows to a stop, so the threads meet without one last crossing.
+			const twists = tall ? 4 / 3 : 2;
+			const twist = (u) => (twists / 0.65) * (u < 0.3 ? u : u - (u - 0.3) ** 2 / 1.4);
+			const sweep = Math.min(H * 0.15, ((end - from) / twists) * 0.34);
+			let y = mid + apart;
+			const braid = trace(400, (t) => {
+				const px = end * t;
+				const u = (px - from) / (end - from);
+				const near = tight * ramp(0, 0.4, u);
+				const before = y;
+				y = mid + near * sweep * (1 - ramp(0.72, 1, u)) * Math.sin(TURN * (twist(Math.min(1, u / 0.9)) + s / 3)) + apart * (1 - near);
+				// At a crossing the thread that moves away from the middle lies on top.
+				return [px, y, near > 0.12 && u < 0.86 && (y - mid) * (y - before) > 0, under(px) + (heavy - 1) * ramp(0.8, 1, u)];
+			});
+
+			// n turns in from the rim, or out from it below 0.
+			const coil = (n) => {
+				const a = TURN * (0.25 + 0.11 * wound - n);
+				const r = R * (0.04 + 0.82 * (wound - n / 2.3));
+				return [sun - R * 0.07 * wound + r * Math.cos(a), mid - R * 0.07 * wound + r * Math.sin(a)];
+			};
+			// The line arrives with the direction and the bend of the coil, so the join does not show.
+			const rim = [0, -0.042, -0.084].map(coil);
+			const mix = (...parts) => [0, 1].map((k) => rim.reduce((sum, at, i) => sum + at[k] * parts[i], 0));
+			const line = [
+				...curve([end, y], [end + R * 0.24, y], [end + R * 0.48, y], mix(-0.75, 1.5, 0.25), mix(-0.5, 2, -0.5), rim[0]).map((at) => [...at, heavy]),
+				...trace(300, (t) => [...coil(2.3 * wound * t), heavy * (1 - 0.9 * t)]),
 			];
+			// The slant of the pen would make a coil thick on one side, so here it is taken out.
+			const upright = line.map(([x, y, weight], i) => {
+				const [x0, y0] = line[Math.max(0, i - 1)];
+				const [x1, y1] = line[Math.min(line.length - 1, i + 1)];
+				return [x, y, false, (weight * 0.85) / (0.85 + (0.4 * (y1 - y0)) / (Math.hypot(x1 - x0, y1 - y0) || 1))];
+			});
+			return [...braid, ...upright];
 		};
 
 		const each = (at) => [0, 1, 2].map(at);
 		const all = (line) => each((s) => even(line(s)));
+		// One takes over from the other while both are straight, so it does not show.
+		const pull = (done) => {
+			const share = ramp(0.1, 0.32, done);
+			if (share === 1) return all(merge(done));
+			const letters = all(writing(done));
+			if (!share) return letters;
+			return all(merge(done)).map((line, s) =>
+				line.map(([x, y, lies, weight], i) => {
+					const [x0, y0, , w0] = letters[s][i];
+					return [x0 + (x - x0) * share, y0 + (y - y0) * share, lies, w0 + (weight - w0) * share];
+				}),
+			);
+		};
 		return {
 			nib,
 			halo,
-			lines: [null, all(tangle), all(loop), all(writing), all(braid)],
+			lines: [null, all(tangle), all(loop), pull(0), pull(1)],
+			pull,
 			suns: [ball, ball, [spot(1) + room / 2, H / 2], [W * 0.56, H / 2], last],
 			spots: [
 				...each((s) => [indent, row(s)]),
@@ -822,6 +865,8 @@ if (team) {
 	let lines;
 	let pen = 0;
 	let glow;
+	let done = 0;
+	let pulled;
 	let goal = 0;
 	let frame;
 	// Inked like a pen stroke, heavy on the way down and light on the way up.
@@ -875,28 +920,39 @@ if (team) {
 		lines = plan.lines[step || 1];
 		pen = step ? 1 : 0;
 		glow = plan.suns[step];
+		done = step === 4 ? 1 : 0;
+		pulled = plan.lines[3 + done];
 		paint();
 	};
 	// A change runs along each thread from its left end, like a hand drawing it again.
 	const play = (step) => {
 		cancelAnimationFrame(frame);
-		const next = plan.lines[step || 1];
-		const from = { lines: pen ? lines : next, pen, glow };
+		// Letters that are not written yet do not need to be pulled out again.
+		if (step === 4 && !done && lines !== pulled) pulled = plan.pull((done = 0.26));
+		const from = { lines, pen, glow, done, pulled };
 		const began = performance.now();
 		const move = (now) => {
 			const t = Math.max(0, now - began) / 1000;
-			if (t > 1.9) return rest();
-			lines = next.map((line, s) =>
-				line.map(([x, y, lies, weight], i) => {
-					const [x0, y0, lay, w0] = from.lines[s][i];
-					const u = Math.max(0, t - s * 0.06 - (i / STITCHES) * 0.6);
-					const slide = 1 - (1 + 9 * u) * Math.exp(-9 * u);
-					const spring = 1 - Math.exp(-7 * u) * (Math.cos(8 * u) + 0.875 * Math.sin(8 * u));
-					return [x0 + (x - x0) * slide, y0 + (y - y0) * spring, slide < 0.5 ? lay : lies, w0 + (weight - w0) * slide];
-				}),
-			);
+			if (t > 2.1) return rest();
+			done = step === 4 ? Math.min(1, from.done + t / 1.9) : Math.max(0, from.done - t / 1.4);
+			// Between the letters and the coil the drawing moves by itself. Any other change blends the old one into the new one.
+			if (done !== from.done) pulled = plan.pull(done);
+			lines = step > 2 ? pulled : plan.lines[step || 1];
+			if (from.pen && (step < 3 || from.lines !== from.pulled))
+				lines = lines.map((line, s) =>
+					line.map(([x, y, lies, weight], i) => {
+						// The old drawing goes on moving while the new one takes over.
+						const [is, was, old] = [pulled[s][i], from.pulled[s][i], from.lines[s][i]];
+						const [x0, y0, , w0] = old.map((at, k) => at + is[k] - was[k]);
+						const lay = old[2] === was[2] ? is[2] : old[2];
+						const u = step === 4 ? t : Math.max(0, t - s * 0.06 - (i / STITCHES) * 0.6);
+						const slide = 1 - (1 + 9 * u) * Math.exp(-9 * u);
+						const spring = 1 - Math.exp(-7 * u) * (Math.cos(8 * u) + 0.875 * Math.sin(8 * u));
+						return [x0 + (x - x0) * slide, y0 + (y - y0) * spring, slide < 0.5 ? lay : lies, w0 + (weight - w0) * slide];
+					}),
+				);
 			pen = from.pen + ((step ? 1 : 0) - from.pen) * ramp(0, 1.4, t);
-			glow = from.glow.map((at, i) => at + (plan.suns[step][i] - at) * ramp(0, 1.2, t));
+			glow = from.glow.map((at, i) => at + (plan.suns[step][i] - at) * ramp(step < 4 ? from.done * 0.4 : 0, 1.2, t));
 			paint();
 			frame = requestAnimationFrame(move);
 		};
