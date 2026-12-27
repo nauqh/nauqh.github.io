@@ -3,7 +3,6 @@ const { test: base, expect } = require("@playwright/test");
 // Keep the real CDN script tags and integrity checks, but serve locked npm files.
 const scripts = new Map([
 	["https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js", "node_modules/lenis/dist/lenis.min.js"],
-	["https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js", "node_modules/motion/dist/motion.js"],
 ]);
 
 const test = base.extend({

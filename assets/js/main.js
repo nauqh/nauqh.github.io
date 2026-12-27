@@ -306,136 +306,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-	/*=============== RESUME NOTE PEEL ===============*/
-	// The current role is a pad of pages. Pressing the arrow peels the top page
-	// off from its bottom-right corner toward the top-left: the sheet is clipped
-	// along a moving crease and the peeled part is drawn folded back over it,
-	// then the page lifts away and the next one is on top. The first page
-	// follows the last. A press mid-peel sticks the page back down.
-	document.querySelectorAll(".job").forEach((job) => {
-		const pad = job.querySelector(".job-flip");
-		const faces = [...pad.querySelectorAll(".job-face")];
-		const flipBtn = job.querySelector(".job-flip__btn");
-		const count = job.querySelector(".job-count");
-		const svg = pad.querySelector(".job-peel");
-		const fade = svg.querySelector(".job-peel__fade");
-		const lift = svg.querySelector(".job-peel__lift");
-		const shade = svg.querySelector(".job-peel__shade");
-		const cast = svg.querySelector(".job-peel__cast");
-		const flap = svg.querySelector(".job-peel__flap");
-		const [shadeGrad, paperGrad] = svg.querySelectorAll("linearGradient");
-		const Motion = window.Motion;
-		const t = Motion?.motionValue(0);
-		let page = 0;
-		let target = 0;
-		let W = 0;
-		let H = 0;
-
-		const sync = () => {
-			const next = (page + 1) % faces.length;
-			faces.forEach((face, i) => {
-				face.setAttribute("aria-hidden", String(i !== page));
-				face.inert = i !== page;
-				// The next page lies right under the top one, so the peel uncovers it.
-				face.style.zIndex = i === page ? 2 : Number(i === next);
-			});
-			count.textContent = `${page + 1} of ${faces.length}`;
-		};
-		sync();
-
-		// Keeps the part of a convex polygon where f(p) >= 0.
-		const cut = (pts, f) => {
-			const out = [];
-			pts.forEach((a, i) => {
-				const b = pts[(i + 1) % pts.length];
-				const fa = f(a);
-				const fb = f(b);
-				if (fa >= 0) out.push(a);
-				if (fa >= 0 !== fb >= 0) {
-					const k = fa / (fa - fb);
-					out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
-				}
-			});
-			return out;
-		};
-		const pts = (poly) => poly.map((p) => p.join(",")).join(" ");
-		const setLine = (grad, a, b) => {
-			grad.setAttribute("x1", a[0]);
-			grad.setAttribute("y1", a[1]);
-			grad.setAttribute("x2", b[0]);
-			grad.setAttribute("y2", b[1]);
-		};
-
-		const render = (v) => {
-			const top = faces[page];
-			if (v <= 0) {
-				faces.forEach((face) => (face.style.clipPath = ""));
-				svg.style.visibility = "hidden";
-				return;
-			}
-			svg.style.visibility = "visible";
-			// Crease runs perpendicular to the bottom-right to top-left diagonal,
-			// s pixels along it from the bottom-right corner.
-			const L = Math.hypot(W, H);
-			const u = [-W / L, -H / L];
-			const s = v * L;
-			const f = (p) => (p[0] - W) * u[0] + (p[1] - H) * u[1] - s;
-			const rect = [[0, 0], [W, 0], [W, H], [0, H]];
-			const stuck = cut(rect, f);
-			const peeled = cut(rect, (p) => -f(p));
-			const folded = peeled.map((p) => {
-				const d = 2 * f(p);
-				return [p[0] - d * u[0], p[1] - d * u[1]];
-			});
-			const crease = [W + s * u[0], H + s * u[1]];
-
-			top.style.clipPath = stuck.length
-				? `polygon(${stuck.map((p) => `${p[0]}px ${p[1]}px`).join(",")})`
-				: "polygon(0 0, 0 0, 0 0)";
-			shade.setAttribute("points", pts(peeled));
-			flap.setAttribute("points", pts(folded));
-			cast.setAttribute("points", pts(folded));
-			const reach = Math.min(s, 70);
-			setLine(shadeGrad, crease, [crease[0] - reach * u[0], crease[1] - reach * u[1]]);
-			setLine(paperGrad, crease, [crease[0] + Math.max(s, 1) * u[0], crease[1] + Math.max(s, 1) * u[1]]);
-
-			// Past 60% the note lets go: it drifts off up-left and fades.
-			const away = Math.max(0, (v - 0.6) / 0.4);
-			lift.setAttribute("transform", `translate(${away * 90 * u[0]} ${away * 90 * u[1] - away * 30})`);
-			fade.setAttribute("opacity", String(1 - away));
-		};
-
-		if (t) t.on("change", render);
-
-		const flip = () => {
-			if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-				page = (page + 1) % faces.length;
-				sync();
-				return;
-			}
-			if (target === 1) {
-				target = 0;
-				Motion.animate(t, 0, { duration: 0.45, ease: [0.2, 0.8, 0.3, 1] });
-				return;
-			}
-			W = pad.offsetWidth;
-			H = pad.offsetHeight;
-			target = 1;
-			Motion.animate(t, 1, {
-				duration: 1.1,
-				ease: [0.55, 0.05, 0.35, 1],
-				onComplete: () => {
-					if (target !== 1 || t.get() < 0.999) return;
-					target = 0;
-					page = (page + 1) % faces.length;
-					t.set(0);
-					sync();
-				},
-			});
-		};
-		flipBtn.addEventListener("click", flip);
-	});
-
 	/*=============== SCROLL REVEAL ===============*/
 	const revealEls = [
 		...document.querySelectorAll(".section__title"),
@@ -443,13 +313,10 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".about__content a"),
 		document.querySelector(".stack"),
 		document.querySelector(".agents__lead"),
-		document.querySelector(".agents__flow"),
-		document.querySelector(".agents__foot"),
 		document.querySelector(".studied__lead"),
 		document.querySelector(".ruler"),
 		...document.querySelectorAll(".degrees li"),
-		document.querySelector(".job"),
-		document.querySelector(".roles"),
+		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__name"),
@@ -461,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
 	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
-	const spoken = calm ? [] : document.querySelectorAll(".section__title, .building__name, .agents__lead, .studied__lead");
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .agents__lead, .studied__lead");
 	for (const title of spoken) {
 		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
@@ -480,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			}));
 		}
 	}
-	for (const paper of document.querySelectorAll(".about__portrait, .job, .building__mount, .github__grid, .error__card")) {
+	for (const paper of document.querySelectorAll(".about__portrait, .building__mount, .github__grid, .error__card")) {
 		paper.dataset.reveal = "paper";
 	}
 
@@ -522,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".ruler, .job-figure, .marking, .stack__art, .agents__step").forEach((el) => {
+	document.querySelectorAll(".ruler, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
@@ -836,6 +703,37 @@ function setupStack(stack, projects, openDrawer) {
 			};
 		}
 	}
+}
+
+/*=============== AGENT SCENE ===============*/
+// The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
+const team = document.getElementById("agents");
+if (team && !calm) {
+	const stage = team.querySelector(".agents__stage");
+	const steps = [...team.querySelectorAll(".agents__step")];
+	const turn = () => {
+		// In stage heights: the section shows from 0 and holds still from 1.
+		const shown = 1 - team.getBoundingClientRect().top / stage.offsetHeight;
+		const step = shown < 0.6 ? 0 : Math.min(4, Math.max(1, Math.floor((shown - 0.35) / 0.45)));
+		team.dataset.step = step;
+		steps.forEach((el, i) => el.classList.toggle("is-now", i === step - 1));
+	};
+	team.classList.add("is-live");
+	turn();
+	addEventListener("scroll", turn, { passive: true });
+	addEventListener("resize", turn);
+}
+
+/*=============== STAFF PASSES ===============*/
+// A mouse that brushes past a pass makes it swing, away from the side it came in on.
+for (const pass of calm ? [] : document.querySelectorAll(".pass")) {
+	pass.addEventListener("pointerenter", ({ clientX, pointerType }) => {
+		if (pointerType !== "mouse" || pass.getAnimations().length) return;
+		const { left, width } = pass.getBoundingClientRect();
+		const push = ((clientX - left) / width - 0.5) * (900 / width);
+		const rotate = [0, 1, -0.6, 0.28, 0].map((part) => `${part * push}deg`);
+		pass.animate({ rotate, easing: "ease-in-out" }, 1500);
+	});
 }
 
 /*=============== GREYFALL SCREENSHOTS ===============*/

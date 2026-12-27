@@ -1,76 +1,104 @@
 const { test, expect } = require("./portfolio");
 
-test("every role shows without a click and all three pages of the current one are reachable", async ({ page }) => {
+test("every job and every part of the current one shows without a click", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#experience");
-	const turn = section.getByRole("button", { name: "Turn the page" });
-	const count = section.getByRole("status");
-	const face = section.locator(".job-face:not([inert])");
-	const pages = [
-		["5 min", ["https://eassess.vercel.app/"]],
-		["90%", []],
-		["80%", ["https://github.com/nauqh/ti"]],
-	];
-	await expect(section.locator(".job-head")).toContainText("data management");
-
-	for (const width of [320, 390, 768, 1440]) {
+	for (const width of [320, 390, 768, 834, 1024, 1199, 1200, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.evaluate(() => document.fonts.ready);
-		for (const role of ["Automation Engineer", "Operations Executive", "Operations Lead", "Peer Mentor"]) {
-			await expect(section.getByRole("heading", { name: role })).toBeVisible();
+		for (const name of [
+			"Automation Engineer", "Learning platform", "Data management", "AI teaching assistant",
+			"Operations Executive", "Operations Lead", "Peer Mentor",
+		]) {
+			await expect(section.getByRole("heading", { name })).toBeVisible();
 		}
-		expect(await turn.evaluate(el => Math.min(el.offsetWidth, el.offsetHeight))).toBeGreaterThanOrEqual(44);
-		const sheet = await section.locator(".marking").evaluate(el => {
-			const code = el.querySelector("pre");
-			return {
-				spills: el.scrollWidth > el.clientWidth,
-				lines: Math.round(code.offsetHeight / parseFloat(getComputedStyle(code).lineHeight)),
+		const astray = await section.evaluate((el) => {
+			const parts = [...el.querySelectorAll(".pass :is(h3, h4, p)")];
+			// As wide as the words: a heading's own box runs the whole width of its row.
+			const box = (part) => {
+				const { top, bottom } = part.getBoundingClientRect();
+				const words = document.createRange();
+				words.selectNodeContents(part);
+				const { left, right } = words.getBoundingClientRect();
+				return { top, bottom, left, right };
 			};
+			return parts.filter((a, i) => {
+				const pass = a.closest(".pass").getBoundingClientRect();
+				return box(a).left < pass.left || box(a).right > pass.right || box(a).bottom > pass.bottom || parts.slice(i + 1).some((b) =>
+					box(a).left < box(b).right && box(b).left < box(a).right && box(a).top < box(b).bottom - 0.5 && box(b).top < box(a).bottom - 0.5,
+				);
+			}).map((part) => part.textContent.trim());
 		});
-		expect(sheet, `the marked answer at ${width}px`).toEqual({ spills: false, lines: 3 });
-
-		const heights = new Set();
-		for (const [i, [figure, links]] of pages.entries()) {
-			await expect(count).toHaveText(`${i + 1} of 3`);
-			await expect(face).toHaveCount(1);
-			await expect(face.locator(".job-figure")).toContainText(figure);
-			expect(await face.getByRole("link").evaluateAll(els => els.map(el => el.href))).toEqual(links);
-			expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-			const depth = await section.locator(".job-face").evaluateAll(els => els.map(el => getComputedStyle(el).zIndex));
-			expect([depth[i], depth[(i + 1) % 3]], "the next page lies right under the top one").toEqual(["2", "1"]);
-			heights.add(await section.locator(".job").evaluate(el => el.offsetHeight));
-			await turn.click();
-		}
-		expect(heights.size, `the pad resizes at ${width}px`).toBe(1);
+		expect(astray, `out of its place at ${width}px`).toEqual([]);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 	}
-
-	await turn.focus();
-	await page.keyboard.press("Enter");
-	await expect(count).toHaveText("2 of 3");
-	await expect(turn).toBeFocused();
+	expect(await section.getByRole("link").evaluateAll((els) => els.map((el) => el.href))).toEqual([
+		"https://eassess.vercel.app/",
+		"https://github.com/nauqh/ti",
+	]);
 });
 
-test("a page peels away with motion on and a second press puts it back", async ({ page }) => {
+test("all four passes hang from one rail in one window, and from each other where it is narrow", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 680 });
+	await page.goto("/");
+	await page.evaluate(() => document.fonts.ready);
+	const hang = () => page.locator(".roles").evaluate((list) => {
+		const top = list.getBoundingClientRect().top;
+		const passes = [...list.querySelectorAll(".pass")].map((el) => el.getBoundingClientRect());
+		return {
+			// Where each strap comes from: the rail, or the number of the pass above.
+			from: [...list.children].map((el) => {
+				const start = el.getBoundingClientRect().top;
+				const pass = el.querySelector(".pass");
+				const strap = getComputedStyle(pass, "::before");
+				const end = pass.getBoundingClientRect().bottom - pass.clientTop - parseFloat(strap.bottom) - parseFloat(strap.height);
+				if (!(end <= start)) return "nothing";
+				return Math.abs(start - top) < 1 ? "rail" : passes.findIndex((pass) => Math.abs(pass.bottom - start) < 1);
+			}),
+			bottom: Math.max(...passes.map((pass) => pass.bottom)),
+		};
+	});
+	const wide = await hang();
+	expect(wide.from).toEqual(["rail", "rail", "rail", "rail"]);
+	const title = await page.locator("#experience .section__title").evaluate((el) => el.getBoundingClientRect().top);
+	expect(wide.bottom - title).toBeLessThan(680);
+	await page.setViewportSize({ width: 834, height: 1112 });
+	expect((await hang()).from).toEqual(["rail", 0, 0, 0]);
+	await page.setViewportSize({ width: 390, height: 664 });
+	expect((await hang()).from).toEqual(["rail", 0, 1, 2]);
+});
+
+test("the passes drop once you reach them, and swing when the mouse brushes past", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 680 });
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await page.goto("/");
 	await page.keyboard.press("Escape");
-	const turn = page.getByRole("button", { name: "Turn the page" });
-	const count = page.locator("#experience").getByRole("status");
-	const peel = page.locator(".job-peel");
-	await turn.scrollIntoViewIfNeeded();
+	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
+	const jobs = page.locator(".roles > li");
+	const passes = page.locator(".pass");
+	for (const job of await jobs.all()) await expect(job).toHaveCSS("opacity", "0");
+	await page.mouse.move(5, 340);
+	// The keyboard gets there too: focus brings the link, and with it the passes, into view.
+	const link = page.getByRole("link", { name: "sit the demo exam" });
+	await link.focus();
+	for (const job of await jobs.all()) await expect(job).toHaveCSS("opacity", "1");
+	await expect.poll(() => passes.evaluateAll((els) => els.flatMap((el) => el.getAnimations()).length)).toBe(0);
+	await expect(link).toBeFocused();
+	await expect(link).toBeInViewport({ ratio: 1 });
 
-	// Both presses run in the page: a slow runner can outlast the 1.1s turn between two clicks.
-	await turn.evaluate(async (button) => {
-		const sheet = document.querySelector(".job-peel");
-		button.click();
-		while (getComputedStyle(sheet).visibility === "hidden") await new Promise(requestAnimationFrame);
-		button.click();
+	const { x, y } = await passes.nth(1).boundingBox();
+	await page.mouse.move(x - 8, y + 200);
+	await page.mouse.move(x + 8, y + 200);
+	const turns = await passes.nth(1).evaluate(async (el) => {
+		const turns = [];
+		do {
+			turns.push(parseFloat(getComputedStyle(el).rotate) || 0);
+			await new Promise(requestAnimationFrame);
+		} while (el.getAnimations().length);
+		return turns;
 	});
-	await expect(peel).toBeHidden();
-	await expect(count).toHaveText("1 of 3");
-
-	await turn.click();
-	await expect(count).toHaveText("2 of 3");
-	await expect(peel).toBeHidden();
-	await expect(page.locator(".job-face:not([inert]) .job-figure")).toContainText("90%");
+	// Pushed from the left it goes right first, which is a negative turn around its hook.
+	expect(Math.min(...turns)).toBeLessThan(-1);
+	expect(Math.min(...turns)).toBeGreaterThan(-4);
+	await expect(passes.nth(1)).toHaveCSS("rotate", "none");
 });

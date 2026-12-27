@@ -74,6 +74,18 @@ test("every opened project states its facts and keeps its button within reach", 
 	}
 });
 
+test("drawings that play once wait until you reach them", async ({ page }) => {
+	await start(page, "no-preference");
+	const waiting = await page.evaluate(() => {
+		const drawings = [...document.querySelectorAll('[data-play=""]')];
+		const parts = drawings.flatMap((el) => el.getAnimations({ subtree: true })).filter((part) => part instanceof CSSAnimation);
+		return { drawings: drawings.length, running: parts.filter((part) => part.playState !== "paused").length, parts: parts.length };
+	});
+	expect(waiting.drawings).toBeGreaterThan(5);
+	expect(waiting.parts).toBeGreaterThanOrEqual(waiting.drawings);
+	expect(waiting.running).toBe(0);
+});
+
 test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	await start(page, "no-preference");
 	const words = await page.locator(".section__title").first().evaluate((el) => el.textContent.trim());
@@ -87,7 +99,7 @@ test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	});
 	await expect(page.locator("[data-reveal]:not(.revealed)")).toHaveCount(0);
 	await expect(page.locator('[data-play=""]')).toHaveCount(0);
-	for (const step of await page.locator(".agents__step svg").all()) await expect(step).toHaveCSS("opacity", "1");
+	await expect(page.locator(".agents__step.is-now h3")).toHaveText("Review & merge");
 	await expect(page.locator(".agents__lead .word > span").last()).toHaveCSS("opacity", "1");
 });
 

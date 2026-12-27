@@ -68,13 +68,28 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   outline and no card around it. It stays at 720px or less, because the clip
   and screenshots are 1440px wide and look soft any larger. The browser's
   player bar waits for the first play, so the poster stays clean.
-- **Marked answer.** The current role is a notepad that shows the work: a
-  sample answer is ticked, corrected and scored, with a link to try the real
-  thing. One result per page: marking, data, teaching assistant. The header
-  is the binding, so the arrow stays put while pages peel, and it names the
-  whole role so nothing waits unseen behind the arrow. The other roles are
-  plain rows, because tabs hid three of the four. Samples say they are
-  samples.
+- **Agent scene.** One terminal window splits into three, a brief comes up in
+  each, and they join again with every file ticked. The section holds still
+  while its four steps go by in giant type. It states the process and tells no
+  story. The windows, flat colours and hard shadows are the ones in what I
+  use, because that is where you come from, and the cursor that presses the
+  button at the end is the same cursor. The scroll only picks the step, and
+  the change then plays to its end. Names that slid across the window with the
+  scroll came to rest as half words on its edge, so they now roll in place
+  like the section titles. Nothing may cross the column or the padding: briefs
+  stay inside their own window, and the space under the scene stays, because
+  the studied sheet lies one radius over it.
+- **Staff passes.** Each job is the staff pass it came with, hung on one rail.
+  The colour is the employer, so the two CoderSchool jobs share one. The
+  current job is the large pass and names its three parts. Data management is
+  named as work, never sold with a number about reports. From 1200px all four
+  fit one window side by side. Below that the earlier ones hang from the
+  current one, and on phones they form a chain. They drop once, swing until
+  they hang still, and swing again when the mouse brushes past. The object
+  carries the text, so there is no separate drawing: three belts with machines
+  were too much, and one belt with three small drawings said nothing.
+- **Giant type is the one big thing.** Only the agent steps have it. It never
+  shares a window with a second giant.
 - **Project index.** Projects are index cards filed into one stack. From
   1200px each card sticks under the header and its handwritten divider tab
   takes the next slot along the top, so the tabs fill in as you scroll and
@@ -123,11 +138,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   ease up to speed together once the page loads or after 1.9s.
   The percentage tracks the boot sequence, not downloaded bytes.
   Titles rise word by word and get one emphasis pass, papers land at a slant
-  and settle straight, leads ink in as you read them, the agent steps arrive
-  in order with an arrow to the next, the note peel shows there are more pages,
-  the ruler's strips grow in date order so the overlaps appear as they
-  happened, the answer is marked line by line, and the gallery advances with a pause button. Nothing loops in the
-  background. Everything checks `prefers-reduced-motion`.
+  and settle straight, leads ink in as you read them, the ruler's strips grow
+  in date order so the overlaps appear as they happened, and the gallery
+  advances with a pause button. Nothing loops in the background. Everything
+  checks `prefers-reduced-motion`; without motion the agent steps are all open
+  at once.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
   be backed, it comes off the page.
 - **Title.** "Software Engineer" everywhere except the experience entries,

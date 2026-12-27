@@ -21,7 +21,7 @@ test("hero clearance and layout transitions", async ({ page }) => {
 				const intro = box(".home__intro");
 				const desk = box(".desk__setup");
 				const heading = box(".home__name");
-				const columns = getComputedStyle(document.querySelector(".agents__flow")).gridTemplateColumns;
+				const columns = getComputedStyle(document.querySelector(".agents__steps")).gridTemplateColumns;
 				return {
 					overflow: document.documentElement.scrollWidth - innerWidth,
 					headerGap: intro.top - box(".nav").bottom,
@@ -35,7 +35,7 @@ test("hero clearance and layout transitions", async ({ page }) => {
 			expect(layout.headerGap).toBeGreaterThan(0);
 			expect(layout.deskGap).toBeGreaterThan(0);
 			expect(layout.titleGap).toBeGreaterThan(0);
-			expect(layout.columns).toBe(width < 768 ? 1 : width < 992 ? 2 : 4);
+			expect(layout.columns).toBe(width < 768 ? 1 : 2);
 			if (width >= 1280) ratios.push(layout.titleRatio);
 		});
 	}
