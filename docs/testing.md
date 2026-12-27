@@ -26,6 +26,7 @@ To keep the browser inside this checkout instead of the shared cache, run `PLAYW
 | Section entrances and opening a project | `npm test -- tests/motion.spec.js` |
 | Project panel: scroll steps, mouse, keyboard and the plain list | `npm test -- tests/projects.spec.js` |
 | Study ruler and its dates | `npm test -- tests/qualification.spec.js` |
+| `visualisation.html`: steps, keyboard and the numbers in its text | `npm test -- tests/visualisation.spec.js` |
 | Hero screenshots (Windows) | `npm run test:visual` |
 | HTML, CSS and JS lint | `npm run lint` |
 | Site JavaScript syntax | `npm run check:js` |

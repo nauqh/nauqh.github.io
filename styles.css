@@ -1,496 +1,506 @@
-/* Google fonts */
-/* Ref: https://www.notion.com/ */
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+/* Styles for visualisation.html. The homepage has its own in assets/css/. */
+:root {
+	--paper: #f5f4f0;
+	--ink: #1b1b1b;
+	--quiet: #5f5c56;
+	--sound: #2f5f8f;
+	--rhythm: #c4506a;
+	--gutter: clamp(1.5rem, 6vw, 5rem);
+	--page: min(100vw - 2 * var(--gutter), 84rem);
+	--room: min(100svh - 12rem, var(--page) / 2, 48rem);
+	--disc: max(9rem, var(--room));
+}
 
-/* ========== Global CSS ========= */
 * {
 	box-sizing: border-box;
-	padding: 0;
 	margin: 0;
+	padding: 0;
 }
 
 body {
+	background: var(--paper);
+	color: var(--ink);
 	font-family: "Inter", sans-serif;
-	overflow-x: hidden;
-	background-color: #f5f4f0;
+	font-size: 1.0625rem;
+	line-height: 1.55;
+	overflow-x: clip;
 }
 
-img {
-	max-width: 100%;
-	border-radius: 0.5rem;
+h1,
+h2 {
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	line-height: 1;
+	text-wrap: balance;
 }
 
 h2 {
-	font-size: 4rem;
-	font-weight: 700;
-	margin-bottom: 1rem;
-	letter-spacing: 0.1rem;
+	font-size: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-p {
-	line-height: 1.8;
-	margin-bottom: 1rem;
-	font-size: 1.2rem;
+a,
+summary {
+	color: inherit;
+	text-underline-offset: 0.25em;
 }
 
-a {
-	color: grey;
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 4px;
+}
+
+.js .sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.sound {
+	color: var(--sound);
+}
+
+.rhythm {
+	color: var(--rhythm);
+}
+
+/* ========== Story ========== */
+.story {
+	position: relative;
+}
+
+.story__back {
+	position: absolute;
+	z-index: 1;
+	top: 1.5rem;
+	left: max(var(--gutter), (100vw - var(--page)) / 2);
+	padding-block: 0.625rem;
+	font-size: 0.9375rem;
+	text-decoration: none;
+}
+
+.story__back:hover {
 	text-decoration: underline;
 }
 
-/* ========== Container layout ========== */
-/* Overall container */
-#content {
-	width: 100%;
-	max-width: 1600px;
-	margin: 0 auto;
+.stage {
+	width: var(--page);
+	margin-inline: auto;
+	padding-top: 6rem;
 }
 
-/* Section container */
-.container {
-	margin: 3rem auto;
-	padding: 0 2rem;
+.stage__art {
+	display: none;
 }
 
-/* ========== Header ========== */
-.header {
-	padding: 5rem 3rem;
+.js .story {
+	/* 35svh more, so the last drawing rests before the stage leaves. */
+	height: calc(100svh + (var(--steps, 16) - 1) * 87.5svh + 35svh);
+}
+
+.js .stage {
+	position: sticky;
+	top: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--disc);
+	gap: clamp(1.5rem, 4vw, 3rem);
+	align-items: center;
+	height: 100svh;
+	padding-top: 0;
+}
+
+.js .stage__art {
+	display: block;
+	width: var(--disc);
+	height: var(--disc);
+}
+
+.js .stage__text {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-
-	/* Ref: https://codepen.io/LauraAddams/pen/eBjrgj */
-	/* Ref: https://css-tricks.com/a-complete-guide-to-css-gradients/ */
-	/* From bottom left to top right, add % to minimse the blue color */
-	background: linear-gradient(120deg, #6dd5fa 0%, #f5f4f0 30%, #f4d6db 100%);
+	height: var(--disc);
 }
 
-/* ========== Heading containers ========== */
-.heading-container {
-	padding: 8rem 3rem;
-}
-
-.heading-content {
-	display: flex;
-	gap: 3rem;
-	align-items: center;
-}
-
-/* Right container has more space than left */
-.heading-left {
-	flex: 1;
-}
-
-.heading-right {
-	flex: 1.5;
-}
-
-.heading-subtitle {
-	font-size: 0.9rem;
-	font-weight: 700;
-	letter-spacing: 0.1rem;
-	margin-bottom: 0.5rem;
-}
-
-/* Ref: https://uigradients.com/#CalmDarya */
-#heading-genres {
-	background: linear-gradient(140deg, #ebf4f5, #6dd5fa);
-}
-/* Ref: https://uigradients.com/#Cherryblossoms */
-#heading-sound {
-	background: linear-gradient(140deg, #fbd3e9, #ffafbd);
-}
-/* Ref: https://uigradients.com/#HoneyDew */
-#heading-collaboration {
-	background: linear-gradient(140deg, #f8ffae, #43c6ac);
-}
-
-.header-content {
-	display: flex;
-	gap: 3rem;
-}
-
-.header-left {
-	flex: 1;
-}
-
-.title {
-	font-size: 5rem;
-	font-weight: 700;
-	line-height: 1.1;
-}
-
-.header-left h3 {
-	font-size: 2rem;
-	font-weight: 400;
-	margin-top: 0.5rem;
-	letter-spacing: 0.1rem;
-}
-
-.header-right {
-	flex: 1;
-}
-
-.header-subtitle {
-	font-size: 1.5rem;
-	margin-bottom: 1rem;
-	line-height: 1.6;
-}
-
-.header-info {
-	display: flex;
-	gap: 1rem;
-	font-size: 1.1rem;
-}
-
-.header-images {
-	margin-top: 6rem; /* Make the header span the whole viewpoint height*/
-	display: flex;
-	gap: 1rem;
-	align-items: flex-end;
-	justify-content: center;
-}
-
-.header-image-item {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-}
-
-.header-image-item span {
-	font-size: 1.5rem;
+.act {
+	font-size: 1.25rem;
 	font-weight: 600;
-	letter-spacing: 0.1rem;
-	margin-bottom: 0.5rem;
+	letter-spacing: -0.015em;
 }
 
-.header-image-item img {
-	width: 100%;
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-
-/* ========== end Heading containers ========== */
-
-/* ========== Header metrics ========== */
-.metrics-intro {
-	font-weight: 600;
-	letter-spacing: 0.2rem;
-	color: #666;
-	margin-top: 4rem;
-}
-
-.header-metrics {
-	display: flex;
-	justify-content: space-around;
-	padding-top: 3rem;
-	margin-bottom: 4rem;
-}
-
-.metric-item {
-	text-align: center;
-}
-
-.metric-number {
-	font-size: 6rem;
-	font-weight: 700;
-}
-
-.metric-label {
-	font-size: 1.2rem;
-	font-weight: 400;
-	color: #666;
-	letter-spacing: 0.1rem;
-}
-/* ========== end Header metrics ========== */
-
-/* ========== Quote section ========== */
-blockquote {
-	margin: 5rem auto;
-	max-width: 1200px;
-}
-
-blockquote p {
-	text-align: center;
-	font-size: 2rem;
-	color: #666;
-}
-
-blockquote cite {
-	display: block;
-	text-align: right;
-	color: #666;
-}
-
-/* ========== end Quote section ========== */
-
-/* ========== Chart containers ========== */
-#genre-bar-chart-container {
+.stage__words {
 	position: relative;
 }
 
-/* Genre bar chart annotation box */
-#genre-bar-chart-annotation {
-	width: 38%;
-	padding: 1rem;
-	background-color: transparent;
+.figure {
+	--weight: 500;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.75rem;
+	margin-bottom: 1.5rem;
+	font-size: 1.375rem;
+	font-weight: 500;
+	line-height: 1.2;
 }
 
-.chart-note {
-	margin-top: 1rem;
-	font-size: 0.9rem;
-	color: #666;
-	text-align: right;
+.figure b {
+	margin-left: -0.05em;
+	font-size: clamp(4.5rem, min(12.5vw, 24svh), 12rem);
+	font-weight: var(--weight);
+	letter-spacing: -0.05em;
+	line-height: 0.85;
+	transition: font-weight 0.3s;
 }
 
-/* Genre bar chart toggle */
-#genre-bar-chart-toggle {
+.figure.is-long b {
+	font-size: clamp(3.75rem, min(9vw, 18svh), 9rem);
+}
+
+.is-cover .figure {
+	visibility: hidden;
+}
+
+.step {
+	margin-block: 2rem;
+	font-size: clamp(1.125rem, 1.2vw + 0.4rem, 1.5rem);
+	line-height: 1.45;
+}
+
+.step p {
+	max-width: 34rem;
+	text-wrap: pretty;
+}
+
+.step h2 {
+	margin-block: 5rem 1.5rem;
+}
+
+.js .steps {
+	display: grid;
+}
+
+.js .step {
+	grid-area: 1 / 1;
+	margin-block: 0;
+	opacity: 0;
+	translate: 0 0.5rem;
+	transition: opacity 0.15s, translate 0s 0.15s;
+}
+
+.js .step.is-on {
+	opacity: 1;
+	translate: 0 0;
+	transition: opacity 0.4s 0.15s, translate 0.5s 0.15s;
+}
+
+.js .step--cover {
 	position: absolute;
-	display: flex;
-	gap: 0.5rem;
-}
-
-#genre-bar-chart-toggle input[type="checkbox"] {
-	cursor: pointer;
-}
-
-#genre-bar-chart-toggle label {
-	cursor: pointer;
-	user-select: none;
-}
-
-/* ========= Tracks and Genres wrapper ========== */
-#tracks-genres-wrapper {
-	display: flex;
-	gap: 2rem;
-}
-
-#genre-line-bar-chart-container {
-	flex: 2;
-}
-
-#tracks-genres-text-container {
-	flex: 1;
-}
-
-/* ========= Charts container for radar and loudness ========== */
-#charts-container {
-	display: flex;
-	gap: 2rem;
-}
-
-#audio-radar-chart-container {
-	flex: 1.2;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	gap: 2rem;
-}
-
-#audio-loudness-chart-container {
-	flex: 2;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
-
-/* Tooltip */
-/* Ref: https://d3-graph-gallery.com/graph/interactivity_tooltip.html */
-/* Ref: https://css-tricks.com/the-power-of-rgba/ */
-.tooltip {
-	position: absolute;
-	background: rgba(0, 0, 0, 0.8); /* 80% opacity */
-	color: #ffffff;
-	border: 1px solid #ffffff;
-	padding: 0.5rem;
-	font-size: 0.9rem;
+	bottom: 0;
+	left: 0;
 	pointer-events: none;
 }
 
-/* ========= Audio line chart ========== */
-#audio-line-chart .line-hover {
-	stroke-width: 20;
-	cursor: pointer;
-	pointer-events: stroke;
+h1 {
+	margin: 0 0 1.75rem -0.04em;
+	font-size: clamp(2.25rem, min(7.4vw, 15svh), 7.5rem);
+	line-height: 0.95;
 }
 
-#audio-line-chart .line-visible {
-	stroke-width: 2.5;
-	pointer-events: none;
+.byline {
+	margin-top: 0.75rem;
+	color: var(--quiet);
+	font-size: 1rem;
 }
 
-.feature-point {
-	r: 4;
-	stroke: #fff;
-	stroke-width: 1;
-	cursor: pointer;
+/* ========== Play it yourself ========== */
+.play,
+.notes,
+.footer {
+	width: var(--page);
+	margin-inline: auto;
+	padding-block: clamp(4rem, 12svh, 7rem);
 }
 
-.axis text {
-	font-size: 0.9rem;
-}
-
-.axis-label {
-	text-anchor: middle;
-	font-weight: 600;
-}
-
-.chart-title {
-	text-anchor: middle; /* Use text-anchor since we are working in svg elements */
-	font-size: 1.2rem;
-	font-weight: 600;
-}
-
-/* Network section wrapper */
-#network-wrapper {
+/* It stays in view, so the decade can change under the network too. */
+.picker {
+	position: sticky;
+	z-index: 1;
+	top: 0;
 	display: flex;
-	gap: 3rem;
+	justify-content: space-between;
+	margin-block: 1.75rem;
+	padding-block: 0.75rem;
+	border: 0;
+	background: var(--paper);
 }
 
-#network-left {
-	flex: 1;
+.picker label {
+	position: relative;
+	padding-block: 0.5rem;
+	color: var(--own);
+	font-size: clamp(1.25rem, 2.1vw, 1.875rem);
+	font-weight: var(--weight);
+	letter-spacing: -0.04em;
+	line-height: 1.2;
+	cursor: pointer;
 }
 
-#network-right {
-	flex: 2;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
+.picker input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.picker label::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 3px;
+	background: currentcolor;
+	scale: 0 1;
+	transform-origin: left;
+	transition: scale 0.35s;
+}
+
+.picker label:has(:checked)::after {
+	scale: 1;
+}
+
+.picker label:has(:focus-visible) {
+	outline: 2px solid var(--ink);
+	outline-offset: 4px;
+}
+
+.play__row {
+	display: grid;
+	gap: 4rem;
 	align-items: center;
 }
 
-/* Network chart container */
-#artist-network-chart-container {
-	height: 100%;
+.js .play__row {
+	grid-template-columns: min(28rem, 42%) minmax(0, 1fr);
+}
+
+.play__record {
+	display: none;
 	width: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border: 1px solid #ccc;
-	border-radius: 0.5rem;
+	aspect-ratio: 1;
 }
 
-/* Network section */
-#network-decade-filter {
-	margin: 3rem 0;
-	display: flex;
-	align-items: center;
+.js .play__record {
+	display: block;
 }
 
-#network-decade-filter label {
-	font-size: 1.2rem;
+.play__words {
+	display: grid;
+	align-content: end;
+	min-height: 6lh;
+	margin-bottom: 1.5rem;
 }
 
-/* Ref: https://codepen.io/andreruffert/pen/XJbxVzo */
-#decade-slider {
-	flex: 1;
-	margin: 1rem;
-	cursor: pointer;
+.play__list {
+	display: block;
+	width: 100%;
+	border: 0;
+	border-radius: 0.75rem;
 }
 
-/* ========== Network chart =========  */
-.label {
-	user-select: none;
-	pointer-events: none;
-}
-.link {
-	stroke: #ccc;
+.network {
+	margin-top: 3rem;
 }
 
-.node {
-	stroke: #fff;
-	stroke-width: 1.5px;
+.network canvas {
+	display: block;
+	width: 100%;
+	height: min(72svh, 44rem);
 	cursor: grab;
+	touch-action: pan-y;
 }
 
-.node:active {
+.network canvas:active {
 	cursor: grabbing;
 }
 
-.hint {
-	color: #666;
-	margin-top: 2rem;
-	text-align: center;
+.network figcaption {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem 4rem;
+	margin-top: 1.5rem;
 }
 
-.data-source {
-	font-size: 0.8rem;
-	color: grey;
-	margin-top: 1rem;
+.network figcaption p + p {
+	color: var(--quiet);
 }
 
-/* Toggle Switch CSS */
-/* Ref: PE3 template code */
-.switch-container {
-	display: flex;
-	align-items: center;
-	margin-top: 10px;
+.by-touch {
+	display: none;
 }
 
-.switch-label {
-	padding: 0 8px;
-	font-size: 12px;
-	font-weight: bold;
+@media (hover: none) {
+	.by-mouse {
+		display: none;
+	}
+
+	.by-touch {
+		display: inline;
+	}
 }
 
-.switch {
-	position: relative;
-	display: inline-block;
-	width: 60px;
-	height: 24px;
+/* ========== Notes ========== */
+.notes dl {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 2rem;
+	margin-block: 2.5rem;
 }
 
-.switch input {
-	opacity: 0;
-	width: 0;
-	height: 0;
+.notes dt {
+	font-weight: 600;
 }
 
-.slider {
-	position: absolute;
+.notes dd {
+	color: var(--quiet);
+}
+
+.notes summary {
+	width: fit-content;
+	padding-block: 0.625rem;
+	text-decoration: underline;
 	cursor: pointer;
-	inset: 0;
-	background-color: #ccc;
-	transition: 0.4s;
 }
 
-.slider:before {
-	position: absolute;
-	content: "";
-	height: 16px;
-	width: 16px;
-	left: 4px;
-	bottom: 4px;
-	background-color: white;
-	transition: 0.4s;
+.numbers {
+	margin-top: 1rem;
+	overflow-x: auto;
 }
 
-input:focus + .slider {
-	box-shadow: 0 0 1px #2196f3;
+.numbers table {
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
-input:checked + .slider:before {
-	transform: translateX(36px);
+.numbers :is(th, td) {
+	padding: 0.5rem 1.5rem 0.5rem 0;
+	border-bottom: 1px solid #d9d6cd;
+	font-weight: 400;
+	text-align: left;
 }
 
-.slider.round {
-	border-radius: 34px;
+.numbers th {
+	font-weight: 600;
 }
 
-.slider.round:before {
-	border-radius: 50%;
-}
-
-/* ========== Footer ========== */
 .footer {
-	margin-top: 4rem;
-	text-align: center;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1rem 3rem;
+	padding-top: 0;
+	font-size: 0.9375rem;
 }
 
 .footer p {
-	font-size: 0.9rem;
-	color: #666;
+	color: var(--quiet);
+}
+
+/* ========== Windows that are taller than wide ========== */
+@media (orientation: portrait) {
+	:root {
+		--room: min(var(--page), max(30svh, 100svh - 22rem - 13vw));
+	}
+
+	.js .stage {
+		grid-template: auto auto 1fr / minmax(0, 1fr);
+		gap: 1.25rem;
+		align-items: start;
+		padding-block: 4rem 1.5rem;
+	}
+
+	/* The words sit on both sides of the drawing: the act above it, the step below. */
+	.js .stage__text {
+		display: contents;
+	}
+
+	.act {
+		min-height: 1lh;
+	}
+
+	.js .stage__art {
+		grid-row: 2;
+		justify-self: center;
+	}
+
+	.stage__words {
+		grid-row: 3;
+	}
+
+	.figure {
+		margin-block: 0.5rem 0.75rem;
+		font-size: 1.125rem;
+	}
+
+	.js .step--cover {
+		top: 0.5rem;
+		bottom: auto;
+	}
+
+	h1 {
+		margin-bottom: 1rem;
+		font-size: clamp(2.25rem, min(13vw, 6.5svh), 4rem);
+	}
+}
+
+/* ========== Phones held sideways ========== */
+@media (orientation: landscape) and (height < 480px) {
+	:root {
+		--room: min(100svh - 7rem, var(--page) / 2);
+	}
+
+	h1 {
+		margin-bottom: 1rem;
+		font-size: 11svh;
+	}
+}
+
+/* ========== Narrow windows ========== */
+@media (width < 768px) {
+	.picker {
+		position: static;
+		display: grid;
+		grid-template-columns: repeat(4, auto);
+		gap: 0.25rem 1.25rem;
+	}
+
+	.js .play__row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.play__words {
+		min-height: 0;
+	}
+
+	.network canvas {
+		height: 68svh;
+	}
+
+	.network figcaption {
+		grid-template-columns: 1fr;
+	}
+
+	.notes dl {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
 }
