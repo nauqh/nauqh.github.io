@@ -16,64 +16,41 @@ requestAnimationFrame(raf);
 /*=============== STATUS DECK ===============*/
 const deck = document.querySelector("#deck");
 // Each status starts at this Melbourne hour and lasts until the next one. Its drawing has a 64 x 64 frame.
-const workday = [
-	[7, "coffee-ing", '<path fill="none" d="M46 30h5a8 8 0 0 1 0 16h-6"/><path fill="var(--paint)" d="M12 25h34v22a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z"/><path fill="none" d="M23 17c-4-4 4-6 0-11M35 17c-4-4 4-6 0-11"/>'],
-	[9, "working", '<rect fill="var(--paint)" x="12" y="13" width="40" height="30" rx="4"/><path fill="white" d="M5 43h54l-4 9H9z"/><path fill="none" d="m24 23-5 5 5 5m16-10 5 5-5 5m-6-12-4 14"/>'],
-	[18, "off the clock", '<path fill="var(--paint)" d="M20 19h24c9 0 15 9 16 22 1 11-9 14-14 6l-3-5H21l-3 5c-5 8-15 5-14-6 1-13 7-22 16-22z"/><path fill="none" d="M21 25v10m-5-5h10M42 27h.1M47 33h.1"/>'],
-	[23, "sleeping", '<path fill="var(--paint)" d="M38 9a25 25 0 1 0 17 37A21 21 0 0 1 38 9z"/><path fill="none" d="M46 13h10L46 25h10"/>'],
+const day = [
+	[23, "sleeping", '<path d="M38 9a25 25 0 1 0 17 37A21 21 0 0 1 38 9z"/><path d="M46 13h10L46 25h10"/>'],
+	[7, "coffee-ing", '<path d="M46 30h5a8 8 0 0 1 0 16h-6"/><path d="M12 25h34v22a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z"/><path d="M23 17c-4-4 4-6 0-11M35 17c-4-4 4-6 0-11"/>'],
+	[9, "working", '<rect x="12" y="13" width="40" height="30" rx="4"/><path d="M5 43h54l-4 9H9z"/><path d="m24 23-5 5 5 5m16-10 5 5-5 5m-6-12-4 14"/>'],
+	[18, "off the clock", '<path d="M20 19h24c9 0 15 9 16 22 1 11-9 14-14 6l-3-5H21l-3 5c-5 8-15 5-14-6 1-13 7-22 16-22z"/><path d="M21 25v10m-5-5h10M42 27h.1M47 33h.1"/>'],
 ];
-const dayOff = [workday[0], [9, ...workday[2].slice(1)], workday[3]];
-const hourName = (hour) => `${hour % 12 || 12} ${hour < 12 ? "am" : "pm"}`;
-const drawing = (parts) => `<svg viewBox="0 0 64 64" aria-hidden="true">${parts}</svg>`;
 
 if (deck) {
-	const tab = deck.querySelector(".deck__tab");
-	const toggle = (open) => tab.setAttribute("aria-expanded", open);
-	tab.addEventListener("click", () => toggle(tab.getAttribute("aria-expanded") !== "true"));
+	const until = (i) => {
+		const next = day[(i + 1) % day.length][0];
+		return `${next % 12 || 12} ${next < 12 ? "am" : "pm"}`;
+	};
+	deck.style.setProperty("--last", day.length - 1);
+	deck.setAttribute("aria-description", day.map(([, doing], i) => `${doing} until ${until(i)}`).join(", "));
+	deck.innerHTML = day.map(([, doing, drawing], i) => {
+		return `<span class="deck__card" style="--i: ${i}"><small>til ${until(i)}</small><svg viewBox="0 0 64 64" aria-hidden="true">${drawing}</svg><b>${doing}</b></span>`;
+	}).join("");
+	const toggle = (open) => deck.setAttribute("aria-expanded", open);
+	deck.addEventListener("click", () => toggle(deck.getAttribute("aria-expanded") !== "true"));
 	addEventListener("scroll", () => toggle(false), { passive: true });
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
-	const projects = document.getElementById("work");
-	if (projects) {
-		new IntersectionObserver(([entry]) => {
-			deck.hidden = entry.isIntersecting;
-			if (deck.hidden) toggle(false);
-		}).observe(projects);
-	} else {
-		deck.hidden = false;
-	}
-	// Past the hero it leaves with the nav on scroll-down and comes back with it on scroll-up.
-	const header = document.getElementById("header");
-	const hero = document.getElementById("home");
-	let pastHero = false;
-	const syncAway = () => {
-		const away = pastHero && header.classList.contains("header--hidden");
-		deck.classList.toggle("is-away", away);
-		deck.inert = away;
-	};
-	if (header && hero) {
-		new IntersectionObserver(([entry]) => {
-			pastHero = !entry.isIntersecting;
-			syncAway();
-		}).observe(hero);
-		new MutationObserver(syncAway).observe(header, { attributeFilter: ["class"] });
-	}
+	deck.hidden = false;
 }
 
-function showStatus(time, weekend) {
-	const day = weekend ? dayOff : workday;
-	// The last status that has started. Before the first one it is still last night's.
-	const now = day.findLast(([from]) => from <= time) ?? day.at(-1);
-	const [, doing, parts] = now;
-	const wake = day[0][0];
-	const tab = deck.querySelector(".deck__tab");
-	tab.setAttribute("aria-label", `Quan is ${doing}`);
-	tab.innerHTML = `${drawing(parts)}<span>${doing}</span>`;
-	// The strip runs from waking up to waking up, one share per hour.
-	deck.querySelector(".deck__day").innerHTML = `<p>Quan is <b>${doing}</b></p><ul style="--now: ${(time - wake + 24) % 24 / 24}">${day.map((slot, i) => {
-		const hours = (day[i + 1]?.[0] ?? wake + 24) - slot[0];
-		return `<li style="flex: ${hours}" aria-label="${hourName(slot[0])} ${slot[1]}"${slot === now ? ' aria-current="true"' : ""}>${drawing(slot[2])}<span>${slot[0] % 12 || 12}</span></li>`;
-	}).join("")}</ul>`;
+function showStatus(hour) {
+	// Sleeping comes first and runs past midnight.
+	const now = hour >= day[0][0] ? 0 : Math.max(0, day.findLastIndex(([from]) => from <= hour));
+	deck.querySelectorAll(".deck__card").forEach((card, i) => {
+		card.classList.toggle("is-now", i === now);
+		const under = (now - i + day.length) % day.length;
+		card.style.setProperty("--under", under);
+		card.style.setProperty("--lean", `${[0, -14, 14, 0][under]}deg`);
+	});
+	deck.setAttribute("aria-label", `Quan is ${day[now][1]}`);
 }
 
 const clock = document.querySelector("#melbourne-time");
@@ -86,14 +63,12 @@ if (clock) {
 		hourCycle: "h23",
 		timeZoneName: "short",
 	});
-	const weekday = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", weekday: "short" });
 	function updateClock() {
 		const now = new Date();
 		clock.dateTime = now.toISOString();
 		clock.textContent = melbourne.format(now);
 		if (deskTime) deskTime.textContent = clock.textContent;
-		const [hour, minute] = clock.textContent.split(":").map(parseFloat);
-		if (deck) showStatus(hour + minute / 60, weekday.format(now).startsWith("S"));
+		if (deck) showStatus(parseInt(clock.textContent));
 		setTimeout(updateClock, 60000 - Date.now() % 60000);
 	}
 	updateClock();

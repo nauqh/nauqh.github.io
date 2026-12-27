@@ -1,73 +1,86 @@
 const { test, expect } = require("./portfolio");
 
-test("Projects keeps the status deck hidden in both scroll directions", async ({ page }) => {
-	await page.goto("/#work");
+test("the status deck comes and goes with the nav in every section", async ({ page }) => {
+	await page.goto("/");
+	const nav = page.locator("#header");
 	const deck = page.locator("#deck");
-	const work = page.locator("#work");
-	await expect(work).toBeInViewport();
-	await expect(deck).toBeHidden();
-
-	for (const edge of ["end", "start"]) {
-		await work.evaluate((section, edge) => {
-			const box = section.getBoundingClientRect();
-			window.scrollBy(0, edge === "end" ? box.bottom - 40 : box.top - innerHeight + 40);
-		}, edge);
-		await expect(work).toBeInViewport();
-		await expect(deck).toBeHidden();
+	const turn = (id, step) => page.evaluate(async ([id, step]) => {
+		// From one side of the point to the other, so the last move has a direction.
+		const top = document.getElementById(id).getBoundingClientRect().top + scrollY + 200;
+		lenis.scrollTo(top - step, { immediate: true });
+		await new Promise((done) => setTimeout(done, 60));
+		lenis.scrollTo(top, { immediate: true });
+	}, [id, step]);
+	await expect(nav).toBeInViewport();
+	await expect(deck).toBeInViewport();
+	for (const id of ["home", "skills", "agents", "experience", "work"]) {
+		await turn(id, 120);
+		await expect(nav, id).not.toBeInViewport();
+		await expect(deck, id).toBeHidden();
+		await turn(id, -120);
+		await expect(nav, id).toBeInViewport();
+		await expect(deck, id).toBeInViewport();
 	}
-
-	await page.evaluate(() => window.scrollTo(0, 0));
-	await expect(deck).toBeVisible();
+	// The nav stays away at the very end of the page, and so does the deck.
+	await page.evaluate(() => lenis.scrollTo("bottom", { immediate: true }));
+	await expect(nav).not.toBeInViewport();
+	await expect(deck).toBeHidden();
+	await turn("work", -120);
+	await expect(deck).toBeInViewport();
+	// An opened project takes the whole window, so the deck steps aside.
+	await page.locator("#tierra").click();
+	await expect(page.locator("#project-drawer")).toHaveClass(/active/);
+	await expect(deck).toBeHidden();
 });
 
-// Melbourne is 11 hours ahead of these: Friday, Saturday, then the early hours of Monday.
-for (const [when, status, now, day] of [
-	["2026-12-18T01:30:00Z", "Quan is working", 5.5 / 24, ["7 am coffee-ing", "9 am working", "6 pm off the clock", "11 pm sleeping"]],
-	["2026-12-19T01:30:00Z", "Quan is off the clock", 5.5 / 24, ["7 am coffee-ing", "9 am off the clock", "11 pm sleeping"]],
-	["2026-12-20T15:30:00Z", "Quan is sleeping", 19.5 / 24, ["7 am coffee-ing", "9 am working", "6 pm off the clock", "11 pm sleeping"]],
+// Melbourne is 11 hours ahead of these. Every day has the same four cards, weekends too.
+const day = ["sleeping til 7 am", "coffee-ing til 9 am", "working til 6 pm", "off the clock til 11 pm"];
+for (const [when, status] of [
+	["2026-12-17T20:30:00Z", "coffee-ing"],
+	["2026-12-19T01:30:00Z", "working"],
+	["2026-12-20T09:30:00Z", "off the clock"],
+	["2026-12-20T12:30:00Z", "sleeping"],
+	["2026-12-20T15:30:00Z", "sleeping"],
 ]) {
-	test(`the corner says "${status}" at ${when} and opens that day`, async ({ page }) => {
+	test(`the deck says "${status}" at ${when} and fans out that day`, async ({ page }) => {
 		await page.clock.setFixedTime(new Date(when));
 		await page.goto("/");
-		const object = page.getByRole("button", { name: status, exact: true });
-		const bubble = page.locator(".deck__day");
-		await expect(object).toBeInViewport();
-		await expect(bubble).toBeHidden();
-		await object.click();
-		await expect(bubble.getByText(status)).toBeInViewport({ ratio: 0.99 });
-		expect(await bubble.getByRole("listitem").evaluateAll((els) => els.map((el) => el.ariaLabel))).toEqual(day);
-		// The marker stands on the current stretch, at the right share of the day.
-		const marker = await bubble.locator("ul").evaluate((list) => {
-			const { left, width } = list.getBoundingClientRect();
-			const at = parseFloat(getComputedStyle(list, "::after").left);
-			const current = list.querySelector("[aria-current]").getBoundingClientRect();
-			return { share: at / width, on: left + at >= current.left && left + at <= current.right };
-		});
-		expect(marker.share).toBeCloseTo(now, 2);
-		expect(marker.on).toBe(true);
+		const deck = page.getByRole("button", { name: `Quan is ${status}`, exact: true });
+		const cards = deck.locator(".deck__card");
+		const lefts = () => cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
+		await expect(deck.locator(".is-now svg")).toBeInViewport({ ratio: 0.99 });
+		await expect(deck.locator(".is-now b")).toHaveText(status);
+		await deck.click({ position: { x: 20, y: 50 } });
+		expect(await cards.evaluateAll((els) => els.map((el) => `${el.querySelector("b").textContent} ${el.querySelector("small").textContent}`))).toEqual(day);
+		const dealt = await lefts();
+		for (let i = 1; i < dealt.length; i++) expect(dealt[i] - dealt[i - 1]).toBeGreaterThan(60);
 		await page.keyboard.press("Escape");
-		await expect(bubble).toBeHidden();
-		await object.click();
+		await expect(deck).toHaveAttribute("aria-expanded", "false");
+		await deck.click({ position: { x: 20, y: 50 } });
 		await page.mouse.wheel(0, 200);
-		await expect(bubble).toBeHidden();
+		await expect(deck).toHaveAttribute("aria-expanded", "false");
 	});
 }
 
-test("the status bubble fits every window, and the object stays clear of the page on desktop", async ({ page }) => {
-	await page.clock.setFixedTime(new Date("2026-12-19T01:30:00Z"));
+test("the fanned deck fits every window, and the stack stays clear of the page on desktop", async ({ page }) => {
+	await page.clock.setFixedTime(new Date("2026-12-18T01:30:00Z"));
 	await page.goto("/");
+	const deck = page.locator("#deck");
 	for (const [width, height] of [[320, 568], [390, 664], [844, 390], [834, 1112], [1280, 680], [1920, 950]]) {
 		await page.setViewportSize({ width, height });
-		const object = page.locator(".deck__tab");
-		await expect(object).toBeInViewport({ ratio: 0.99 });
-		await object.click();
-		await expect(page.locator(".deck__day")).toBeInViewport({ ratio: 0.99 });
-		await object.click();
+		await expect(deck.locator(".is-now svg")).toBeInViewport({ ratio: 0.99 });
 		const [left, column] = await page.evaluate(() => [
-			Math.min(...[...document.querySelectorAll(".deck__tab, .deck__tab *")].map((el) => el.getBoundingClientRect()).filter((box) => box.width).map((box) => box.left)),
+			Math.min(...[...document.querySelectorAll(".deck__card")].map((el) => el.getBoundingClientRect().left)),
 			document.querySelector(".roles").getBoundingClientRect().right,
 		]);
-		if (width >= 1280) expect(left).toBeGreaterThan(column + 7);
-		if (width < 768) expect(width - left).toBeLessThan(62);
+		if (width >= 1280) expect(left).toBeGreaterThan(column + 5);
+		if (width < 768) expect(width - left).toBeLessThan(80);
+		await deck.press("Enter");
+		await expect(deck).toHaveAttribute("aria-expanded", "true");
+		const cut = await deck.locator("b").evaluateAll((els) => els.filter((el) => el.scrollWidth > el.parentElement.clientWidth - 4).map((el) => el.textContent));
+		expect(cut, `${width}`).toEqual([]);
+		for (const card of await deck.locator(".deck__card").all()) await expect(card).toBeInViewport({ ratio: 0.99 });
+		await deck.press("Enter");
+		await deck.blur();
 	}
 });
