@@ -73,7 +73,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   while its four steps go by in giant type. It states the process and tells no
   story. The windows, flat colours and hard shadows are the ones in what I
   use, because that is where you come from, and the cursor that presses the
-  button at the end is the same cursor. The scroll only picks the step, and
+  button at the end is the same cursor. Every file is a card with a box to tick,
+  on its owner's colour, so the split shows before the windows part. Highlighted
+  names on white read as a table. Blue is the lead: its title bar, the ticks and
+  the tape on the briefs. The scroll only picks the step, and
   the change then plays to its end. Names that slid across the window with the
   scroll came to rest as half words on its edge, so they now roll in place
   like the section titles. Nothing may cross the column or the padding: briefs

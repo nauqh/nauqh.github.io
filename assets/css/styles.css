@@ -4276,12 +4276,14 @@ body:has(#loading-screen) .deck,
 
 .term {
 	--round: 0.9rem;
+	--tint: color-mix(in srgb, var(--paint) 45%, white);
 	position: relative;
 	display: grid;
+	overflow: clip;
 	grid-template-rows: var(--bar) 1fr auto;
 	border: 3px solid;
 	border-radius: var(--round);
-	background: linear-gradient(transparent var(--bar), white 0) var(--paint);
+	background: linear-gradient(transparent var(--bar), var(--tint) 0) var(--paint);
 	box-shadow: 8px 8px var(--title-color);
 	transform: translateX(calc(var(--n) * var(--gap)));
 }
@@ -4293,27 +4295,38 @@ body:has(#loading-screen) .deck,
 .term__bar {
 	position: relative;
 	display: flex;
+	align-items: center;
 	gap: 0.9em;
 	padding-inline: 1rem;
 	border-bottom: 3px solid;
 	font-size: 0.8em;
 	font-weight: var(--font-semibold);
-	line-height: calc(var(--bar) - 3px);
+	line-height: 1;
 	white-space: nowrap;
 }
 
 .term__bar::before {
 	content: "";
 	width: 2.8rem;
+	aspect-ratio: 52 / 12;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 12'%3E%3Cpath d='M6 6h.1m19.900 0h.1M46 6h.1' stroke='black' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* The branch sits in an address bar, like the browser in what I use. */
 .term__bar b {
+	flex: 1;
+	padding: 0.4em 0.9em;
+	border: 2px solid;
+	border-radius: 2em;
+	background: white;
 	font-weight: inherit;
 }
 
 .term__bar b + b {
-	margin-left: auto;
+	flex: none;
+	padding: 0;
+	border: 0;
+	background: none;
 	font-weight: 400;
 }
 
@@ -4331,28 +4344,59 @@ body:has(#loading-screen) .deck,
 
 .term__files {
 	display: grid;
-	align-content: space-evenly;
-	padding-inline: 1.1em;
+	gap: 0.7em;
+	padding: 0.9em 1.1em 1em 0.9em;
 	list-style: none;
 }
 
+/* Each file is a card: a sheet on the owner's colour, the name, a box to tick. */
 .term__files li {
+	--box: 1.4em;
 	position: relative;
+	display: flex;
+	align-items: center;
+	border: 3px solid;
+	border-radius: 0.5rem;
+	background: white;
+	box-shadow: 4px 4px var(--title-color);
+}
+
+.term__files li::before {
+	content: "";
+	align-self: stretch;
+	width: 2.5em;
+	border-right: 3px solid;
+	border-radius: 0.3rem 0 0 0.3rem;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24' fill='white' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2h10l6 6v14H2z'/%3E%3Cpath d='M12 2v6h6M6 13h8M6 17h5'/%3E%3C/svg%3E") center / auto 1.4em no-repeat,
+		var(--paint);
 }
 
 .term__files span {
-	display: inline-block;
-	padding: 0.4em 0.55em;
-	background: linear-gradient(var(--paint) 0 0) no-repeat;
+	padding-inline: 0.7em;
+}
+
+.term__files span::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 0.7em;
+	box-sizing: border-box;
+	width: var(--box);
+	aspect-ratio: 1;
+	translate: 0 -50%;
+	border: 3px solid;
+	border-radius: 50%;
 }
 
 /* The lead ticks off each file. */
 .term__files li::after {
 	content: "";
 	position: absolute;
+	z-index: 1;
 	top: 50%;
-	right: 0;
-	width: 1.5em;
+	right: 0.7em;
+	width: var(--box);
 	aspect-ratio: 1;
 	translate: 0 -50%;
 	scale: 0;
@@ -4361,11 +4405,29 @@ body:has(#loading-screen) .deck,
 
 .term__prompt {
 	display: grid;
-	padding: 0 1.65em 1.1em;
+	grid-template-columns: auto 1fr;
+	gap: 0.6em;
+	padding: 0.65em 1.1em;
+	border-top: 3px solid;
+	background: white;
+}
+
+.term__prompt::before {
+	content: ">";
 }
 
 .term__prompt span {
-	grid-area: 1 / 1;
+	grid-area: 1 / 2;
+}
+
+.term__prompt span::after {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 1em;
+	margin-left: 0.35em;
+	background: currentColor;
+	vertical-align: -0.12em;
 }
 
 .term__prompt span + span {
@@ -4375,24 +4437,38 @@ body:has(#loading-screen) .deck,
 .term__brief {
 	--line: linear-gradient(#111 0 0);
 	position: absolute;
-	top: 14%;
-	left: 13%;
+	top: calc(var(--bar) + 0.5em);
+	left: 3.5%;
+	min-height: calc(100% - var(--bar) - 3.7 * var(--type));
 	display: grid;
 	grid-template-columns: auto 1fr;
 	align-items: start;
-	gap: 1em 0.9em;
-	width: 76%;
-	padding: 1.1em;
+	gap: 0.75em 0.9em;
+	width: 92%;
+	padding: 1.2em 1.2em 0.8em;
 	border: 3px solid;
 	background: white;
 	box-shadow: 7px 7px var(--title-color);
-	rotate: calc((var(--n) - 1) * -3deg - 1deg);
+	rotate: calc((var(--n) - 1) * -2deg - 0.8deg);
 	font-family: "Shantell Sans", "Segoe Print", cursive;
 	line-height: 1.1;
 }
 
 .term__brief b {
 	font-weight: 400;
+}
+
+/* The strip of tape that holds it up. */
+.term__brief::before {
+	content: "";
+	position: absolute;
+	top: -0.75em;
+	left: calc(50% - 2.4em);
+	width: 4.8em;
+	height: 1.3em;
+	border: 3px solid;
+	background: var(--sky);
+	rotate: calc((var(--n) - 1) * 5deg + 2deg);
 }
 
 .term__brief i {
@@ -4520,14 +4596,27 @@ body:has(#loading-screen) .deck,
 		min-height: 0;
 	}
 
+	/* While they are joined, the lead's bar runs unbroken over the two dividers. */
+	.is-live .agents__windows::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		inset: 3px 0 auto;
+		height: calc(var(--bar) - 3px);
+		background:
+			linear-gradient(var(--sky) 0 0) calc(100% / 3 - 3px) 0 / 8px 100% no-repeat,
+			linear-gradient(var(--sky) 0 0) calc(200% / 3) 0 / 8px 100% no-repeat;
+		opacity: calc(1 - var(--apart));
+		transition: opacity 0.15s calc((1 - var(--apart)) * 0.75s);
+	}
+
 	.is-live .term {
-		overflow: clip;
 		border-radius: var(--joined, 0);
 		background:
-			linear-gradient(transparent var(--bar), white 0),
-			linear-gradient(var(--paint) 0 0) no-repeat,
-			var(--sky);
-		background-size: 100% 100%, calc(var(--apart) * 100%) 100%;
+			linear-gradient(var(--paint) 0 0) 0 0 / calc(var(--apart) * 100%) var(--bar) no-repeat,
+			linear-gradient(var(--sky) 0 0) 0 0 / 100% var(--bar) no-repeat,
+			linear-gradient(var(--tint) 0 0) 0 var(--bar) / 100% calc(var(--mine, 1) * (100% - var(--bar))) no-repeat,
+			white;
 		transform: translate(calc(var(--apart) * var(--n) * var(--gap)), calc(var(--apart) * var(--n) * (2 - var(--n)) * -0.8rem))
 			rotate(calc(var(--apart) * (var(--n) - 1) * 1.2deg));
 		transition: 0.8s var(--turn);
@@ -4562,13 +4651,22 @@ body:has(#loading-screen) .deck,
 		opacity: var(--apart);
 	}
 
-	.is-live .term__files span {
-		background-size: 100% 100%;
-		transition: background-size 0.45s ease-out calc(0.3s + var(--n) * 0.15s + var(--r) * 0.08s);
+	[data-step="0"] .term {
+		--mine: 0;
 	}
 
-	[data-step="0"] .term__files span {
-		background-size: 0 100%;
+	/* Joined panes wait at an empty prompt. */
+	.is-live .term__prompt::after {
+		content: "";
+		grid-area: 1 / 2;
+		width: 0.55em;
+		height: 1em;
+		background: currentColor;
+		opacity: 0;
+	}
+
+	:is([data-step="0"], [data-step="1"]) .term__prompt::after {
+		opacity: 1;
 	}
 
 	/* A brief comes up inside its own window. */
@@ -4639,8 +4737,28 @@ body:has(#loading-screen) .deck,
 		grid-column: 1 / -1;
 	}
 
+	.agents__windows {
+		--type: min(2.1vw, 2.9svh);
+	}
+
 	.term__bar b + b {
 		display: none;
+	}
+
+	.term__files li {
+		--box: 1.2em;
+	}
+
+	.term__files li::before {
+		width: 2em;
+	}
+
+	.term__files span {
+		padding-inline: 0.5em;
+	}
+
+	.term__files :is(li, span)::after {
+		right: 0.4em;
 	}
 }
 
@@ -4697,16 +4815,39 @@ body:has(#loading-screen) .deck,
 		left: 0.5rem;
 	}
 
+	.term__bar b {
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	/* No room for the sheet beside the name. */
 	.term__files {
-		padding-inline: 0.3em 0.15em;
+		padding: 0.6em 0.35em 0.7em 0.2em;
+		font-size: 0.95em;
+	}
+
+	.term__files li {
+		--box: 1em;
+		border-width: 2px;
+		border-radius: 0.3rem;
+		box-shadow: 2px 2px var(--title-color);
+	}
+
+	.term__files li::before {
+		display: none;
 	}
 
 	.term__files span {
-		padding-inline: 0.25em;
+		padding-inline: 0.15em 0;
 	}
 
-	.term__files li::after {
-		width: 1.3em;
+	.term__files span::after {
+		border-width: 2px;
+	}
+
+	.term__files :is(li, span)::after {
+		right: 0.1em;
 	}
 
 	.term__prompt {
@@ -4717,9 +4858,43 @@ body:has(#loading-screen) .deck,
 	.term__brief {
 		grid-template-columns: 1fr;
 		gap: 0.35em;
-		padding: 0.8em;
-		width: 84%;
+		padding: 1.2em 0.8em 0.6em;
+		width: 88%;
+		box-shadow: 4px 4px var(--title-color);
 		font-size: 1.35em;
+	}
+}
+
+/* A short window keeps every row whole: smaller gaps, one line per label. */
+@media (height < 40rem) {
+	.agents__windows {
+		--bar: 2.1rem;
+	}
+
+	.term__files {
+		gap: 0.4em;
+		padding-block: 0.5em 0.6em;
+	}
+
+	.term__files li {
+		--box: 1em;
+	}
+
+	.term__files li::before {
+		background-size: auto 1em, auto;
+	}
+
+	.term__prompt {
+		padding-block: 0.45em;
+	}
+
+	.term__brief {
+		gap: 0.2em 0.9em;
+		padding-block: 1em 0.3em;
+	}
+
+	.term__brief i:nth-of-type(n) {
+		height: 1.1em;
 	}
 }
 
