@@ -49,6 +49,31 @@ test("closing a project before it has finished opening leaves the page usable", 
 	await expectClosed(page, card);
 });
 
+test("every opened project states its facts and keeps its button within reach", async ({ page }) => {
+	await start(page, "reduce");
+	const sheet = page.getByRole("dialog");
+	const buttons = sheet.locator(".stack-btn:visible");
+	for (const [width, height] of [[1280, 680], [1280, 480], [390, 664]]) {
+		await page.setViewportSize({ width, height });
+		const titleTops = new Set();
+		for (const card of await page.locator(".project-card").all()) {
+			await card.evaluate((el) => el.click());
+			await expect(sheet.getByText("Made for")).toBeVisible();
+			await expect(sheet.getByText("Built with")).toBeVisible();
+			expect(await sheet.locator("dd:visible").allTextContents()).not.toContain("");
+			titleTops.add(await sheet.locator("#drawerTitle").evaluate((el) =>
+				(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top).toFixed(1)));
+			expect(await buttons.allTextContents()).not.toContain("");
+			const links = await buttons.evaluateAll((els) => els.map((el) => el.href));
+			expect(new Set(links).size).toBe(links.length);
+			await buttons.last().scrollIntoViewIfNeeded();
+			await expect(buttons.last()).toBeInViewport({ ratio: 1 });
+			await page.keyboard.press("Escape");
+		}
+		expect(titleTops.size).toBe(1);
+	}
+});
+
 test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	await start(page, "no-preference");
 	const words = await page.locator(".section__title").first().evaluate((el) => el.textContent.trim());

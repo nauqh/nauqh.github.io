@@ -566,7 +566,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	const drawerQuestion = document.getElementById("drawerQuestion");
 	const drawerUrl = document.getElementById("drawerUrl");
 	const drawerDesc = document.getElementById("drawerDesc");
-	const drawerTech = document.getElementById("drawerTech");
 	const drawerLink = document.getElementById("drawerLink");
 	const drawerGithub = document.getElementById("drawerGithub");
 	const drawerGithubWrapper = document.getElementById("drawerGithubWrapper");
@@ -703,16 +702,13 @@ document.addEventListener("DOMContentLoaded", function () {
 		drawerThumbs.innerHTML = "";
 		stopGalleryAuto();
 	}
-		drawerDesc.textContent =
-			card.dataset.description ||
-			card.querySelector(".project-card__desc")?.textContent ||
-			"";
-		drawerTech.innerHTML = (card.dataset.tech || "")
-			.split(",")
-			.filter(Boolean)
-			.map((t) => `<li>${t.trim()}</li>`)
-			.join("");
+		drawerDesc.textContent = card.querySelector(".project-card__desc").textContent;
+		for (const fact of projectDrawer.querySelectorAll("[data-fact]")) {
+			fact.textContent = card.dataset[fact.dataset.fact] || "";
+			fact.parentElement.hidden = !fact.textContent;
+		}
 		drawerLink.href = card.href;
+		drawerLink.textContent = card.dataset.link;
 		const github = card.dataset.github;
 		if (github) {
 			drawerGithub.href = github;

@@ -86,6 +86,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   next one covers it, tied to the scroll. A clicked card grows into the
   opened project: the picture, address and title travel, the rest swaps.
   Closing puts it back in its slot. A side panel broke that link.
+  Opened, the text keeps one order: title, question, what it does, then ruled
+  rows for who it was made for, what changed and what it is built with. The
+  title always sits at the same height. A project without a result the resume
+  backs has no result row. Buttons say what they open, one per address.
 - **Topics are things.** Each topic in what I use sits in the thing it is
   about: a message, a database, a server, a browser window. All four are open,
   because the hover list hid three of them. The drawing beside each one does

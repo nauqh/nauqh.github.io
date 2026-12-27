@@ -2224,6 +2224,12 @@ body:has(#loading-screen) .deck,
 	background: rgb(0 0 0 / 45%);
 }
 
+/* Holds a tall project to the screen, so it scrolls inside. */
+#project-drawer,
+.project-drawer__panel {
+	grid-template-rows: minmax(0, 1fr);
+}
+
 .project-drawer__panel {
 	position: relative;
 	display: grid;
@@ -2275,6 +2281,32 @@ body:has(#loading-screen) .deck,
 
 .project-card__tech:empty {
 	display: none;
+}
+
+/* Every project's title starts at the same height. */
+.project-drawer__body .project-card__meta {
+	margin-bottom: 0;
+}
+
+.project-drawer__facts {
+	width: 100%;
+	line-height: 1.5;
+}
+
+.project-drawer__facts > :not([hidden]) {
+	display: grid;
+	grid-template-columns: 5rem minmax(0, 1fr);
+	gap: 0.75rem;
+	padding-block: 0.6rem;
+	border-top: 1px solid #0003;
+}
+
+.project-drawer__facts dt {
+	color: var(--text-color-light);
+}
+
+.project-drawer__facts dd {
+	color: var(--title-color);
 }
 
 @media (width < 768px) {
@@ -2363,12 +2395,8 @@ body:has(#loading-screen) .deck,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	#project-drawer.active :is(.project-card__question, .project-card__desc, .project-card__tech, .project-drawer__actions) {
-		animation: sheet-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-	}
-
-	#project-drawer.active :is(.project-card__tech, .project-drawer__actions) {
-		animation-delay: 0.25s;
+	#project-drawer.active :is(.project-card__question, .project-card__desc, .project-drawer__facts > div, .project-drawer__actions) {
+		animation: sheet-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i, 0) * 0.06s) both;
 	}
 }
 
