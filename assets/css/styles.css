@@ -131,7 +131,6 @@ textarea {
 body {
 	background-color: var(--body-color);
 	color: var(--text-color);
-	transition: 0.4s;
 }
 
 h1,
