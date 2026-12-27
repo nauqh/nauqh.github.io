@@ -51,14 +51,8 @@ function getSelectedDecade() {
 
 Promise.all([
 	d3.json("data/decade_artists.json"),
-	d3.csv(
-		"https://drive.google.com/uc?export=download&id=11ClfBChoTTQBCY9ZklcRWe0LhvjfZqmR",
-		d3.autoType
-	),
-	d3.csv(
-		"https://drive.google.com/uc?export=download&id=1Z5CO5gbOemvegBBBamU358K6ULQR5Wyc",
-		d3.autoType
-	),
+	d3.csv("data/network_nodes.csv", d3.autoType),
+	d3.csv("data/network_edges.csv", d3.autoType),
 ]).then(([decadeArtistsData, nodesData, edgesData]) => {
 	decadeArtists = decadeArtistsData;
 	nodes = nodesData;
