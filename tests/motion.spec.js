@@ -102,28 +102,3 @@ test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	await expect(page.locator(".agents__step.is-now h3")).toHaveText("Review & merge");
 	await expect(page.locator(".agents__art a").last()).toHaveCSS("opacity", "1");
 });
-
-test("each project picture is full size while its card is in front", async ({ page }) => {
-	await start(page, "no-preference");
-	const scales = await page.evaluate(async () => {
-		const frame = () => new Promise(requestAnimationFrame);
-		const cards = [...document.querySelectorAll(".project-card")];
-		const grid = document.querySelector(".projects-grid");
-		const top = grid.getBoundingClientRect().top + scrollY;
-		const pitch = cards[0].offsetHeight + parseFloat(getComputedStyle(grid).rowGap);
-		const stuck = parseFloat(getComputedStyle(cards[0]).top);
-		const scale = (card) => Number(getComputedStyle(card.querySelector(".project-card__window")).scale);
-		const seen = [];
-		for (const [i, card] of cards.entries()) {
-			lenis.scrollTo(top + i * pitch - stuck, { immediate: true });
-			for (let n = 0; n < 3; n++) await frame();
-			seen.push([scale(card), i ? scale(cards[i - 1]) : 0]);
-		}
-		return seen;
-	});
-	expect(scales).toHaveLength(6);
-	for (const [front, covered] of scales) {
-		expect(front).toBe(1);
-		expect(covered).toBeLessThan(0.7);
-	}
-});

@@ -293,6 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".ruler"),
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
+		...document.querySelectorAll(".projects-grid .project-card__title"),
 		document.querySelector(".about__portrait"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__name"),
@@ -304,7 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
 	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
-	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .agents__lead, .studied__lead");
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .projects-grid .project-card__title, .building__name, .agents__lead, .studied__lead");
 	for (const title of spoken) {
 		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
@@ -419,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	let turning = null;
 	function morph(card, update, closing) {
 		const root = document.documentElement;
-		const box = card.getBoundingClientRect();
+		const box = card.querySelector(".project-card__window").getBoundingClientRect();
 		const inView = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
 		if (calm || !document.startViewTransition || !inView) return update();
 		document.querySelector(".project-card.is-open")?.classList.remove("is-open");
@@ -463,18 +464,18 @@ document.addEventListener("DOMContentLoaded", function () {
 		drawerYear.textContent =
 			card.querySelector(".project-card__year")?.textContent || "";
 		drawerQuestion.textContent = card.querySelector(".project-card__question").textContent;
-		drawerUrl.textContent = card.querySelector(".project-card__url").textContent;
-	const cardImg = card.querySelector(".project-card__img img");
-	// The sheet opens on the picture that was clicked and keeps its shape.
+		drawerUrl.textContent = card.dataset.url;
+	// The sheet shows the whole page that the cover was cut from.
+	const { shot, shape } = card.dataset;
 	// A card can carry data-images="a.png,b.png" for more shots with thumbnails.
-	drawerImg.src = cardImg.src;
-	drawerImg.alt = cardImg.alt;
-	drawerImg.style.aspectRatio = `${cardImg.getAttribute("width")} / ${cardImg.getAttribute("height")}`;
-	const images = card.dataset.images ? [cardImg.getAttribute("src"), ...card.dataset.images.split(",")] : [];
+	drawerImg.src = shot;
+	drawerImg.alt = card.querySelector(".project-card__img img").alt;
+	drawerImg.style.aspectRatio = shape;
+	const images = card.dataset.images ? [shot, ...card.dataset.images.split(",")] : [];
 	if (images.length > 0) {
 		drawerImg.onerror = () => {
 			// Gallery files may not exist yet - fall back to the card shot.
-			if (drawerImg.src !== cardImg.src) drawerImg.src = cardImg.src;
+			if (drawerImg.getAttribute("src") !== shot) drawerImg.src = shot;
 			drawerThumbs.hidden = true;
 		};
 		drawerThumbs.hidden = false;
@@ -559,6 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		} else {
 			drawerGithubWrapper.style.display = "none";
 		}
+		card.classList.add("is-away");
 		projectDrawer.classList.add("active");
 		projectDrawer.setAttribute("aria-hidden", "false");
 		projectDrawer.inert = false;
@@ -571,6 +573,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	function hideDrawer() {
 		releaseDrawer?.();
 		releaseDrawer = null;
+		document.querySelector(".project-card.is-away")?.classList.remove("is-away");
 		projectDrawer.classList.remove("active");
 		projectDrawer.setAttribute("aria-hidden", "true");
 		projectDrawer.inert = true;
@@ -583,34 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	const stack = document.querySelector(".stack");
 	if (stack) setupStack(stack, projects, openDrawer);
 
-	// Hovering a tab pulls its card out of the stack until the pointer leaves it or the page scrolls.
-	// A tab scrolling under a resting cursor also fires pointerenter, so ignore those.
-	let lastScroll = 0;
-	const unpeek = () =>
-		document.querySelector(".project-card.is-peek")?.classList.remove("is-peek");
-	window.addEventListener(
-		"scroll",
-		() => {
-			lastScroll = performance.now();
-			unpeek();
-		},
-		{ passive: true },
-	);
-
 	projects.forEach((card) => {
-		card.querySelector(".project-card__tab")?.addEventListener("pointerenter", () => {
-			if (performance.now() - lastScroll < 200) return;
-			unpeek();
-			card.classList.add("is-peek");
-		});
-		card.addEventListener("pointerleave", () => card.classList.remove("is-peek"));
-		const tech = card.querySelector(".project-card__tech");
-		if (tech && card.dataset.tech) {
-			tech.innerHTML = card.dataset.tech
-				.split(", ")
-				.map((t) => `<li>${t}</li>`)
-				.join("");
-		}
 		card.addEventListener("click", (e) => {
 			e.preventDefault();
 			openDrawer(card);
@@ -681,13 +657,23 @@ function setupStack(stack, projects, openDrawer) {
 	}
 }
 
+/*=============== HELD SECTIONS ===============*/
+const held = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 34rem)");
+
+// Which step the scroll has reached in a section that holds still: 0 until it is nearly there, then 1 to count.
+// Each step lasts for `pace` stage heights of scrolling.
+const heldStep = (section, count, pace = 0.45) => {
+	// In stage heights: the section shows from 0 and holds still from 1.
+	const shown = 1 - section.getBoundingClientRect().top / section.firstElementChild.offsetHeight;
+	return shown < 0.6 ? 0 : Math.min(count, Math.max(1, Math.floor((shown - 0.8) / pace + 1)));
+};
+
 /*=============== AGENT SCENE ===============*/
 // Three threads draw every step: a tangle, a loop each, handwriting, then a braid that ends in a tick.
 // The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
 const team = document.getElementById("agents");
 if (team) {
 	// The scene only holds still in a window tall enough for it. Otherwise it is one finished drawing.
-	const held = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 34rem)");
 	const phone = matchMedia("(width < 768px)");
 	const TURN = Math.PI * 2;
 	const STITCHES = 640;
@@ -935,9 +921,7 @@ if (team) {
 
 	if (!calm) {
 		const turn = () => {
-			// In stage heights: the section shows from 0 and holds still from 1.
-			const shown = 1 - team.getBoundingClientRect().top / stage.offsetHeight;
-			const step = shown < 0.6 ? 0 : Math.min(4, Math.max(1, Math.floor((shown - 0.35) / 0.45)));
+			const step = heldStep(team, 4);
 			if (plan && held.matches && step !== goal) play(step);
 			goal = step;
 			team.dataset.step = step;
@@ -952,6 +936,36 @@ if (team) {
 			if (held.matches && goal < 4) lenis.scrollTo(scrollY + team.getBoundingClientRect().bottom - innerHeight);
 		});
 	}
+}
+
+/*=============== PROJECT PANEL ===============*/
+// The scroll picks the project. Its picture then covers the one before it and plays to the end.
+const work = document.querySelector(".work__held");
+if (work && !calm) {
+	const stage = work.firstElementChild;
+	const cards = [...stage.children];
+	// Long enough that a normal scroll shows every project before the next one starts.
+	const PACE = 0.8;
+	let step = 0;
+	const turn = () => {
+		const next = Math.max(1, heldStep(work, cards.length, PACE));
+		if (next === step) return;
+		step = next;
+		cards.forEach((card, i) => card.classList.toggle("is-now", i === step - 1));
+	};
+	work.classList.add("is-live");
+	turn();
+	addEventListener("scroll", turn, { passive: true });
+	addEventListener("resize", turn);
+	// The page follows the keyboard, and is at the project's own step before its sheet opens.
+	const follow = (card, immediate) => {
+		const at = cards.indexOf(card);
+		if (at < 0 || at === step - 1 || !held.matches) return;
+		lenis.scrollTo(scrollY + work.getBoundingClientRect().top + stage.offsetHeight * PACE * at, { immediate });
+	};
+	stage.addEventListener("focusin", ({ target }) => target.matches(":focus-visible") && follow(target, false));
+	// Captured, because an open sheet holds the page still.
+	stage.addEventListener("click", ({ target }) => follow(target.closest(".project-card"), true), true);
 }
 
 /*=============== STAFF PASSES ===============*/

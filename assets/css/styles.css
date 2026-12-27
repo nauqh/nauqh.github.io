@@ -1873,375 +1873,253 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== WORK ===============*/
-/* Desktop cards stack under the header with their divider tabs exposed. */
+/* Without the scene below, the projects are a plain list. */
+.work .section__title,
+.project-card__text {
+	width: var(--content-width);
+	margin-inline: auto;
+	text-align: left;
+}
+
 .projects-grid {
 	display: grid;
-	gap: 4rem;
-	margin-top: 4.5rem;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 5rem;
+	margin-top: 2rem;
 }
 
 .project-card {
-	--marker-paper: var(--body-color);
-	position: relative;
 	display: grid;
-	gap: 1.25rem;
-	padding: 0.75rem;
-	background: var(--body-color);
-	border: 1px solid var(--title-color);
-	border-radius: 0.45rem;
-	box-shadow: 6px 6px 0 var(--title-color);
+	gap: 1.75rem;
 	color: var(--title-color);
-	text-decoration: none;
 	cursor: pointer;
-	scroll-margin-top: calc(var(--header-height) + 5rem);
 }
 
-/* currentColor would sit against the black border and shadow. */
-.project-card:focus-visible {
-	outline: 3px solid var(--cursor-tag);
-	outline-offset: 6px;
+/* As wide as the page's colour cards, and with their corners. */
+.project-card .project-card__window {
+	margin-inline: var(--card-gutter);
 }
 
-/* Covers the card's top border, so the front card reads as one piece and
-   the tabs behind it sit under a line. */
-.project-card__tab {
-	position: absolute;
-	bottom: 100%;
-	left: 1.25rem;
-	padding: 0.3rem 1rem 0.15rem;
-	background: var(--body-color);
-	border: 1px solid var(--title-color);
-	border-bottom: 0;
-	border-radius: 0.6rem 0.6rem 0 0;
-	font: 1.05rem/1.4 "Shantell Sans", "Segoe Print", cursive;
-	white-space: nowrap;
-}
-
-.project-card__tab b {
-	margin-right: 0.2rem;
-	color: var(--cursor-tag);
-}
-
-.project-card__thumbnail {
-	display: grid;
-	align-content: center;
-	min-width: 0;
-	padding: 6%;
-	background-color: #e7efff;
-	background-image:
-		linear-gradient(#1d4ed812 1px, transparent 1px),
-		linear-gradient(90deg, #1d4ed812 1px, transparent 1px);
-	background-size: 1.25rem 1.25rem;
-}
-
-.project-card__window {
-	display: grid;
-	min-width: 0;
-}
-
-.project-card__url {
-	padding: 0.4rem 0.75rem;
-	border: 1px solid var(--title-color);
-	border-bottom: 0;
-	background: var(--container-color);
-	box-shadow: 4px 4px var(--title-color);
-	font-size: var(--smaller-font-size);
-	color: var(--text-color);
-	white-space: nowrap;
+.project-card .project-card__img {
 	overflow: hidden;
-	text-overflow: ellipsis;
+	border-radius: var(--card-radius);
 }
 
-.project-card__img {
-	border: 1px solid var(--title-color);
-	box-shadow: 4px 4px var(--title-color);
-}
-
-.project-card__img img {
+.project-card .project-card__img img {
 	display: block;
 	width: 100%;
 	height: auto;
 }
 
-.project-card__info {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.65rem;
-	min-width: 0;
-	padding: 0.25rem 0.5rem 0.5rem;
-}
-
-.project-card__meta {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	width: 100%;
-	gap: 1rem;
-	margin-bottom: auto;
-	padding-bottom: 0.8rem;
-	border-bottom: 1px solid #0003;
-	font-size: var(--small-font-size);
-	font-weight: 500;
+.project-card__question {
+	font: 500 1.45rem/1.3 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+	text-wrap: balance;
 }
 
 .project-card__title {
-	font-size: clamp(1.75rem, 2.75vw, 2.5rem);
+	font-size: 2.5rem;
 	font-weight: 600;
 	letter-spacing: -0.05em;
 	line-height: 1.1;
 	color: var(--title-color);
 }
 
-.project-card__question {
-	font: 1.2rem/1.3 "Shantell Sans", "Segoe Print", cursive;
-	color: var(--cursor-tag);
-}
-
 .project-card__desc {
 	max-width: 46ch;
+	margin-top: 0.5rem;
 	line-height: 1.6;
 	color: var(--text-color);
 }
 
-.project-card__tech {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
-	font-size: var(--small-font-size);
-	color: #223960;
-	list-style: none;
-}
-
-.project-card__tech li {
-	padding: 0.15rem 0.55rem;
-	border: 1px solid #b8cbe8;
-	border-radius: 0.25rem;
-	background: #edf4ff;
-}
-
-.project-card__action {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding-right: 0.25rem;
-	gap: 0.6rem;
-	width: 100%;
-	margin-top: auto;
-	padding-top: 0.8rem;
-	border-top: 1px solid #0003;
-	font-weight: 600;
-}
-
-.project-card__action span {
+.project-card__more {
+	display: inline-block;
 	color: var(--cursor-tag);
-	font-size: 1.6rem;
-	line-height: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.project-card:is(:hover, :focus-visible) .project-card__action span {
-		animation: arrow-pass 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.project-drawer__close {
-		transition: rotate 0.28s ease-out;
-	}
-
-	.project-drawer__close:hover {
-		rotate: 90deg;
+/* Phones held upright get their own covers, 880 by 920, from one edge to the other. */
+@media (width < 768px) and (aspect-ratio <= 7/10) {
+	.project-card .project-card__window {
+		margin-inline: 0;
 	}
 }
 
-/* The arrow leaves to the right and comes back in from the left. */
-@keyframes arrow-pass {
-	40% {
-		opacity: 0;
-		transform: translateX(0.9rem);
-	}
-	41% {
-		opacity: 0;
-		transform: translateX(-0.9rem);
-	}
-}
-
-/* Phones flip through the cards sideways. The next one peeks in from the edge. */
-@media (width < 768px) {
-	.work .section__title {
-		text-align: left;
+/* One wide picture is held on screen. main.js picks the project, and its picture slides up over the
+   one before it like a sheet of paper, while the names roll in one place below. */
+@media (prefers-reduced-motion: no-preference) and (height >= 34rem) {
+	.work__held.is-live {
+		height: 540svh;
 	}
 
-	.work .projects-grid {
-		display: flex;
-		gap: 1.1rem;
-		max-width: none;
-		margin: 0;
-		/* Scrollers clip, so leave room for the tabs above and the shadow below. */
-		padding: 2.5rem 1.25rem 0.75rem;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scroll-padding-inline: 1.25rem;
-		scrollbar-width: none;
-	}
-
-	.project-card {
-		flex: 0 0 calc(100% - 1.5rem);
-		grid-template-rows: auto 1fr;
-		gap: 0.75rem;
-		scroll-snap-align: start;
-	}
-
-	.project-card:focus-visible {
-		outline-offset: 2px;
-	}
-
-	.project-card__meta {
-		margin-bottom: 0;
-	}
-
-	.work__all {
-		margin-top: 1.5rem;
-	}
-}
-
-@media (min-width: 992px) {
-	.project-card {
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		min-height: min(27rem, 100svh - var(--header-height) - 5.5rem);
-		gap: 2rem;
-		padding: 0.75rem 0.75rem 0.75rem 2rem;
-	}
-
-	.project-card__thumbnail {
-		order: 1;
-		padding: 5%;
-	}
-
-	.project-card__info {
-		padding: 1rem 0;
-		gap: 0.9rem;
-	}
-}
-
-/* Equal heights keep the previous card hidden under the current one. */
-@media (min-width: 1200px) and (min-height: 640px) and (max-aspect-ratio: 2/1) {
-	.projects-grid {
-		--stack-top: calc(var(--header-height) + 4rem);
-		grid-auto-rows: 1fr;
-	}
-
-	.project-card {
-		/* Absolute tab positions start inside the border, not at its outer edge. */
-		--tab-w: calc((100% + 2px - 5 * 0.5rem) / 6);
-		border-radius: 0 0 0.45rem 0.45rem;
+	.is-live .projects-grid {
+		--giant: min(6.9vw, 13svh, 6rem);
+		--foot: calc(var(--giant) + 1.75rem);
+		--wide: calc(100vw - 2 * var(--card-gutter));
+		/* The covers are 1600 by 600. In a low window up to 4% goes at the top and the bottom, where they are empty. */
+		--tall: clamp(var(--wide) / 2.9, 100svh - var(--foot) - 6rem, var(--wide) * 0.375);
+		--turn: 0.6s cubic-bezier(0.65, 0, 0.15, 1);
 		position: sticky;
-		top: var(--stack-top);
+		top: 0;
+		gap: 0;
+		height: 100svh;
+		/* Takes back the room above the picture, so the title stands close to it in any window. */
+		margin-top: calc((var(--tall) + var(--foot) - 100svh) / 2 + 0.25rem);
 	}
 
-	.project-card__tab {
-		left: calc(var(--i) * (var(--tab-w) + 0.5rem) - 1px);
-		width: var(--tab-w);
+	.is-live .project-card {
+		grid-area: 1 / 1;
+		align-content: center;
+		/* The header comes back over the top of the window on the way up. */
+		padding-top: 3rem;
+		pointer-events: none;
 	}
 
-	/* A buried card comes to the front when focused or peeked from its tab. */
-	.project-card:focus-visible,
-	.project-card.is-peek {
-		z-index: 1;
+	.is-live .project-card.is-now > * {
+		pointer-events: auto;
 	}
-}
 
-/* Tied to the scroll: a card's picture grows from its corner as the card
-   arrives and shrinks away as the next card covers it. */
-@keyframes window-arrive {
-	from {
-		scale: 0.45;
+	.is-live .project-card .project-card__window {
+		height: var(--tall);
+		clip-path: inset(100% 0 0 round var(--card-radius));
+		transition: clip-path var(--turn), visibility 0s;
 	}
-}
 
-@keyframes window-leave {
-	from {
-		scale: 1;
-		transform-origin: 100% 0;
+	.is-live .project-card:is(.is-now, :has(~ .is-now)) .project-card__window {
+		clip-path: inset(0 round var(--card-radius));
 	}
-	to {
-		scale: 0.6;
-		transform-origin: 100% 0;
-	}
-}
 
-@supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) {
-		.project-card .project-card__window {
-			transform-origin: 100% 100%;
-			animation: window-arrive linear both;
-			animation-timeline: view();
-			animation-range: entry 0% entry 100%;
+	/* A covered picture goes away once it is covered, or its edge shows round the corners. */
+	.is-live .project-card:has(~ .is-now) .project-card__window {
+		visibility: hidden;
+		transition: clip-path var(--turn), visibility 0s 0.6s;
+	}
+
+	.is-live .project-card .project-card__img {
+		height: 100%;
+	}
+
+	.is-live .project-card .project-card__img img {
+		height: 100%;
+		object-fit: cover;
+		translate: 0 100%;
+		transition: translate var(--turn);
+	}
+
+	/* A covered picture keeps still and keeps its size. */
+	.is-live .project-card:is(.is-now, :has(~ .is-now)) .project-card__img img {
+		translate: none;
+	}
+
+	.is-live .project-card__text {
+		display: grid;
+		grid-template: "name ask" 1fr "name tag" auto / 1fr auto;
+		/* In line with the words on the covers. */
+		width: calc(var(--wide) * 0.861);
+	}
+
+	.is-live .project-card__title {
+		grid-area: name;
+		width: fit-content;
+		margin-left: -0.05em;
+		font-size: var(--giant);
+		letter-spacing: -0.065em;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.is-live .project-card__question {
+		grid-area: ask;
+		align-self: end;
+	}
+
+	.is-live .project-card__meta {
+		grid-area: tag;
+		padding-bottom: 0.35rem;
+	}
+
+	.is-live :is(.project-card__question, .project-card__meta) {
+		text-align: right;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	.is-live .is-now :is(.project-card__question, .project-card__meta) {
+		opacity: 1;
+		transition: opacity 0.3s 0.3s;
+	}
+
+	.is-live .project-card__desc {
+		display: none;
+	}
+
+	/* The names share one place, and their words roll like the section titles. */
+	.is-live .project-card .word {
+		clip-path: inset(-0.04em -0.15em -0.18em);
+	}
+
+	.is-live .project-card .word > span {
+		translate: 0 122%;
+	}
+
+	.is-live .project-card:has(~ .is-now) .word > span {
+		translate: 0 -122%;
+	}
+
+	.is-live .project-card.is-now .word > span {
+		translate: none;
+	}
+
+	/* The status cards lie over the right end of the column here, so the question stands next to the name. */
+	@media (width < 1240px) {
+		.is-live .project-card__text {
+			grid-template-columns: auto 1fr;
+			column-gap: 2.25rem;
+		}
+
+		.is-live :is(.project-card__question, .project-card__meta) {
+			text-align: left;
 		}
 	}
 
-	@media (prefers-reduced-motion: no-preference) and (width < 768px) {
-		.project-card .project-card__window {
-			animation-timeline: view(inline);
-			animation-range: entry 20% entry 100%;
+	@media (width < 768px), (orientation: portrait) {
+		.is-live .projects-grid {
+			--giant: min(13.4vw, 13svh, 6rem);
+			--foot: calc(var(--giant) + 6rem);
+		}
+
+		.is-live .project-card__text {
+			grid-template: "name" "ask" "tag" / minmax(0, 1fr);
+		}
+
+		.is-live .project-card__question {
+			margin-top: 0.5rem;
+			/* The longest one still fits on one line of a phone. */
+			font-size: min(1.45rem, 4.9vw);
 		}
 	}
 
-	/* Sticky cards stop moving, so their progress is read from the whole grid:
-	   card --i arrives one row pitch after the card before it. The 6 is the card count. */
-	@media (prefers-reduced-motion: no-preference) and (min-width: 1200px) and (min-height: 640px) and (max-aspect-ratio: 2/1) {
-		.projects-grid {
-			view-timeline: --stack;
+	@media (width < 768px) and (aspect-ratio <= 7/10) {
+		.is-live .projects-grid {
+			--tall: clamp(94vw, 100svh - var(--foot) - 6rem, 104.5vw);
 		}
 
-		.project-card .project-card__window {
-			--pitch: calc((100% - 100vh + 4rem) / 6);
-			--travel: calc(100vh - var(--stack-top));
-			--start: calc(var(--i) * var(--pitch));
-			animation: window-arrive linear both, window-leave linear forwards;
-			animation-timeline: --stack;
-			animation-range:
-				cover var(--start) cover calc(var(--start) + min(0.85 * var(--travel), var(--pitch))),
-				cover calc(var(--start) + var(--pitch) + 0.3 * var(--travel)) cover calc(var(--start) + var(--pitch) + var(--travel));
+		.is-live .project-card__text {
+			width: var(--content-width);
 		}
 	}
 }
 
-/* Each wrapped line gets a full stroke. Only the paper covering the ink moves. */
-.project-card__title span {
-	--paper: var(--marker-paper, white);
-	--ink: color-mix(in srgb, var(--section-accent) 26%, var(--paper));
-	--streak: color-mix(in srgb, var(--section-accent) 18%, var(--paper));
-	-webkit-box-decoration-break: clone;
-	box-decoration-break: clone;
-	padding-inline: 0.22em;
-	margin-inline: -0.22em;
-	background:
-		linear-gradient(103deg, transparent 50%, var(--paper) 50%) right center / 220% 100% no-repeat,
-		linear-gradient(103deg, var(--paper) 0.22em, transparent 0.23em calc(100% - 0.23em), var(--paper) calc(100% - 0.22em)),
-		linear-gradient(179deg, transparent 10%, var(--streak) 11% 18%, var(--ink) 19% 40%,
-			var(--streak) 41% 46%, var(--ink) 47% 82%, var(--streak) 83% 90%, transparent 91%)
-			left bottom 0.18em / 100% 0.96em no-repeat;
+.project-card:focus-visible {
+	outline: none;
 }
 
-:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span {
-	background-position-x: left;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	:is(.project-card__info:hover, .project-card:focus-visible) .project-card__title span {
-		transition: background-position-x 360ms cubic-bezier(0.3, 0, 0.55, 1);
-	}
-}
-
-.project-card__year {
-	font-size: var(--small-font-size);
-	color: var(--text-color);
-	font-style: italic;
+.project-card:focus-visible .project-card__img {
+	outline: 4px solid var(--cursor-tag);
+	outline-offset: -4px;
 }
 
 /*=============== PROJECT DRAWER ===============*/
-/* The opened project is its own index card, grown: same column, same parts. */
+/* The opened project: a plain white sheet, with the picture on the section's blue. */
 #project-drawer {
 	--cursor-tag: #1d4ed8;
 	position: fixed;
@@ -2275,23 +2153,52 @@ body:has(#loading-screen) .deck,
 	width: 100%;
 	max-width: var(--content-width);
 	max-height: 100%;
+	overflow: clip;
 	background: var(--body-color);
-	border: 1px solid var(--title-color);
-	border-radius: 0.45rem;
-	box-shadow: 6px 6px 0 var(--title-color);
+	border-radius: 0.6rem;
 }
 
 .project-drawer__body {
 	display: grid;
-	gap: 1.25rem;
-	padding: 0.75rem;
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
 
-.project-drawer__body > .project-card__thumbnail {
+.project-card__info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.65rem;
+	min-width: 0;
+	padding: 1.5rem 1.25rem;
+}
+
+.project-card__thumbnail {
 	order: -1;
+	display: grid;
+	align-content: center;
 	gap: 1.25rem;
+	min-width: 0;
+	padding: 6%;
+	background: #d4e5ff;
+}
+
+.project-drawer__body .project-card__window {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.project-drawer__body .project-card__desc {
+	margin: 0;
+}
+
+.project-drawer__body .project-card__url {
+	overflow: hidden;
+	font-size: var(--small-font-size);
+	color: var(--title-color);
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .project-drawer__close {
@@ -2301,30 +2208,29 @@ body:has(#loading-screen) .deck,
 	z-index: 1;
 	width: 2.75rem;
 	height: 2.75rem;
-	border: 1px solid var(--title-color);
-	background: var(--body-color);
-	color: var(--title-color);
+	background: var(--title-color);
+	color: var(--body-color);
 	font-size: 1rem;
+	transition: background 0.2s;
 }
 
 .project-drawer__close:is(:hover, :focus-visible) {
-	background: var(--title-color);
-	color: var(--body-color);
+	background: var(--cursor-tag);
 }
 
 /* contain (not cover): never crop a screenshot of another shape. */
 .project-drawer__img {
 	object-fit: contain;
-	background: var(--container-color);
+	border-radius: 0.6rem;
 }
 
-.project-card__tech:empty {
-	display: none;
-}
-
-/* Every project's title starts at the same height. */
 .project-drawer__body .project-card__meta {
-	margin-bottom: 0;
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	font-size: var(--small-font-size);
+	font-weight: 500;
 }
 
 .project-drawer__facts {
@@ -2348,6 +2254,16 @@ body:has(#loading-screen) .deck,
 	color: var(--title-color);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	.project-drawer__close {
+		transition: rotate 0.28s ease-out, background 0.2s;
+	}
+
+	.project-drawer__close:hover {
+		rotate: 90deg;
+	}
+}
+
 @media (width < 768px) {
 	#project-drawer {
 		padding: 0;
@@ -2360,8 +2276,15 @@ body:has(#loading-screen) .deck,
 		border-radius: 0;
 	}
 
+	.is-turning {
+		--sheet-corner: 0px;
+	}
+
 	.project-drawer__body {
 		align-content: start;
+	}
+
+	.project-card__thumbnail {
 		padding-top: 4.25rem;
 	}
 }
@@ -2369,17 +2292,21 @@ body:has(#loading-screen) .deck,
 @media (min-width: 992px) {
 	.project-drawer__body {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-		gap: 2rem;
-		padding-left: 2rem;
 	}
 
-	.project-drawer__body > .project-card__thumbnail {
+	.project-card__info {
+		gap: 0.9rem;
+		padding: 2rem;
+	}
+
+	.project-card__thumbnail {
 		order: 1;
+		padding: 5%;
 	}
 }
 
-/* The clicked card grows into the sheet; its picture, address and title travel on their own. */
-.project-card.is-open,
+/* The clicked picture grows into the sheet; the picture and the title travel on their own. */
+.project-card.is-open .project-card__window,
 #project-drawer.active .project-drawer__panel {
 	view-transition-name: project-sheet;
 }
@@ -2388,12 +2315,13 @@ body:has(#loading-screen) .deck,
 	view-transition-name: project-picture;
 }
 
-:is(.project-card.is-open, #project-drawer.active) .project-card__url {
-	view-transition-name: project-url;
-}
-
 :is(.project-card.is-open, #project-drawer.active) .project-card__title {
 	view-transition-name: project-title;
+}
+
+/* They are in the sheet now, so their place in the page stays empty until they return. */
+.project-card.is-away :is(.project-card__img, .project-card__title) {
+	visibility: hidden;
 }
 
 .is-turning::view-transition-group(*) {
@@ -2401,21 +2329,55 @@ body:has(#loading-screen) .deck,
 	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.is-turning::view-transition-group(project-sheet) {
-	overflow: clip;
-	background: var(--body-color);
-	border-radius: 0.45rem;
-	box-shadow: 6px 6px 0 var(--title-color);
+/* On the way, the panel's corners turn into the sheet's, or back. */
+.is-turning {
+	--sheet-corner: 0.6rem;
+	--corner-from: var(--card-radius);
+	--corner-to: var(--sheet-corner);
 }
 
-/* One text leaves before the other arrives, so the two never overlap. */
+.is-turning:not(:has(#project-drawer.active)) {
+	--corner-from: var(--sheet-corner);
+	--corner-to: var(--card-radius);
+}
+
+.is-turning::view-transition-image-pair(project-sheet),
+.is-turning::view-transition-image-pair(project-picture) {
+	overflow: clip;
+	border-radius: var(--corner-to);
+	/* "both": the pictures inside inherit it, and come back at the end without it. */
+	animation: sheet-corners 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-turning::view-transition-image-pair(project-sheet) {
+	background: var(--body-color);
+}
+
+@keyframes sheet-corners {
+	from {
+		border-radius: var(--corner-from);
+	}
+}
+
+/* One text leaves before the other arrives, so the two never overlap. A plain fade: the browser's own
+   adds the two up, which on the white sheet leaves nothing but white. */
 .is-turning::view-transition-old(project-sheet) {
-	animation-duration: 0.15s;
+	animation: sheet-dim 0.15s reverse both;
 }
 
 .is-turning::view-transition-new(project-sheet) {
-	animation-duration: 0.3s;
-	animation-delay: 0.12s;
+	animation: sheet-dim 0.3s 0.12s both;
+}
+
+/* The cover and the screenshot differ in shape: both fill the moving frame. */
+.is-turning::view-transition-old(project-picture),
+.is-turning::view-transition-new(project-picture) {
+	height: 100%;
+	object-fit: cover;
+}
+
+.is-turning::view-transition-old(project-picture) {
+	animation-duration: 0.25s;
 }
 
 /* Overrides the page turn in guide-transition.css: here the page only dims. */
@@ -2600,6 +2562,7 @@ body:has(#loading-screen) .deck,
 	font-size: 0.875rem;
 }
 
+
 /*=============== ALL WORKS LINK ===============*/
 .work__all {
 	display: flex;
@@ -2671,32 +2634,6 @@ body:has(#loading-screen) .deck,
 	.work__all-link:focus-visible .work__all-head {
 		animation: none;
 	}
-}
-
-.work__tech::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: -100%;
-	width: 100%;
-	height: 100%;
-	background: linear-gradient(
-		90deg,
-		transparent,
-		rgba(255, 255, 255, 0.1),
-		transparent
-	);
-	transition: left 0.5s ease;
-}
-
-.work__tech:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-	background: rgba(0, 0, 0, 0.1); /* Slightly more opaque on hover */
-}
-
-.work__tech:hover::before {
-	left: 100%;
 }
 
 /*=============== FOOTER ===============*/
@@ -2880,11 +2817,6 @@ body:has(#loading-screen) .deck,
 
 /*=============== RESPONSIVE ADJUSTMENTS ===============*/
 @media screen and (width < 768px) {
-	.work__tech {
-		font-size: 0.7rem;
-		padding: 0.3rem 0.6rem;
-	}
-
 	.quick-link {
 		font-size: 0.9rem;
 	}

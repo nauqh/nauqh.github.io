@@ -100,22 +100,28 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   earlier ones hang from the current one, and on phones they form a chain. They
   drop once, swing until they hang still, and swing again when the mouse
   brushes past.
-- **Giant type is the one big thing.** Only the agent steps have it. It never
-  shares a window with a second giant.
-- **Project index.** Projects are index cards filed into one stack. From
-  1200px each card sticks under the header and its handwritten divider tab
-  takes the next slot along the top, so the tabs fill in as you scroll and
-  show how far through you are. Hovering a buried tab pulls its card out;
-  scrolling puts it back. Each screenshot sits under the address it opens,
-  so it can be checked. Below 1200px the text column gets too narrow, so
-  the cards sit in one column with the tab at the left. Below 768px six
-  full cards took five screens, so they flip sideways and the next card
-  peeks in from the edge. The numbered tabs show the position; no separate
-  picker.
-  Each picture grows from its corner as its card arrives and shrinks as the
-  next one covers it, tied to the scroll. A clicked card grows into the
-  opened project: the picture, address and title travel, the rest swaps.
-  Closing puts it back in its slot. A side panel broke that link.
+- **Giant type is the one big thing.** Only the agent steps and the project
+  names have it. It never shares a window with a second giant.
+- **Project panel.** One project at a time fills a panel as wide as the page's
+  colour cards, about 1220px at 1280x680. The scroll picks the project, and its
+  cover slides up over the last one like a sheet of paper. That is the only
+  move: a cover never changes size or shifts, and the mouse changes nothing,
+  not even a cursor label, because hover on top of scroll felt messy. The name,
+  question and tag change in one place below, in line with the cover's words.
+  Each project holds for 0.8 of a window of scrolling and slides in within 0.6s.
+  With half of that, a normal scroll skipped projects.
+  The section title scrolls away first. Outlined screenshots looked ugly,
+  touching strips felt compact, and a row of small prints was too narrow and
+  cut its pictures up, so a cover always shows its product whole and large.
+  The keyboard brings each project up, and a click or tap opens it. Without
+  motion, or in a low window, the projects are a plain list with descriptions.
+  Each cover is one short headline and one piece of the real product on its own
+  colour: 1600x600, with the words starting at 111 and ending at 1489 to match
+  the column, and 30px at the top and bottom that a low window may cut. It is
+  saved at 1600 and 3600 wide. Upright phones get their own cover, 880x920,
+  because a wide one shrinks to nothing there.
+  A clicked project grows into its sheet, which shows the whole screenshot: the
+  picture and title travel, the rest swaps. Closing puts it back in its place.
   Opened, the text keeps one order: title, question, what it does, then ruled
   rows for who it was made for, what changed and what it is built with. The
   title always sits at the same height. A project without a result the resume
@@ -154,7 +160,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   in date order so the overlaps appear as they happened, and the gallery
   advances with a pause button. Nothing loops in the background. Everything
   checks `prefers-reduced-motion`; without motion the agent steps are all open
-  at once.
+  at once and the projects are a plain list.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
   be backed, it comes off the page.
 - **Title.** "Software Engineer" everywhere except the experience entries,
