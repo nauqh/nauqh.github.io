@@ -27,18 +27,19 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   robot mascot. A portrait of Quan on the computer screen looked worse. Each
   drawing now shows what the object does: message lines, a prompt, a button.
   The GitHub cat is the only character.
-- **Status deck.** A stack of index cards tucked off the bottom-right edge
-  shows what Quan is doing by Melbourne time. It is the boot intro's last
-  beat, springing in from the edge just after the keys.
-  Hover pulls it out, click fans out the whole day, scrolling, Esc or a
-  click elsewhere folds it back. Past the hero it springs off the edge
-  with the nav as you scroll down, so it never covers the content you are
-  reading, and comes back with the nav when you scroll up. It stays hidden
-  whenever any part of Projects or an opened project is visible.
-  The current card uses the site's charcoal ink and a hard shadow.
-  The others stay white with fine gray outlines so "now" stands out.
-  Tucked, only the centered icon shows. Compact cards keep readable type
-  on phones and open in two rows on short screens to avoid clipping.
+- **Status deck.** One drawn object in the corner says what Quan is doing now: a
+  mug, a laptop, a game controller or a moon, with a handwritten label where the
+  margin has room. Phones show the drawing alone. A click opens a speech bubble
+  like the one in what I use, with the day as one strip to scale and a marker at
+  the current time. The blue never changes: a colour per status read as noise, so
+  only the current stretch of the day is filled in. No table and no "Melbourne time": the
+  header already says it. Weekends have no working hours. Two earlier versions, a
+  black pile of cards and a plain tab, looked like they came from another page.
+  It is the boot intro's last beat, springing in from the edge just after the
+  keys. Scrolling, Esc or a click elsewhere closes the bubble. Past the hero it
+  springs off the edge with the nav as you scroll down, so it never covers the
+  content you are reading, and comes back with the nav when you scroll up. It
+  stays hidden whenever any part of Projects or an opened project is visible.
 - **Cursor tag.** A small flat handwritten note in the section's ink,
   tilted. It pops from the corner nearest the cursor. Moving
   to another element swaps it like a split-flap: the old words roll up and

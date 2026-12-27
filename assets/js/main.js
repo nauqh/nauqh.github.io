@@ -15,39 +15,21 @@ requestAnimationFrame(raf);
 
 /*=============== STATUS DECK ===============*/
 const deck = document.querySelector("#deck");
-// Each status starts at this Melbourne hour and lasts until the next one.
-const day = [
-	[23, "sleeping", "bx-moon"],
-	[7, "coffee-ing", "bx-coffee"],
-	[9, "working", "bx-laptop"],
-	[18, "off the clock", "bx-time-five"],
+// Each status starts at this Melbourne hour and lasts until the next one. Its drawing has a 64 x 64 frame.
+const workday = [
+	[7, "coffee-ing", '<path fill="none" d="M46 30h5a8 8 0 0 1 0 16h-6"/><path fill="var(--paint)" d="M12 25h34v22a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z"/><path fill="none" d="M23 17c-4-4 4-6 0-11M35 17c-4-4 4-6 0-11"/>'],
+	[9, "working", '<rect fill="var(--paint)" x="12" y="13" width="40" height="30" rx="4"/><path fill="white" d="M5 43h54l-4 9H9z"/><path fill="none" d="m24 23-5 5 5 5m16-10 5 5-5 5m-6-12-4 14"/>'],
+	[18, "off the clock", '<path fill="var(--paint)" d="M20 19h24c9 0 15 9 16 22 1 11-9 14-14 6l-3-5H21l-3 5c-5 8-15 5-14-6 1-13 7-22 16-22z"/><path fill="none" d="M21 25v10m-5-5h10M42 27h.1M47 33h.1"/>'],
+	[23, "sleeping", '<path fill="var(--paint)" d="M38 9a25 25 0 1 0 17 37A21 21 0 0 1 38 9z"/><path fill="none" d="M46 13h10L46 25h10"/>'],
 ];
-function untilTime(i) {
-	const until = day[(i + 1) % day.length][0];
-	return `${until % 12 || 12} ${until < 12 ? "am" : "pm"}`;
-}
-
-function labelDeck() {
-	const current = deck.querySelector(".is-now b")?.textContent;
-	const expanded = deck.getAttribute("aria-expanded") === "true";
-	const action = expanded ? "Hide the whole day." : "Show the whole day.";
-	deck.setAttribute("aria-label", `Quan is ${current}. ${action}`);
-}
+const dayOff = [workday[0], [9, ...workday[2].slice(1)], workday[3]];
+const hourName = (hour) => `${hour % 12 || 12} ${hour < 12 ? "am" : "pm"}`;
+const drawing = (parts) => `<svg viewBox="0 0 64 64" aria-hidden="true">${parts}</svg>`;
 
 if (deck) {
-	deck.style.setProperty("--last", day.length - 1);
-	deck.innerHTML = day.map(([, doing, icon], i) => {
-		return `<span class="deck__card" style="--i: ${i}"><i class="bx ${icon}"></i><span class="deck__words">Quan is <b>${doing}</b><small>til ${untilTime(i)}</small></span></span>`;
-	}).join("");
-	const schedule = day.map(([, doing], i) => `${doing} until ${untilTime(i)}`).join(", ");
-	const toggle = (open) => {
-		if (deck.getAttribute("aria-expanded") === String(open)) return;
-		deck.setAttribute("aria-expanded", open);
-		if (open) deck.setAttribute("aria-description", `Melbourne time: ${schedule}.`);
-		else deck.removeAttribute("aria-description");
-		labelDeck();
-	};
-	deck.addEventListener("click", () => toggle(deck.getAttribute("aria-expanded") !== "true"));
+	const tab = deck.querySelector(".deck__tab");
+	const toggle = (open) => tab.setAttribute("aria-expanded", open);
+	tab.addEventListener("click", () => toggle(tab.getAttribute("aria-expanded") !== "true"));
 	addEventListener("scroll", () => toggle(false), { passive: true });
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
@@ -78,15 +60,20 @@ if (deck) {
 	}
 }
 
-function showStatus(hour) {
-	// The slot holding this hour, wrapping past midnight.
-	const now = day.findIndex(([from], i) => {
-		const until = day[(i + 1) % day.length][0];
-		return from < until ? from <= hour && hour < until : from <= hour || hour < until;
-	});
-	deck.style.setProperty("--p", now);
-	deck.querySelectorAll(".deck__card").forEach((card, i) => card.classList.toggle("is-now", i === now));
-	labelDeck();
+function showStatus(time, weekend) {
+	const day = weekend ? dayOff : workday;
+	// The last status that has started. Before the first one it is still last night's.
+	const now = day.findLast(([from]) => from <= time) ?? day.at(-1);
+	const [, doing, parts] = now;
+	const wake = day[0][0];
+	const tab = deck.querySelector(".deck__tab");
+	tab.setAttribute("aria-label", `Quan is ${doing}`);
+	tab.innerHTML = `${drawing(parts)}<span>${doing}</span>`;
+	// The strip runs from waking up to waking up, one share per hour.
+	deck.querySelector(".deck__day").innerHTML = `<p>Quan is <b>${doing}</b></p><ul style="--now: ${(time - wake + 24) % 24 / 24}">${day.map((slot, i) => {
+		const hours = (day[i + 1]?.[0] ?? wake + 24) - slot[0];
+		return `<li style="flex: ${hours}" aria-label="${hourName(slot[0])} ${slot[1]}"${slot === now ? ' aria-current="true"' : ""}>${drawing(slot[2])}<span>${slot[0] % 12 || 12}</span></li>`;
+	}).join("")}</ul>`;
 }
 
 const clock = document.querySelector("#melbourne-time");
@@ -99,12 +86,14 @@ if (clock) {
 		hourCycle: "h23",
 		timeZoneName: "short",
 	});
+	const weekday = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", weekday: "short" });
 	function updateClock() {
 		const now = new Date();
 		clock.dateTime = now.toISOString();
 		clock.textContent = melbourne.format(now);
 		if (deskTime) deskTime.textContent = clock.textContent;
-		if (deck) showStatus(parseInt(clock.textContent));
+		const [hour, minute] = clock.textContent.split(":").map(parseFloat);
+		if (deck) showStatus(hour + minute / 60, weekday.format(now).startsWith("S"));
 		setTimeout(updateClock, 60000 - Date.now() % 60000);
 	}
 	updateClock();
