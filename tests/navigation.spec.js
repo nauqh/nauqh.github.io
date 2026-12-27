@@ -31,3 +31,15 @@ test("keyboard focus brings back a header that scrolled away", async ({ page }) 
 	await page.keyboard.press("Tab");
 	await expect(header.locator(":focus-visible")).toBeInViewport();
 });
+
+test("a glide that settles between two pixels leaves the nav as it was", async ({ page }) => {
+	await page.goto("/");
+	// Lenis only glides with motion on.
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	const header = page.locator("#header");
+	const glide = (to) => page.evaluate((to) => new Promise((onComplete) => lenis.scrollTo(to, { duration: 0.3, onComplete })), to);
+	await glide(1200.4);
+	await expect(header).toHaveClass(/header--hidden/);
+	await glide(999.6);
+	await expect(header).not.toHaveClass(/header--hidden/);
+});

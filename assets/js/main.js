@@ -34,8 +34,21 @@ if (deck) {
 		return `<span class="deck__card" style="--i: ${i}"><small>til ${until(i)}</small><svg viewBox="0 0 64 64" aria-hidden="true">${drawing}</svg><b>${doing}</b></span>`;
 	}).join("");
 	const toggle = (open) => deck.setAttribute("aria-expanded", open);
-	deck.addEventListener("click", () => toggle(deck.getAttribute("aria-expanded") !== "true"));
-	addEventListener("scroll", () => toggle(false), { passive: true });
+	let from, moving;
+	deck.addEventListener("click", (e) => {
+		// A double click counts as one.
+		if (e.detail > 1) return;
+		toggle(deck.getAttribute("aria-expanded") !== "true");
+		from = lenis.scroll;
+		moving = lenis.isScrolling;
+	});
+	lenis.on("scroll", ({ scroll, isScrolling }) => {
+		// The rest of a glide or a jump that began before the click must not close the cards.
+		if (moving) {
+			from = scroll;
+			moving = isScrolling;
+		} else if (Math.abs(scroll - from) > 40) toggle(false);
+	});
 	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
 	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
 	deck.hidden = false;
@@ -220,17 +233,16 @@ function syncHeaderColor() {
 syncHeaderColor();
 
 lenis.on("scroll", ({ scroll, limit }) => {
+	// A glide settles on a whole pixel, often a fraction backwards. That is not a turn.
+	const moved = Math.abs(scroll - lastScroll) > 4;
 	if (scroll <= 50) {
 		_header.classList.remove("header--hidden");
 	} else if (scroll >= limit - 10) {
 		_header.classList.add("header--hidden");
-	} else if (scroll > lastScroll) {
-		_header.classList.add("header--hidden");
-	} else if (scroll < lastScroll) {
-		// Lenis emits again, without moving, once a scroll settles.
-		_header.classList.remove("header--hidden");
+	} else if (moved) {
+		_header.classList.toggle("header--hidden", scroll > lastScroll);
 	}
-	lastScroll = scroll;
+	if (moved) lastScroll = scroll;
 	syncHeaderColor();
 });
 

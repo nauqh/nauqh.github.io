@@ -36,9 +36,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   words on the closed stack looked heavy. At 1280px it stands in the margin, clear
   of the column. No "Melbourne time": the header already says it. Every day has the
   same four cards. It is the boot intro's last beat, springing in from the edge just
-  after the keys. Scrolling, Esc or a click elsewhere gathers the cards. After the
-  intro it is on screen exactly when the nav is: both leave as you scroll down and
-  come back as you scroll up, in every section. Only an opened project hides it.
+  after the keys. Scrolling, Esc or a click elsewhere gathers the cards, but not the
+  rest of a glide that began before the click. After the intro it is on screen
+  exactly when the nav is: both leave as you scroll down and come back as you scroll
+  up, in every section. Only an opened project hides it.
 - **Cursor tag.** A small flat handwritten note in the section's ink,
   tilted. It pops from the corner nearest the cursor. Moving
   to another element swaps it like a split-flap: the old words roll up and

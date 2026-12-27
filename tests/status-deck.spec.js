@@ -84,3 +84,28 @@ test("the fanned deck fits every window, and the stack stays clear of the page o
 		await deck.blur();
 	}
 });
+
+test("a press opens the deck while the page still moves, and only a new scroll closes it", async ({ page }) => {
+	await page.goto("/");
+	// Lenis only glides with motion on.
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	const deck = page.locator("#deck");
+	await page.evaluate(() => new Promise((onComplete) => {
+		lenis.scrollTo(2000, { immediate: true });
+		lenis.scrollTo(1500, { duration: 0.3, onComplete });
+		document.querySelector("#deck").click();
+	}));
+	await expect(deck).toHaveAttribute("aria-expanded", "true");
+	await page.mouse.wheel(0, -3);
+	await expect.poll(() => page.evaluate(() => scrollY)).toBe(1497);
+	await expect(deck).toHaveAttribute("aria-expanded", "true");
+	await page.mouse.wheel(0, -200);
+	await expect(deck).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a double click on the deck counts as one", async ({ page }) => {
+	await page.goto("/");
+	const deck = page.locator("#deck");
+	await deck.dblclick();
+	await expect(deck).toHaveAttribute("aria-expanded", "true");
+});
