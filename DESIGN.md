@@ -54,10 +54,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   that. Paper strips lie under a ruler, to scale, one track per month. Study
   strips use the section's ink, work strips the yellow of the Worked band
   below. Labels sit on the strips and the cursor tag gives the dates. Every
-  strip closes at both ends, the current job too. On phones the ruler stays
-  across the page, so all the overlaps show on one screen: labels wrap and
-  ticks mark quarters. Running it down the page tilted every label and
-  squeezed the degrees.
+  strip closes at both ends, the current job too. On phones names never fit
+  in the strips, across the page or down it. There the strips become plain
+  lines, still to scale, and two underlined words in the sentence above them
+  are the key: black for work, the section's ink for study. Each degree
+  follows as its subject in large type over a line, and the thick part of
+  that line is the months it took, right under its strip. The underlines and
+  the strips draw together.
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
