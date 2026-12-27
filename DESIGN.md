@@ -68,20 +68,25 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   outline and no card around it. It stays at 720px or less, because the clip
   and screenshots are 1440px wide and look soft any larger. The browser's
   player bar waits for the first play, so the poster stays clean.
-- **Agent scene.** One terminal window splits into three, a brief comes up in
-  each, and they join again with every file ticked. The section holds still
-  while its four steps go by in giant type. It states the process and tells no
-  story. The windows, flat colours and hard shadows are the ones in what I
-  use, because that is where you come from, and the cursor that presses the
-  button at the end is the same cursor. Every file is a card with a box to tick,
-  on its owner's colour, so the split shows before the windows part. Highlighted
-  names on white read as a table. Blue is the lead: its title bar, the ticks and
-  the tape on the briefs. The scroll only picks the step, and
-  the change then plays to its end. Names that slid across the window with the
-  scroll came to rest as half words on its edge, so they now roll in place
-  like the section titles. Nothing may cross the column or the padding: briefs
-  stay inside their own window, and the space under the scene stays, because
-  the studied sheet lies one radius over it.
+- **Agent scene.** Three threads in one ink draw all four steps: a tangle, a
+  loop each, handwriting, then a braid that ends in a tick. One flat sun moves
+  behind them from left to right. Terminal windows with cards and taped briefs
+  stood here before and were too much, so no boxes, no outlines and no second
+  ink. The section holds still while its steps go by in giant type. It states
+  the process and tells no story. Text always sits on a thread: the sentence on
+  the loose ends of the tangle, the branch names, the parts of a brief, and at
+  the end the two links, where the thread grows heavier as their underline.
+  Phones have no room for that last one, so the links keep a line of their own,
+  and the ball sits at the right with its threads turning back under it. The
+  line is a pen stroke, heavy on the way down and light on the way up. It is a
+  canvas because SVG paths took half as long again per frame, and a canvas can
+  cut a thread where another lies on it. Each drawing is the same number of
+  points, so any step turns into any other, also from halfway. The scroll only
+  picks the step, and the change then runs along the threads from the left and
+  plays to its end. Nothing may cross the column or the padding, and the space
+  under the scene stays, because the studied sheet lies one radius over it.
+  Without motion, or in a low window, the last drawing stands under all four
+  steps.
 - **Staff passes.** Each job is the staff pass it came with, hung on one rail.
   The colour is the employer, so the two CoderSchool jobs share one. A pass
   shows only the job, employer and dates, because even one line of detail per

@@ -100,7 +100,7 @@ test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	await expect(page.locator("[data-reveal]:not(.revealed)")).toHaveCount(0);
 	await expect(page.locator('[data-play=""]')).toHaveCount(0);
 	await expect(page.locator(".agents__step.is-now h3")).toHaveText("Review & merge");
-	await expect(page.locator(".agents__lead .word > span").last()).toHaveCSS("opacity", "1");
+	await expect(page.locator(".agents__art a").last()).toHaveCSS("opacity", "1");
 });
 
 test("each project picture is full size while its card is in front", async ({ page }) => {

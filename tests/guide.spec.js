@@ -9,7 +9,11 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
 			});
 		});
 		await page.goto("/#agents");
-		await page.getByRole("link", { name: "read the guide" }).click();
+		// The link waits on the last drawing, and the keyboard takes you there.
+		const guide = page.getByRole("link", { name: "read the guide" });
+		await guide.focus();
+		await expect(guide).toHaveCSS("opacity", "1");
+		await guide.click();
 		await expect(page.getByRole("heading", { level: 1 })).toContainText("agent teams");
 		if (reducedMotion === "no-preference") {
 			await expect(page.locator("html")).toHaveAttribute("data-opened", "true");

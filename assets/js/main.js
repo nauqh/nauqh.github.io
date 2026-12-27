@@ -670,22 +670,276 @@ function setupStack(stack, projects, openDrawer) {
 }
 
 /*=============== AGENT SCENE ===============*/
+// Three threads draw every step: a tangle, a loop each, handwriting, then a braid that ends in a tick.
 // The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
 const team = document.getElementById("agents");
-if (team && !calm) {
+if (team) {
+	// The scene only holds still in a window tall enough for it. Otherwise it is one finished drawing.
+	const held = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 34rem)");
+	const phone = matchMedia("(width < 768px)");
+	const TURN = Math.PI * 2;
+	const STITCHES = 640;
+	const BLEED = [12, 24];
 	const stage = team.querySelector(".agents__stage");
 	const steps = [...team.querySelectorAll(".agents__step")];
-	const turn = () => {
-		// In stage heights: the section shows from 0 and holds still from 1.
-		const shown = 1 - team.getBoundingClientRect().top / stage.offsetHeight;
-		const step = shown < 0.6 ? 0 : Math.min(4, Math.max(1, Math.floor((shown - 0.35) / 0.45)));
-		team.dataset.step = step;
-		steps.forEach((el, i) => el.classList.toggle("is-now", i === step - 1));
+	const art = team.querySelector(".agents__art");
+	const canvas = art.querySelector("canvas");
+	const ink = canvas.getContext("2d");
+	const links = [...art.querySelectorAll("a")];
+	// Everything written on a thread, in the order of the steps.
+	const written = [...team.querySelectorAll(".agents__lead > span, .agents__art b"), ...links];
+
+	const ramp = (from, to, x) => {
+		const t = Math.min(1, Math.max(0, (x - from) / (to - from)));
+		return t * t * (3 - 2 * t);
 	};
-	team.classList.add("is-live");
-	turn();
-	addEventListener("scroll", turn, { passive: true });
-	addEventListener("resize", turn);
+	const trace = (count, at) => Array.from({ length: count + 1 }, (_, i) => at(i / count));
+	const curve = (a, b, c, d) =>
+		trace(30, (t) => a.map((_, i) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i]));
+	// Points at equal distances along a line, so any drawing can turn into any other.
+	const even = (line) => {
+		const far = [0];
+		for (let i = 1; i < line.length; i++) far.push(far[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+		let j = 1;
+		return trace(STITCHES, (t) => {
+			const at = t * far.at(-1);
+			while (j < line.length - 1 && far[j] < at) j++;
+			const k = Math.min(1, (at - far[j - 1]) / (far[j] - far[j - 1] || 1));
+			const [[x0, y0, , w0 = 1], [x1, y1, lies, w1 = 1]] = [line[j - 1], line[j]];
+			return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, lies, w0 + (w1 - w0) * k];
+		});
+	};
+
+	// Each point is [x, y, lies on top, weight]. s is the thread: 0, 1 or 2 from the top.
+	const draw = (W, H, tall, nib, type, say, links) => {
+		const R = tall ? Math.min(H * 0.19, W * 0.2) : Math.min(H * 0.4, W * 0.17);
+		const halo = R * 1.12;
+		const lane = (s) => H * (0.5 + (s - 1) * 0.31);
+		const sway = (x, s) => H * 0.014 * Math.sin((x / H) * 1.6 + s * 2);
+
+		// On a phone the ball sits at the top right, and its threads turn back under it.
+		const ball = tall ? [W - halo, halo] : [halo, H / 2];
+		const row = tall ? (s) => H * (0.54 + s * 0.2) : lane;
+		const indent = W - say * 16.6;
+		const loose = (s, away) => {
+			if (!tall) return [halo + (W - halo) * away, H / 2 + (lane(s) - H / 2) * ramp(0.06, 0.45, away)];
+			const from = halo + (1 - s) * R * 0.22;
+			if (away < 0.2) return [ball[0] + (indent - ball[0]) * (away / 0.2), from];
+			if (away > 0.55) return [indent + (W - indent) * ((away - 0.55) / 0.45), row(s)];
+			const turn = (Math.PI * (away - 0.2)) / 0.35;
+			return [indent - (indent - (2 - s) * R * 0.2) * Math.sin(turn), from + ((row(s) - from) * (1 - Math.cos(turn))) / 2];
+		};
+		// The odd numbers keep the tangle from looking planned, and its loose ends from crossing.
+		const tangle = (s) =>
+			trace(1400, (t) => {
+				const u = t / 0.74;
+				const a = TURN * (3 * u + [0, 0.5, 0.25][s]);
+				const tilt = s * 1.05 + u * 3.3;
+				const r = R * (0.86 + 0.14 * Math.sin(u * 11 + s * 2));
+				const x = r * Math.cos(a);
+				const y = r * Math.sin(a) * (0.25 + 0.7 * Math.abs(Math.sin(u * 3.7 + s * 1.3)));
+				const [x1, y1] = loose(s, Math.max(0, (t - 0.67) / 0.33));
+				const [x0, y0] = [ball[0] + x * Math.cos(tilt) - y * Math.sin(tilt), ball[1] + x * Math.sin(tilt) + y * Math.cos(tilt)];
+				const out = ramp(0.67, tall ? 0.75 : 0.84, t);
+				return [x0 + (x1 - x0) * out, y0 + (y1 - y0) * out, false, ramp(-0.03, 0.1, t)];
+			});
+
+		const curl = (x, y, high, step, swing, lean, over) =>
+			trace(40, (u) => {
+				const up = (1 - Math.cos(TURN * u)) / 2;
+				return [x + step * u + swing * Math.sin(TURN * u) + lean * up, y - high * up, u > over];
+			});
+
+		const hoop = Math.min(H * 0.27, W * 0.16);
+		const room = hoop * 1.1 + type * 6.4;
+		const spot = (s) => (W - room) * [0.06, 0.36, 0.66][s];
+		const loop = (s) => {
+			const x = spot(s);
+			const y = lane(s) + hoop / 2;
+			const flat = (from, to) => trace(60, (t) => [from + (to - from) * t, y]);
+			const points = [...flat(0, x), ...curl(x, y, hoop, hoop * 1.1, hoop * 0.68, hoop * 0.06, 0.82), ...flat(x + hoop * 1.1, W)];
+			return points.map(([px, py, lies]) => [px, py + sway(px, s), lies]);
+		};
+
+		const letter = Math.min(H * 0.1, W * 0.052);
+		const line = (s) => lane(s) + letter * 1.15;
+		const writing = (s) => {
+			const points = [[0, line(s)]];
+			let x = type * 3;
+			for (const word of [["1121", "21112", "111", "2112"], ["2111", "112", "1211"], ["1112", "121", "21111", "211"]][s]) {
+				if (x + word.length * letter > W * [0.9, 0.7, 0.8][s]) break;
+				for (const c of word) {
+					const high = letter * (c === "2" ? 2.2 : 1);
+					points.push(...curl(x, line(s), high, letter * 0.92, letter * 0.5, high * 0.32));
+					x += letter * 0.92;
+				}
+				x += letter * 0.92;
+			}
+			return [...points, [W, line(s)]];
+		};
+
+		// Three threads become one, as heavy as all of them.
+		const last = [W - halo, H * (tall ? 0.4 : 0.5)];
+		const braid = (s) => {
+			const [x, mid] = last;
+			const from = tall ? 0 : links[0] + say;
+			// The thread is the underline of the link it carries.
+			const under = (px) => (tall || s > 1 ? 1 : 1.8 - 0.8 * ramp(links[s], links[s] + say, px));
+			const end = x - R * 0.95;
+			const plait = Math.min(H * (tall ? 0.42 : 0.74), (end - from) * 0.42);
+			const apart = tall ? (s - 1) * H * 0.2 : lane(s) - mid;
+			const sweep = Math.min(H * 0.15, plait * 0.34);
+			const heavy = (px, py, weight = 2.6) => [x + px * R, mid + py * R, false, weight];
+			return [
+				...trace(1000, (t) => {
+					const px = end * t;
+					const a = TURN * ((px - from) / plait + s / 3);
+					const near = ramp(from, from + (end - from) * 0.4, px);
+					const slack = 1 - ramp(end - plait * 1.05, end - plait * 0.1, px);
+					return [px, mid + apart * (1 - near) + near * sweep * slack * Math.sin(a), near > 0.3 && slack > 0.4 && Math.sin(2 * a) > 0, under(px) + 1.6 * (1 - slack)];
+				}),
+				...curve(heavy(-0.95, 0), heavy(-0.5, 0), heavy(-0.38, 0.14), heavy(-0.2, 0.44)),
+				...curve(heavy(-0.2, 0.44), heavy(-0.16, 0.52), heavy(-0.13, 0.52), heavy(-0.09, 0.44, 2.4)),
+				...curve(heavy(-0.09, 0.44, 2.4), heavy(0.08, 0.1), heavy(0.38, -0.34, 2.2), heavy(0.8, -0.68, 0.8)),
+			];
+		};
+
+		const each = (at) => [0, 1, 2].map(at);
+		const all = (line) => each((s) => even(line(s)));
+		return {
+			nib,
+			halo,
+			lines: [null, all(tangle), all(loop), all(writing), all(braid)],
+			suns: [ball, ball, [spot(1) + room / 2, H / 2], [W * 0.56, H / 2], last],
+			spots: [
+				...each((s) => [indent, row(s)]),
+				...each((s) => [spot(s) + hoop * 1.1 + type * 0.3, lane(s) + hoop / 2 + sway(spot(s) + room / 2, s)]),
+				...each((s) => [0, line(s)]),
+				...(tall ? [[0, H * 0.86], [links[0] + say * 1.4, H * 0.86]] : [[0, lane(0)], [0, lane(1)]]),
+			],
+		};
+	};
+
+	let plan;
+	let lines;
+	let pen = 0;
+	let glow;
+	let goal = 0;
+	let frame;
+	// Inked like a pen stroke, heavy on the way down and light on the way up.
+	const stroke = (path, line) => {
+		const sides = line.map(([x, y, , weight], i) => {
+			const [x0, y0] = line[Math.max(0, i - 1)];
+			const [x1, y1] = line[Math.min(line.length - 1, i + 1)];
+			const far = Math.hypot(x1 - x0, y1 - y0) || 1;
+			const half = (plan.nib * weight * (0.85 + (0.4 * (y1 - y0)) / far)) / 2;
+			return [x, y, ((y1 - y0) / far) * half, ((x0 - x1) / far) * half];
+		});
+		sides.forEach(([x, y, dx, dy], i) => path[i ? "lineTo" : "moveTo"](x + dx, y + dy));
+		sides.reverse().forEach(([x, y, dx, dy]) => path.lineTo(x - dx, y - dy));
+		path.closePath();
+	};
+	const paint = () => {
+		const all = new Path2D();
+		const gaps = new Path2D();
+		const top = new Path2D();
+		for (const line of lines) {
+			const drawn = line.slice(0, Math.round(STITCHES * pen) + 1);
+			stroke(all, drawn);
+			let from = -1;
+			drawn.forEach(([x, y, lies], i) => {
+				if (lies) gaps[from < 0 ? "moveTo" : "lineTo"](x, y);
+				if (lies && from < 0) from = i;
+				if (from >= 0 && (!lies || i === drawn.length - 1)) {
+					stroke(top, drawn.slice(Math.max(0, from - 2), i + 2));
+					from = -1;
+				}
+			});
+		}
+		ink.clearRect(-BLEED[0], -BLEED[1], canvas.width, canvas.height);
+		ink.fillStyle = plan.color;
+		ink.globalCompositeOperation = "source-over";
+		ink.fill(all);
+		// A thread that lies on top cuts the ones below it. The sun goes in last, behind them all.
+		ink.globalCompositeOperation = "destination-out";
+		ink.stroke(gaps);
+		ink.globalCompositeOperation = "source-over";
+		ink.fill(top);
+		ink.globalCompositeOperation = "destination-over";
+		ink.fillStyle = "#fdba74";
+		ink.beginPath();
+		ink.arc(...glow, plan.halo, 0, TURN);
+		ink.fill();
+	};
+	const rest = () => {
+		cancelAnimationFrame(frame);
+		const step = held.matches ? goal : 4;
+		lines = plan.lines[step || 1];
+		pen = step ? 1 : 0;
+		glow = plan.suns[step];
+		paint();
+	};
+	// A change runs along each thread from its left end, like a hand drawing it again.
+	const play = (step) => {
+		cancelAnimationFrame(frame);
+		const next = plan.lines[step || 1];
+		const from = { lines: pen ? lines : next, pen, glow };
+		const began = performance.now();
+		const move = (now) => {
+			const t = Math.max(0, now - began) / 1000;
+			if (t > 1.9) return rest();
+			lines = next.map((line, s) =>
+				line.map(([x, y, lies, weight], i) => {
+					const [x0, y0, lay, w0] = from.lines[s][i];
+					const u = Math.max(0, t - s * 0.06 - (i / STITCHES) * 0.6);
+					const slide = 1 - (1 + 9 * u) * Math.exp(-9 * u);
+					const spring = 1 - Math.exp(-7 * u) * (Math.cos(8 * u) + 0.875 * Math.sin(8 * u));
+					return [x0 + (x - x0) * slide, y0 + (y - y0) * spring, slide < 0.5 ? lay : lies, w0 + (weight - w0) * slide];
+				}),
+			);
+			pen = from.pen + ((step ? 1 : 0) - from.pen) * ramp(0, 1.4, t);
+			glow = from.glow.map((at, i) => at + (plan.suns[step][i] - at) * ramp(0, 1.2, t));
+			paint();
+			frame = requestAnimationFrame(move);
+		};
+		frame = requestAnimationFrame(move);
+	};
+
+	const fit = new ResizeObserver(() => {
+		const { clientWidth: W, clientHeight: H } = art;
+		const { color, fontSize: type } = getComputedStyle(written[3]);
+		plan = draw(W, H, phone.matches, Math.min(3.6, 2.2 + W / 750), parseFloat(type), parseFloat(getComputedStyle(art).fontSize), links.map((link) => link.offsetWidth));
+		canvas.width = (W + BLEED[0] * 2) * devicePixelRatio;
+		canvas.height = (H + BLEED[1] * 2) * devicePixelRatio;
+		ink.scale(devicePixelRatio, devicePixelRatio);
+		ink.translate(...BLEED);
+		ink.lineWidth = plan.nib + 7;
+		plan.color = color;
+		written.forEach((el, i) => ["--x", "--y"].forEach((side, j) => el.style.setProperty(side, `${plan.spots[i][j]}px`)));
+		rest();
+	});
+	// The links too: they change width when their font arrives.
+	for (const el of [art, ...links]) fit.observe(el);
+
+	if (!calm) {
+		const turn = () => {
+			// In stage heights: the section shows from 0 and holds still from 1.
+			const shown = 1 - team.getBoundingClientRect().top / stage.offsetHeight;
+			const step = shown < 0.6 ? 0 : Math.min(4, Math.max(1, Math.floor((shown - 0.35) / 0.45)));
+			if (plan && held.matches && step !== goal) play(step);
+			goal = step;
+			team.dataset.step = step;
+			steps.forEach((el, i) => el.classList.toggle("is-now", i === step - 1));
+		};
+		team.classList.add("is-live");
+		turn();
+		addEventListener("scroll", turn, { passive: true });
+		addEventListener("resize", turn);
+		// The links wait on the last drawing, so the keyboard goes there with them.
+		art.addEventListener("focusin", () => {
+			if (held.matches && goal < 4) lenis.scrollTo(scrollY + team.getBoundingClientRect().bottom - innerHeight);
+		});
+	}
 }
 
 /*=============== STAFF PASSES ===============*/
