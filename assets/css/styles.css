@@ -1644,12 +1644,6 @@ body:has(#loading-screen) .deck,
 	letter-spacing: -0.03em;
 }
 
-.ruler i {
-	font-style: normal;
-	line-height: 1.2;
-	text-align: center;
-}
-
 .ruler em {
 	place-self: center start;
 	rotate: -2deg;

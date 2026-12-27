@@ -45,14 +45,21 @@ test("ruler stays to scale and every label is readable", async ({ page }) => {
 				return text.left >= 0 && text.right <= innerWidth
 					&& (inside(text, el.getBoundingClientRect()) || strips.every(strip => clear(text, strip.getBoundingClientRect())));
 			};
+			const lines = el => {
+				const range = document.createRange();
+				range.selectNodeContents(el);
+				return range.getClientRects().length;
+			};
 			return {
 				unreadable: [...ruler.querySelectorAll("b, span, em")].filter(el => !readable(el)).map(el => el.textContent),
 				drift: Math.max(...strips.map(el => Math.abs((el.getBoundingClientRect().left - all.left) / all.width - (el.style.getPropertyValue("--from") - 1) / 75))),
+				wrapped: strips.filter(el => lines(el) > 1).map(el => el.textContent),
 				named: strips.filter(el => getComputedStyle(el).fontSize !== "0px").length,
 				overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
 			};
 		});
 		expect(result.unreadable, `${width}px`).toEqual([]);
+		expect(result.wrapped, `${width}px`).toEqual([]);
 		// On phones the strips are plain lines without names.
 		expect(result.named, `${width}px`).toBe(width < 768 ? 0 : 7);
 		expect(result.drift, `${width}px`).toBeLessThan(0.004);
