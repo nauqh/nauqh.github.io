@@ -3631,6 +3631,13 @@ body:has(#loading-screen) .deck,
 	tab-size: 4;
 }
 
+/* Mac and Linux code fonts are wider than Consolas and would wrap the longest line. */
+@media (width < 992px) {
+	.marking pre {
+		tab-size: 2;
+	}
+}
+
 .marking pre span {
 	text-decoration: underline wavy var(--cursor-tag) 1.5px;
 	text-underline-offset: 0.3em;
@@ -3866,7 +3873,6 @@ body:has(#loading-screen) .deck,
 	/* The longest line of code has to fit on one rule at 320px. */
 	.marking :is(pre, b, .marking__tests) {
 		font-size: clamp(0.62rem, 3.1vw, 0.8rem);
-		tab-size: 2;
 	}
 
 	.marking__score {
