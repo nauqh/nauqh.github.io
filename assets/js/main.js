@@ -460,10 +460,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
-	// Titles rise word by word, each from behind its own line.
-	const titles = calm ? [] : document.querySelectorAll(".section__title, .building__name");
-	for (const title of titles) {
-		title.dataset.reveal = "words";
+	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .building__name, .agents__lead, .studied__lead");
+	for (const title of spoken) {
+		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
 		const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
 		while (walker.nextNode()) texts.push(walker.currentNode);
@@ -522,7 +522,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".ruler, .job-figure, .marking, .stack__art").forEach((el) => {
+	document.querySelectorAll(".ruler, .job-figure, .marking, .stack__art, .agents__step").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});

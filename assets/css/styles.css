@@ -2002,12 +2002,28 @@ body:has(#loading-screen) .deck,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.project-card__action span {
-		transition: transform 0.2s ease;
+	.project-card:is(:hover, :focus-visible) .project-card__action span {
+		animation: arrow-pass 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	.project-card:is(:hover, :focus-visible) .project-card__action span {
-		transform: translateX(0.25rem);
+	.project-drawer__close {
+		transition: rotate 0.28s ease-out;
+	}
+
+	.project-drawer__close:hover {
+		rotate: 90deg;
+	}
+}
+
+/* The arrow leaves to the right and comes back in from the left. */
+@keyframes arrow-pass {
+	40% {
+		opacity: 0;
+		transform: translateX(0.9rem);
+	}
+	41% {
+		opacity: 0;
+		transform: translateX(-0.9rem);
 	}
 }
 
@@ -4417,6 +4433,40 @@ body:has(#loading-screen) .deck,
 	}
 }
 
+/* The steps arrive in the order they happen, each arrow leading to the next. */
+@media (prefers-reduced-motion: no-preference) {
+	.agents__step[data-play] svg {
+		animation: step-land 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.45s) both var(--play, running);
+	}
+
+	.agents__step[data-play]::after {
+		animation: pen-wipe 0.4s ease-in-out calc(0.3s + var(--i, 0) * 0.45s) both var(--play, running);
+	}
+
+	@media (width >= 768px) {
+		.agents__step:nth-child(even) {
+			--i: 1;
+		}
+	}
+
+	@media (width >= 992px) {
+		.agents__step:nth-child(3) {
+			--i: 2;
+		}
+
+		.agents__step:nth-child(4) {
+			--i: 3;
+		}
+	}
+}
+
+@keyframes step-land {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem) rotate(-10deg) scale(0.7);
+	}
+}
+
 @media screen and (width < 992px) {
 	.agents__foot {
 		padding-right: 3rem;
@@ -4513,6 +4563,26 @@ body:has(#loading-screen) .deck,
 
 [data-reveal="words"]:not(.revealed) .word > span {
 	translate: 0 120%;
+}
+
+/* Leads go from pencil to ink in reading order. */
+[data-reveal="ink"] {
+	opacity: 1;
+	transform: none;
+}
+
+[data-reveal="ink"] .word,
+[data-reveal="ink"] .word > span {
+	display: inline;
+	clip-path: none;
+}
+
+[data-reveal="ink"] .word > span {
+	transition: opacity 0.4s ease-out calc(var(--i) * 35ms);
+}
+
+[data-reveal="ink"]:not(.revealed) .word > span {
+	opacity: 0.2;
 }
 
 /* Paper is laid on the page at a slant and settles straight. */

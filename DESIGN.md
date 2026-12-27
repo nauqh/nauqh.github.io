@@ -116,7 +116,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   ease up to speed together once the page loads or after 1.9s.
   The percentage tracks the boot sequence, not downloaded bytes.
   Titles rise word by word and get one emphasis pass, papers land at a slant
-  and settle straight, the note peel shows there are more pages,
+  and settle straight, leads ink in as you read them, the agent steps arrive
+  in order with an arrow to the next, the note peel shows there are more pages,
   the ruler's strips grow in date order so the overlaps appear as they
   happened, the answer is marked line by line, and the gallery advances with a pause button. Nothing loops in the
   background. Everything checks `prefers-reduced-motion`.
