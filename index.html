@@ -662,53 +662,123 @@
             <ul class="roles">
                 <li style="--paint: #7dd3fc">
                     <article class="pass">
-                        <h3>Automation Engineer</h3>
+                        <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-engineer">Automation Engineer</button></h3>
                         <p class="job-org">CoderSchool</p>
                         <p class="job-dates"><time datetime="2024-10">Oct 2024</time> - Present</p>
-                        <div class="job-parts">
-                            <div>
-                                <h4>Learning platform</h4>
-                                <p>I built it for 500+ students across five courses. An exam comes back in 5 minutes instead of 24
-                                    hours. <a href="https://eassess.vercel.app/" target="_blank" rel="noopener" class="building__link"
-                                        data-cursor="no account needed">sit the demo exam</a></p>
-                            </div>
-                            <div>
-                                <h4>Data management</h4>
-                                <p>I set up and maintain the data platform. Pipelines bring internal systems into one PostgreSQL
-                                    database, and staff follow it in Metabase.</p>
-                            </div>
-                            <div>
-                                <h4>AI teaching assistant</h4>
-                                <p>T.i. is a Discord bot I built. It answers 80% of general questions without staff. <a
-                                        href="https://github.com/nauqh/ti" target="_blank" rel="noopener" class="building__link">read the code</a></p>
+                        <p class="job-names"><b>Data management</b> <span>Learning platform</span> <span>AI teaching assistant</span></p>
+                    </article>
+                    <div class="job-panel" id="job-engineer" role="region" aria-label="Automation Engineer, CoderSchool" hidden>
+                        <div class="job-inside">
+                            <button type="button" class="job-close" aria-label="Close Automation Engineer"></button>
+                            <p class="job-at">CoderSchool</p>
+                            <p class="job-title">Automation Engineer</p>
+                            <div class="job-parts">
+                                <div>
+                                    <h4>Data management</h4>
+                                    <dl>
+                                        <div><dt>Platform.</dt> <dd>I set up and maintain the company’s BI platform on PostgreSQL, Google Cloud Run and Metabase.</dd></div>
+                                        <div><dt>Pipelines.</dt> <dd>ETL pipelines bring data from internal systems into one central database.</dd></div>
+                                        <div><dt>Automation.</dt> <dd>Scheduled jobs on Cloud Run prepare the monthly reports.</dd></div>
+                                        <div><dt>Dashboards.</dt> <dd>Staff follow enrolment, learner progress and operations.</dd></div>
+                                    </dl>
+                                </div>
+                                <div>
+                                    <h4>Learning platform</h4>
+                                    <dl>
+                                        <div><dt>Scale.</dt> <dd>500+ learners across 5 courses.</dd></div>
+                                        <div><dt>Practice.</dt> <dd>Python and SQL run live in the browser.</dd></div>
+                                        <div><dt>Grading.</dt> <dd>Fixed scoring with LLM feedback. Results take 5 minutes, not 24 hours.</dd></div>
+                                        <div><dt>Content.</dt> <dd>400+ lesson files sync from AWS S3.</dd></div>
+                                    </dl>
+                                    <a href="https://eassess.vercel.app/" target="_blank" rel="noopener" class="building__link" data-cursor="no account needed">sit the demo exam</a>
+                                </div>
+                                <div>
+                                    <h4>AI teaching assistant</h4>
+                                    <dl>
+                                        <div><dt>Answers.</dt> <dd>A RAG pipeline searches the course materials.</dd></div>
+                                        <div><dt>Result.</dt> <dd>80% of general questions need no teaching staff.</dd></div>
+                                    </dl>
+                                    <a href="https://github.com/nauqh/ti" target="_blank" rel="noopener" class="building__link">read the code</a>
+                                </div>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 </li>
                 <li style="--paint: #7dd3fc">
                     <article class="pass">
-                        <h3>Operations Executive</h3>
+                        <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-executive">Operations Executive</button></h3>
                         <p class="job-org">CoderSchool</p>
                         <p class="job-dates"><time datetime="2023-09">Sep 2023</time> - <time datetime="2026-07">Jul 2026</time></p>
-                        <p>Coordinated two course tracks and was the main contact for curriculum, data quality, access and
-                            reporting. Mentored 50+ graduates, 20 with CS50 certificates.</p>
                     </article>
+                    <div class="job-panel" id="job-executive" role="region" aria-label="Operations Executive, CoderSchool" hidden>
+                        <div class="job-inside">
+                            <button type="button" class="job-close" aria-label="Close Operations Executive"></button>
+                            <p class="job-at">CoderSchool</p>
+                            <p class="job-title">Operations Executive</p>
+                            <div class="job-parts">
+                                <div>
+                                    <h4>Coordination</h4>
+                                    <p>Coordinated the Data Science and Full Stack Web Development tracks.</p>
+                                </div>
+                                <div>
+                                    <h4>Data and access</h4>
+                                    <p>Main contact for curriculum, data quality, access and reporting requests across teams.</p>
+                                </div>
+                                <div>
+                                    <h4>Mentoring</h4>
+                                    <p>Supported 50+ learners to graduate, 20 of them with CS50x and CS50P certificates.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </li>
                 <li style="--paint: #c4b5fd">
                     <article class="pass">
-                        <h3>Operations Lead</h3>
+                        <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-lead">Operations Lead</button></h3>
                         <p class="job-org">Google Developer Group on Campus</p>
                         <p class="job-dates"><time datetime="2020-10">Oct 2020</time> - <time datetime="2024-10">Oct 2024</time></p>
-                        <p>Led operations for 12 events across Vietnam and Australia, averaging 100+ people.</p>
                     </article>
+                    <div class="job-panel" id="job-lead" role="region" aria-label="Operations Lead, Google Developer Group on Campus" hidden>
+                        <div class="job-inside">
+                            <button type="button" class="job-close" aria-label="Close Operations Lead"></button>
+                            <p class="job-at">Google Developer Group on Campus</p>
+                            <p class="job-title">Operations Lead</p>
+                            <div class="job-parts">
+                                <div>
+                                    <h4>Events</h4>
+                                    <p>Led the operations team for 12 workshops and community events on Google technologies.</p>
+                                </div>
+                                <div>
+                                    <h4>Reach</h4>
+                                    <p>Chapters in Vietnam and Australia, with 100+ people per event on average.</p>
+                                </div>
+                                <div>
+                                    <h4>Teamwork</h4>
+                                    <p>Managed logistics, speakers and members, together with the marketing, content and technical leads.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </li>
                 <li style="--paint: #f9a8d4">
                     <article class="pass">
-                        <h3>Peer Mentor</h3>
+                        <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-mentor">Peer Mentor</button></h3>
                         <p class="job-org">Monash IT Faculty</p>
                         <p class="job-dates"><time datetime="2023-03">Mar</time> - <time datetime="2023-11">Nov 2023</time></p>
-                        <p>Helped new IT students choose units, plan their schedules and manage their workload.</p>
                     </article>
+                    <div class="job-panel" id="job-mentor" role="region" aria-label="Peer Mentor, Monash IT Faculty" hidden>
+                        <div class="job-inside">
+                            <button type="button" class="job-close" aria-label="Close Peer Mentor"></button>
+                            <p class="job-at">Monash IT Faculty</p>
+                            <p class="job-title">Peer Mentor</p>
+                            <div class="job-parts">
+                                <div>
+                                    <h4>Guidance</h4>
+                                    <p>Helped new IT students choose units, plan their schedules and manage their workload.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </li>
             </ul>
             <p class="seam-sticker" aria-hidden="true">currently building</p>

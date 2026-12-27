@@ -736,6 +736,40 @@ for (const pass of calm ? [] : document.querySelectorAll(".pass")) {
 	});
 }
 
+/*=============== OPENED JOBS ===============*/
+// The colour of the clicked pass wipes across the row, over the other passes, and back when it closes.
+for (const job of document.querySelectorAll(".roles > li")) {
+	const pass = job.querySelector(".pass");
+	const panel = job.querySelector(".job-panel");
+	const opener = job.querySelector(".job-open");
+	const closer = job.querySelector(".job-close");
+	const others = [pass, ...[...job.parentElement.children].filter((el) => el !== job)];
+	let wipe;
+	const toggle = (open) => {
+		if (wipe?.playState === "running") wipe.reverse();
+		else {
+			panel.hidden = false;
+			const top = pass.offsetTop - panel.offsetTop;
+			const left = pass.offsetLeft - panel.offsetLeft;
+			const right = panel.offsetWidth - left - pass.offsetWidth;
+			const bottom = panel.offsetHeight - top - pass.offsetHeight;
+			const clipPath = [`inset(${top}px ${right}px ${bottom}px ${left}px round 1rem)`, "inset(0 -10px -10px 0 round 0)"];
+			wipe = panel.animate({ clipPath }, { duration: calm ? 0 : 650, easing: "cubic-bezier(0.76, 0, 0.24, 1)", direction: open ? "normal" : "reverse", fill: "both" });
+		}
+		wipe.onfinish = () => {
+			panel.hidden = !open;
+			wipe.cancel();
+		};
+		for (const el of others) el.inert = open;
+		opener.setAttribute("aria-expanded", open);
+		(open ? closer : opener).focus({ preventScroll: true });
+		if (open) closer.scrollIntoView({ block: "nearest", behavior: calm ? "instant" : "smooth" });
+	};
+	opener.addEventListener("click", () => toggle(true));
+	closer.addEventListener("click", () => toggle(false));
+	panel.addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
+}
+
 /*=============== GREYFALL SCREENSHOTS ===============*/
 const shots = document.getElementById("greyfall-shots");
 if (shots) {

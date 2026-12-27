@@ -3558,13 +3558,14 @@ body:has(#loading-screen) .deck,
 	grid-template-columns: 1.9fr repeat(3, minmax(0, 1fr));
 	align-items: start;
 	column-gap: 1.4rem;
+	min-height: 27.5rem;
 	list-style: none;
 }
 
 .roles::before {
 	content: "";
 	position: absolute;
-	z-index: 4;
+	z-index: 5;
 	inset: -1px calc(50% - 50vw) auto;
 	height: 0.7rem;
 	border: solid var(--title-color);
@@ -3576,7 +3577,7 @@ body:has(#loading-screen) .deck,
 .roles > li {
 	--hang: 3.4rem;
 	--swing: 3deg;
-	position: relative;
+	--pad: 1.2rem;
 	z-index: 3;
 	padding-top: var(--hang);
 	clip-path: inset(0 -100vw -100vw);
@@ -3601,7 +3602,8 @@ body:has(#loading-screen) .deck,
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	padding: 0 1.1rem 0.9rem;
+	min-height: 16.5rem;
+	padding: 0 var(--pad) 1.1rem;
 	border: 3px solid var(--title-color);
 	border-radius: 1.1rem;
 	background: white;
@@ -3637,8 +3639,8 @@ body:has(#loading-screen) .deck,
 
 .pass .job-org {
 	order: -1;
-	margin-inline: -1.1rem;
-	padding: 2.2rem 1.1rem 0.5rem;
+	margin-inline: calc(-1 * var(--pad));
+	padding: 2.6rem var(--pad) 0.7rem;
 	border-bottom: 3px solid;
 	border-radius: calc(1.1rem - 3px) calc(1.1rem - 3px) 0 0;
 	background: var(--paint);
@@ -3648,8 +3650,8 @@ body:has(#loading-screen) .deck,
 }
 
 .pass h3 {
-	margin-top: 0.85rem;
-	font-size: 1.5rem;
+	margin-block: 1.1rem;
+	font-size: 1.45rem;
 	font-weight: var(--font-semibold);
 	letter-spacing: -0.045em;
 	line-height: 1.1;
@@ -3657,47 +3659,211 @@ body:has(#loading-screen) .deck,
 
 .roles > li:first-child {
 	--swing: 1.4deg;
+	--pad: 1.5rem;
+	display: grid;
+	align-self: stretch;
 }
 
 .roles > li:first-child h3 {
-	font-size: min(2.35rem, (var(--content-width) - 2.8rem) / 9.7);
-	letter-spacing: -0.055em;
+	font-size: 1.9rem;
+	letter-spacing: -0.05em;
 }
 
 .pass p {
 	text-wrap: pretty;
 }
 
-.pass > p:last-child {
-	margin-top: 0.5rem;
-}
-
 .pass .job-dates {
 	order: 1;
-	margin-top: 0.85rem;
+	margin-top: auto;
 	padding-top: 0.6rem;
 	border-top: 2px dashed;
 	font-weight: var(--font-medium);
 	color: var(--title-color);
 }
 
-.job-parts h4 {
-	margin-top: 0.75rem;
-	font-size: 1.15rem;
-	font-weight: var(--font-semibold);
-	letter-spacing: -0.03em;
-	line-height: 1.35;
+/* The whole pass is the button. */
+.job-open {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.job-open::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: -3px;
+	border-radius: 1.1rem;
+}
+
+.job-open:focus-visible {
+	outline: none;
+}
+
+.job-open:focus-visible::before {
+	outline: 3px solid var(--title-color);
+	outline-offset: 4px;
+}
+
+/* A plus opens the job, and the same mark turned closes it. */
+.job-open::after,
+.job-close {
+	position: absolute;
+	border: 3px solid var(--title-color);
+	border-radius: 50%;
+	background:
+		linear-gradient(var(--title-color) 0 0) center / 45% 3px,
+		linear-gradient(var(--title-color) 0 0) center / 3px 45%,
+		white;
+	background-repeat: no-repeat;
+}
+
+.job-open::after {
+	content: "";
+	top: 0.55rem;
+	right: 0.55rem;
+	width: 1.6rem;
+	height: 1.6rem;
+	transition: rotate 0.28s ease-out;
+}
+
+.pass:hover .job-open::after {
+	rotate: 90deg;
+}
+
+.job-names {
+	display: grid;
+	margin-bottom: 1.1rem;
+	font-size: 1.1rem;
+	line-height: 1.6;
 	color: var(--title-color);
 }
 
-.job-parts a {
-	white-space: nowrap;
+.job-names b {
+	font-size: 1.35rem;
+	font-weight: var(--font-semibold);
+	letter-spacing: -0.04em;
+	line-height: 1.4;
+}
+
+/* The opened job wipes over the whole row. */
+.roles > li:has(.job-panel:not([hidden])) {
+	z-index: 4;
+	clip-path: none;
+}
+
+/* Uncut, its strap must end under the rail by itself. */
+.roles > li:has(.job-panel:not([hidden])) .pass::before {
+	height: calc(var(--hang) - 1.3rem);
+}
+
+.job-panel {
+	position: absolute;
+	inset: 0.6rem 0 0;
+	border: 3px solid var(--title-color);
+	border-radius: 0 0 1.1rem 1.1rem;
+	background: var(--paint);
+	box-shadow: 7px 7px var(--title-color);
+	color: var(--title-color);
+}
+
+.job-inside {
+	position: sticky;
+	top: 1rem;
+	padding: 1.5rem 1.7rem 1.4rem;
+}
+
+.job-close {
+	top: 1.4rem;
+	right: 1.4rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	rotate: 45deg;
+	scroll-margin: 1.5rem;
+	cursor: pointer;
+	transition: rotate 0.28s ease-out;
+}
+
+.job-close:hover {
+	rotate: 135deg;
+}
+
+.job-at {
+	margin-right: 3.5rem;
+	font-weight: var(--font-medium);
+}
+
+.job-title {
+	margin-right: 3.5rem;
+	font-size: min(2.8rem, 8.5vw);
+	font-weight: var(--font-semibold);
+	letter-spacing: -0.06em;
+	line-height: 1.1;
+}
+
+.job-panel p {
+	color: inherit;
+	text-wrap: pretty;
+}
+
+.job-parts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.4rem 2.2rem;
+	margin-top: 1.2rem;
+}
+
+.job-parts:has(dl) {
+	grid-template-columns: 1.25fr 1.1fr 0.85fr;
+}
+
+.job-parts h4 {
+	margin-bottom: 0.4rem;
+	padding-bottom: 0.35rem;
+	border-bottom: 3px solid;
+	font-size: 1.3rem;
+	font-weight: var(--font-semibold);
+	letter-spacing: -0.035em;
+	line-height: 1.25;
+	color: inherit;
+}
+
+.job-parts p {
+	font-size: 1.2rem;
+}
+
+.job-parts > div:only-child {
+	grid-column: 1 / -1;
+	max-width: 34rem;
+}
+
+.job-parts dl > div {
+	margin-bottom: 0.4rem;
+	line-height: 1.4;
+	text-wrap: pretty;
+}
+
+.job-parts :is(dt, dd) {
+	display: inline;
+}
+
+.job-parts dt {
+	font-weight: var(--font-semibold);
+}
+
+.job-panel .building__link {
+	color: inherit;
 }
 
 /* Each falls to the end of its strap once, and swings until it hangs still. */
 @media (prefers-reduced-motion: no-preference) {
 	/* Waits in its own place, where the keyboard finds its links. */
-	.roles > [data-play=""] {
+	.roles > [data-play=""] .pass {
 		opacity: 0;
 	}
 
@@ -3715,6 +3881,19 @@ body:has(#loading-screen) .deck,
 
 	.roles > li:nth-child(4) .pass {
 		animation-delay: 0.3s;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.job-inside > * {
+		animation: job-in 0.45s 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	}
+}
+
+@keyframes job-in {
+	from {
+		opacity: 0;
+		transform: translateY(1.2rem);
 	}
 }
 
@@ -3754,16 +3933,19 @@ body:has(#loading-screen) .deck,
 		grid-column: 1 / -1;
 	}
 
-	.job-parts {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		column-gap: 2rem;
+	.job-parts:has(dl) {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.job-parts:has(dl) > div:first-child {
+		grid-column: 1 / -1;
 	}
 }
 
 @media (width < 768px) {
 	.roles,
-	.job-parts {
+	.job-parts,
+	.job-parts:has(dl) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -3771,8 +3953,24 @@ body:has(#loading-screen) .deck,
 		--hang: 3.4rem;
 	}
 
-	.pass h3 {
-		font-size: 1.7rem;
+	.roles > li:first-child {
+		--pad: 1.2rem;
+	}
+
+	.roles > li:first-child h3 {
+		font-size: min(1.9rem, 7.2vw);
+	}
+
+	.pass {
+		min-height: 0;
+	}
+
+	.job-inside {
+		padding-inline: 1.1rem;
+	}
+
+	.job-close {
+		right: 1rem;
 	}
 }
 
@@ -4794,7 +4992,7 @@ body:has(#loading-screen) .deck,
 	}
 
 	.agents__windows {
-		--type: clamp(0.62rem, 3vw, 1.1rem);
+		--type: min(3vw, 1.1rem);
 		--bar: 2.1rem;
 	}
 

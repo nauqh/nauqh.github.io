@@ -83,14 +83,17 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   stay inside their own window, and the space under the scene stays, because
   the studied sheet lies one radius over it.
 - **Staff passes.** Each job is the staff pass it came with, hung on one rail.
-  The colour is the employer, so the two CoderSchool jobs share one. The
-  current job is the large pass and names its three parts. Data management is
-  named as work, never sold with a number about reports. From 1200px all four
-  fit one window side by side. Below that the earlier ones hang from the
-  current one, and on phones they form a chain. They drop once, swing until
-  they hang still, and swing again when the mouse brushes past. The object
-  carries the text, so there is no separate drawing: three belts with machines
-  were too much, and one belt with three small drawings said nothing.
+  The colour is the employer, so the two CoderSchool jobs share one. A pass
+  shows only the job, employer and dates, because even one line of detail per
+  job read as too many words. A click wipes the pass's colour across the whole
+  row, over the other passes, with the details on it: three short parts per job,
+  from the resume. Automation Engineer also
+  names its three parts, data management first and largest: the data platform is
+  the engineering work to be seen, and is never sold with a number about
+  reports. From 1200px all four fit one window side by side. Below that the
+  earlier ones hang from the current one, and on phones they form a chain. They
+  drop once, swing until they hang still, and swing again when the mouse
+  brushes past.
 - **Giant type is the one big thing.** Only the agent steps have it. It never
   shares a window with a second giant.
 - **Project index.** Projects are index cards filed into one stack. From
