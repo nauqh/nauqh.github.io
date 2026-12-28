@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 	errors.length = 0;
 	page.on("pageerror", error => errors.push(error.message));
 	await page.setViewportSize({ width: 1280, height: 680 });
-	await page.route(/^https:\/\/(?!cdn\.jsdelivr\.net)/, route => route.abort());
+	await page.route(/^https:/, route => route.abort());
 	await page.goto("/visualisation.html");
 	await expect(page.locator("#genre-bar-chart-container rect")).toHaveCount(165);
 });
