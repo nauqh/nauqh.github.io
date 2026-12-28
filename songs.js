@@ -1,6 +1,8 @@
 // Plays songs of the decade being read, after the reader puts the needle down.
 // The songs are the list at the end of the page, so every one that can be heard is also credited there.
 const LOUD = 0.7;
+const HEARD = 10; // the seconds a song gets at least, because a reader passes a decade in fewer
+const AWAY = 2; // the seconds a song takes to fade out
 
 export function createPlayer(player, list) {
 	const button = player.querySelector(".record");
@@ -15,15 +17,15 @@ export function createPlayer(player, list) {
 	let wanted = songs.keys().next().value;
 	let playing = null;
 	let failed = 0;
-	let settle = 0;
+	let leaving = false;
 	let fading = 0;
 
-	function fade(to, then) {
+	function fade(to, seconds, then) {
 		clearInterval(fading);
 		const from = audio.volume;
 		const began = performance.now();
 		fading = setInterval(() => {
-			const k = Math.min(1, (performance.now() - began) / 500);
+			const k = Math.min(1, (performance.now() - began) / 1000 / seconds);
 			audio.volume = from + (to - from) * k;
 			if (k < 1) return;
 			clearInterval(fading);
@@ -50,6 +52,7 @@ export function createPlayer(player, list) {
 	function start() {
 		const all = songs.get(wanted);
 		playing = wanted;
+		leaving = false;
 		turn[wanted] = (turn[wanted] ?? -1) + 1;
 		const song = all[turn[wanted] % all.length];
 		credit(song);
@@ -59,11 +62,19 @@ export function createPlayer(player, list) {
 		play();
 	}
 
+	// The next song is of the decade that is being read when this one is gone
+	function leave(seconds) {
+		if (!on || leaving) return;
+		leaving = true;
+		fade(0, seconds, start);
+	}
+
 	function play() {
+		if (document.hidden) return; // it plays when the reader is back
 		audio.play().then(
 			() => {
 				failed = 0;
-				if (on && wanted === playing) fade(LOUD); // otherwise the next song is already on its way
+				if (on && !leaving) fade(LOUD, 1);
 			},
 			(error) => error.name === "NotAllowedError" && turnTo(false)
 		);
@@ -73,9 +84,8 @@ export function createPlayer(player, list) {
 		on = state;
 		button.setAttribute("aria-pressed", on);
 		player.classList.toggle("is-playing", on);
-		clearTimeout(settle);
 		if (on) start();
-		else fade(0, () => audio.pause());
+		else fade(0, 0.5, () => audio.pause());
 	}
 
 	// At the top of the page the record says what it is for
@@ -86,6 +96,10 @@ export function createPlayer(player, list) {
 	button.addEventListener("click", () => {
 		failed = 0;
 		turnTo(!on);
+	});
+	// The previews stop at full volume, so a song also leaves before its own end
+	audio.addEventListener("timeupdate", () => {
+		if (audio.currentTime > (wanted === playing ? audio.duration - AWAY : HEARD)) leave(AWAY);
 	});
 	audio.addEventListener("ended", () => on && start());
 	audio.addEventListener("error", () => {
@@ -102,16 +116,11 @@ export function createPlayer(player, list) {
 	addEventListener("blur", () => setTimeout(() => on && document.activeElement?.matches("iframe") && turnTo(false)));
 
 	return {
-		// Waits until the reader stays. A text about no decade leaves the song on.
-		choose(decade) {
-			if (!songs.has(decade) || decade === wanted) return;
+		// A text about no decade leaves the song on. Scrolling waits for the song, a click does not.
+		choose(decade, atOnce) {
+			if (!songs.has(decade)) return;
 			wanted = decade;
-			clearTimeout(settle);
-			settle = setTimeout(() => {
-				if (!on) return;
-				if (wanted === playing) fade(LOUD);
-				else fade(0, start);
-			}, 500);
+			if (atOnce && wanted !== playing) leave(0.5);
 		},
 	};
 }

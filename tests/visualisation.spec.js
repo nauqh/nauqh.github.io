@@ -291,7 +291,14 @@ test("the music waits for a click, follows the decade being read and says what i
 	const asked = [];
 	await page.route("https://audio-ssl.itunes.apple.com/**", route => {
 		asked.push(route.request().url());
-		return route.fulfill(silence(20));
+		return route.fulfill(silence(200));
+	});
+	await page.evaluate(() => {
+		const { play } = HTMLMediaElement.prototype;
+		HTMLMediaElement.prototype.play = function () {
+			this.playbackRate = 10; // nobody waits ten seconds for each song here
+			return play.call(this);
+		};
 	});
 	const record = page.locator(".record");
 	const title = page.locator(".credits-title");
@@ -335,11 +342,58 @@ test("a song that ends makes way for the next one, and songs that do not load st
 	await expect(record).toHaveAttribute("aria-pressed", "false");
 });
 
+test("a song is heard for a while before the decade being read takes over", async ({ page }) => {
+	await page.clock.install();
+	await page.evaluate(async () => {
+		const { createPlayer } = await import("/songs.js");
+		window.Audio = class extends EventTarget {
+			volume = 1;
+			duration = 30;
+			constructor() {
+				super();
+				window.song = this;
+				setInterval(() => this.dispatchEvent(new Event("timeupdate")), 250);
+			}
+			get currentTime() {
+				return (performance.now() - this.began) / 1000;
+			}
+			async play() {
+				this.began = performance.now();
+			}
+			pause() {}
+		};
+		const list = document.createElement("ul");
+		list.innerHTML = ["1920s", "1930s", "1940s"].map(decade => `<li data-decade="${decade}" data-preview="x"><a href="#">${decade}</a></li>`).join("");
+		window.box = document.querySelector(".player").cloneNode(true);
+		window.choose = createPlayer(box, list).choose;
+		box.querySelector(".record").click();
+	});
+	const titleAfter = async (seconds, ...chosen) => {
+		await page.evaluate(chosen => choose(...chosen), chosen);
+		await page.clock.runFor(seconds * 1000);
+		return page.evaluate(() => box.querySelector(".credits-title").textContent);
+	};
+	expect(await titleAfter(8, "1930s")).toBe("1920s");
+	expect(await titleAfter(6, "1940s"), "the decade that was only passed is skipped").toBe("1940s");
+	expect(await titleAfter(5, "1920s")).toBe("1940s");
+	expect(await titleAfter(1, "1930s", true), "a click does not wait").toBe("1930s");
+
+	expect(await titleAfter(27, "1930s")).toBe("1930s");
+	const loud = await page.evaluate(() => song.volume);
+	await page.clock.runFor(2000);
+	expect(await page.evaluate(() => song.volume), "the preview itself stops at full volume").toBeLessThan(loud / 2);
+
+	await page.clock.runFor(5000);
+	await page.evaluate(() => box.querySelector(".record").click());
+	expect(await titleAfter(20, "1920s"), "nothing starts once it is off").toBe("1930s");
+	expect(await page.evaluate(() => song.volume)).toBe(0);
+});
+
 test("a song that is ready only while it is being changed does not stay", async ({ page }) => {
 	const titles = await page.evaluate(async () => {
 		const { createPlayer } = await import("/songs.js");
 		const item = decade => `<li data-decade="${decade}" data-preview="x"><a href="#">${decade}</a></li>`;
-		return Promise.all([0, 450, 550, 750, 900, 1100].map(async ready => {
+		return Promise.all([0, 100, 250, 400, 600, 900].map(async ready => {
 			const player = document.querySelector(".player").cloneNode(true);
 			const list = document.createElement("ul");
 			list.innerHTML = item("old") + item("new");
@@ -350,7 +404,7 @@ test("a song that is ready only while it is being changed does not stay", async 
 			};
 			const { choose } = createPlayer(player, list);
 			player.querySelector(".record").click();
-			choose("new");
+			choose("new", true);
 			await new Promise(resolve => setTimeout(resolve, 2500));
 			return player.querySelector(".credits-title").textContent;
 		}));

@@ -944,7 +944,7 @@ function createTempoChart(scene) {
 		const { decade } = d3.least(audioData, (d) => Math.abs(middle(d) - px));
 		scene.picked = scene.picked === decade ? null : decade;
 		mark();
-		player.choose(scene.picked);
+		player.choose(scene.picked, true);
 	});
 
 	let grown = 0;
