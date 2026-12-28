@@ -1,4 +1,5 @@
-// One decade at a time: the network of its artists and a playlist.
+// The network of artists: first it grows by scroll, then the reader picks a decade and its playlist.
+import { addScene, calm, clamp, createChart, INK, lerp, PAPER, QUIET, decades as names, ready } from "./main.js";
 
 // From blue to red as the music turns electric, and heavier as it gets louder
 const decades = {
@@ -15,15 +16,12 @@ const decades = {
 	"2020s": { playlist: "37i9dQZF1DX2M1RktxUUHG", ink: "rgb(196, 80, 106)", weight: 810 },
 };
 
-const INK = "#1b1b1b";
-const PAPER = "#f5f4f0";
+const TAU = Math.PI * 2;
 const section = document.querySelector("#network-section");
 const picker = section.querySelector(".picker");
 const view = section.querySelector(".network canvas");
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 let chosen = "1950s";
-let seen = false; // the network only moves once it is on screen
 
 /* ========== Picker and playlist ========== */
 for (const [name, { ink, weight }] of Object.entries(decades)) {
@@ -44,25 +42,23 @@ function choose(name) {
 	const list = old.cloneNode();
 	list.src = `https://open.spotify.com/embed/playlist/${decades[name].playlist}?utm_source=generator`;
 	old.replaceWith(list);
-	weave();
+
+	const { links, nodes, named } = explorer.show(name);
+	d3.select(view).call(zoom.transform, d3.zoomIdentity);
+	const busiest = named.slice(0, 3).filter((dot) => dot.near.length > 1).map((dot) => `${dot.name} (${dot.near.length})`);
+	section.querySelector(".network__lead").textContent =
+		`${links.length.toLocaleString("en")} collaborations between ${nodes.length} artists of the ${name}. ` +
+		`The busiest: ${busiest.join(", ")}. ${nodes.length - named.length} of those artists have none here.`;
 }
 
 picker.addEventListener("change", (event) => choose(event.target.value));
 
 /* ========== Network ========== */
-const c = view.getContext("2d");
-const size = d3.scaleSqrt().range([1.5, 11]);
-let simulation = null;
-let dots = [];
-let lines = [];
-let named = [];
-let over = null;
-let zoomed = d3.zoomIdentity;
-
-const [decadeArtists, nodeRows, edgeRows] = await Promise.all([
+const [decadeArtists, nodeRows, edgeRows, { genreData, tracksByDecadeData }] = await Promise.all([
 	d3.json("data/decade_artists.json"),
 	d3.csv("data/network_nodes.csv"),
 	d3.csv("data/network_edges.csv"),
+	ready,
 ]);
 
 const artists = new Map();
@@ -75,7 +71,7 @@ for (const { spotify_id: id, name, followers } of nodeRows) {
 function graphOf(decade) {
 	const ids = [...new Set(decadeArtists[decade])].filter((id) => artists.has(id));
 	const index = new Map(ids.map((id, i) => [id, i]));
-	const nodes = ids.map((id) => ({ ...artists.get(id), near: [] }));
+	const nodes = ids.map((id) => ({ id, ...artists.get(id), near: [] }));
 	const links = edgeRows.filter((p) => index.has(p.id_0) && index.has(p.id_1)).map((p) => [index.get(p.id_0), index.get(p.id_1)]);
 	for (const [a, b] of links) {
 		nodes[a].near.push(b);
@@ -84,139 +80,292 @@ function graphOf(decade) {
 	return { nodes, links };
 }
 
-function weave() {
-	const { nodes, links } = graphOf(chosen);
-	const own = decades[chosen].ink;
-	simulation?.stop();
-	over = null;
-	dots = nodes.map((node) => ({ ...node, own }));
-	lines = links.map(([a, b]) => ({ source: dots[a], target: dots[b] }));
-	const alone = dots.filter((dot) => !dot.near.length).length;
-	dots = dots.filter((dot) => dot.near.length);
-	size.domain([0, d3.max(dots, (dot) => dot.followers)]);
-	named = d3.sort(dots, (dot) => -dot.near.length);
+// Draws one decade at a time. In the story the artists who stay keep their place from decade to decade,
+// and those without a collaboration stand in a ring around the others.
+function createNetwork(view, story) {
+	const c = view.getContext("2d");
+	const size = d3.scaleSqrt().range([1.5, 11]);
+	let simulation = null;
+	let dots = [];
+	let alone = [];
+	let lines = [];
+	let named = [];
+	let own = INK;
+	let over = null;
+	let zoomed = d3.zoomIdentity;
+	let awake = false; // the network only moves once it is on screen
+	let frame = { fit: 1, x: 0, y: 0 }; // what place() did last
 
-	const busiest = named.slice(0, 3).filter((dot) => dot.near.length > 1).map((dot) => `${dot.name} (${dot.near.length})`);
-	section.querySelector(".network__lead").textContent =
-		`${links.length.toLocaleString("en")} collaborations between ${nodes.length} artists of the ${chosen}. ` +
-		`The busiest: ${busiest.join(", ")}. ${alone} of those artists have none here.`;
-
-	d3.select(view).call(zoom.transform, d3.zoomIdentity);
-	const tall = view.clientHeight > view.clientWidth;
-	// Pairs and small groups are held closer, so they do not push the big network into a corner.
-	const pull = (strong) => (dot) => strong * (dot.near.length < 3 ? 1.6 : 1);
-	simulation = d3
-		.forceSimulation(dots)
-		.force("link", d3.forceLink(lines).distance(34).strength(dots.length > 400 ? 0.12 : 0.5))
-		.force("charge", d3.forceManyBody().strength(-60).distanceMax(420))
-		.force("x", d3.forceX().strength(pull(tall ? 0.13 : 0.06)))
-		.force("y", d3.forceY().strength(pull(tall ? 0.05 : 0.13)))
-		.on("tick", draw)
-		.stop();
-	if (!seen) return;
-	if (calm.matches) {
-		simulation.tick(160);
-		draw();
-	} else {
-		simulation.restart();
-	}
-}
-
-// Fits every artist into the frame, then adds the reader's own zoom.
-function place() {
-	const [w, h] = [view.clientWidth, view.clientHeight];
-	const [left, right] = d3.extent(dots, (dot) => dot.x);
-	const [top, bottom] = d3.extent(dots, (dot) => dot.y);
-	const fit = Math.min((w - 120) / (right - left), (h - 60) / (bottom - top), 3);
-	for (const dot of dots) {
-		dot.sx = zoomed.applyX(w / 2 + (dot.x - (left + right) / 2) * fit);
-		dot.sy = zoomed.applyY(h / 2 + (dot.y - (top + bottom) / 2) * fit);
-		dot.r = size(dot.followers) * Math.min(1, fit * 1.1) * Math.sqrt(zoomed.k);
-	}
-}
-
-function draw() {
-	const [w, h] = [view.clientWidth, view.clientHeight];
-	const ratio = Math.min(3, devicePixelRatio);
-	if (view.width !== Math.round(w * ratio)) [view.width, view.height] = [Math.round(w * ratio), Math.round(h * ratio)];
-	place();
-	c.setTransform(ratio, 0, 0, ratio, 0, 0);
-	c.clearRect(0, 0, w, h);
-	const beside = over && new Set([over, ...lines.flatMap((l) => (l.source === over ? l.target : l.target === over ? l.source : []))]);
-
-	// One stroke per line: thousands of lines in one path are 50 times slower on a graphics card.
-	const stroke = (some, colour, alpha, width) => {
-		c.strokeStyle = colour;
-		c.globalAlpha = alpha;
-		c.lineWidth = width;
-		for (const { source, target } of some) {
-			c.beginPath();
-			c.moveTo(source.sx, source.sy);
-			c.lineTo(target.sx, target.sy);
-			c.stroke();
+	function show(name) {
+		const { nodes, links } = graphOf(name);
+		const known = new Map(story ? [...dots, ...alone].map((dot) => [dot.id, dot]) : []);
+		simulation?.stop();
+		over = null;
+		own = decades[name].ink;
+		const all = nodes.map((node) => {
+			const { sx, sy, r } = known.get(node.id) ?? {};
+			if (sx === undefined) return node;
+			// Also where the simulation has to put it to show it at the same place
+			return { ...node, sx, sy, r, x: (sx - view.clientWidth / 2) / frame.fit + frame.x, y: (sy - view.clientHeight / 2) / frame.fit + frame.y };
+		});
+		lines = links.map(([a, b]) => ({ source: all[a], target: all[b] }));
+		dots = all.filter((dot) => dot.near.length);
+		// Newcomers start next to someone they worked with
+		for (const dot of dots) {
+			const friend = dot.x === undefined && dot.near.map((i) => all[i]).find((other) => known.has(other.id));
+			if (friend) [dot.x, dot.y] = [friend.x + Math.random() * 20 - 10, friend.y + Math.random() * 20 - 10];
 		}
+		alone = story ? d3.sort(all.filter((dot) => !dot.near.length), angleOf) : [];
+		named = d3.sort(dots, (dot) => -dot.near.length);
+		size.domain([0, d3.max(named, (dot) => dot.followers)]);
+
+		const tall = view.clientHeight > view.clientWidth;
+		// Pairs and small groups are held closer, so they do not push the big network into a corner.
+		const pull = (strong) => (dot) => strong * (dot.near.length < 3 ? 1.6 : 1);
+		simulation = d3
+			.forceSimulation(dots)
+			.force("link", d3.forceLink(lines).distance(34).strength(dots.length > 400 ? 0.12 : 0.5))
+			.force("charge", d3.forceManyBody().strength(-60).distanceMax(420))
+			.force("x", d3.forceX().strength(pull(tall ? 0.13 : 0.06)))
+			.force("y", d3.forceY().strength(pull(tall ? 0.05 : 0.13)))
+			.on("tick", draw)
+			.stop();
+		if (awake) move();
+		return { nodes, links, named };
+	}
+
+	const angleOf = (dot) => Math.atan2((dot.sy ?? 0) - view.clientHeight / 2, (dot.sx ?? 0) - view.clientWidth / 2);
+
+	function move() {
+		if (calm.matches) {
+			simulation.tick(160);
+			draw();
+		} else {
+			simulation.restart();
+		}
+	}
+
+	// Fits every artist into the frame, then adds the reader's own zoom.
+	function place() {
+		const [w, h] = [view.clientWidth, view.clientHeight];
+		const [left, right] = d3.extent(dots, (dot) => dot.x);
+		const [top, bottom] = d3.extent(dots, (dot) => dot.y);
+		frame = { x: (left + right) / 2, y: (top + bottom) / 2, fit: Math.min((w - 120) / (right - left), (h - 60) / (bottom - top), 3) };
+		const soft = story && !calm.matches ? 0.1 : 1; // how much of the way a dot goes in one frame
+		const rows = Math.ceil(alone.length / 130);
+		if (story) {
+			// The web stays inside the ring
+			const [a, b] = [w / 2 - 20 - rows * 14, h / 2 - 20 - rows * 14];
+			frame.fit = Math.min(3, 1 / d3.max(dots, (dot) => Math.hypot((dot.x - frame.x) / a, (dot.y - frame.y) / b)));
+		}
+		for (const dot of dots) {
+			dot.sx = zoomed.applyX(w / 2 + (dot.x - frame.x) * frame.fit);
+			dot.sy = zoomed.applyY(h / 2 + (dot.y - frame.y) * frame.fit);
+			dot.r = lerp(dot.r ?? 0, size(dot.followers) * Math.min(1, frame.fit * 1.1) * Math.sqrt(zoomed.k), soft);
+		}
+		alone.forEach((dot, i) => {
+			const angle = (TAU * i) / alone.length - Math.PI;
+			const inset = 5 + (i % rows) * 14;
+			const [x, y] = [w / 2 + (w / 2 - inset) * Math.cos(angle), h / 2 + (h / 2 - inset) * Math.sin(angle)];
+			dot.sx = lerp(dot.sx ?? x, x, soft);
+			dot.sy = lerp(dot.sy ?? y, y, soft);
+			dot.r = lerp(dot.r ?? 0, 2.5, soft);
+		});
+	}
+
+	function draw() {
+		const [w, h] = [view.clientWidth, view.clientHeight];
+		const ratio = Math.min(3, devicePixelRatio);
+		if (view.width !== Math.round(w * ratio)) [view.width, view.height] = [Math.round(w * ratio), Math.round(h * ratio)];
+		place();
+		c.setTransform(ratio, 0, 0, ratio, 0, 0);
+		c.clearRect(0, 0, w, h);
+		const beside = over && new Set([over, ...lines.flatMap((l) => (l.source === over ? l.target : l.target === over ? l.source : []))]);
+
+		// One stroke per line: thousands of lines in one path are 50 times slower on a graphics card.
+		const stroke = (some, colour, alpha, width) => {
+			c.strokeStyle = colour;
+			c.globalAlpha = alpha;
+			c.lineWidth = width;
+			for (const { source, target } of some) {
+				c.beginPath();
+				c.moveTo(source.sx, source.sy);
+				c.lineTo(target.sx, target.sy);
+				c.stroke();
+			}
+		};
+		stroke(lines, own, over ? 0.05 : lines.length > 1000 ? 0.16 : 0.45, 0.8);
+		if (over) stroke(lines.filter((l) => l.source === over || l.target === over), INK, 0.9, 1);
+
+		for (const dot of [...alone, ...dots]) {
+			c.globalAlpha = !over || beside.has(dot) ? 1 : 0.15;
+			c.fillStyle = dot === over ? INK : dot.near.length ? own : "#a8a59d";
+			c.beginPath();
+			c.arc(dot.sx, dot.sy, dot.r, 0, TAU);
+			c.fill();
+		}
+
+		// Names, busiest first. One that would cover another stays out until there is room.
+		const taken = [];
+		c.font = "600 13px Inter, sans-serif";
+		c.textAlign = "center";
+		c.globalAlpha = 1;
+		c.lineJoin = "round";
+		const most = Math.min(18, w / 40) * zoomed.k ** 2;
+		for (const dot of over ? [over, ...named.filter((one) => one !== over && beside.has(one))] : named.slice(0, most)) {
+			const half = c.measureText(dot.name).width / 2 + 4;
+			const y = dot.sy - dot.r - 6;
+			if (dot.sx - half < 0 || dot.sx + half > w || y < 14 || y > h) continue;
+			if (taken.some((box) => Math.abs(box.x - dot.sx) < box.half + half && Math.abs(box.y - y) < 17)) continue;
+			taken.push({ x: dot.sx, y, half });
+			c.strokeStyle = PAPER;
+			c.lineWidth = 4;
+			c.strokeText(dot.name, dot.sx, y);
+			c.fillStyle = INK;
+			c.fillText(dot.name, dot.sx, y);
+		}
+	}
+
+	// Out of sight it waits, or two networks would compute at the same time
+	new IntersectionObserver(([{ isIntersecting }]) => {
+		if (!isIntersecting) simulation?.stop();
+		else if (awake && !calm.matches) simulation.restart();
+	}).observe(view);
+
+	return {
+		show,
+		wake() {
+			awake = true;
+			move();
+		},
+		redraw() {
+			if (awake) draw();
+		},
+		zoom(transform) {
+			zoomed = transform;
+			if (dots.length && awake) draw();
+		},
+		// Marks the artist at this place, or none
+		point(x, y) {
+			const found = x !== undefined && d3.least(dots, (dot) => Math.hypot(dot.sx - x, dot.sy - y));
+			const next = found && Math.hypot(found.sx - x, found.sy - y) < Math.max(14, found.r + 4) ? found : null;
+			if (next === over) return;
+			over = next;
+			draw();
+		},
 	};
-	stroke(lines, dots[0].own, over ? 0.05 : lines.length > 1000 ? 0.16 : 0.45, 0.8);
-	if (over) stroke(lines.filter((l) => l.source === over || l.target === over), INK, 0.9, 1);
-
-	for (const dot of dots) {
-		c.globalAlpha = !over || beside.has(dot) ? 1 : 0.15;
-		c.fillStyle = dot === over ? INK : dot.own;
-		c.beginPath();
-		c.arc(dot.sx, dot.sy, dot.r, 0, TAU);
-		c.fill();
-	}
-
-	// Names, busiest first. One that would cover another stays out until there is room.
-	const taken = [];
-	c.font = "600 13px Inter, sans-serif";
-	c.textAlign = "center";
-	c.globalAlpha = 1;
-	c.lineJoin = "round";
-	for (const dot of over ? [over, ...named.filter((one) => one !== over && beside.has(one))] : named.slice(0, 18 * zoomed.k ** 2)) {
-		const half = c.measureText(dot.name).width / 2 + 4;
-		const y = dot.sy - dot.r - 6;
-		if (dot.sx - half < 0 || dot.sx + half > w || y < 14 || y > h) continue;
-		if (taken.some((box) => Math.abs(box.x - dot.sx) < box.half + half && Math.abs(box.y - y) < 17)) continue;
-		taken.push({ x: dot.sx, y, half });
-		c.strokeStyle = PAPER;
-		c.lineWidth = 4;
-		c.strokeText(dot.name, dot.sx, y);
-		c.fillStyle = INK;
-		c.fillText(dot.name, dot.sx, y);
-	}
 }
 
-const TAU = Math.PI * 2;
+/* ========== The network grows ========== */
+const tiesStage = document.querySelector("#ties-scene .stage");
+const tiesSteps = [...document.querySelectorAll("#ties-scene .step")];
+const tiesDecades = tiesSteps.map((step) => step.querySelector("h3").textContent);
+const grown = createNetwork(tiesStage.querySelector("canvas"), true);
+let shownTies = null;
 
+addScene({
+	stage: tiesStage,
+	steps: tiesSteps,
+	create(scene) {
+		grown.redraw();
+		return (_, grow) => {
+			const name = tiesDecades[scene.step];
+			if (!grow || name === shownTies) return;
+			grown.show(name);
+			if (!shownTies) grown.wake();
+			shownTies = name;
+		};
+	},
+});
+
+/* ========== The ending ========== */
+addScene({ stage: document.querySelector("#ending-chart-container"), create: createEnding, pace: () => [1800, d3.easeCubicInOut] });
+
+// The share of the biggest genre against the share of artists with a collaboration
+function createEnding() {
+	const { svg, width, height } = createChart("#ending-chart-container");
+	const small = width < 520;
+	const biggest = names.map((name, i) => {
+		const { count } = tracksByDecadeData.find((d) => d.decade === name);
+		return (100 * genreData.find((d) => d.decade === name).count) / count;
+	});
+	const tied = names.map((name) => {
+		const { nodes } = graphOf(name);
+		return (100 * nodes.filter((node) => node.near.length).length) / nodes.length;
+	});
+	const side = small ? 64 : 110;
+	const base = height - 32;
+	const x = d3.scalePoint().domain(names).range([side, width - side]);
+	const y = d3.scaleLinear().domain([0, 100]).range([base, 24]);
+
+	svg.append("line").attr("x1", side).attr("x2", width - side).attr("y1", base).attr("y2", base).attr("stroke", QUIET);
+	svg.append("g")
+		.selectAll("text")
+		.data(names)
+		.join("text")
+		.attr("class", "decade-label")
+		.attr("x", (d) => x(d))
+		.attr("y", base + 22)
+		.attr("opacity", (_, i) => (x.step() < 44 && i % (x.step() < 24 ? 5 : 2) ? 0 : 1))
+		.text((d) => d);
+
+	const line = d3.line().x((_, i) => x(names[i])).y((d) => y(d)).curve(d3.curveMonotoneX);
+	const reveal = svg.append("clipPath").attr("id", "ending-reveal").append("rect").attr("height", height);
+	const ends = [];
+	for (const [values, color, name, at] of [
+		[biggest, "#3f6f9b", ["Songs in the", "biggest genre"], 7],
+		[tied, "#b9607a", ["Artists who share", "a song with another"], 3],
+	]) {
+		svg.append("path")
+			.attr("clip-path", "url(#ending-reveal)")
+			.attr("fill", "none")
+			.attr("stroke", color)
+			.attr("stroke-width", 4)
+			.attr("stroke-linecap", "round")
+			.attr("d", line(values));
+		for (const [i, anchor, shift] of [[0, "end", -14], [names.length - 1, "start", 14]]) {
+			const end = svg.append("g").attr("transform", `translate(${x(names[i])},${y(values[i])})`);
+			end.append("circle").attr("r", 6).attr("fill", color);
+			end.append("text").attr("class", "ending-value").attr("x", shift).attr("dy", "0.34em").attr("text-anchor", anchor).text(`${Math.round(values[i])}%`);
+			ends.push([end, i]);
+		}
+		const words = small ? name : [name.join(" ")];
+		const label = svg.append("text").attr("class", "ending-name").attr("text-anchor", "middle");
+		label
+			.selectAll("tspan")
+			.data(words)
+			.join("tspan")
+			.attr("x", x(names[at]))
+			.attr("dy", (_, i) => i * 18)
+			.text((d) => d);
+		// It stands on the highest point of the line below it
+		const reach = Math.ceil(label.node().getBBox().width / 2 / x.step());
+		label.attr("y", y(d3.max(values.slice(Math.max(0, at - reach), at + reach + 1))) - 18 * words.length);
+	}
+	return (_, grow) => {
+		reveal.attr("width", width * grow);
+		for (const [end, i] of ends) end.attr("opacity", i ? clamp(grow * 8 - 7) : clamp(grow * 4));
+	};
+}
+
+/* ========== Explorer ========== */
+const explorer = createNetwork(view);
 const zoom = d3
 	.zoom()
 	.scaleExtent([1, 8])
 	// The wheel alone and one finger keep scrolling the page.
 	.filter((event) => (event.type === "wheel" ? event.ctrlKey || event.metaKey : event.touches ? event.touches.length > 1 : !event.button))
-	.on("zoom", (event) => {
-		zoomed = event.transform;
-		if (dots.length) draw();
-	});
+	.on("zoom", (event) => explorer.zoom(event.transform));
 d3.select(view).call(zoom);
 view.style.touchAction = "pan-y"; // d3 turns page scrolling off here
 
 function point(event) {
 	const box = view.getBoundingClientRect();
-	const [x, y] = [event.clientX - box.x, event.clientY - box.y];
-	const found = d3.least(dots, (dot) => Math.hypot(dot.sx - x, dot.sy - y));
-	const next = found && Math.hypot(found.sx - x, found.sy - y) < Math.max(14, found.r + 4) ? found : null;
-	if (next === over) return;
-	over = next;
-	draw();
+	explorer.point(event.clientX - box.x, event.clientY - box.y);
 }
 view.addEventListener("pointermove", (event) => event.pointerType === "mouse" && point(event));
 view.addEventListener("click", point);
-view.addEventListener("pointerleave", (event) => {
-	if (event.pointerType !== "mouse" || !over) return;
-	over = null;
-	draw();
-});
+view.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && explorer.point());
 
 const once = (element, rootMargin, act) =>
 	new IntersectionObserver(
@@ -228,12 +377,7 @@ const once = (element, rootMargin, act) =>
 		{ rootMargin }
 	).observe(element);
 
-once(view, "0px 0px -20% 0px", () => {
-	seen = true;
-	weave();
-});
-addEventListener("resize", () => {
-	if (seen) draw();
-});
+once(view, "0px 0px -20% 0px", explorer.wake);
+addEventListener("resize", explorer.redraw);
 
 choose(chosen);

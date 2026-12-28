@@ -7,8 +7,8 @@ const rows = file =>
 	readFileSync(path.join(__dirname, "../data", file), "utf8").trim().split(/\r?\n/).slice(1).map(row => row.split(","));
 
 // Moves the text beside a chart until the given step is the one being read
-const read = (page, scene, step) =>
-	page.locator(`${scene} .step`).nth(step).evaluate(element => {
+const read = (page, scene, step, kind = ".step") =>
+	page.locator(`${scene} ${kind}`).nth(step).evaluate(element => {
 		const box = element.getBoundingClientRect();
 		scrollBy({ top: box.top + box.height / 2 - innerHeight / 2, behavior: "instant" });
 	});
@@ -102,6 +102,121 @@ test("each feature step lights its own line", async ({ page }) => {
 		await read(page, "#features-scene", i);
 		const name = (await steps.nth(i).locator("h3").textContent()).toLowerCase();
 		await expect(page.locator('.line-name[font-weight="700"]')).toHaveText(name);
+	}
+});
+
+// Counts the separate shapes on a canvas, all of them or only the grey ones
+const countShapes = (canvas, onlyGrey) => {
+	const { width, height } = canvas;
+	const { data } = canvas.getContext("2d").getImageData(0, 0, width, height);
+	const isGrey = i => [168, 165, 157].every((part, k) => data[i + k] === part);
+	const filled = Uint8Array.from({ length: width * height }, (_, i) => data[i * 4 + 3] > 127 && (!onlyGrey || isGrey(i * 4)));
+	let count = 0;
+	for (let start = 0; start < filled.length; start++) {
+		const open = [start];
+		let size = 0;
+		while (open.length) {
+			const at = open.pop();
+			if (!filled[at]) continue;
+			filled[at] = 0;
+			size++;
+			open.push(at - 1, at + 1, at - width, at + width);
+		}
+		if (size > 3) count++; // less is a stray pixel at the edge of a shape
+	}
+	return count;
+};
+
+test("every hundred songs are one dot, until the dots become the bars", async ({ page }) => {
+	const songs = rows("tracks_by_decade.csv").slice(1).map(([, count]) => Number(count));
+	const dots = songs.map(count => Math.round(count / 100));
+	const sum = all => all.reduce((a, b) => a + b);
+	const said = page.locator("#genres-scene .beat.is-on");
+	const canvas = page.locator(".dots");
+	const bars = page.locator("#genre-bar-chart-container svg");
+	const text = value => value.toLocaleString("en");
+
+	await read(page, "#genres-scene", 0, ".beat");
+	await expect.poll(() => canvas.evaluate(countShapes)).toBe(1);
+	await expect(bars).toHaveAttribute("opacity", "0");
+
+	await read(page, "#genres-scene", 1, ".beat");
+	await expect(said).toContainText(`${text(songs[0])} songs, so ${dots[0]} dots.`);
+	await expect.poll(() => canvas.evaluate(countShapes)).toBe(dots[0]);
+
+	await read(page, "#genres-scene", 2, ".beat");
+	await expect(said).toContainText(`${text(songs[9])} songs, so ${text(dots[9])} dots.`);
+	await expect(said).toContainText(`${Math.round(songs[9] / songs[0])} times as many`);
+
+	await read(page, "#genres-scene", 3, ".beat");
+	await expect(said).toContainText(`${text(sum(songs))} songs.`);
+	await expect.poll(() => canvas.evaluate(countShapes)).toBe(sum(dots));
+
+	await read(page, "#genres-scene", 0);
+	await expect.poll(() => canvas.evaluate(countShapes)).toBe(0);
+	await expect(bars).toHaveAttribute("opacity", "1");
+});
+
+test("each wave is as high as its genre was at its peak", async ({ page }) => {
+	const tracks = Object.fromEntries(rows("tracks_by_decade.csv"));
+	const peak = genre =>
+		Math.round(Math.max(...rows("genre_counts.csv").filter(row => row[1] === genre).map(([decade, , count]) => (100 * count) / tracks[decade])));
+	const labels = page.locator('#waves-chart-container .wave-peak:not([opacity="0"])');
+	const all = ["tango", "classic bollywood", "adult standards", "rock", "pop"];
+
+	for (const [i, genres] of [[], ["tango"], ["classic bollywood"], ["jazz"], ["rock"], ["pop"], all].entries()) {
+		await read(page, "#waves-scene", i);
+		await expect(labels).toHaveText(genres.map(genre => `${genre} ${peak(genre)}%`));
+	}
+});
+
+test("the story of the network and the ending show the numbers in the data", async ({ page }) => {
+	const artists = JSON.parse(readFileSync(path.join(__dirname, "../data/decade_artists.json"), "utf8"));
+	const known = new Set(rows("network_nodes.csv").map(([id]) => id));
+	const pairs = rows("network_edges.csv");
+	const networkOf = decade => {
+		const ids = new Set(artists[decade].filter(id => known.has(id)));
+		const links = pairs.filter(([a, b]) => ids.has(a) && ids.has(b));
+		return { links: links.length, artists: ids.size, tied: new Set(links.flatMap(([a, b]) => [a, b])).size };
+	};
+
+	for (const step of await page.locator("#ties-scene .step").all()) {
+		const { links } = networkOf(await step.locator("h3").textContent());
+		await expect(step.locator(".find")).toHaveText(`${links.toLocaleString("en")} collaborations.`);
+	}
+	// Artists without a collaboration are grey dots in a ring around the others
+	for (const [step, decade] of [[0, "1920s"], [1, "1950s"]]) {
+		await read(page, "#ties-scene", step);
+		const network = networkOf(decade);
+		await expect.poll(() => page.locator("#ties-scene canvas").evaluate(countShapes, true)).toBe(network.artists - network.tied);
+	}
+
+	const tracks = Object.fromEntries(rows("tracks_by_decade.csv"));
+	const biggest = decade => (100 * Math.max(...rows("genre_counts.csv").filter(row => row[0] === decade).map(row => row[2]))) / tracks[decade];
+	const tied = decade => (100 * networkOf(decade).tied) / networkOf(decade).artists;
+	await expect(page.locator(".ending-value")).toHaveText(
+		[biggest("1920s"), biggest("2020s"), tied("1920s"), tied("2020s")].map(value => `${Math.round(value)}%`)
+	);
+});
+
+test("the network rests once it is out of sight", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	const picture = () => page.locator("#ties-scene canvas").evaluate(canvas => canvas.toDataURL());
+	const moved = async () => {
+		const before = await picture();
+		await page.waitForTimeout(150);
+		return before !== (await picture());
+	};
+	await read(page, "#ties-scene", 4);
+	await expect.poll(moved).toBe(true);
+	await page.locator(".network canvas").evaluate(element => element.scrollIntoView({ behavior: "instant" }));
+	await expect.poll(moved, { timeout: 2000 }).toBe(false); // left alone it moves for five seconds
+});
+
+test("no chart runs off a narrow screen", async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	for (const part of [".stage", ".chart-head", ".chart svg"]) {
+		await expect.poll(() => page.locator(part).evaluateAll(all => Math.max(...all.map(element => element.getBoundingClientRect().right)))).toBeLessThanOrEqual(320);
 	}
 });
 
