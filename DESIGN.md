@@ -26,7 +26,6 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   cards, the agent windows, the chip and the database, and looked like any
   robot mascot. A portrait of Quan on the computer screen looked worse. Each
   drawing now shows what the object does: message lines, a prompt, a button.
-  The GitHub cat is the only character.
 - **Status deck.** A small closed fan of cards in the corner says what Quan is
   doing now. Closed, it is only shapes: the current card in black with its line
   drawing (moon, mug, laptop, game controller) and one white card leaning out
@@ -64,11 +63,18 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   out, the new ones spring up, the note stretches to fit and re-lands at the
   other tilt, so each project gets its own note. It hides as soon as the
   pointer leaves; a host reached within 150ms still morphs. Mouse only.
-- **GitHub cat.** It leans on the rule above the repo list, always visible,
-  so it never covers the text. Its eyes follow the pointer. Picking a repo
-  makes it duck behind the rule and come back in that repo's outfit with a
-  one-line comment; clicking or tapping the cat walks through the repos.
-  It sleeps until GitHub answers. Day counts use the cursor tag.
+- **A year on GitHub.** Every day of the past year is an inked block on one slab,
+  as tall as its count, so a busy autumn rises like a skyline. The busiest day is
+  the only yellow one, with its number by hand. It is an object, like the passes
+  and the postcard. A ring-bound notebook with folders and a talking cat felt
+  childish, and a plain bar chart after it looked poor: half of it was empty. The
+  blocks land week by week, once, and the cursor tag gives each day's count. On
+  phones the recent months fill the screen and the rest runs off its left edge.
+  The four latest repos stand under it, each with its last push by hand over
+  the name. When GitHub refuses the list, four known repos show without dates
+  and the heading stops calling them the latest. Forks stay out, because the title says
+  "my work". The drawing and the repos load apart, so GitHub's request limit on
+  one cannot hide the other.
 - **Study ruler.** Study and work ran side by side for years, and a list hides
   that. Paper strips lie under a ruler, to scale, one track per month. Study
   strips use the section's ink, work strips the yellow of the Worked band

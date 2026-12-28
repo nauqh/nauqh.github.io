@@ -300,7 +300,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
-		document.querySelector(".github__grid"),
 		document.querySelector(".building__name"),
 		document.querySelector(".building__mount"),
 		document.querySelector(".archive__table"),
@@ -329,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			}));
 		}
 	}
-	for (const paper of document.querySelectorAll(".about__portrait, .building__mount, .github__grid, .error__card")) {
+	for (const paper of document.querySelectorAll(".about__portrait, .building__mount, .error__card")) {
 		paper.dataset.reveal = "paper";
 	}
 
@@ -371,7 +370,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".about__postmark, .ruler, .stack__art, .roles > li").forEach((el) => {
+	document.querySelectorAll(".about__postmark, .ruler, .github__year, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
@@ -1303,108 +1302,23 @@ document.addEventListener("DOMContentLoaded", function () {
 	const USERNAME = "nauqh";
 	const GITHUB_URL = `https://github.com/${USERNAME}`;
 	const statsEl = document.getElementById("githubStats");
+	const yearEl = document.getElementById("githubYear");
 	const reposEl = document.getElementById("githubRepos");
-	if (!statsEl || !reposEl) return;
+	if (!statsEl || !yearEl || !reposEl) return;
 
-	const cat = document.querySelector(".github__cat");
-	const speech = document.querySelector(".github__speech");
-	const pupils = cat.querySelector(".cat__pupils");
-	const book = cat.closest(".github__grid");
-	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-	const GREETING = "Pick a repo and I’ll tell you about it.";
-	let picked = null;
-	let duck;
-
-	function lookAt(clientX, clientY) {
-		if (reduced.matches) return;
-		const box = pupils.ownerSVGElement.getBoundingClientRect();
-		const x = clientX - box.left - box.width / 2;
-		const y = clientY - box.top - box.height / 2;
-		const distance = Math.hypot(x, y, box.width / 4);
-		pupils.setAttribute("transform", `translate(${4 * x / distance} ${3 * y / distance})`);
-	}
-
-	book.addEventListener("pointermove", event => {
-		if (event.pointerType !== "touch") lookAt(event.clientX, event.clientY);
-	});
-	book.addEventListener("pointerleave", () => pupils.removeAttribute("transform"));
-
-	function speak(link) {
-		if (cat.disabled || picked === link) return;
-		picked?.classList.remove("is-picked");
-		link?.classList.add("is-picked");
-		picked = link;
-		speech.textContent = link?.dataset.comment || GREETING;
-		// Change hats out of sight. Moving on quickly keeps the cat down until you settle.
-		clearTimeout(duck);
-		cat.classList.add("is-ducked");
-		duck = setTimeout(() => {
-			for (const look of cat.querySelectorAll(".cat__look")) {
-				look.classList.toggle("is-on", look.dataset.look === link?.dataset.look);
-			}
-			cat.classList.remove("is-ducked");
-		}, reduced.matches ? 0 : 130);
-	}
-
-	document.addEventListener("keydown", event => {
-		if (event.key === "Escape") speak(null);
-	});
-
-	// Touch has no hover, so tapping the cat walks through the repos.
-	cat.addEventListener("click", () => {
-		const link = picked?.nextElementSibling || reposEl.firstElementChild;
-		if (!link) return;
-		speak(link);
-		const row = link.getBoundingClientRect();
-		lookAt(row.left, row.top + row.height / 2);
-	});
-
-	// The portfolio repo + auto-generated profile repo are excluded. Everything
-	// rendered here comes from PUBLIC GitHub data only - no private work leaks in.
-	const EXCLUDED = new Set(["nauqh", "nauqh.github.io"]);
-	const MONTHS = [
-		"Jan",
-		"Feb",
-		"Mar",
-		"Apr",
-		"May",
-		"Jun",
-		"Jul",
-		"Aug",
-		"Sep",
-		"Oct",
-		"Nov",
-		"Dec",
-	];
-	const LEVEL_COLORS = [
-		"#EDE9FE",
-		"#C4B5FD",
-		"#A78BFA",
-		"#8B5CF6",
-		"#6D28D9",
-	];
-	const LANG_COLORS = {
-		Python: "#3572A5",
-		TypeScript: "#3178c6",
-		JavaScript: "#f1e05a",
-		CSS: "#563d7c",
-		HTML: "#e34c26",
-		Java: "#b07219",
-		"C++": "#f34b7d",
-		C: "#555555",
-		Shell: "#89e051",
-		Dockerfile: "#384d54",
-		"Jupyter Notebook": "#DA5B0B",
-		R: "#198CE7",
-		Go: "#00ADD8",
-		Rust: "#dea584",
-		Swift: "#F05138",
-		Kotlin: "#A97BFF",
-		Vue: "#41b883",
-		Svelte: "#ff3e00",
-	};
-
-	statsEl.innerHTML = '<p class="github__loading">Pulling GitHub data…</p>';
+	// The portfolio and profile repos are left out, and so are forks: they are not Quan's work.
+	const EXCLUDED = new Set([USERNAME, "nauqh.github.io"]);
+	// For repos without a description on GitHub, and the list to show when GitHub refuses the request.
+	const SUMMARIES = new Map([
+		["greyfall", "An action RPG built with Phaser."],
+		["fb-agent", "Drafts Facebook posts for an editor to review and schedule."],
+		["alfred", "A Discord bot for sharing a music queue with friends."],
+		["pixel-knight", "A pixel island in the VS Code sidebar that reacts to errors in your code."],
+	]);
+	const count = (n) => `${n.toLocaleString("en")} contribution${n === 1 ? "" : "s"}`;
+	// Dates arrive as YYYY-MM-DD, which JavaScript reads as UTC.
+	const monthOf = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
+	const dayOf = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 	function escapeHtml(str) {
 		return String(str).replace(
@@ -1419,220 +1333,121 @@ document.addEventListener("DOMContentLoaded", function () {
 				})[c],
 		);
 	}
-	function langColor(lang) {
-		return LANG_COLORS[lang] || "#8B5CF6";
-	}
-	function parseDate(s) {
-		const [y, m, d] = s.split("-").map(Number);
-		return new Date(y, m - 1, d);
-	}
-	function dayCol(d) {
-		return (d.getDay() + 6) % 7;
-	} // Mon = 0 … Sun = 6
-	function formatDate(iso) {
-		if (!iso) return "";
-		const diff = Date.now() - new Date(iso).getTime();
-		const days = Math.floor(diff / 86400000);
-		if (days < 1) return "today";
-		if (days < 30) return `${days}d ago`;
-		if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-		return `${Math.floor(days / 365)}y ago`;
+
+	function pushedAgo(iso) {
+		const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
+		const [n, unit] = days < 30 ? [days, "day"] : days < 365 ? [Math.floor(days / 30), "month"] : [Math.floor(days / 365), "year"];
+		return new Intl.RelativeTimeFormat("en", { numeric: unit === "day" ? "auto" : "always" }).format(-n, unit);
 	}
 
-	function buildHeatmap(contributions) {
+	// The year as blocks on a slab: weeks run right, days run towards the reader, height is the count.
+	function renderYear({ contributions }) {
+		const rowOf = (date) => (date.getUTCDay() + 6) % 7; // Monday is 0
+		const end = Math.ceil((contributions.length + rowOf(new Date(contributions[0].date))) / 7);
+		// A year touches 53 or 54 weeks. Either way the slab spans the 1400 units edge to edge.
+		const step = 1296 / (end + 0.8);
+		const at = (week, day, height = 0) => [97.5 + (week + 0.4) * step - day * 13, 150 + week * 2.6 + day * 10.5 - height];
+		const face = (fill, ...points) => `<path fill="${fill}" d="M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
+		const block = (w1, w2, d1, d2, base, top, [lid, front, side]) =>
+			face(front, at(w1, d2, base), at(w2, d2, base), at(w2, d2, top), at(w1, d2, top)) +
+			face(side, at(w2, d2, base), at(w2, d1, base), at(w2, d1, top), at(w2, d2, top)) +
+			face(lid, at(w1, d1, top), at(w2, d1, top), at(w2, d2, top), at(w1, d2, top));
+
+		const active = contributions.filter((day) => day.count);
+		const total = active.reduce((sum, day) => sum + day.count, 0);
+		const busiest = active.reduce((best, day) => (day.count > best.count ? day : best), { count: 0 });
 		const weeks = [];
+		const months = [];
+		let note = "";
 		for (const day of contributions) {
-			const date = parseDate(day.date);
-			const row = dayCol(date);
-			if (!weeks.length || row === 0) weeks.push([]);
-			weeks.at(-1).push({ date, row, day });
+			const date = new Date(day.date);
+			const row = rowOf(date);
+			if (!weeks.length || row === 0) weeks.push("");
+			const week = weeks.length - 1;
+			const label = `${dayOf.format(date)}: ${count(day.count)}`;
+			const height = 195 * day.count / (busiest.count || 1);
+			const colors = !day.count ? ["#f5f2ff"] : day === busiest ? ["#fff1b8", "#ffd24a", "#d9a514"] : ["#c4b5fd", "#8b5cf6", "#5b21b6"];
+			const [w1, w2, d1, d2] = [week + 0.1, week + 0.9, row + 0.1, row + 0.9];
+			weeks[week] += `<g class="github__day" data-cursor="${label}">${day.count
+				? block(w1, w2, d1, d2, 0, height, colors)
+				: face(colors[0], at(w1, d1), at(w2, d1), at(w2, d2), at(w1, d2))}</g>`;
+			if (date.getUTCDate() === 1 && week < end - 2) {
+				const [x, y] = at(week, 7, -46);
+				months.push(`<text x="${x}" y="${y}">${monthOf.format(date)}</text>`);
+			}
+			if (day === busiest) {
+				const [x, y] = at(week + 0.5, row + 0.5, height + 16);
+				note = `<text class="github__note" x="${x}" y="${y}" text-anchor="${week > 26 ? "end" : "start"}">${day.count} on ${dayOf.format(date).replace(/ \d+$/, "")}, my busiest day</text>`;
+			}
 		}
 
-		const half = Math.ceil(weeks.length / 2);
-		const columns = weeks.map((week, i) => {
-			const first = week[0].date;
-			const month = first.getDate() <= 7 && week[0].row === 0
-				? MONTHS[first.getMonth()] : "";
-			const cells = week.map(({ date, row, day }) => {
-				const label = `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}: ${day.count} contribution${day.count === 1 ? "" : "s"}`;
-				return `<span class="gh-cell" data-cursor="${escapeHtml(label)}" style="grid-row:${row + 2};background:${LEVEL_COLORS[day.level]}"></span>`;
-			}).join("");
-			return `<div class="gh-week${i < half && i >= half - 2 ? " gh-week--edge" : ""}">
-				<span class="gh-month">${month}</span>${cells}
-			</div>`;
-		}).join("");
-		const axis = `<div class="gh-axis"><span>Mon</span><span>Wed</span><span>Fri</span></div>`;
-		return `<div class="gh-heat" aria-hidden="true" style="--half:${half}">
-			${axis}${columns}${axis}
-		</div>`;
+		statsEl.textContent = `${count(total)} in the past year, on ${active.length} different days. Every block is one day.`;
+		yearEl.innerHTML = `<svg viewBox="0 0 1400 440" role="img" aria-label="Contributions per day over the past year.${busiest.count ? ` The busiest day was ${dayOf.format(new Date(busiest.date))}, with ${count(busiest.count)}.` : ""}">
+			${block(-0.4, end + 0.4, -0.4, 7.4, -20, 0, ["white", "#181520", "#181520"])}
+			${weeks.map((days, i) => `<g class="github__week" style="--i: ${i}">${days}</g>`).join("")}
+			${months.join("")}${note}
+		</svg>`;
 	}
 
-	function computeStats(contributions) {
-		let total = 0,
-			active = 0,
-			longest = 0,
-			run = 0;
-		for (const c of contributions) {
-			if (c.count > 0) {
-				active++;
-				total += c.count;
-				run++;
-				if (run > longest) longest = run;
-			} else run = 0;
-		}
-		let current = 0;
-		for (let i = contributions.length - 1; i >= 0; i--) {
-			if (contributions[i].count > 0) current++;
-			else break;
-		}
-		return { total, active, longest, current };
-	}
-
-	function renderStats(contributions) {
-		const s = computeStats(contributions);
-		statsEl.innerHTML = `
-			<div class="gh-stats">
-				<div><strong>${s.total.toLocaleString()}</strong> contributions in the past year</div>
-				<a href="${GITHUB_URL}" target="_blank" rel="noopener">@${USERNAME} <span aria-hidden="true">↗</span></a>
-			</div>
-			${buildHeatmap(contributions)}
-			<div class="gh-legend">
-				less
-				${LEVEL_COLORS.map(c => `<span style="background:${c}"></span>`).join("")}
-				more
-			</div>
-			<div class="gh-streaks">
-				<div><strong>${s.active}</strong> active days</div>
-				<div><strong>${s.longest}d</strong> longest streak</div>
-				<div><strong>${s.current}d</strong> current streak</div>
-			</div>`;
-	}
-
-	function renderRepos(repos) {
-		const summaries = new Map([
-			["greyfall", "An action RPG built with Phaser."],
-			["fb-agent", "Drafts Facebook posts for an editor to review and schedule."],
-			["alfred", "A Discord bot for sharing a music queue with friends."],
-		]);
-		const comments = new Map([
-			["greyfall", "I’d rest at the bonfire before exploring Aurum."],
-			["fb-agent", "I draft Facebook posts. An editor checks them before they go live."],
-			["alfred", "My turn to pick a song for the Discord queue."],
-			["developer-portfolios", "Looking for portfolio ideas? I’d start here."],
-			["ti", "Stuck on a lesson? Ask T.i. in Discord."],
-		]);
-		reposEl.innerHTML = repos.map(r => {
-			const description = r.description || summaries.get(r.name);
-			return `
-			<a class="github__repo" href="${GITHUB_URL}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"
-				data-look="${comments.has(r.name) ? r.name : "curious"}"
-				data-comment="${escapeHtml(comments.get(r.name) || `Let’s peek inside ${r.name}. Last push: ${formatDate(r.pushed_at)}.`)}">
-				<svg class="github__folder" viewBox="0 0 44 36" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-					<path fill="var(--folder)" d="M3 32V4q0-2 2-2h11l5 5h17q2 0 2 2v23z"/>
-					<path class="github__paper" fill="white" d="M7 30V10h28v20z"/>
-					<path fill="var(--folder)" d="M3 33 1 15h42l-3 18z"/>
-				</svg>
-				<div class="github__repo-info">
-					<strong>${escapeHtml(r.name)}</strong>
-					${r.stargazers_count ? `<span>★ ${Number(r.stargazers_count)}</span>` : ""}
-					${r.forks_count ? `<span>${Number(r.forks_count)} ${r.forks_count === 1 ? "fork" : "forks"}</span>` : ""}
+	function renderRepos(all) {
+		reposEl.innerHTML = all
+			.filter((repo) => !repo.fork && !EXCLUDED.has(repo.name))
+			.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+			.slice(0, 4)
+			.map((repo) => {
+				const description = repo.description || SUMMARIES.get(repo.name);
+				return `
+				<li><a class="github__repo" href="${GITHUB_URL}/${encodeURIComponent(repo.name)}" target="_blank" rel="noopener">
+					${repo.pushed_at ? `<time datetime="${escapeHtml(repo.pushed_at)}">${pushedAgo(repo.pushed_at)}</time>` : ""}
+					<strong>${escapeHtml(repo.name)}</strong>
 					${description ? `<p>${escapeHtml(description)}</p>` : ""}
-				</div>
-				<span class="github__language">${r.language ? `<span style="background:${langColor(r.language)}"></span>${escapeHtml(r.language)}` : ""}</span>
-				<span class="github__updated">${formatDate(r.pushed_at)}</span>
-				<span class="github__repo-arrow" aria-hidden="true">↗</span>
-			</a>`;
-		}).join("");
-
-		cat.disabled = !repos.length;
-		if (repos.length) speech.textContent = GREETING;
-
-		for (const link of reposEl.querySelectorAll("a")) {
-			link.addEventListener("pointerenter", event => {
-				if (event.pointerType !== "touch") speak(link);
-			});
-			link.addEventListener("pointerleave", event => {
-				if (!reposEl.contains(event.relatedTarget)) speak(reposEl.querySelector(":focus-visible"));
-			});
-			link.addEventListener("focus", () => {
-				if (link.matches(":focus-visible")) speak(link);
-			});
-			link.addEventListener("blur", () => speak(null));
-		}
+					${repo.language ? `<small>${escapeHtml(repo.language)}</small>` : ""}
+				</a></li>`;
+			}).join("");
 	}
 
-	const CACHE_KEY = "gh-panel-cache-v1";
 	const CACHE_TTL = 60 * 60 * 1000; // 1h - avoids re-hitting the GitHub API on every page load
 
-	function readCache() {
+	function readCache(key) {
 		try {
-			const parsed = JSON.parse(localStorage.getItem(CACHE_KEY));
-			if (!parsed || !parsed.contributions || !parsed.repos) return null;
-			return parsed;
+			return JSON.parse(localStorage.getItem(key));
 		} catch {
 			return null;
 		}
 	}
 
-	function writeCache(contributions, repos) {
-		try {
-			localStorage.setItem(
-				CACHE_KEY,
-				JSON.stringify({ contributions, repos, savedAt: Date.now() }),
-			);
-		} catch {
-			// storage unavailable/full - caching is a nice-to-have, skip silently
-		}
-	}
-
-	function renderFrom(contributions, repos) {
-		renderStats(contributions);
-		renderRepos(
-			[...repos]
-				.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-				.slice(0, 4),
-		);
-	}
-
-	async function load() {
-		const cached = readCache();
+	// Each source loads alone: GitHub limits repo requests per network, and that must not hide the drawing.
+	async function load(key, url, render, fail) {
+		const cached = readCache(key);
 		if (cached && Date.now() - cached.savedAt < CACHE_TTL) {
-			renderFrom(cached.contributions, cached.repos);
+			render(cached.data);
 			return;
 		}
-
 		try {
-			const [contribRes, reposRes] = await Promise.all([
-				fetch(
-					`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`,
-				),
-				fetch(
-					`https://api.github.com/users/${USERNAME}/repos?sort=pushed&per_page=100&type=public`,
-				),
-			]);
-			if (!contribRes.ok || !reposRes.ok)
-				throw new Error("GitHub API error");
-			const contrib = await contribRes.json();
-			const repos = (await reposRes.json()).filter(
-				(r) => r && !EXCLUDED.has(r.name),
-			);
-			if (!contrib.contributions || !contrib.contributions.length)
-				throw new Error("no contributions");
-
-			writeCache(contrib.contributions, repos);
-			renderFrom(contrib.contributions, repos);
-		} catch (err) {
-			if (cached) {
-				renderFrom(cached.contributions, cached.repos);
-				return;
+			const response = await fetch(url);
+			if (!response.ok) throw new Error("GitHub API error");
+			const data = await response.json();
+			render(data);
+			try {
+				localStorage.setItem(key, JSON.stringify({ data, savedAt: Date.now() }));
+			} catch {
+				// storage unavailable/full - caching is a nice-to-have, skip silently
 			}
-			statsEl.textContent = "GitHub activity is unavailable right now.";
-			reposEl.innerHTML = "";
-			speech.textContent = "GitHub isn’t answering, so I’m staying in bed.";
+		} catch {
+			if (cached) render(cached.data);
+			else fail();
 		}
 	}
 
-	load();
+	load("gh-year-v2", `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`, renderYear, () => {
+		yearEl.remove();
+		statsEl.textContent = "The activity drawing didn’t load. My code is still on GitHub.";
+	});
+	load("gh-repos-v2", `https://api.github.com/users/${USERNAME}/repos?sort=pushed&per_page=100&type=public`, renderRepos, () => {
+		// Without dates the list cannot claim to be the latest.
+		document.getElementById("githubReposTitle").textContent = "some of my repos";
+		renderRepos([...SUMMARIES.keys()].map((name) => ({ name })));
+	});
 });
 
 /*=============== CURSOR TAG ===============*/
