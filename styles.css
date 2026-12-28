@@ -999,6 +999,41 @@ html:not(.js) :is(.prelude, .beat, .stage, #tempo, #charts-container, #ending > 
 }
 
 /* ========== Footer ========== */
+#sources {
+	padding-block: clamp(3rem, 12svh, 7rem) 2rem;
+}
+
+.sources {
+	columns: 20rem;
+	column-gap: clamp(2rem, 5vw, 5rem);
+	margin-top: 2rem;
+}
+
+.sources section {
+	break-inside: avoid;
+	padding-bottom: 2.25rem;
+}
+
+.sources h3 {
+	font-size: 1.25rem;
+	letter-spacing: -0.015em;
+}
+
+.sources ul {
+	list-style: none;
+}
+
+.sources li {
+	margin-top: 0.625rem;
+	color: var(--quiet);
+	font-size: 1rem;
+	line-height: 1.45;
+}
+
+.sources :is(a, cite) {
+	color: var(--ink);
+}
+
 .footer {
 	width: var(--page);
 	margin-inline: auto;
