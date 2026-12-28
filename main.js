@@ -61,15 +61,20 @@ function createChart(container) {
 }
 
 /* ========== Scroll ========== */
-// Every chart is drawn from two numbers: how far it has come into view (0 to 1),
-// and the step the reader is at (0, 1, 2, with the way in between).
-const scenes = [];
+// The same smooth scrolling as on the homepage. Without the library the page scrolls as usual.
+const lenis =
+	window.Lenis &&
+	new Lenis({
+		autoRaf: true,
+		duration: 1.2,
+		easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+		smoothWheel: !calm.matches,
+		touchMultiplier: 1.5,
+	});
 
-// The chart rests around each step and changes halfway to the next one.
-function rest(position) {
-	const step = Math.floor(position);
-	return step + ease(clamp((position - step - 0.25) / 0.5));
-}
+// Every chart is drawn from two numbers: the step the reader is at (0, 1, 2, with the
+// way in between), and how far the chart has grown (0 to 1).
+const scenes = [];
 
 function positionOf({ stage, steps, track, count }) {
 	if (track) {
@@ -92,27 +97,39 @@ function update(force) {
 	for (const scene of scenes) {
 		const box = scene.stage.getBoundingClientRect();
 		if (!force && (box.bottom < 0 || box.top > innerHeight)) continue;
-		const grow = ease(clamp(((innerHeight - box.top) / box.height - 0.35) / 0.6));
-		const position = positionOf(scene);
-		scene.steps?.forEach((step, i) => step.classList.toggle("is-on", i === Math.round(position)));
-		const key = `${grow.toFixed(4)} ${rest(position).toFixed(4)}`;
-		if (key === scene.key && !force) continue;
-		scene.key = key;
-		scene.draw(rest(position), grow);
+		const step = Math.round(positionOf(scene));
+		scene.steps?.forEach((element, i) => element.classList.toggle("is-on", i === step));
+		const grow = scene.grow || Number((innerHeight - box.top) / box.height > 0.45);
+		if (!force && step === scene.step && grow === scene.grow) continue;
+		Object.assign(scene, { step, grow });
+		play(scene, force || calm.matches ? 0 : 700);
 	}
+}
+
+// The scroll only picks the step. The change always plays to its end, so a chart never rests
+// on a shape between two steps that is not in the data.
+function play(scene, duration) {
+	const from = scene.shown ?? [scene.step, 0];
+	const between = d3.interpolateArray(from, [scene.step, scene.grow]);
+	const show = (t) => {
+		scene.shown = [...between(t)];
+		scene.draw(...scene.shown);
+	};
+	const stage = d3.select(scene.stage);
+	stage.interrupt("scene");
+	if (duration) stage.transition("scene").duration(duration).ease(d3.easeCubicOut).tween("scene", () => show);
+	else show(1);
 }
 
 // Scrolls the page to the place where a scene shows the given step
 function goTo(scene, step) {
-	const behavior = calm.matches ? "auto" : "smooth";
-	if (scene.track) {
-		const box = scene.track.getBoundingClientRect();
-		const length = box.height - scene.stage.clientHeight;
-		scrollTo({ top: scrollY + box.top + (length * step) / (scene.count - 1), behavior });
-	} else {
-		const box = scene.steps[step].getBoundingClientRect();
-		scrollBy({ top: box.top + box.height / 2 - innerHeight * (stacked.matches ? 0.75 : 0.5), behavior });
-	}
+	const box = (scene.track ?? scene.steps[step]).getBoundingClientRect();
+	const way = scene.track
+		? ((box.height - scene.stage.clientHeight) * step) / (scene.count - 1)
+		: box.height / 2 - innerHeight * (stacked.matches ? 0.75 : 0.5);
+	const top = scrollY + box.top + way;
+	if (lenis) lenis.scrollTo(top, { immediate: calm.matches });
+	else scrollTo({ top, behavior: calm.matches ? "auto" : "smooth" });
 }
 
 /* ========== Tooltip ========== */
@@ -301,7 +318,9 @@ function createGenreChart(scene) {
 		const from = Math.floor(position);
 		const to = Math.min(LAST, from + 1);
 		const t = position - from;
-		const split = clamp(position - 1); // 0: one bar per decade, 1: one per genre
+		const split = position < 1.5 ? 0 : 1; // 0: one bar per decade, 1: one per genre
+		// Between the two the bars sink to the ground and the others rise from it
+		const dip = position > 1 && position < 2 ? Math.abs(3 - 2 * position) : 1;
 		const opened = data.map((_, i) => clamp(1 - Math.abs(position - 3 - i)));
 		const closing = clamp(Math.min(position - 2, LAST - position)); // how far any decade is open
 
@@ -317,7 +336,7 @@ function createGenreChart(scene) {
 			const solid = (position < 1 ? lerp(d.tracks / maxTracks, d.genres / maxGenres, position) : d.genres / maxGenres) * plot;
 			const color = position < 1 ? d3.interpolateRgb("#33a8c7", "#43c6ac")(position) : d3.interpolateRgb("#43c6ac", decadeColors[d.decade])(split);
 			// The bars rise one decade after the other
-			const rise = ease(clamp(grow * 1.8 - (i / decades.length) * 0.8));
+			const rise = ease(clamp(grow * 1.8 - (i / decades.length) * 0.8)) * dip;
 			// While they still are one bar, whole pixels keep the shared top edge sharp
 			const tall = (bar) => (split ? lerp(solid, y(bar.count), split) * rise : Math.round(solid * rise));
 			const group = d3.select(this).attr("fill", color).attr("opacity", lerp(1, lerp(0.28, 1, opened[i]), closing));
@@ -336,7 +355,7 @@ function createGenreChart(scene) {
 			d3.select(values.nodes()[i])
 				.attr("x", (x + end) / 2)
 				.attr("y", base - solid * rise - 9)
-				.attr("opacity", clamp(1 - split * 3) * rise)
+				.attr("opacity", (1 - split) * rise)
 				.text(format(lerp(d.tracks, d.genres, clamp(position))));
 			// Where the names would touch, every second one waits
 			const room = clamp((w - 35) / 3);
@@ -348,7 +367,7 @@ function createGenreChart(scene) {
 				.style("font-weight", opened[i] > 0.5 ? 700 : 500);
 		});
 
-		grid.attr("opacity", split);
+		grid.attr("opacity", split * dip);
 		gridLabels.attr("opacity", 1 - (small ? closing : opened[0])); // the first bars stand where the labels are
 		const step = Math.round(position);
 		title.textContent = ["Tracks by Decade", "Genres by Decade"][step] ?? "Top Genres by Decade";
@@ -368,6 +387,7 @@ function createCenturyCharts(scene) {
 	let shown = 0;
 	let grown = 0;
 	let over = null;
+	let step = 0;
 
 	const draw = () => {
 		drawRadar(shown, grown);
@@ -393,13 +413,18 @@ function createCenturyCharts(scene) {
 	}).on("pointerleave", () => {
 		if (over === null) return;
 		over = null;
-		glide(scrolled);
+		glide(scene.step);
 	});
 
 	return (position, grow) => {
-		svg.interrupt();
-		over = null;
-		scrolled = shown = position;
+		if (scene.step !== step) {
+			// The reader scrolled on, so the borrowed decade goes back
+			step = scene.step;
+			over = null;
+			svg.interrupt();
+		}
+		scrolled = position;
+		if (over === null) shown = position;
 		grown = grow;
 		draw();
 	};

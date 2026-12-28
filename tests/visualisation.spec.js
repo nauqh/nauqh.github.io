@@ -48,6 +48,34 @@ test("the bars turn from tracks into genres and open every decade", async ({ pag
 	await expect(title).toHaveText("Top Genres by Decade");
 });
 
+test("a chart left halfway between two steps still shows real data", async ({ page }) => {
+	const genres = rows("genre_counts.csv");
+	const heights = page.locator("#genre-bar-chart-container g[fill]:nth-child(6) rect"); // the 1970s
+	const measure = () => heights.evaluateAll(all => all.map(bar => Number(bar.getAttribute("height"))));
+	const counts = genres.filter(row => row[0] === "1970s").slice(0, 15).map(row => Number(row[2]));
+
+	for (const [way, expected] of [[0.45, counts.map(() => 1)], [0.55, counts.map(count => count / counts[0])]]) {
+		await page.locator("#genres-scene .step").nth(1).evaluate((step, share) => {
+			const middle = element => element.getBoundingClientRect().top + element.getBoundingClientRect().height / 2;
+			const [from, to] = [middle(step), middle(step.nextElementSibling)];
+			scrollBy({ top: from + (to - from) * share - innerHeight / 2, behavior: "instant" });
+		}, way);
+		await expect.poll(async () => {
+			const all = await measure();
+			return all.map(height => (height / all[0]).toFixed(3));
+		}).toEqual(expected.map(share => share.toFixed(3)));
+	}
+
+	// Radar: between the 1950s and the 1960s
+	await page.locator("#charts-container").evaluate(track => {
+		const box = track.getBoundingClientRect();
+		scrollBy({ top: box.top + (box.height - innerHeight) * 0.34, behavior: "instant" });
+	});
+	await expect(page.locator(".century-decade")).toHaveText("1950s");
+	const audio = rows("decade_audio.csv").find(row => row[0] === "1950s");
+	await expect(page.locator(".axisvalue").first()).toHaveText(Number(audio[7]).toFixed(2));
+});
+
 test("radar, loudness and tempo show the numbers in the data", async ({ page }) => {
 	const audio = rows("decade_audio.csv").slice(1);
 	await page.locator("#audio-tempo-chart-container").scrollIntoViewIfNeeded();

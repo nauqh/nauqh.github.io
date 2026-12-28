@@ -75,6 +75,11 @@ p :is(.sound, .rhythm) {
 	margin-inline: auto;
 }
 
+/* A player under the pointer would swallow the wheel in the middle of a scroll */
+.lenis-smooth iframe {
+	pointer-events: none;
+}
+
 /* ========== Header ========== */
 .header {
 	display: grid;
