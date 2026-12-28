@@ -78,6 +78,7 @@
 
 @media (min-width: 768px) {
 	:root:has(.home__data) {
+		--hero-height: min(100svh, 86vw);
 		font-size: clamp(100%, 50% + 0.96vw, 110%);
 	}
 
@@ -251,11 +252,24 @@ img {
 }
 
 /*=============== SECTION RHYTHM ===============*/
-/* The page is one sheet of graph paper. The hero, skills and projects are drawn straight on
-   it, and every other section is a coloured card laid on top, all with the same margin. */
+/* The colours share one layer behind the ink, even when they cross a section boundary. */
+.main:has(> .home) > .section {
+	z-index: auto;
+}
+
 .section--card {
 	margin: var(--card-gutter);
 	border-radius: var(--card-radius);
+}
+
+.section--card::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--wash);
+	pointer-events: none;
 }
 
 /* On phones the cards reach both edges, so their text keeps the shared left edge. */
@@ -265,9 +279,56 @@ img {
 	}
 }
 
-/* Stacks above the next section so its sticker crosses the edge on top. */
-.experience.section {
-	z-index: 5;
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.main:has(> .home) {
+			timeline-scope: --years;
+			--filled-at: 46svh;
+		}
+
+		.section--card {
+			view-timeline: --card;
+		}
+
+		/* A tall tablet already shows the top of the postcard at rest. */
+		.about.section--card {
+			view-timeline-inset: 0 calc(100svh - var(--hero-height, 100svh));
+		}
+
+		.section--card::before {
+			transform-origin: top left;
+			animation: spread-ink ease-in-out backwards, gather-ink ease-in-out forwards;
+			animation-timeline: --card;
+			animation-range: entry 5% entry 55%, exit 32% exit 85%;
+		}
+
+		/* The ruler finishes before its colour drops behind the passes. */
+		.experience::before {
+			animation-timeline: --years, --card;
+			animation-range: cover var(--filled-at) cover 86svh, exit 32% exit 85%;
+		}
+
+		/* The last wash runs to the edge of the paper as it lifts off the footer. */
+		.github.section {
+			--to-ink: translate(-5%, 0) scale(1.1, 1.2);
+		}
+
+		/* The button that starts the next colour must not slide away from it. */
+		.stack[data-reveal] {
+			transform: none;
+		}
+	}
+}
+
+@keyframes spread-ink {
+	from { transform: var(--from-ink); }
+}
+
+@keyframes gather-ink {
+	to {
+		transform: var(--to-ink);
+		background-color: var(--highlight, var(--wash));
+	}
 }
 
 /* A handwritten aside beside the section title it explains. */
@@ -288,11 +349,10 @@ img {
 	}
 }
 
-/* A small sticker slapped across a seam: centred on the white gap between
-   a card and the one below, so it overlaps the edge of both. It lives in
-   the upper section, which stacks above the lower one. */
+/* The two colours meet under the sticker. */
 .seam-sticker {
 	position: absolute;
+	z-index: 5;
 	left: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
 	bottom: 0;
 	translate: 0 calc(50% + var(--card-gutter) / 2);
@@ -323,7 +383,8 @@ img {
 }
 .about.section {
 	--cursor-tag: #047857;
-	background-color: #c8f2dc;
+	--wash: #c8f2dc;
+	--highlight: #7dd3fc;
 	--section-accent: #059669;
 	min-height: 100vh;
 	display: grid;
@@ -334,21 +395,22 @@ img {
 	--cursor-tag: #1d4ed8;
 	--section-accent: #3b82f6;
 }
-.agents.section {
+/* The scroll background outlives the pinned scene's four finite transitions. */
+.agents-paper {
+	position: relative;
 	--cursor-tag: #c2410c;
-	background-color: #ffe4cc;
+	--wash: #ffe4cc;
+	--highlight: #f9a8d4;
 	--section-accent: #ea580c;
 }
 .qualification.section {
 	--cursor-tag: #be185d;
-	--marker-paper: #fdd5e6;
-	background-color: var(--marker-paper);
+	padding-bottom: 0;
 	--section-accent: #db2777;
 }
 .experience.section {
 	--cursor-tag: #b45309;
-	--experience-paper: #fff1b8;
-	background-color: var(--experience-paper);
+	--wash: #fff1b8;
 	--section-accent: #d97706;
 }
 .work.section {
@@ -1139,7 +1201,7 @@ body:has(#loading-screen) .deck,
 
 @media (width >= 768px) {
 	.home__container {
-		min-height: min(100svh, 86vw);
+		min-height: var(--hero-height);
 	}
 }
 
@@ -1697,7 +1759,7 @@ body:has(#loading-screen) .deck,
 
 @media (prefers-reduced-motion: no-preference) {
 	/* The stamp lands, the postmark comes down on it, and the name is signed last. */
-	.about__postmark {
+	.about__postmark[data-play] {
 		animation: postmark 0.3s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both var(--play, running);
 	}
 
@@ -1759,10 +1821,14 @@ body:has(#loading-screen) .deck,
 	--tracks: 75;
 }
 
+.studied__lead {
+	margin-top: 3.5rem;
+}
+
 .ruler {
 	display: grid;
 	gap: 0.75rem;
-	margin-block: 2rem 2.5rem;
+	margin-block: 1.5rem 3.5rem;
 	font-size: clamp(0.72rem, 1.4vw, var(--small-font-size));
 	color: var(--title-color);
 }
@@ -1781,11 +1847,13 @@ body:has(#loading-screen) .deck,
 .ruler__scale {
 	--month: calc(100% / var(--tracks));
 	--tick: var(--month);
+	--major: 1.5rem;
+	--minor: 0.6rem;
 	height: 3rem;
 	background:
-		repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--month)), currentColor 0 calc(3 * var(--month) + 2px), transparent 0 calc(12 * var(--month))) bottom / 100% 1.5rem no-repeat,
-		repeating-linear-gradient(90deg, currentColor 0 1px, transparent 0 var(--tick)) bottom / 100% 0.6rem no-repeat,
-		var(--body-color);
+		repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--month)), currentColor 0 calc(3 * var(--month) + 2px), transparent 0 calc(12 * var(--month))) bottom / 100% var(--major) no-repeat,
+		repeating-linear-gradient(90deg, currentColor 0 1px, transparent 0 var(--tick)) bottom / 100% var(--minor) no-repeat,
+		linear-gradient(#fcd34d 0 0) left / 100% 100% no-repeat white;
 	box-shadow: inset 0 0 0 2px var(--title-color), 5px 5px var(--title-color);
 }
 
@@ -1804,7 +1872,8 @@ body:has(#loading-screen) .deck,
 	overflow: hidden;
 	white-space: nowrap;
 	font-weight: var(--font-medium);
-	background: #fff1b8;
+	--strip: #fff1b8;
+	background: var(--strip);
 	border: 2px solid var(--title-color);
 }
 
@@ -1813,7 +1882,7 @@ body:has(#loading-screen) .deck,
 	font-size: clamp(0.7rem, 1.25vw, 1rem);
 	font-weight: var(--font-semibold);
 	color: white;
-	background: var(--cursor-tag);
+	--strip: var(--cursor-tag);
 }
 
 .ruler .ruler__short {
@@ -1950,31 +2019,60 @@ body:has(#loading-screen) .deck,
 	}
 }
 
-/* Time passes once, left to right, so the overlaps appear as they happened. */
+/* Colour the same month on every track without hiding a name or shortening a job. */
 @media (prefers-reduced-motion: no-preference) {
-	.ruler[data-play] .ruler__strips {
-		animation: ruler-sweep 1.8s linear 0.2s both var(--play, running);
+	@supports (animation-timeline: view()) {
+		.ruler {
+			view-timeline: --years;
+			--step: calc((var(--filled-at) - 8svh) / var(--tracks));
+		}
+
+		.ruler__scale {
+			animation: ruler-fill linear both;
+			animation-timeline: --years;
+			animation-range: cover 8svh cover var(--filled-at);
+		}
+
+		.ruler span {
+			--start: calc(8svh + (var(--from) - 1) * var(--step));
+			background: linear-gradient(var(--strip) 0 0) left / 100% 100% no-repeat var(--unfilled, white);
+			animation: strip-fill linear both;
+			animation-timeline: --years;
+			animation-range: cover var(--start) cover calc(var(--start) + var(--months) * var(--step));
+		}
+
+		.ruler__study {
+			--unfilled: #222;
+		}
 	}
+}
+
+@keyframes ruler-fill {
+	from { background-size: 100% var(--major), 100% var(--minor), 0% 100%; }
+}
+
+@keyframes strip-fill {
+	from { background-size: 0% 100%; }
 }
 
 /* A note lands with its top edge, the tape is pressed on, then the rest falls flat. */
 @media (prefers-reduced-motion: no-preference) {
-	.note {
+	.note[data-play] {
 		--wait: calc(var(--i) * 0.35s);
 		animation: note-stick 0.6s var(--wait) backwards var(--play, running);
 	}
 
-	.note::before {
+	.note[data-play]::before {
 		transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 		animation: note-shadow 1.1s var(--wait) backwards var(--play, running);
 	}
 
-	.note__paper {
+	.note[data-play] .note__paper {
 		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 		animation: note-settle 1.1s var(--wait) backwards var(--play, running);
 	}
 
-	.note::after {
+	.note[data-play]::after {
 		animation: note-tape 0.2s cubic-bezier(0.4, 0, 0.9, 0.6) calc(var(--wait) + 0.36s) backwards var(--play, running);
 	}
 }
@@ -2049,15 +2147,6 @@ body:has(#loading-screen) .deck,
 	}
 }
 
-@keyframes ruler-sweep {
-	from {
-		clip-path: inset(0 100% 0 0);
-	}
-	to {
-		clip-path: inset(0);
-	}
-}
-
 @media (width < 768px) {
 	.qualification .section__title,
 	.studied {
@@ -2074,31 +2163,23 @@ body:has(#loading-screen) .deck,
 		background: linear-gradient(var(--ink, var(--title-color)) 0 0) 0 100% / 100% 4px no-repeat;
 	}
 
-	.ruler {
-		margin-block: 1.75rem 3.5rem;
-	}
-
 	.ruler > .ruler__strips {
 		row-gap: 5px;
-	}
-
-	/* Draws with the sentence, so the years never sit under an empty gap. */
-	.studied__lead.revealed ~ .ruler .ruler__strips {
-		--play: running;
 	}
 
 	.ruler .ruler__strips span {
 		height: 9px;
 		margin: 0;
 		padding: 0;
-		background: var(--title-color);
+		--strip: var(--title-color);
+		--unfilled: #2223;
 		border: 0;
 		font-size: 0;
 	}
 
 	.ruler .ruler__strips .ruler__study {
 		margin: 0 2px 4px 0;
-		background: var(--cursor-tag);
+		--strip: var(--cursor-tag);
 	}
 
 	.ruler em {
@@ -2106,17 +2187,16 @@ body:has(#loading-screen) .deck,
 	}
 
 	.ruler__scale {
-		order: 1;
-		height: auto;
-		background:
-			repeating-linear-gradient(90deg, transparent 0 calc(3 * var(--month) - 1px), currentColor 0 calc(3 * var(--month)), transparent 0 calc(12 * var(--month))) top / 100% 6px no-repeat,
-			linear-gradient(currentColor 0 0) top / 100% 1px no-repeat;
-		box-shadow: none;
+		--tick: calc(3 * var(--month));
+		--major: 0.8rem;
+		--minor: 0.35rem;
+		height: 2.25rem;
+		box-shadow: inset 0 0 0 2px var(--title-color), 3px 3px var(--title-color);
 	}
 
 	.ruler b {
-		padding: 0.6rem 0 0;
-		font: 0.75rem/1 var(--body-font);
+		padding: 0.25rem 0.2rem;
+		font-size: 0.85rem;
 	}
 
 	.degrees {
@@ -4143,7 +4223,8 @@ body:has(#loading-screen) .deck,
 /*=============== BUILDING (NOW) ===============*/
 .building.section {
 	--cursor-tag: #0f766e;
-	background-color: #c6f1ec;
+	--wash: #c6f1ec;
+	--highlight: #7dd3fc;
 	--section-accent: #0d9488;
 	/* darker teal for small text on white so accordant labels hold 4.5:1 */
 	--building-accent-ink: #0f766e;
@@ -4943,7 +5024,7 @@ body:has(#loading-screen) .deck,
 /*=============== GITHUB SECTION ===============*/
 .github.section {
 	--cursor-tag: #6d28d9;
-	background-color: #e6e0ff;
+	--wash: #e6e0ff;
 	--section-accent: #8b5cf6;
 }
 

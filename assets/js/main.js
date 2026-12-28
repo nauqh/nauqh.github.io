@@ -296,7 +296,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".stack"),
 		document.querySelector(".agents__lead"),
 		document.querySelector(".studied__lead"),
-		document.querySelector(".ruler"),
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
@@ -371,10 +370,44 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".about__postmark, .ruler, .note, .github__year, .stack__art, .roles > li").forEach((el) => {
+	document.querySelectorAll(".about__postmark, .note, .github__year, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
+
+	// Fit each colour to the object it comes from and the word it leaves behind.
+	// Only layout changes need a measurement. CSS handles the scroll in both directions.
+	if (document.querySelector(".home") && CSS.supports("animation-timeline: view()")) {
+		const joins = [
+			["#about", ".home__name-hand > span", "#skills h2 em"],
+			[".agents-paper", ".art-button", "#qualification h2 em"],
+			["#experience", ".ruler__scale", ".seam-sticker"],
+			["#building", ".seam-sticker", "#work h2 em"],
+			["#github", ".work__all-link span"],
+		].map((row) => row.map((selector) => document.querySelector(selector)));
+		const fit = (card, target) => {
+			let { left, top, width, height } = target.getBoundingClientRect();
+			const word = target.matches("em, span");
+			if (word) {
+				left -= height * 0.06;
+				width += height * 0.2;
+				top += height * 0.53;
+				height *= 0.36;
+			}
+			return `translate(${left - card.left}px, ${top - card.top}px) skewX(${word ? -10 : 0}deg) scale(${width / card.width}, ${height / card.height})`;
+		};
+		const size = new ResizeObserver(() => {
+			const positions = joins.map(([section, from, to]) => {
+				const card = section.getBoundingClientRect();
+				return [section, fit(card, from), to && fit(card, to)];
+			});
+			for (const [section, from, to] of positions) {
+				section.style.setProperty("--from-ink", from);
+				if (to) section.style.setProperty("--to-ink", to);
+			}
+		});
+		for (const el of document.querySelectorAll(".main .section, .home__name-hand > span, .section__title em .word")) size.observe(el);
+	}
 
 	/*=============== SCROLL PROGRESS BAR ===============*/
 	const scrollProgress = document.getElementById("scroll-progress");

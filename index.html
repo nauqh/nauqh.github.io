@@ -541,71 +541,49 @@
         </section>
 
         <!--=============== AGENTS ===============-->
-        <section class="agents section section--card" id="agents" data-header-color="#FFFFFF" data-header-accent="#EA580C">
-            <div class="agents__stage">
-                <h2 class="section__title">how I run agent <em>teams</em></h2>
-                <p class="agents__lead"><span>Most tasks only need one agent.</span> <span>I use a team when the work</span> <span>can run in parallel.</span></p>
+        <div class="agents-paper section--card">
+            <section class="agents section" id="agents" data-header-color="#FFFFFF" data-header-accent="#EA580C">
+                <div class="agents__stage">
+                    <h2 class="section__title">how I run agent <em>teams</em></h2>
+                    <p class="agents__lead"><span>Most tasks only need one agent.</span> <span>I use a team when the work</span> <span>can run in parallel.</span></p>
 
-                <ol class="agents__steps">
-                    <li class="agents__step">
-                        <h3>Split the work</h3>
-                        <p>The lead agent splits the work by file. I check for overlap before we start.</p>
-                    </li>
-                    <li class="agents__step">
-                        <h3>Set up workers</h3>
-                        <p>Each agent gets a terminal, a Git branch and a separate worktree.</p>
-                    </li>
-                    <li class="agents__step">
-                        <h3>Write the briefs</h3>
-                        <p>Each brief lists the goal, the files to edit and the tests to run.</p>
-                    </li>
-                    <li class="agents__step">
-                        <h3>Review &amp; merge</h3>
-                        <p>The lead reviews, merges and tests the code. I try the finished feature.</p>
-                    </li>
-                </ol>
+                    <ol class="agents__steps">
+                        <li class="agents__step">
+                            <h3>Split the work</h3>
+                            <p>The lead agent splits the work by file. I check for overlap before we start.</p>
+                        </li>
+                        <li class="agents__step">
+                            <h3>Set up workers</h3>
+                            <p>Each agent gets a terminal, a Git branch and a separate worktree.</p>
+                        </li>
+                        <li class="agents__step">
+                            <h3>Write the briefs</h3>
+                            <p>Each brief lists the goal, the files to edit and the tests to run.</p>
+                        </li>
+                        <li class="agents__step">
+                            <h3>Review &amp; merge</h3>
+                            <p>The lead reviews, merges and tests the code. I try the finished feature.</p>
+                        </li>
+                    </ol>
 
-                <div class="agents__art">
-                    <canvas aria-hidden="true"></canvas>
-                    <p class="agents__branches" aria-hidden="true"><b>&gt; team/api</b><b>&gt; team/web</b><b>&gt; team/jobs</b></p>
-                    <p class="agents__brief" aria-hidden="true"><b>goal</b><b>files</b><b>tests</b></p>
-                    <p>
-                        <a href="agents-md.html" class="building__link">copy my AGENTS.md</a>
-                        <a href="agents.html" class="building__link">read the guide</a>
-                    </p>
+                    <div class="agents__art">
+                        <canvas aria-hidden="true"></canvas>
+                        <p class="agents__branches" aria-hidden="true"><b>&gt; team/api</b><b>&gt; team/web</b><b>&gt; team/jobs</b></p>
+                        <p class="agents__brief" aria-hidden="true"><b>goal</b><b>files</b><b>tests</b></p>
+                        <p>
+                            <a href="agents-md.html" class="building__link">copy my AGENTS.md</a>
+                            <a href="agents.html" class="building__link">read the guide</a>
+                        </p>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
         <!--=============== QUALIFICATIONS ===============-->
-        <section class="qualification section section--card" id="qualification" data-header-color="#FFFFFF"
+        <section class="qualification section" id="qualification" data-header-color="#FFFFFF"
             data-header-accent="#DB2777">
             <h2 class="section__title">where I've <em>studied</em></h2>
             <div class="studied">
-                <p class="studied__lead">I’ve always <span class="studied__key">worked</span> while <span class="studied__key" style="--ink: var(--cursor-tag)">studying</span>.</p>
-
-                <!-- One track per month from October 2020 (1) to December 2026 (75). -->
-                <div class="ruler" aria-hidden="true">
-                    <div class="ruler__scale">
-                        <b style="--from: 4">2021</b>
-                        <b style="--from: 16">2022</b>
-                        <b style="--from: 28">2023</b>
-                        <b style="--from: 40">2024</b>
-                        <b style="--from: 52">2025</b>
-                        <b style="--from: 64">2026</b>
-                    </div>
-                    <div class="ruler__strips">
-                        <span class="ruler__study ruler__short" style="--lane: 1; --from: 1; --months: 5" data-cursor="Oct 2020 - Feb 2021">HCMUT</span>
-                        <span class="ruler__study" style="--lane: 1; --from: 6; --months: 40" data-cursor="Mar 2021 - Jun 2024">Monash, Bachelor’s</span>
-                        <span class="ruler__study" style="--lane: 1; --from: 46; --months: 24" data-cursor="Jul 2024 - Jun 2026">Monash, Master’s</span>
-                        <span style="--lane: 2; --from: 1; --months: 49" data-cursor="Oct 2020 - Oct 2024">Operations Lead @ Google Developer Group on Campus</span>
-                        <em style="--lane: 3; --lanes: 2; --from: 1; --months: 28">meanwhile, at work</em>
-                        <span class="ruler__short" style="--lane: 3; --from: 30; --months: 9" data-cursor="Mar - Nov 2023">Peer Mentor</span>
-                        <span style="--lane: 3; --from: 49; --months: 27" data-cursor="Oct 2024 - Present">Automation Engineer @&nbsp;CoderSchool</span>
-                        <span style="--lane: 4; --from: 36; --months: 35" data-cursor="Sep 2023 - Jul 2026">Operations Executive @&nbsp;CoderSchool</span>
-                    </div>
-                </div>
-
                 <ol class="degrees" aria-label="Education">
                     <li style="--from: 1; --months: 5">
                         <div class="degrees__art">
@@ -676,6 +654,30 @@
                         </a>
                     </li>
                 </ol>
+
+                <p class="studied__lead">I’ve always <span class="studied__key">worked</span> while <span class="studied__key" style="--ink: var(--cursor-tag)">studying</span>.</p>
+
+                <!-- One track per month from October 2020 (1) to December 2026 (75). -->
+                <div class="ruler" aria-hidden="true">
+                    <div class="ruler__scale">
+                        <b style="--from: 4">2021</b>
+                        <b style="--from: 16">2022</b>
+                        <b style="--from: 28">2023</b>
+                        <b style="--from: 40">2024</b>
+                        <b style="--from: 52">2025</b>
+                        <b style="--from: 64">2026</b>
+                    </div>
+                    <div class="ruler__strips">
+                        <span class="ruler__study ruler__short" style="--lane: 1; --from: 1; --months: 5" data-cursor="Oct 2020 - Feb 2021">HCMUT</span>
+                        <span class="ruler__study" style="--lane: 1; --from: 6; --months: 40" data-cursor="Mar 2021 - Jun 2024">Monash, Bachelor’s</span>
+                        <span class="ruler__study" style="--lane: 1; --from: 46; --months: 24" data-cursor="Jul 2024 - Jun 2026">Monash, Master’s</span>
+                        <span style="--lane: 2; --from: 1; --months: 49" data-cursor="Oct 2020 - Oct 2024">Operations Lead @ Google Developer Group on Campus</span>
+                        <em style="--lane: 3; --lanes: 2; --from: 1; --months: 28">meanwhile, at work</em>
+                        <span class="ruler__short" style="--lane: 3; --from: 30; --months: 9" data-cursor="Mar - Nov 2023">Peer Mentor</span>
+                        <span style="--lane: 3; --from: 49; --months: 27" data-cursor="Oct 2024 - Present">Automation Engineer @&nbsp;CoderSchool</span>
+                        <span style="--lane: 4; --from: 36; --months: 35" data-cursor="Sep 2023 - Jul 2026">Operations Executive @&nbsp;CoderSchool</span>
+                    </div>
+                </div>
             </div>
         </section>
 

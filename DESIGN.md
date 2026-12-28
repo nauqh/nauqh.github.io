@@ -8,9 +8,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 ## Choices and why
 
-- **Notebook motif.** Shantell Sans margin notes, sticker seams between
-  sections, hard offset shadows (no blur) and the "verb I *word*" section
-  titles. They tie the page to the handwritten "Systems" in the hero.
+- **One notebook.** The graph paper stays put. The highlight under “Systems”
+  opens into the postcard, then shrinks under “use”. The button in the last
+  tool drawing starts the agent scene, which leaves its colour under “studied”.
+  The ruler opens into the staff passes. The “currently building” sticker joins
+  the passes to Greyfall, which underlines “built”. The archive link opens into
+  the GitHub background, which reaches the edge as the footer appears.
+  Only the colour moves between sections. The text stays on the page, and
+  scrolling back reverses the change. No line runs over the work.
 - **One column.** Every section starts on the same left edge and shares one
   width (`--content-width`, 70rem) and one title size (`--section-title`).
   Sections used to have seven widths and start on six different lines, and most
@@ -93,10 +98,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   strip closes at both ends, the current job too. On phones names never fit
   in the strips, across the page or down it. There the strips become plain
   lines, still to scale, and two underlined words in the sentence above them
-  are the key: black for work, the section's ink for study. Each degree
-  follows as its subject in large type over a line, and the thick part of
-  that line is the months it took, right under its strip. The underlines and
-  the strips draw together.
+  are the key: black for work, the section's ink for study. The degrees come
+  first. The thick part of each phone heading's underline marks the same
+  months as its strip. The ruler sits between the degrees and the jobs and
+  fills one month at a time. Its labels and both ends of every strip stay
+  visible even if the reader stops halfway.
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
@@ -123,9 +129,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   handwriting and coil do not blend, because that crumples the letters: their
   loops shrink into the thread, then it twists and winds. The scroll only picks
   the step, and the change then runs along the threads from the left and plays
-  to its end. Nothing may cross the column or the padding, and the space under
-  the scene stays, because the studied sheet lies one radius over it. Without
-  motion, or in a low window, the last drawing stands under all four steps.
+  to its end. Nothing may cross the column or the padding. Without motion,
+  or in a low window, the last drawing stands under all four steps.
 - **Staff passes.** Each job is the staff pass it came with, hung on one rail.
   The colour is the employer, so the two CoderSchool jobs share one. A pass
   shows the job, employer, dates and one drawing from its inside. It carries no
@@ -177,11 +182,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 - **Responsive scale.** Keep the homepage composition proportional within
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
-- **One pastel band per section, plus a darker ink of the same hue.** The
-  band (`background-color`) tells you where you are, and the header picks it
-  up as you scroll. The ink (`--cursor-tag`) is the only one of the two used
-  for text, because the light accents fail contrast on their own band.
-  The projects stay on white, because each folder brings its own colour.
+- **Pastel backgrounds and darker ink.** Only the ink (`--cursor-tag`) is
+  used for text. The pastel (`--wash`) sits behind it. Tools, degrees and
+  project folders sit directly on graph paper. With reduced motion or without
+  scroll timelines, the colours stay in place and the ruler is already full.
   Neutrals are black, #222, #666 and white. This is the palette system; do
   not add hues outside it.
 - **Poppins for body text, Shantell Sans for handwriting only.** Poppins is
@@ -199,8 +203,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   1.9s) only the plan is drawn. Then the parts and counter ease up to speed.
   The percentage tracks the boot sequence, not downloaded bytes.
   Titles rise word by word and get one emphasis pass, papers land at a slant
-  and settle straight, leads ink in as you read them, the ruler's strips grow
-  in date order so the overlaps appear as they happened, and the gallery
+  and settle straight, leads ink in as you read them, and the gallery
   advances with a pause button. Nothing loops in the background. Everything
   checks `prefers-reduced-motion`; without motion the agent steps are all open
   at once.
