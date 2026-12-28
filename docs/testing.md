@@ -24,7 +24,7 @@ To keep the browser inside this checkout instead of the shared cache, run `PLAYW
 | Phone layout, swipes and tap targets | `npm test -- tests/mobile.spec.js` |
 | Worked pages and role list | `npm test -- tests/experience.spec.js` |
 | Section entrances and opening a project | `npm test -- tests/motion.spec.js` |
-| Project panel: scroll steps, mouse, keyboard and the plain list | `npm test -- tests/projects.spec.js` |
+| Project grid: layout, mouse and keyboard | `npm test -- tests/projects.spec.js` |
 | Study ruler and its dates | `npm test -- tests/qualification.spec.js` |
 | `visualisation.html`: every chart, its scroll steps and its numbers | `npm test -- tests/visualisation.spec.js` |
 | Hero screenshots (Windows) | `npm run test:visual` |

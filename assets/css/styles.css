@@ -372,8 +372,6 @@ img {
 }
 .work.section {
 	--cursor-tag: #1d4ed8;
-	--marker-paper: #d4e5ff;
-	background-color: var(--marker-paper);
 	--section-accent: #3b82f6;
 }
 .contact.section {
@@ -1995,182 +1993,152 @@ body:has(#loading-screen) .deck,
 	width: var(--content-width);
 }
 
-/* Each project is one panel in its own colour, as tall as the window: its line at the top, the product
-   at the right, the name along the bottom. */
 .projects-grid {
-	--wide: calc(100vw - 2 * var(--card-gutter));
-	--tall: max(20rem, 100svh - 2 * var(--card-gutter));
 	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 5rem;
-	margin-top: 2rem;
+	gap: 3.2rem 2.2rem;
+	width: var(--content-width);
+	margin: 3rem auto 0;
 }
 
+/* Every project is the folder it is kept in, with its kind written on the tab. */
 .project-card {
-	display: grid;
-	gap: 1.25rem;
+	line-height: 1.5;
+	color: var(--text-color);
 	cursor: pointer;
 }
 
-.project-card .project-card__window {
-	height: var(--tall);
-	margin-inline: var(--card-gutter);
+.project-card__folder {
+	position: relative;
+	isolation: isolate;
+	color: var(--title-color);
 }
 
-/* The lines were set on a panel 1600 units wide, and keep 12 of them free at their left. */
-.project-card .project-card__img {
-	--unit: min(var(--wide) / 1600, var(--tall) / 800);
-	display: grid;
-	grid-template: "ask shot shot" auto "line shot shot" minmax(0, 1fr) "name name tag" auto / auto minmax(0, 1fr) auto;
-	column-gap: calc(var(--wide) * 0.04);
-	height: 100%;
-	padding: calc(var(--tall) * 0.09) calc(var(--wide) * 0.0695) calc(var(--tall) * 0.06);
-	overflow: hidden;
-	background: var(--paper);
-	border-radius: var(--card-radius);
-	color: var(--ink);
+/* A sheet of paper looks out behind the tab. */
+.project-card__folder::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0.85rem 1.4rem auto 3rem;
+	height: 4rem;
+	border: 3px solid;
+	border-radius: 0.35rem;
+	background: white;
+	box-shadow: 5px 5px;
+	rotate: 1deg;
 }
 
-.project-card__line {
-	grid-area: line;
-	width: calc(var(--line) * var(--unit));
-	height: auto;
-	margin: calc(var(--tall) * 0.03) 0 0 calc(-12 * var(--unit));
-}
-
-.project-card__shot {
-	grid-area: shot;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	object-position: right;
-}
-
-/* Its three lines stand on their own in the panel. */
-.project-card__text {
-	display: contents;
-}
-
-.project-card .project-card__question {
-	grid-area: ask;
-	/* As wide as the line, which sets the column. */
-	width: 0;
-	min-width: 100%;
-	font: 500 max(1.1rem, 32 * var(--unit))/1.2 "Shantell Sans", "Segoe Print", cursive;
-}
-
-.project-card :is(.project-card__question, .project-card__meta) {
-	text-wrap: balance;
-}
-
-.project-card :is(.project-card__title, .project-card__meta) {
-	align-self: last baseline;
-	margin-top: calc(var(--tall) * 0.045);
-}
-
-.project-card .project-card__title {
-	grid-area: name;
-	/* No wider than the word, or it stretches on its way into the opened project. */
-	justify-self: start;
-	margin-left: -0.05em;
-	font-size: max(1.6rem, 48 * var(--unit));
-	font-weight: 600;
-	letter-spacing: -0.045em;
-	line-height: 1.1;
+/* The tab hides the folder's edge. Its 7px shadow is shrunk to stop short of the folder. */
+.project-card .project-card__meta {
+	position: relative;
+	z-index: 1;
+	width: max-content;
+	margin-bottom: -6px;
+	padding: 0.35rem 1.1rem 0.3rem;
+	border: solid;
+	border-width: 3px 3px 0;
+	border-radius: 1rem 1rem 0 0;
+	background: var(--paint);
+	box-shadow: 11.5px 2.5px 0 -4.5px;
+	font: 1.15rem/1.35 "Shantell Sans", "Segoe Print", cursive;
 	color: inherit;
 }
 
-.project-card .project-card__meta {
-	grid-area: tag;
+/* Its foot curves into the folder's edge. */
+.project-card .project-card__meta::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: calc(100% - 1px);
+	width: calc(1rem + 1px);
+	height: calc(1rem + 3px);
+	background: radial-gradient(circle at 100% 0, #0000 calc(1rem - 3.4px), currentColor calc(1rem - 3px) calc(1rem - 0.4px), var(--paint) 1rem);
 }
 
-/* The status cards lie over the right end of the bottom line here. */
-@media (width < 1100px) {
-	.project-card .project-card__img {
-		grid-template-areas: "ask shot shot" "line shot shot" "name tag tag";
+.project-card .project-card__window {
+	position: relative;
+	aspect-ratio: 10 / 7;
+	border: 3px solid;
+	border-radius: 0 1.1rem 1.1rem;
+	background: var(--paint);
+	box-shadow: 7px 7px;
+}
+
+.project-card .project-card__img {
+	position: absolute;
+	inset: max(11%, 2.75rem) 9% 11%;
+}
+
+/* The product is cut out and inked like every other drawing on the page. */
+.project-card__shot {
+	--ink: var(--title-color);
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	filter: drop-shadow(2.5px 0 var(--ink)) drop-shadow(-2.5px 0 var(--ink)) drop-shadow(0 2.5px var(--ink)) drop-shadow(0 -2.5px var(--ink)) drop-shadow(5px 5px var(--ink));
+}
+
+.project-card .project-card__title {
+	margin: 1.35rem 0 0.35rem;
+	font-size: 1.45rem;
+	font-weight: var(--font-semibold);
+	letter-spacing: -0.045em;
+	line-height: 1.1;
+}
+
+/* No single word alone on a second line. */
+.project-card__line {
+	text-wrap: balance;
+}
+
+/* The opened project shows them. */
+.project-card :is(.project-card__question, .project-card__desc) {
+	display: none;
+}
+
+@media (width < 768px) {
+	/* The longest tab still ends before the folder's corner. */
+	.project-card .project-card__meta {
+		font-size: min(1.15rem, 4.1vw);
 	}
 }
 
-/* Upright windows: the question, the line, the product, then the name. */
-@media (aspect-ratio <= 5/4) {
-	.project-card .project-card__img {
-		--unit: min(var(--wide) / 750, var(--tall) / 1300);
-		grid-template: "ask" auto "line" auto "shot" minmax(0, 1fr) "name" auto "tag" auto / minmax(0, 1fr);
-		padding: calc(var(--tall) * 0.055) calc(var(--wide) * 0.067) calc(var(--tall) * 0.045);
+@media (width >= 768px) {
+	/* As wide as the Greyfall card. */
+	.work {
+		--content-width: calc(100% - 2 * var(--card-gutter));
 	}
 
-	.project-card__shot {
-		padding-top: calc(var(--tall) * 0.035);
-		object-position: center;
+	.projects-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.project-card .project-card__meta {
-		margin-top: 0.2rem;
+		font-size: min(1.15rem, 2.1vw);
 	}
 }
 
-/* The phone's header is two rows tall: on the way up it covers the question, and never cuts the line. */
-@media (width < 768px) and (aspect-ratio <= 5/4) {
-	.project-card .project-card__question {
-		min-height: calc(8.4rem - var(--card-gutter) - var(--tall) * 0.085);
+@media (width >= 1200px) {
+	.projects-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
-.project-card .project-card__desc {
-	width: var(--content-width);
-	margin-inline: auto;
-	line-height: 1.6;
-	color: var(--text-color);
-}
-
-/* One panel is held on screen. main.js picks the project, and its panel slides up over the one before it
-   like a sheet of paper. */
-@media (prefers-reduced-motion: no-preference) and (height >= 34rem) {
-	.work__held.is-live {
-		height: 540svh;
+/* Under the mouse the paper slides out and the product lifts off its folder. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.project-card__folder::before,
+	.project-card .project-card__img {
+		transition: 0.28s ease-out;
+		transition-property: translate, rotate;
 	}
 
-	.is-live .projects-grid {
-		position: sticky;
-		top: 0;
-		gap: 0;
-		height: 100svh;
-		margin-top: 0;
-		overflow: clip;
+	.project-card:hover .project-card__folder::before {
+		translate: 0 -0.5rem;
 	}
 
-	.is-live .project-card {
-		grid-area: 1 / 1;
-		align-content: center;
-		pointer-events: none;
-	}
-
-	.is-live .project-card.is-now > * {
-		pointer-events: auto;
-	}
-
-	.is-live .project-card__window {
-		translate: 0 100svh;
-		transition: translate 0.6s cubic-bezier(0.65, 0, 0.15, 1), visibility 0s;
-	}
-
-	.is-live .project-card:is(.is-now, :has(~ .is-now)) .project-card__window {
-		translate: none;
-	}
-
-	/* The next panel is drawn while this one is read, or its first slide stutters. */
-	.is-live .is-now + .project-card .project-card__window {
-		will-change: translate;
-	}
-
-	/* A covered panel goes away once it is covered, or its edge shows round the corners. */
-	.is-live .project-card:has(~ .is-now) .project-card__window {
-		visibility: hidden;
-		transition: visibility 0s 0.6s;
-	}
-
-	.is-live .project-card .project-card__desc {
-		display: none;
+	.project-card:hover .project-card__img {
+		translate: 0 -0.35rem;
+		rotate: -1.5deg;
 	}
 }
 
@@ -2178,9 +2146,10 @@ body:has(#loading-screen) .deck,
 	outline: none;
 }
 
-.project-card:focus-visible .project-card__img {
-	outline: 4px solid var(--ink);
-	outline-offset: -4px;
+.project-card:focus-visible .project-card__folder {
+	border-radius: 1rem;
+	outline: 3px solid var(--cursor-tag);
+	outline-offset: 10px;
 }
 
 /*=============== PROJECT DRAWER ===============*/
@@ -2220,7 +2189,9 @@ body:has(#loading-screen) .deck,
 	max-height: 100%;
 	overflow: clip;
 	background: var(--body-color);
-	border-radius: 0.6rem;
+	border: 3px solid var(--title-color);
+	border-radius: 1.1rem;
+	box-shadow: 7px 7px var(--title-color);
 }
 
 .project-drawer__body {
@@ -2245,7 +2216,7 @@ body:has(#loading-screen) .deck,
 	gap: 1.25rem;
 	min-width: 0;
 	padding: 6%;
-	background: #d4e5ff;
+	background: var(--paint);
 }
 
 .project-drawer__body .project-card__window {
@@ -2370,7 +2341,7 @@ body:has(#loading-screen) .deck,
 	}
 }
 
-/* The clicked picture grows into the sheet; the picture and the title travel on their own. */
+/* The clicked folder grows into the sheet; the product and the title travel on their own. */
 .project-card.is-open .project-card__window,
 #project-drawer.active .project-drawer__panel {
 	view-transition-name: project-sheet;
@@ -2382,12 +2353,6 @@ body:has(#loading-screen) .deck,
 
 :is(.project-card.is-open, #project-drawer.active) .project-card__title {
 	view-transition-name: project-title;
-}
-
-/* The sheet turns into the panel's colour, or white shows beside the picture. */
-.project-card.is-open .project-card__window {
-	border-radius: var(--card-radius);
-	background: var(--paper);
 }
 
 /* They are in the sheet now, so their place in the page stays empty until they return. */
@@ -2405,34 +2370,15 @@ body:has(#loading-screen) .deck,
 	z-index: 1;
 }
 
-/* On the way, the panel's corners turn into the sheet's, or back. */
-.is-turning {
-	--sheet-corner: 0.6rem;
-	--corner-from: var(--card-radius);
-	--corner-to: var(--sheet-corner);
-}
-
-.is-turning:not(:has(#project-drawer.active)) {
-	--corner-from: var(--sheet-corner);
-	--corner-to: var(--card-radius);
-}
-
 .is-turning::view-transition-image-pair(project-sheet),
 .is-turning::view-transition-image-pair(project-picture) {
 	overflow: clip;
-	border-radius: var(--corner-to);
-	/* "both": the pictures inside inherit it, and come back at the end without it. */
-	animation: sheet-corners 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+	border-radius: 1.1rem;
 }
 
 .is-turning::view-transition-image-pair(project-sheet) {
 	background: var(--body-color);
-}
-
-@keyframes sheet-corners {
-	from {
-		border-radius: var(--corner-from);
-	}
+	border-radius: var(--sheet-corner, 1.1rem);
 }
 
 /* One text leaves before the other arrives, so the two never overlap. A plain fade: the browser's own
@@ -3691,9 +3637,10 @@ body:has(#loading-screen) .deck,
 	outline-offset: 4px;
 }
 
-/* A plus opens the job, and the same mark turned closes it. */
+/* A plus opens the job or the project, and the same mark turned closes the job. */
 .job-open::after,
-.job-close {
+.job-close,
+.project-card .project-card__window::after {
 	position: absolute;
 	border: 3px solid var(--title-color);
 	border-radius: 50%;
@@ -3704,7 +3651,8 @@ body:has(#loading-screen) .deck,
 	background-repeat: no-repeat;
 }
 
-.job-open::after {
+.job-open::after,
+.project-card .project-card__window::after {
 	content: "";
 	top: 0.55rem;
 	right: 0.55rem;
@@ -3713,7 +3661,8 @@ body:has(#loading-screen) .deck,
 	transition: rotate 0.28s ease-out;
 }
 
-.pass:hover .job-open::after {
+.pass:hover .job-open::after,
+.project-card:hover .project-card__window::after {
 	rotate: 90deg;
 }
 

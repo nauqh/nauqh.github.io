@@ -16,8 +16,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Sections used to have seven widths and start on six different lines, and most
   put a second giant under a 60px title, so the page felt scattered and
   crowded in a 1280x680 window. Now each section has one big thing and its
-  main block fits that window. A margin note must sit beside what it
-  explains; the free-floating ones were removed.
+  main block fits that window. Only the project grid is wider. A margin note
+  must sit beside what it explains; the free-floating ones were removed.
 - **Computer sketch.** The blue case borrows the work section's palette.
   It types "Hello, World!" while the page opens and keeps it on screen.
   A click swaps it for the live Melbourne time.
@@ -129,31 +129,19 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   brushes past.
 - **Giant type is the one big thing.** Only the agent steps have it. It never
   shares a window with a second giant.
-- **Project panel.** One project at a time fills the window: a panel in the
-  project's own colour, with the page's card margin on all four sides. Shorter
-  covers with the name under them made the whole section look short, so the name
-  is now printed on the panel, as quynh.moe does. It reads from top to bottom: the
-  project's question by hand, its line in the product's own type as the answer,
-  then the name and tag on one bottom line. The line is the one big text; a giant
-  name beside it fought with it, and without the line the panel looked empty.
-  The product stands at the right, whole and as large as fits.
-  The scroll picks the project, and its panel slides up over the last one like a
-  sheet of paper. That is the only move: nothing on a panel changes size or
-  shifts, and the mouse changes nothing, not even a cursor label, because hover on
-  top of scroll felt messy. Each project holds for 0.8 of a window of scrolling
-  and slides in within 0.6s. With half of that, a normal scroll skipped projects.
-  The next panel is drawn while this one is read, or its first slide stutters.
-  The section title scrolls away first. Outlined screenshots looked ugly,
-  touching strips felt compact, and a row of small prints was too narrow.
-  Upright windows stack the same parts: question, line, product, name. A phone's
-  header is two rows tall, so there it may cover the question but never the line.
-  The keyboard brings each project up, and a click or tap opens it. Without
-  motion, or in a low window, the panels are a plain list with descriptions.
-  A panel is built from two pictures on a clear background, `<name>-line.webp` and
-  `<name>-shot.webp` (with a 1000px copy), so it fits any window. `--paper` and
-  `--ink` are its colours. A line is set on a panel 1600 units wide, `--line` is
-  its width in those units, and it keeps 12 of them free at its left, so every
-  first letter stands on one edge.
+- **Projects are folders.** Each project is the folder it is kept in: one flat
+  colour, the page's black outline and hard shadow, its kind and year by hand on
+  the tab, the product inked on the front. Gradients behind soft product shots
+  looked good alone but came from another site. The folder is the picture's only
+  background, so the section stays white.
+  Name and one plain sentence stand under it, because words on the picture got
+  mixed up with the product. The project's question waits in its sheet.
+  Title and grid run as wide as the Greyfall card, three to a row from 1200px,
+  two from 768px and one on phones. With two to a row they looked too large.
+  The plus is the one the staff passes use. Under the mouse a sheet of paper
+  slides up and the product lifts off its folder.
+  The product is `<name>-shot.webp`, whole and cut out, with a 1000px copy.
+  Tierra's phone is drawn, the chat in it is the real one.
   A clicked project grows into its sheet, which shows the whole screenshot: the
   picture and title travel, the rest swaps, and the header steps aside. Closing
   puts it back in its place.
@@ -178,6 +166,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   band (`background-color`) tells you where you are, and the header picks it
   up as you scroll. The ink (`--cursor-tag`) is the only one of the two used
   for text, because the light accents fail contrast on their own band.
+  The projects stay on white, because each folder brings its own colour.
   Neutrals are black, #222, #666 and white. This is the palette system; do
   not add hues outside it.
 - **Poppins for body text, Shantell Sans for handwriting only.** Poppins is
@@ -195,7 +184,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   in date order so the overlaps appear as they happened, and the gallery
   advances with a pause button. Nothing loops in the background. Everything
   checks `prefers-reduced-motion`; without motion the agent steps are all open
-  at once and the projects are a plain list.
+  at once.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
   be backed, it comes off the page.
 - **Title.** "Software Engineer" everywhere except the experience entries,

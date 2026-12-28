@@ -7,21 +7,13 @@ test("a tap opens the project on screen, and closing returns to it", async ({ pa
 	await page.goto("/");
 	await page.keyboard.press("Escape");
 	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
-	const now = page.locator(".project-card.is-now");
-	await page.evaluate(() => {
-		const work = document.querySelector(".work__held");
-		lenis.scrollTo(scrollY + work.getBoundingClientRect().top + work.firstElementChild.offsetHeight * 2.5, { immediate: true });
-	});
-	await expect(now).toHaveAttribute("aria-label", /^alfred/);
-	// A tap on a picture that is still sliding in does nothing.
-	await page.waitForFunction(() => !document.querySelector("#work").getAnimations({ subtree: true }).some((part) => part.playState === "running"));
-	await now.locator(".project-card__window").tap();
+	const card = page.locator(".project-card", { hasText: "alfred" });
+	await card.locator(".project-card__window").tap();
 	const sheet = page.getByRole("dialog", { name: "alfred" });
 	await expect(sheet).toBeVisible();
 	await sheet.getByRole("button", { name: "Close" }).tap();
 	await expect(sheet).toBeHidden();
-	await expect(now).toHaveCount(1);
-	await expect(now).toHaveAttribute("aria-label", /^alfred/);
+	await expect(card).toBeInViewport();
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
@@ -36,7 +28,7 @@ test("project pictures have the shape their markup says", async ({ page }) => {
 		await img.decode();
 		return width / height / (img.naturalWidth / img.naturalHeight);
 	})));
-	expect(shapes).toHaveLength(24);
+	expect(shapes).toHaveLength(18);
 	for (const shape of shapes) expect(shape).toBeCloseTo(1, 2);
 });
 

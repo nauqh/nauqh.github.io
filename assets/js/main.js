@@ -302,6 +302,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".about__portrait"),
 		document.querySelector(".building__name"),
 		document.querySelector(".building__mount"),
+		...document.querySelectorAll(".project-card"),
 		document.querySelector(".archive__table"),
 		document.querySelector(".error__card"),
 	].filter(Boolean);
@@ -471,6 +472,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			card.querySelector(".project-card__year")?.textContent || "";
 		drawerQuestion.textContent = card.querySelector(".project-card__question").textContent;
 		drawerUrl.textContent = card.dataset.url;
+		projectDrawer.style.setProperty("--paint", card.style.getPropertyValue("--paint"));
 	// The sheet shows the whole page that the cover was cut from.
 	const { shot, shape } = card.dataset;
 	// A card can carry data-images="a.png,b.png" for more shots with thumbnails.
@@ -667,11 +669,11 @@ function setupStack(stack, projects, openDrawer) {
 const held = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 34rem)");
 
 // Which step the scroll has reached in a section that holds still: 0 until it is nearly there, then 1 to count.
-// Each step lasts for `pace` stage heights of scrolling.
-const heldStep = (section, count, pace = 0.45) => {
+// Each step lasts for 0.45 stage heights of scrolling.
+const heldStep = (section, count) => {
 	// In stage heights: the section shows from 0 and holds still from 1.
 	const shown = 1 - section.getBoundingClientRect().top / section.firstElementChild.offsetHeight;
-	return shown < 0.6 ? 0 : Math.min(count, Math.max(1, Math.floor((shown - 0.8) / pace + 1)));
+	return shown < 0.6 ? 0 : Math.min(count, Math.max(1, Math.floor((shown - 0.8) / 0.45 + 1)));
 };
 
 /*=============== AGENT SCENE ===============*/
@@ -1006,36 +1008,6 @@ if (team) {
 			if (held.matches && goal < 4) lenis.scrollTo(scrollY + team.getBoundingClientRect().bottom - innerHeight);
 		});
 	}
-}
-
-/*=============== PROJECT PANEL ===============*/
-// The scroll picks the project. Its picture then covers the one before it and plays to the end.
-const work = document.querySelector(".work__held");
-if (work && !calm) {
-	const stage = work.firstElementChild;
-	const cards = [...stage.children];
-	// Long enough that a normal scroll shows every project before the next one starts.
-	const PACE = 0.8;
-	let step = 0;
-	const turn = () => {
-		const next = Math.max(1, heldStep(work, cards.length, PACE));
-		if (next === step) return;
-		step = next;
-		cards.forEach((card, i) => card.classList.toggle("is-now", i === step - 1));
-	};
-	work.classList.add("is-live");
-	turn();
-	addEventListener("scroll", turn, { passive: true });
-	addEventListener("resize", turn);
-	// The page follows the keyboard, and is at the project's own step before its sheet opens.
-	const follow = (card, immediate) => {
-		const at = cards.indexOf(card);
-		if (at < 0 || at === step - 1 || !held.matches) return;
-		lenis.scrollTo(scrollY + work.getBoundingClientRect().top + stage.offsetHeight * PACE * at, { immediate });
-	};
-	stage.addEventListener("focusin", ({ target }) => target.matches(":focus-visible") && follow(target, false));
-	// Captured, because an open sheet holds the page still.
-	stage.addEventListener("click", ({ target }) => follow(target.closest(".project-card"), true), true);
 }
 
 /*=============== STAFF PASSES ===============*/
