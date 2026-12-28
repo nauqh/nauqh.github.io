@@ -692,11 +692,17 @@ if (team) {
 		const t = Math.min(1, Math.max(0, (x - from) / (to - from)));
 		return t * t * (3 - 2 * t);
 	};
-	const trace = (count, at) => Array.from({ length: count + 1 }, (_, i) => at(i / count));
+	// A plain loop, because the ending draws its threads anew in every frame.
+	const trace = (count, at) => {
+		const points = [];
+		for (let i = 0; i <= count; i++) points.push(at(i / count));
+		return points;
+	};
 	const curve = (...points) =>
 		trace(60, (t) => {
-			let left = points;
-			while (left.length > 1) left = left.slice(1).map((to, i) => to.map((at, k) => left[i][k] + (at - left[i][k]) * t));
+			const left = points.map(([x, y]) => [x, y]);
+			for (let n = left.length - 1; n > 0; n--)
+				for (let i = 0; i < n; i++) for (const k of [0, 1]) left[i][k] += (left[i + 1][k] - left[i][k]) * t;
 			return left[0];
 		});
 	// Points at equal distances along a line, so any drawing can turn into any other.
@@ -708,8 +714,10 @@ if (team) {
 			const at = t * far.at(-1);
 			while (j < line.length - 1 && far[j] < at) j++;
 			const k = Math.min(1, (at - far[j - 1]) / (far[j] - far[j - 1] || 1));
-			const [[x0, y0, , w0 = 1], [x1, y1, lies, w1 = 1]] = [line[j - 1], line[j]];
-			return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, lies, w0 + (w1 - w0) * k];
+			const from = line[j - 1];
+			const to = line[j];
+			const weight = from[3] ?? 1;
+			return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, to[2], weight + ((to[3] ?? 1) - weight) * k];
 		});
 	};
 
