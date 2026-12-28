@@ -40,6 +40,24 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   rest of a glide that began before the click. After the intro it is on screen
   exactly when the nav is: both leave as you scroll down and come back as you scroll
   up, in every section. Only an opened project hides it.
+- **About is a postcard.** The section card is the postcard itself: the message
+  on the left, the stamp, the postmark and the address on the right, a fold
+  line between them. Text alone always leaned to one side, and a giant title
+  would sit right under the hero's. An object gives both halves weight without
+  either. Quan is the stamp, cropped so the face reads at that size. The
+  postmark carries today's date in Melbourne, and its waves stop before the
+  face. The address says what Quan is open to, by hand, with a rule under each
+  line. Those rules and the fold are the only thin lines, because a postcard
+  has them. The message is four short paragraphs at one size, signed by hand:
+  who Quan is and what Quan has made, how the work changed, what Quan enjoys
+  about it, and the line Quan goes by. Every detail is a real one, in plain
+  words. A version that went through each employer, client and side project
+  read as bragging, so there are no numbers and no client names: the sections
+  below hold those. One big sentence alone was too little text at too large a
+  size. Both halves end level, and all of it fits one 1280x680 window. The
+  stamp lands, the postmark comes down on it, and the name is signed last.
+  Phones put the title beside the stamp, so the message starts on the first
+  screen.
 - **Cursor tag.** A small flat handwritten note in the section's ink,
   tilted. It pops from the corner nearest the cursor. Moving
   to another element swaps it like a split-flap: the old words roll up and

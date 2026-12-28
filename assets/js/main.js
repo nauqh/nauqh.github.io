@@ -87,6 +87,12 @@ if (clock) {
 	updateClock();
 }
 
+/*=============== POSTMARK ===============*/
+document.querySelectorAll(".about__postmark tspan").forEach((line, i) => {
+	const part = i ? { year: "numeric" } : { day: "numeric", month: "short" };
+	line.textContent = new Date().toLocaleDateString("en-AU", { timeZone: "Australia/Melbourne", ...part }).toUpperCase();
+});
+
 /*=============== HERO COMPUTER ===============*/
 const computer = document.querySelector(".desk__computer");
 if (computer) {
@@ -286,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	const revealEls = [
 		...document.querySelectorAll(".section__title"),
 		...document.querySelectorAll(".about__content p"),
-		...document.querySelectorAll(".about__content a"),
+		...document.querySelectorAll(".about__address > *"),
 		document.querySelector(".stack"),
 		document.querySelector(".agents__lead"),
 		document.querySelector(".studied__lead"),
@@ -304,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
 	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
-	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .agents__lead, .studied__lead");
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .about__address p, .agents__lead, .studied__lead");
 	for (const title of spoken) {
 		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
@@ -329,7 +335,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	[
 		".about__content p",
-		".about__content a",
+		".about__address a",
 		".degrees li",
 	].forEach((sel) => {
 		document.querySelectorAll(sel).forEach((el, i) => {
@@ -365,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".ruler, .stack__art, .roles > li").forEach((el) => {
+	document.querySelectorAll(".about__postmark, .ruler, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});

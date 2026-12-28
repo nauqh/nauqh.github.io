@@ -342,6 +342,7 @@ img {
 	min-height: 100vh;
 	display: grid;
 	align-content: center;
+	padding-block: 4.5rem;
 }
 .skills.section {
 	--cursor-tag: #1d4ed8;
@@ -1434,9 +1435,10 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== ABOUT ===============*/
+/* The card is a postcard: the message, then the stamp, the postmark and the address lines. */
 .about__layout {
+	--faded: #04785766;
 	display: grid;
-	gap: 1.75rem;
 	width: var(--content-width);
 	margin-inline: auto;
 }
@@ -1446,15 +1448,55 @@ body:has(#loading-screen) .deck,
 	margin: 0;
 }
 
+.about__content {
+	display: grid;
+	gap: 1rem;
+	font-size: clamp(1rem, 1.22vw, 1.05rem);
+	line-height: 1.62;
+}
+
+.about__content p {
+	text-wrap: pretty;
+}
+
+.about__content strong {
+	font-weight: var(--font-medium);
+	color: var(--title-color);
+}
+
+.about__sign,
+.about__portrait figcaption,
+.about__address p {
+	font-family: "Shantell Sans", "Segoe Print", cursive;
+	color: var(--title-color);
+}
+
+.about__sign {
+	justify-self: start;
+	margin-top: 0.4rem;
+	font-size: 2rem;
+	line-height: 1.2;
+	rotate: -3deg;
+}
+
 .about__portrait {
-	align-self: center;
-	justify-self: center;
-	width: min(100%, 16rem);
-	padding: 0.75rem;
+	position: relative;
+	padding: 0.95rem 0.95rem 0;
+	filter: drop-shadow(4px 4px 0 var(--faded));
+	rotate: 2deg;
+}
+
+/* The stamp's paper. The mask cuts a row of holes along each edge. */
+.about__portrait::before {
+	--hole: 0.34rem;
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	background: white;
-	border: 1px solid;
-	box-shadow: 6px 6px var(--title-color);
-	rotate: -2deg;
+	mask:
+		radial-gradient(var(--hole), #0000 97%, #000) round calc(var(--hole) * -1.5) calc(var(--hole) * -1.5) / calc(var(--hole) * 3) calc(var(--hole) * 3),
+		linear-gradient(#000 0 0) no-repeat center / calc(100% - 3 * var(--hole)) calc(100% - 3 * var(--hole));
 }
 
 .about__portrait img {
@@ -1463,83 +1505,159 @@ body:has(#loading-screen) .deck,
 }
 
 .about__portrait figcaption {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 0 0.5rem;
-	padding-top: 0.75rem;
-	font: 1.2rem/1.4 "Shantell Sans", cursive;
-	color: var(--title-color);
+	padding: 0.45rem 0 0.9rem;
+	font-size: 1.15rem;
+	line-height: 1.3;
+	text-align: center;
 }
 
-.about__portrait span {
-	font-size: 0.9rem;
+.about__postmark {
+	z-index: 1;
+	overflow: visible;
+	fill: none;
+	stroke: var(--cursor-tag);
+	stroke-width: 2;
+	rotate: -8deg;
 }
 
-.about__content {
-	display: grid;
-	gap: 1.25rem;
-	font-size: clamp(1rem, 1.22vw, 1.125rem);
-	line-height: 1.65;
+.about__postmark text {
+	fill: var(--cursor-tag);
+	stroke: none;
+	font-size: 11px;
+	font-weight: var(--font-semibold);
+	letter-spacing: 0.1em;
+	text-anchor: middle;
 }
 
-.about__contact {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1rem;
-	border-top: 1px solid #04785755;
-	padding-top: 1.25rem;
+.about__postmark tspan {
+	font-size: 13px;
+	letter-spacing: 0.02em;
 }
 
-.about__contact p {
-	flex: 1 1 18rem;
+/* Every line of the address stands on its own rule. */
+.about__address p {
+	--line: round(2.9rem, 1px);
+	margin-bottom: 1.5rem;
+	font-size: 1.5rem;
+	line-height: var(--line);
+	text-wrap: balance;
+	background: linear-gradient(#0000 calc(100% - 0.3rem - 1.5px), var(--faded) 0 calc(100% - 0.3rem), #0000 0) 0 0 / 100% var(--line);
 }
 
 @media (width < 768px) {
-	/* The photo sits beside the title, so the first paragraph starts on the same screen. */
+	/* The stamp sits beside the title, so the message starts on the same screen. */
 	.about__layout {
-		grid-template-columns: 1fr minmax(0, 1.15fr);
+		--stamp: min(9.75rem, 40vw);
+		grid-template-columns: 1fr auto;
+		row-gap: 1.75rem;
 	}
 
 	.about__layout .section__title {
+		grid-area: 1 / 1;
 		align-self: end;
 		text-align: left;
 		line-height: 1.1;
 	}
 
-	.about__layout .section__title em {
-		display: block;
+	.about__back {
+		display: contents;
 	}
 
 	.about__portrait {
-		padding: 0.5rem;
-		box-shadow: 4px 4px var(--title-color);
-		rotate: 2deg;
+		grid-area: 1 / 2;
+		width: var(--stamp);
+		margin-right: 0.3rem;
+		padding: 0.75rem 0.75rem 0;
 	}
 
-	.about__portrait figcaption {
-		padding-top: 0.4rem;
-		font-size: 1rem;
+	.about__postmark {
+		grid-area: 1 / 1 / 2 / 3;
+		justify-self: end;
+		width: calc(var(--stamp) * 1.42);
+		margin: 0.5rem calc(var(--stamp) * 0.77) 0 0;
 	}
 
-	.about__content {
+	.about__content,
+	.about__address {
 		grid-column: 1 / -1;
-		padding-right: 1.25rem;
+	}
+
+	.about__address {
+		border-top: 1.5px solid var(--faded);
+		padding-top: 0.75rem;
 	}
 }
 
 @media (min-width: 768px) {
 	.about__layout {
-		grid-template-columns: 3fr 2fr;
-		column-gap: clamp(2.5rem, 6vw, 6rem);
+		grid-template: auto 1fr / minmax(0, 39fr) minmax(0, 28fr);
+		column-gap: 2.75rem;
+	}
+
+	.about__content {
+		margin-top: 1.5rem;
+		align-content: space-between;
+	}
+
+	.about__back {
+		grid-area: 1 / 2 / 3;
+		display: grid;
+		grid-template: auto 1fr / minmax(0, 1fr);
+		gap: 2rem;
+		border-left: 1.5px solid var(--faded);
+		padding-left: 2.75rem;
+	}
+
+	.about__portrait,
+	.about__postmark {
+		grid-area: 1 / 1;
 	}
 
 	.about__portrait {
-		grid-area: 1 / 2 / 3;
 		justify-self: end;
-		width: min(100%, 18rem);
+		width: 66%;
+		margin-right: 0.4rem;
+	}
+
+	.about__postmark {
+		width: 52%;
+		margin-top: 2rem;
+	}
+
+	.about__address {
+		align-self: end;
+	}
+}
+
+@media (768px <= width < 992px) {
+	.about__address p {
+		font-size: 1.2rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* The stamp lands, the postmark comes down on it, and the name is signed last. */
+	.about__postmark {
+		animation: postmark 0.3s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both var(--play, running);
+	}
+
+	/* A mask, because an element that a clip-path hides never counts as seen. */
+	.about__sign[data-reveal] {
+		opacity: 1;
+		transform: none;
+		mask: linear-gradient(to right, #000 40%, #0000 55%) 0 0 / 250% 100% no-repeat;
+		transition: mask-position 1s cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	.about__sign[data-reveal]:not(.revealed) {
+		mask-position: 100% 0;
+	}
+}
+
+@keyframes postmark {
+	from {
+		opacity: 0;
+		scale: 1.3;
 	}
 }
 
