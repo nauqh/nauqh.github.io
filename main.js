@@ -34,7 +34,7 @@ export const INK = "#1b1b1b";
 export const PAPER = "#f5f4f0";
 export const QUIET = "#d9d6cd";
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const stacked = matchMedia("(orientation: portrait), (width < 640px)"); // the same query as in styles.css
+const stacked = matchMedia("(orientation: portrait), (width < 800px) and (height >= 480px)"); // the same query as in styles.css
 
 export const clamp = (value) => Math.min(1, Math.max(0, value));
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -50,13 +50,16 @@ function textWidth(text, font) {
 	return pen.measureText(text).width;
 }
 
+// On a large screen the text of the page grows. The charts grow with it: this many pixels are one of theirs.
+export let unit = 1;
+
 // An empty svg that fills the container
 export function createChart(container) {
 	const node = d3.select(container);
-	const width = node.node().clientWidth;
-	const height = node.node().clientHeight;
+	const { clientWidth, clientHeight } = node.node();
+	const [width, height] = [clientWidth / unit, clientHeight / unit];
 	node.selectAll("svg").remove();
-	const svg = node.append("svg").attr("width", width).attr("height", height).attr("aria-hidden", "true");
+	const svg = node.append("svg").attr("width", clientWidth).attr("height", clientHeight).attr("viewBox", [0, 0, width, height]).attr("aria-hidden", "true");
 	return { svg, width, height };
 }
 
@@ -82,13 +85,16 @@ export function addScene(scene) {
 	update(true);
 }
 
+// A step is being read in the middle of the screen, or of the room below the chart
+const readingLine = (stage) => (innerHeight + (stacked.matches ? stage.clientHeight : 0)) / 2;
+
 function positionOf({ stage, steps, track, count }) {
 	if (track) {
 		const box = track.getBoundingClientRect();
 		return clamp(-box.top / (box.height - stage.clientHeight)) * (count - 1);
 	}
 	if (!steps) return 0;
-	const line = innerHeight * (stacked.matches ? 0.75 : 0.5);
+	const line = readingLine(stage);
 	const middles = steps.map((step) => {
 		const box = step.getBoundingClientRect();
 		return box.top + box.height / 2;
@@ -100,10 +106,14 @@ function positionOf({ stage, steps, track, count }) {
 }
 
 function update(force) {
-	for (const scene of scenes) {
+	for (const [i, scene] of scenes.entries()) {
 		const box = scene.stage.getBoundingClientRect();
 		if (!force && (box.bottom < 0 || box.top > innerHeight)) continue;
 		const step = Math.round(positionOf(scene));
+		if (box.top <= innerHeight / 2 && box.bottom > innerHeight / 2) {
+			document.documentElement.style.setProperty("--mood", scene.mood?.(step) ?? scene.steps?.[step].style.getPropertyValue("--own") ?? "");
+			document.documentElement.style.setProperty("--turn", `${i * 40 + step * 12}deg`);
+		}
 		scene.steps?.forEach((element, i) => element.classList.toggle("is-on", i === step));
 		const grow = scene.grow || Number((innerHeight - box.top) / box.height > 0.45);
 		if (!force && step === scene.step && grow === scene.grow) continue;
@@ -133,7 +143,7 @@ function goTo(scene, step) {
 	const box = (scene.track ?? scene.steps[step]).getBoundingClientRect();
 	const way = scene.track
 		? ((box.height - scene.stage.clientHeight) * step) / (scene.count - 1)
-		: box.height / 2 - innerHeight * (stacked.matches ? 0.75 : 0.5);
+		: box.height / 2 - readingLine(scene.stage);
 	const top = scrollY + box.top + way;
 	if (lenis) lenis.scrollTo(top, { immediate: calm.matches });
 	else scrollTo({ top, behavior: calm.matches ? "auto" : "smooth" });
@@ -171,7 +181,8 @@ async function start() {
 	tracksByDecadeData = tracksCsvData;
 
 	const stepsOf = (id) => [...document.querySelectorAll(`${id} .step`)];
-	const beats = [...document.querySelectorAll("#genres-scene .beat")];
+	const beats = [...document.querySelectorAll("#genres-scene :is(.prelude, .beat)")];
+	const opening = { stage: select(".wall"), track: select(".opening"), count: 4, create: createOpening };
 	const genres = {
 		stage: select("#genres-scene .stage"),
 		steps: [...beats, ...stepsOf("#genres-scene")],
@@ -191,16 +202,18 @@ async function start() {
 		track: select("#charts-container"),
 		count: decades.length,
 		create: createCenturyCharts,
+		mood: (step) => decadeColors[decades[step]],
 	};
 	const tempo = { stage: select("#audio-tempo-chart-container"), create: createTempoChart };
 	const audio = { stage: select("#features-scene .stage"), steps: stepsOf("#features-scene"), create: createAudioLineChart };
-	scenes.push(genres, waves, century, tempo, audio);
+	scenes.push(opening, genres, waves, century, tempo, audio);
 
 	select("#tracks-genres-toggle").addEventListener("change", (event) => goTo(genres, beats.length + (event.target.checked ? 1 : 0)));
 
 	// Rerender charts when changing screen size
 	let size = "";
 	const render = () => {
+		unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
 		const now = scenes.map(({ stage }) => `${stage.clientWidth} ${stage.clientHeight}`).join();
 		if (now !== size) for (const scene of scenes) scene.draw = scene.create(scene);
 		size = now;
@@ -232,13 +245,25 @@ export const ready = start().catch((error) => {
 	throw error;
 });
 
+/* ========== Opening ========== */
+// The line being read lights up, and its painting opens over the ones before
+function createOpening({ stage }) {
+	const lines = [...stage.querySelectorAll(".lyrics span")];
+	const paintings = [...stage.querySelectorAll(".painting")];
+	return (position) => {
+		const now = Math.round(position);
+		lines.forEach((line, i) => line.classList.toggle("is-on", i === now));
+		paintings.forEach((painting, i) => painting.classList.toggle("is-on", i <= now));
+	};
+}
+
 /* ========== One dot is 100 songs ========== */
-// Steps: 0 one dot, 1 the first decade, 2 beside the biggest one, 3 all of them as rings, 4 the bars.
+// Steps: -1 the painting, 0 one dot, 1 the first decade, 2 beside the biggest one, 3 all of them as rings, 4 the bars.
 // `bar` gives the box of a decade's bar in the stage, so the dots land exactly there.
 function createDots(canvas, tracks, bar) {
 	const c = canvas.getContext("2d");
-	const [W, H] = [canvas.clientWidth, canvas.clientHeight];
-	const ratio = Math.min(3, devicePixelRatio);
+	const [W, H] = [canvas.clientWidth / unit, canvas.clientHeight / unit];
+	const ratio = Math.min(3, devicePixelRatio) * unit;
 	[canvas.width, canvas.height] = [W * ratio, H * ratio];
 
 	const counts = tracks.map((count) => Math.round(count / 100));
@@ -263,6 +288,22 @@ function createDots(canvas, tracks, bar) {
 	const across = Math.round(tallest.w / Math.sqrt((tallest.w * tallest.h) / many));
 	const row = tallest.h / Math.ceil(many / across);
 	const sizes = [side * 0.1, gaps[1] * 0.62, gaps[2] * 0.62, gaps[3] * 0.62, row * 0.44];
+
+	// The painting closes in on its light blue circle until that is the first dot
+	const painting = canvas.parentElement.querySelector(".circles img");
+	const wide = side * (1375 / 1400);
+	const circle = { x: cx + 0.0695 * wide, y: cy + 0.1229 * side, r: 0.0569 * wide };
+	const reach = Math.hypot(W, H);
+	const px = (value) => `${value * unit}px`;
+	const eye = `${px(circle.x)} ${px(circle.y)}`;
+	const drawPainting = (t, grow) => {
+		const shut = ease(t);
+		painting.style.visibility = t < 1 ? "visible" : "hidden";
+		painting.style.opacity = clamp((1 - t) * 8);
+		painting.style.transformOrigin = eye;
+		painting.style.transform = `translate(${px((cx - circle.x) * shut)}, ${px((cy - circle.y) * shut)}) scale(${lerp(1, sizes[0] / circle.r, shut)})`;
+		painting.style.clipPath = `circle(${px(reach * (circle.r / reach) ** shut * ease(grow))} at ${eye})`;
+	};
 
 	// For every step the place of each dot, if it shows there, and when it sets off to get there
 	const steps = sizes.map(() => ({ x: [], y: [], on: [], wait: [] }));
@@ -295,7 +336,9 @@ function createDots(canvas, tracks, bar) {
 		c.fillText(text, x, y);
 	};
 
-	return (position, grow) => {
+	return (scrolled, grow) => {
+		drawPainting(clamp(scrolled + 1), grow);
+		const position = Math.max(0, scrolled);
 		c.setTransform(ratio, 0, 0, ratio, 0, 0);
 		c.clearRect(0, 0, W, H);
 		const landed = clamp((position - 3.85) / 0.15); // the bars take over
@@ -414,7 +457,7 @@ function createGenreChart(scene) {
 		(i) => {
 			const h = (data[i].tracks / maxTracks) * plot;
 			const { x, w } = slots[0][i];
-			return { x: place.x - stage.x + x, y: place.y - stage.y + base - h, w: w - Math.min(8, w * 0.1), h };
+			return { x: (place.x - stage.x) / unit + x, y: (place.y - stage.y) / unit + base - h, w: w - Math.min(8, w * 0.1), h };
 		}
 	);
 
@@ -446,7 +489,7 @@ function createGenreChart(scene) {
 	});
 
 	return (scrolled, grow) => {
-		drawDots(scrolled, grow);
+		drawDots(scrolled - 1, grow);
 		const landing = clamp(scrolled - scene.beats + 1); // 1 when the dots have become the bars
 		field.attr("opacity", clamp((landing - 0.85) / 0.1));
 		svg.attr("opacity", clamp((landing - 0.5) * 3));

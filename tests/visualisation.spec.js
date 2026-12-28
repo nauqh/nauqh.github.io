@@ -24,6 +24,23 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(() => expect(errors, "Uncaught browser errors").toEqual([]));
 
+test("each line of the opening lights up with its own painting", async ({ page }) => {
+	const open = page.locator(".painting.is-on");
+	await expect.poll(() => page.locator(".painting img").evaluateAll(all => all.every(img => img.complete && img.naturalWidth > 0))).toBe(true);
+
+	for (const [i, painter] of ["Frans Hals", "Vincent van Gogh", "Auguste Renoir", "Henry Ossawa Tanner"].entries()) {
+		await page.locator(".opening").evaluate((track, step) => {
+			const box = track.getBoundingClientRect();
+			scrollBy({ top: box.top + ((box.height - innerHeight) * step) / 3, behavior: "instant" });
+		}, i);
+		await expect(open).toHaveCount(i + 1);
+		await expect(open.last()).toContainText(painter);
+		await expect(open.last()).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)"); // or the last one shows through
+		await expect(page.locator(".lyrics .is-on")).toHaveCount(1);
+		await expect(page.locator(".lyrics span").nth(i)).toHaveClass("is-on");
+	}
+});
+
 test("the bars turn from tracks into genres and open every decade", async ({ page }) => {
 	const title = page.locator("#genres-scene .chart-title");
 	const values = page.locator("#genre-bar-chart-container .value");
@@ -127,6 +144,25 @@ const countShapes = (canvas, onlyGrey) => {
 	return count;
 };
 
+test("the background takes the color of the decade being read", async ({ page }) => {
+	const mood = () => page.locator(".backdrop").evaluate(el => getComputedStyle(el).getPropertyValue("--mood").trim());
+	await read(page, "#genres-scene", 3);
+	await expect.poll(mood).toBe("#33a8c7");
+	await read(page, "#genres-scene", 9);
+	await expect.poll(mood).toBe("#f050ae");
+	await read(page, "#genres-scene", 0); // about all decades, so back to the color of the page
+	await expect.poll(mood).toBe("#6dd5fa");
+});
+
+test("the painting closes into the first dot", async ({ page }) => {
+	const painting = page.locator(".circles img");
+	await read(page, "#genres-scene", 0, ".prelude");
+	await expect(painting).toBeVisible();
+	await read(page, "#genres-scene", 0, ".beat");
+	await expect(painting).toBeHidden();
+	await expect.poll(() => page.locator(".dots").evaluate(countShapes)).toBe(1);
+});
+
 test("every hundred songs are one dot, until the dots become the bars", async ({ page }) => {
 	const songs = rows("tracks_by_decade.csv").slice(1).map(([, count]) => Number(count));
 	const dots = songs.map(count => Math.round(count / 100));
@@ -184,7 +220,7 @@ test("the story of the network and the ending show the numbers in the data", asy
 		const { links } = networkOf(await step.locator("h3").textContent());
 		await expect(step.locator(".find")).toHaveText(`${links.toLocaleString("en")} collaborations.`);
 	}
-	// Artists without a collaboration are grey dots in a ring around the others
+	// Artists without a collaboration are grey dots in rows below the others
 	for (const [step, decade] of [[0, "1920s"], [1, "1950s"]]) {
 		await read(page, "#ties-scene", step);
 		const network = networkOf(decade);
@@ -217,6 +253,45 @@ test("no chart runs off a narrow screen", async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 568 });
 	for (const part of [".stage", ".chart-head", ".chart svg"]) {
 		await expect.poll(() => page.locator(part).evaluateAll(all => Math.max(...all.map(element => element.getBoundingClientRect().right)))).toBeLessThanOrEqual(320);
+	}
+});
+
+test("on a large screen the charts grow with the text and still answer the pointer", async ({ page }) => {
+	const label = page.locator(".row-label").first();
+	const height = async () => (await label.boundingBox()).height;
+	const before = await height();
+	await page.setViewportSize({ width: 2560, height: 1440 });
+	await expect.poll(async () => (await height()) / before).toBeGreaterThan(1.3);
+	await page.locator("#charts-container").evaluate(track => track.scrollIntoView({ block: "end", behavior: "instant" }));
+	await expect(page.locator(".century-decade")).toHaveText("2020s");
+	await label.hover();
+	await expect(page.locator(".century-decade")).toHaveText("1920s");
+});
+
+test.describe("on any screen", () => {
+	test.use({ isMobile: true, hasTouch: true }); // a phone zooms out as soon as something is wider than the page
+
+	for (const [width, height] of [[320, 568], [390, 664], [667, 375], [768, 1024], [1024, 768], [2560, 1440]]) {
+		test(`every step can be read at ${width} x ${height}`, async ({ page }) => {
+			await page.setViewportSize({ width, height });
+			const unreadable = await page.evaluate(async width => {
+				const bad = [];
+				for (const scene of document.querySelectorAll(".scene")) {
+					const stage = scene.querySelector(".stage");
+					for (const step of scene.querySelectorAll(".step, .beat, .prelude")) {
+						const top = stage.offsetWidth === scene.offsetWidth ? stage.offsetHeight : 0; // the text passes below the chart
+						const box = step.getBoundingClientRect();
+						scrollBy({ top: box.top + (box.height - top - innerHeight) / 2, behavior: "instant" });
+						for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+						const from = step.firstElementChild.getBoundingClientRect().top;
+						const to = step.lastElementChild.getBoundingClientRect().bottom;
+						if (from < top - 1 || to > innerHeight + 1 || innerWidth !== width) bad.push(`${step.textContent.trim().slice(0, 30)}: ${[from, to, top, innerWidth].map(Math.round)}`);
+					}
+				}
+				return bad;
+			}, width);
+			expect(unreadable).toEqual([]);
+		});
 	}
 });
 

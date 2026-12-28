@@ -1,5 +1,5 @@
 // The network of artists: first it grows by scroll, then the reader picks a decade and its playlist.
-import { addScene, calm, clamp, createChart, INK, lerp, PAPER, QUIET, decades as names, ready } from "./main.js";
+import { addScene, calm, clamp, createChart, INK, lerp, PAPER, QUIET, decades as names, ready, unit } from "./main.js";
 
 // From blue to red as the music turns electric, and heavier as it gets louder
 const decades = {
@@ -40,7 +40,7 @@ function choose(name) {
 	// A fresh frame, because a new address in the old one adds a step to the Back button.
 	const old = section.querySelector(".playlist");
 	const list = old.cloneNode();
-	list.src = `https://open.spotify.com/embed/playlist/${decades[name].playlist}?utm_source=generator`;
+	list.src = `https://open.spotify.com/embed/playlist/${decades[name].playlist}?utm_source=generator&theme=0`;
 	old.replaceWith(list);
 
 	const { links, nodes, named } = explorer.show(name);
@@ -51,7 +51,10 @@ function choose(name) {
 		`The busiest: ${busiest.join(", ")}. ${nodes.length - named.length} of those artists have none here.`;
 }
 
-picker.addEventListener("change", (event) => choose(event.target.value));
+picker.addEventListener("change", (event) => {
+	choose(event.target.value);
+	document.documentElement.style.setProperty("--mood", decades[chosen].ink);
+});
 
 /* ========== Network ========== */
 const [decadeArtists, nodeRows, edgeRows, { genreData, tracksByDecadeData }] = await Promise.all([
@@ -81,7 +84,7 @@ function graphOf(decade) {
 }
 
 // Draws one decade at a time. In the story the artists who stay keep their place from decade to decade,
-// and those without a collaboration stand in a ring around the others.
+// and those without a collaboration wait in rows below the others.
 function createNetwork(view, story) {
 	const c = view.getContext("2d");
 	const size = d3.scaleSqrt().range([1.5, 11]);
@@ -94,7 +97,8 @@ function createNetwork(view, story) {
 	let over = null;
 	let zoomed = d3.zoomIdentity;
 	let awake = false; // the network only moves once it is on screen
-	let frame = { fit: 1, x: 0, y: 0 }; // what place() did last
+	let frame = {}; // what place() did last
+	const room = () => [view.clientWidth / unit, view.clientHeight / unit];
 
 	function show(name) {
 		const { nodes, links } = graphOf(name);
@@ -103,10 +107,10 @@ function createNetwork(view, story) {
 		over = null;
 		own = decades[name].ink;
 		const all = nodes.map((node) => {
-			const { sx, sy, r } = known.get(node.id) ?? {};
+			const { sx, sy, r, spot } = known.get(node.id) ?? {};
 			if (sx === undefined) return node;
 			// Also where the simulation has to put it to show it at the same place
-			return { ...node, sx, sy, r, x: (sx - view.clientWidth / 2) / frame.fit + frame.x, y: (sy - view.clientHeight / 2) / frame.fit + frame.y };
+			return { ...node, sx, sy, r, spot, x: (sx - frame.cx) / frame.fit + frame.x, y: (sy - frame.cy) / frame.fit + frame.y };
 		});
 		lines = links.map(([a, b]) => ({ source: all[a], target: all[b] }));
 		dots = all.filter((dot) => dot.near.length);
@@ -115,11 +119,13 @@ function createNetwork(view, story) {
 			const friend = dot.x === undefined && dot.near.map((i) => all[i]).find((other) => known.has(other.id));
 			if (friend) [dot.x, dot.y] = [friend.x + Math.random() * 20 - 10, friend.y + Math.random() * 20 - 10];
 		}
-		alone = story ? d3.sort(all.filter((dot) => !dot.near.length), angleOf) : [];
+		alone = story ? d3.sort(all.filter((dot) => !dot.near.length), (dot) => dot.spot ?? Infinity) : [];
+		alone.forEach((dot, i) => (dot.spot = i));
 		named = d3.sort(dots, (dot) => -dot.near.length);
 		size.domain([0, d3.max(named, (dot) => dot.followers)]);
 
-		const tall = view.clientHeight > view.clientWidth;
+		const [w, h] = room();
+		const tall = h > w;
 		// Pairs and small groups are held closer, so they do not push the big network into a corner.
 		const pull = (strong) => (dot) => strong * (dot.near.length < 3 ? 1.6 : 1);
 		simulation = d3
@@ -134,8 +140,6 @@ function createNetwork(view, story) {
 		return { nodes, links, named };
 	}
 
-	const angleOf = (dot) => Math.atan2((dot.sy ?? 0) - view.clientHeight / 2, (dot.sx ?? 0) - view.clientWidth / 2);
-
 	function move() {
 		if (calm.matches) {
 			simulation.tick(160);
@@ -147,35 +151,32 @@ function createNetwork(view, story) {
 
 	// Fits every artist into the frame, then adds the reader's own zoom.
 	function place() {
-		const [w, h] = [view.clientWidth, view.clientHeight];
+		const [w, h] = room();
+		const pitch = w < 520 ? 9 : 13;
+		const across = Math.floor(w / pitch);
+		const floor = h - Math.ceil(alone.length / across) * pitch; // the rows of those without a collaboration start here
+		const web = alone.length ? floor - 34 : h;
 		const [left, right] = d3.extent(dots, (dot) => dot.x);
 		const [top, bottom] = d3.extent(dots, (dot) => dot.y);
-		frame = { x: (left + right) / 2, y: (top + bottom) / 2, fit: Math.min((w - 120) / (right - left), (h - 60) / (bottom - top), 3) };
+		frame = { cx: w / 2, cy: web / 2, x: (left + right) / 2, y: (top + bottom) / 2, floor };
+		frame.fit = Math.min((w - (story ? 40 : 120)) / (right - left), (web - 60) / (bottom - top), 3);
 		const soft = story && !calm.matches ? 0.1 : 1; // how much of the way a dot goes in one frame
-		const rows = Math.ceil(alone.length / 130);
-		if (story) {
-			// The web stays inside the ring
-			const [a, b] = [w / 2 - 20 - rows * 14, h / 2 - 20 - rows * 14];
-			frame.fit = Math.min(3, 1 / d3.max(dots, (dot) => Math.hypot((dot.x - frame.x) / a, (dot.y - frame.y) / b)));
-		}
 		for (const dot of dots) {
-			dot.sx = zoomed.applyX(w / 2 + (dot.x - frame.x) * frame.fit);
-			dot.sy = zoomed.applyY(h / 2 + (dot.y - frame.y) * frame.fit);
+			dot.sx = zoomed.applyX(frame.cx + (dot.x - frame.x) * frame.fit);
+			dot.sy = zoomed.applyY(frame.cy + (dot.y - frame.y) * frame.fit);
 			dot.r = lerp(dot.r ?? 0, size(dot.followers) * Math.min(1, frame.fit * 1.1) * Math.sqrt(zoomed.k), soft);
 		}
 		alone.forEach((dot, i) => {
-			const angle = (TAU * i) / alone.length - Math.PI;
-			const inset = 5 + (i % rows) * 14;
-			const [x, y] = [w / 2 + (w / 2 - inset) * Math.cos(angle), h / 2 + (h / 2 - inset) * Math.sin(angle)];
+			const [x, y] = [((i % across) + 0.5) * pitch, floor + (Math.floor(i / across) + 0.5) * pitch];
 			dot.sx = lerp(dot.sx ?? x, x, soft);
 			dot.sy = lerp(dot.sy ?? y, y, soft);
-			dot.r = lerp(dot.r ?? 0, 2.5, soft);
+			dot.r = lerp(dot.r ?? 0, pitch * 0.27, soft);
 		});
 	}
 
 	function draw() {
-		const [w, h] = [view.clientWidth, view.clientHeight];
-		const ratio = Math.min(3, devicePixelRatio);
+		const [w, h] = room();
+		const ratio = Math.min(3, devicePixelRatio) * unit;
 		if (view.width !== Math.round(w * ratio)) [view.width, view.height] = [Math.round(w * ratio), Math.round(h * ratio)];
 		place();
 		c.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -203,6 +204,14 @@ function createNetwork(view, story) {
 			c.beginPath();
 			c.arc(dot.sx, dot.sy, dot.r, 0, TAU);
 			c.fill();
+		}
+
+		if (alone.length) {
+			c.globalAlpha = 1;
+			c.fillStyle = INK;
+			c.font = "600 13px Inter, sans-serif";
+			c.textAlign = "left";
+			c.fillText(`${alone.length} artists without a collaboration`, 2, frame.floor - 10);
 		}
 
 		// Names, busiest first. One that would cover another stays out until there is room.
@@ -241,8 +250,8 @@ function createNetwork(view, story) {
 		redraw() {
 			if (awake) draw();
 		},
-		zoom(transform) {
-			zoomed = transform;
+		zoom({ x, y, k }) {
+			zoomed = d3.zoomIdentity.translate(x / unit, y / unit).scale(k);
 			if (dots.length && awake) draw();
 		},
 		// Marks the artist at this place, or none
@@ -285,7 +294,7 @@ addScene({ stage: document.querySelector("#ending-chart-container"), create: cre
 function createEnding() {
 	const { svg, width, height } = createChart("#ending-chart-container");
 	const small = width < 520;
-	const biggest = names.map((name, i) => {
+	const biggest = names.map((name) => {
 		const { count } = tracksByDecadeData.find((d) => d.decade === name);
 		return (100 * genreData.find((d) => d.decade === name).count) / count;
 	});
@@ -361,7 +370,7 @@ view.style.touchAction = "pan-y"; // d3 turns page scrolling off here
 
 function point(event) {
 	const box = view.getBoundingClientRect();
-	explorer.point(event.clientX - box.x, event.clientY - box.y);
+	explorer.point((event.clientX - box.x) / unit, (event.clientY - box.y) / unit);
 }
 view.addEventListener("pointermove", (event) => event.pointerType === "mouse" && point(event));
 view.addEventListener("click", point);
@@ -377,6 +386,7 @@ const once = (element, rootMargin, act) =>
 		{ rootMargin }
 	).observe(element);
 
+addScene({ stage: section, mood: () => decades[chosen].ink, create: () => () => {} }); // for the background
 once(view, "0px 0px -20% 0px", explorer.wake);
 addEventListener("resize", explorer.redraw);
 

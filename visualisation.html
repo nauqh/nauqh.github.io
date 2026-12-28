@@ -17,6 +17,7 @@
 </head>
 
 <body>
+    <div class="backdrop" aria-hidden="true"><div class="turning"></div></div>
     <div id="content">
         <!-- Title section (Header) -->
         <header class="header">
@@ -60,28 +61,51 @@
         <!-- end Title section (Header) -->
 
         <!-- ========== Introduction section ========== -->
-        <div class="container intro">
-            <p>
-                Throughout human history, in both good times and hard times, people have always found joy
-                in expressing their ideas and feelings through music. We were born with music through the songs from our
-                childhood, we grow up with the music of our time, and we enjoy the music from the generations before us.
-            </p>
+        <!-- The opening lights up like lyrics, and every line has its painting. All paintings are in the public domain. -->
+        <div class="opening">
+            <div class="wall">
+                <p class="lyrics">
+                    <span class="is-on">Throughout human history, in both good times and hard times, people have always found joy in expressing their ideas and feelings through music.</span>
+                    <span>We were born with music through the songs from our childhood,</span>
+                    <span>we grow up with the music of our time,</span>
+                    <span>and we enjoy the music from the generations before us.</span>
+                </p>
+                <figure class="painting is-on" style="--wall: #4a2529">
+                    <img src="assets/img/art/hals-lute-player.webp" width="1061" height="1200" alt="A young man in a red and black costume smiles to the side as he plays the lute">
+                    <figcaption>Frans Hals, <cite>The Lute Player</cite>, about 1624</figcaption>
+                </figure>
+                <figure class="painting" style="--wall: #2c4433">
+                    <img src="assets/img/art/van-gogh-la-berceuse.webp" width="1090" height="1400" alt="A woman in green sits before flowered wallpaper and holds the rope that rocks a cradle" fetchpriority="low">
+                    <figcaption>Vincent van Gogh, <cite>La Berceuse</cite> (The Lullaby), 1889</figcaption>
+                </figure>
+                <figure class="painting" style="--wall: #26364f">
+                    <img src="assets/img/art/renoir-moulin-de-la-galette.webp" width="1611" height="1200" alt="A crowd of young people talks and dances in a garden under lamps and trees" fetchpriority="low">
+                    <figcaption>Auguste Renoir, <cite>Dance at Le Moulin de la Galette</cite>, 1876</figcaption>
+                </figure>
+                <figure class="painting" style="--wall: #4b3a26">
+                    <img src="assets/img/art/tanner-banjo-lesson.webp" width="987" height="1400" alt="An old man teaches the boy on his lap to play the banjo" fetchpriority="low">
+                    <figcaption>Henry Ossawa Tanner, <cite>The Banjo Lesson</cite>, 1893</figcaption>
+                </figure>
+            </div>
+        </div>
 
-            <div class="metrics-intro">FROM THE 1920S TO THE 2020S</div>
+        <div class="container intro">
+            <div class="metrics-intro">From the 1920s to the 2020s</div>
             <div class="header-metrics">
                 <div class="metric-item">
-                    <div class="metric-number">586,672</div>
-                    <div class="metric-label">TRACKS</div>
+                    <span class="metric-number">586,672</span>
+                    <span class="metric-label">tracks</span>
                 </div>
                 <div class="metric-item">
-                    <div class="metric-number">4,672</div>
-                    <div class="metric-label">GENRES</div>
+                    <span class="metric-number">4,672</span>
+                    <span class="metric-label">genres</span>
                 </div>
                 <div class="metric-item">
-                    <div class="metric-number">1,162,095</div>
-                    <div class="metric-label">ARTISTS</div>
+                    <span class="metric-number">1,162,095</span>
+                    <span class="metric-label">artists</span>
                 </div>
             </div>
+            <p class="chart-note">The charts below count 448,080 of these tracks.</p>
 
             <p>
                 No one knows exactly how many songs have been made or all the people behind them, but we all know how
@@ -92,9 +116,10 @@
             </p>
         </div>
 
-        <blockquote>
+        <blockquote class="portrait">
             <p>“Without music, life would be a mistake.”</p>
-            <cite>Friedrich Nietzsche</cite>
+            <cite>Friedrich Nietzsche, painted by Edvard Munch in 1906</cite>
+            <img src="assets/img/art/munch-nietzsche.webp" width="1115" height="1400" alt="Nietzsche leans on a railing above a valley, under a yellow sky in waves" loading="lazy">
         </blockquote>
         <!-- ========== end Introduction section ========== -->
 
@@ -119,6 +144,10 @@
              into Genres and Top Genres. The text beside it moves it on. -->
         <div class="container scene" id="genres-scene">
             <div class="steps">
+                <div class="prelude">
+                    <p class="say">In 1926, Kandinsky turned the first bars of Beethoven's Fifth into dots.</p>
+                    <p>He painted <cite>Several Circles</cite> in the same year. The next dots are a century of songs.</p>
+                </div>
                 <div class="beat">
                     <p class="say">This dot is 100 songs.</p>
                 </div>
@@ -223,6 +252,9 @@
                 </div>
                 <div class="chart" id="genre-bar-chart-container"></div>
                 <canvas class="dots" aria-hidden="true"></canvas>
+                <div class="circles">
+                    <img src="assets/img/art/kandinsky-several-circles.webp" width="1375" height="1400" alt="Several Circles by Wassily Kandinsky: circles of all sizes and colors float on black" loading="lazy">
+                </div>
             </div>
         </div>
 
@@ -450,12 +482,12 @@
                 <figcaption>
                     <h3 class="network__decade">1950s</h3>
                     <p class="network__lead" aria-live="polite"></p>
-                    <p class="chart-note">
-                        A dot is an artist, a line is a collaboration, and a bigger dot has more followers.
-                        <span class="by-mouse">Point at one to see who they worked with. Drag to move around, hold Ctrl and scroll to zoom.</span>
-                        <span class="by-touch">Tap one to see who they worked with, and pinch to zoom.</span>
-                    </p>
                 </figcaption>
+                <p class="chart-note">
+                    A dot is an artist, a line is a collaboration, and a bigger dot has more followers.
+                    <span class="by-mouse">Point at one to see who they worked with. Drag to move around, hold Ctrl and scroll to zoom.</span>
+                    <span class="by-touch">Tap one to see who they worked with, and pinch to zoom.</span>
+                </p>
                 <!-- Playlist embed iframe from Spotify
                      Ref: https://developer.spotify.com/documentation/embeds/tutorials/using-the-iframe-api -->
                 <iframe class="playlist" title="Spotify playlist for the chosen decade" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -465,7 +497,7 @@
 
         <!-- ========== Footer ========== -->
         <footer class="footer">
-            <p>Designed and Developed by Ho Do Minh Quan. Songs, genres, artists and playlists from Spotify.</p>
+            <p>Designed and Developed by Ho Do Minh Quan. Songs, genres, artists and playlists from Spotify. Paintings in the public domain, from Wikimedia Commons.</p>
             <a class="back" href="index.html"><span aria-hidden="true">←</span> Back to portfolio</a>
         </footer>
         <!-- ========== end Footer ========== -->
