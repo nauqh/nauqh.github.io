@@ -1,52 +1,48 @@
-// "Now play it yourself": one decade at a time, as a record of its genres, a playlist
-// and the network of its artists.
-import { decades, graphs, spell } from "./main.js";
+// One decade at a time: the network of its artists and a playlist.
 
-const playlists = {
-	"1920s": "4ZgpGrQr1MXOCMr90bwd3h",
-	"1930s": "4HHjdM6zQSnEs29HHeYO03",
-	"1940s": "5xhz85DZgljkhw6hQV05gt",
-	"1950s": "00OCAGNhdjGijo6wJS7pEV",
-	"1960s": "4cxMyVhbnYE5A7HwWgMmuf",
-	"1970s": "47PjKz4Lufp2jcmws0Mlk1",
-	"1980s": "37i9dQZF1DX4UtSsGT1Sbe",
-	"1990s": "37i9dQZF1DXbTxeAdrVG2l",
-	"2000s": "37i9dQZF1DX4o1oenSJRJd",
-	"2010s": "37i9dQZF1DX5Ejj0EkURtP",
-	"2020s": "37i9dQZF1DX2M1RktxUUHG",
+// From blue to red as the music turns electric, and heavier as it gets louder
+const decades = {
+	"1920s": { playlist: "4ZgpGrQr1MXOCMr90bwd3h", ink: "rgb(49, 95, 143)", weight: 200 },
+	"1930s": { playlist: "4HHjdM6zQSnEs29HHeYO03", ink: "rgb(58, 94, 140)", weight: 293 },
+	"1940s": { playlist: "5xhz85DZgljkhw6hQV05gt", ink: "rgb(47, 95, 143)", weight: 383 },
+	"1950s": { playlist: "00OCAGNhdjGijo6wJS7pEV", ink: "rgb(65, 93, 138)", weight: 328 },
+	"1960s": { playlist: "4cxMyVhbnYE5A7HwWgMmuf", ink: "rgb(104, 89, 129)", weight: 436 },
+	"1970s": { playlist: "47PjKz4Lufp2jcmws0Mlk1", ink: "rgb(141, 86, 120)", weight: 476 },
+	"1980s": { playlist: "37i9dQZF1DX4UtSsGT1Sbe", ink: "rgb(164, 83, 114)", weight: 479 },
+	"1990s": { playlist: "37i9dQZF1DXbTxeAdrVG2l", ink: "rgb(174, 82, 111)", weight: 554 },
+	"2000s": { playlist: "37i9dQZF1DX4o1oenSJRJd", ink: "rgb(187, 81, 108)", weight: 821 },
+	"2010s": { playlist: "37i9dQZF1DX5Ejj0EkURtP", ink: "rgb(193, 80, 107)", weight: 850 },
+	"2020s": { playlist: "37i9dQZF1DX2M1RktxUUHG", ink: "rgb(196, 80, 106)", weight: 810 },
 };
 
 const INK = "#1b1b1b";
 const PAPER = "#f5f4f0";
-const section = document.querySelector(".play");
+const section = document.querySelector("#network-section");
 const picker = section.querySelector(".picker");
-const disc = section.querySelector(".play__record");
 const view = section.querySelector(".network canvas");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 let chosen = "1950s";
-let near = false; // the record is only written once the reader gets close
-let seen = false; // and the network only moves once it is on screen
+let seen = false; // the network only moves once it is on screen
 
-/* ========== Picker, record and playlist ========== */
-for (const d of decades) {
+/* ========== Picker and playlist ========== */
+for (const [name, { ink, weight }] of Object.entries(decades)) {
 	const label = document.createElement("label");
 	const input = document.createElement("input");
-	Object.assign(input, { type: "radio", name: "decade", value: d.name, checked: d.name === chosen });
-	label.style.setProperty("--weight", d.weight);
-	label.style.setProperty("--own", d.ink);
-	label.append(input, d.name);
+	Object.assign(input, { type: "radio", name: "decade", value: name, checked: name === chosen });
+	label.style.setProperty("--weight", weight);
+	label.style.setProperty("--own", ink);
+	label.append(input, name);
 	picker.append(label);
 }
 
 function choose(name) {
-	if (near) spell(disc, name, name < chosen ? -1 : 1);
 	chosen = name;
-	section.querySelector(".play__words").textContent = decades.find((d) => d.name === name).words;
+	section.querySelector(".network__decade").textContent = name;
 	// A fresh frame, because a new address in the old one adds a step to the Back button.
-	const old = section.querySelector(".play__list");
+	const old = section.querySelector(".playlist");
 	const list = old.cloneNode();
-	list.src = `https://open.spotify.com/embed/playlist/${playlists[name]}?utm_source=generator`;
+	list.src = `https://open.spotify.com/embed/playlist/${decades[name].playlist}?utm_source=generator`;
 	old.replaceWith(list);
 	weave();
 }
@@ -63,11 +59,34 @@ let named = [];
 let over = null;
 let zoomed = d3.zoomIdentity;
 
-const all = await graphs;
+const [decadeArtists, nodeRows, edgeRows] = await Promise.all([
+	d3.json("data/decade_artists.json"),
+	d3.csv("data/network_nodes.csv"),
+	d3.csv("data/network_edges.csv"),
+]);
+
+const artists = new Map();
+for (const { spotify_id: id, name, followers } of nodeRows) {
+	// A few artists are in the file twice. The entry with more followers is the real one.
+	if (!(artists.get(id)?.followers > +followers)) artists.set(id, { name, followers: +followers });
+}
+
+// The artists of a decade, and who worked with whom
+function graphOf(decade) {
+	const ids = [...new Set(decadeArtists[decade])].filter((id) => artists.has(id));
+	const index = new Map(ids.map((id, i) => [id, i]));
+	const nodes = ids.map((id) => ({ ...artists.get(id), near: [] }));
+	const links = edgeRows.filter((p) => index.has(p.id_0) && index.has(p.id_1)).map((p) => [index.get(p.id_0), index.get(p.id_1)]);
+	for (const [a, b] of links) {
+		nodes[a].near.push(b);
+		nodes[b].near.push(a);
+	}
+	return { nodes, links };
+}
 
 function weave() {
-	const { nodes, links } = all[chosen];
-	const own = decades.find((d) => d.name === chosen).ink;
+	const { nodes, links } = graphOf(chosen);
+	const own = decades[chosen].ink;
 	simulation?.stop();
 	over = null;
 	dots = nodes.map((node) => ({ ...node, own }));
@@ -209,19 +228,12 @@ const once = (element, rootMargin, act) =>
 		{ rootMargin }
 	).observe(element);
 
-once(disc, "100% 0px", async () => {
-	await document.fonts.ready;
-	near = true;
-	spell(disc, chosen);
-});
 once(view, "0px 0px -20% 0px", () => {
 	seen = true;
 	weave();
 });
 addEventListener("resize", () => {
-	if (near) spell(disc, chosen);
 	if (seen) draw();
 });
 
-section.hidden = false;
 choose(chosen);

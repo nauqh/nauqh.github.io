@@ -1,56 +1,97 @@
 const { test, expect } = require("@playwright/test");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
 
 const errors = [];
+const rows = file =>
+	readFileSync(path.join(__dirname, "../data", file), "utf8").trim().split(/\r?\n/).slice(1).map(row => row.split(","));
+
+// Moves the text beside a chart until the given step is the one being read
+const read = (page, scene, step) =>
+	page.locator(`${scene} .step`).nth(step).evaluate(element => {
+		const box = element.getBoundingClientRect();
+		scrollBy({ top: box.top + box.height / 2 - innerHeight / 2, behavior: "instant" });
+	});
 
 test.beforeEach(async ({ page }) => {
 	errors.length = 0;
 	page.on("pageerror", error => errors.push(error.message));
-	// The network below the story needs d3 from a CDN, so only the story runs here.
-	await page.route(/^https:/, route => route.abort());
-	await page.route("**/network.js", route => route.fulfill({ contentType: "text/javascript", body: "" }));
+	await page.setViewportSize({ width: 1280, height: 680 });
+	await page.route(/^https:\/\/(?!cdn\.jsdelivr\.net)/, route => route.abort());
 	await page.goto("/visualisation.html");
-	await expect(page.locator(".numbers tbody tr")).toHaveCount(11);
+	await expect(page.locator("#genre-bar-chart-container rect")).toHaveCount(165);
 });
 
 test.afterEach(() => expect(errors, "Uncaught browser errors").toEqual([]));
 
-test("Page Down plays the story one drawing at a time", async ({ page }) => {
-	const steps = page.locator(".step");
-	const drawings = new Set();
-	for (let i = 0; i < 16; i++) {
-		if (i) await page.keyboard.press("PageDown");
-		await expect(steps.nth(i)).toHaveClass(/is-on/);
-		drawings.add(await page.locator(".stage__art").evaluate(canvas => canvas.toDataURL()));
-		// The big figure is hidden from screen readers, which get this heading instead.
-		if (i) expect((await page.locator(".figure").textContent()).trim()).toBe(await steps.nth(i).locator("h3").textContent());
+test("the bars turn from tracks into genres and open every decade", async ({ page }) => {
+	const title = page.locator("#genres-scene .chart-title");
+	const values = page.locator("#genre-bar-chart-container .value");
+	const names = page.locator("#genre-bar-chart-container .genre-name:not([display])");
+
+	await read(page, "#genres-scene", 0);
+	await expect(title).toHaveText("Tracks by Decade");
+	const tracks = rows("tracks_by_decade.csv").slice(1).map(([, count]) => Number(count).toLocaleString("en"));
+	await expect(values).toHaveText(tracks);
+
+	await page.locator("#tracks-genres-toggle").check();
+	await expect(title).toHaveText("Genres by Decade");
+	const genres = rows("genre_counts.csv");
+	const decades = rows("tracks_by_decade.csv").slice(1).map(([decade]) => decade);
+	await expect(values).toHaveText(decades.map(decade => new Set(genres.filter(row => row[0] === decade).map(row => row[1])).size.toLocaleString("en")));
+
+	for (const [i, decade] of decades.entries()) {
+		await read(page, "#genres-scene", i + 3);
+		await expect(page.locator("#genres-scene .is-on h3")).toHaveText(decade);
+		await expect(names).toHaveText(genres.filter(row => row[0] === decade).slice(0, 15).map(row => row[1]));
 	}
-	await expect(steps).toHaveCount(16);
-	// The cover comes back once, when the record is wound up again.
-	expect(drawings.size).toBe(15);
+	await expect(title).toHaveText("Top Genres by Decade");
 });
 
-test("the numbers in the story match the data", async ({ page }) => {
-	const [head, ...rows] = await page.locator(".numbers tr").evaluateAll(all => all.map(row => [...row.cells].map(cell => cell.textContent)));
-	const cell = (decade, column) => rows.find(row => row[0] === decade)[head.indexOf(column)];
-	const number = (decade, column) => Number(cell(decade, column).replace(",", "").replace("\u2212", "-"));
-	const story = (await page.locator(".steps").textContent()).replace(/\s+/g, " ");
-	const total = rows.reduce((sum, [decade]) => sum + number(decade, "Songs"), 0);
+test("radar, loudness and tempo show the numbers in the data", async ({ page }) => {
+	const audio = rows("decade_audio.csv").slice(1);
+	await page.locator("#audio-tempo-chart-container").scrollIntoViewIfNeeded();
+	await expect(page.locator("#audio-loudness-chart-container .row-value")).toHaveText(audio.map(row => Number(row[4]).toFixed(2).replace("-", "\u2212")));
+	await expect(page.locator("#audio-tempo-chart-container .value")).toHaveText(audio.map(row => Number(row[11]).toFixed(1)));
 
-	for (const words of [
-		`${total.toLocaleString("en")} songs, drawn as one long groove`,
-		`The 1920s left ${cell("1920s", "Songs")} of them`,
-		`That is ${cell("2010s", "Songs")} songs in ten years`,
-		`${cell("1920s", "Genres")} genres`,
-		`${cell("2010s", "Genres")} genres`,
-		`from ${number("1920s", "Beats a minute").toFixed()} to ${number("2010s", "Beats a minute").toFixed()} a minute`,
-		`The 2010s are ${(number("2010s", "Loudness, dB") - number("1920s", "Loudness, dB")).toFixed()} decibels above the 1920s`,
-		`At ${(number("1970s", "Acousticness") * 100).toFixed()} percent acoustic, the 1970s`,
-		`${cell("1980s", "Beats a minute")} waves a turn`,
-		`These are ${cell("1920s", "Artists")} artists from the 1920s. All ${cell("1920s", "Threads")} threads`,
-		`By the 1950s there are ${cell("1950s", "Threads")}`,
-		`${cell("2010s", "Threads")} threads`,
-	]) expect(story).toContain(words);
+	for (const [k, decade] of [[0, "1920s"], [10, "2020s"]]) {
+		await page.locator("#charts-container").evaluate((track, step) => {
+			const box = track.getBoundingClientRect();
+			scrollBy({ top: box.top + ((box.height - innerHeight) * step) / 10, behavior: "instant" });
+		}, k);
+		await expect(page.locator(".century-decade")).toHaveText(decade);
+		await expect(page.locator(".axisvalue").first()).toHaveText(Number(audio[k][7]).toFixed(2));
+	}
+	// Pointing at a loudness bar borrows its decade
+	await page.locator(".row-label").first().hover();
+	await expect(page.locator(".century-decade")).toHaveText("1920s");
+});
 
-	const turns = ["1950s", "1980s", "2010s"].map(decade => Math.round(number(decade, "Turns")));
-	expect(turns, "almost seven, nineteen and thirty-three turns").toEqual([7, 19, 33]);
+test("each feature step lights its own line", async ({ page }) => {
+	const steps = page.locator("#features-scene .step");
+	await expect(steps).toHaveCount(8);
+	for (let i = 1; i < 8; i++) {
+		await read(page, "#features-scene", i);
+		const name = (await steps.nth(i).locator("h3").textContent()).toLowerCase();
+		await expect(page.locator('.line-name[font-weight="700"]')).toHaveText(name);
+	}
+});
+
+test("a decade changes the network and its playlist", async ({ page }) => {
+	const lead = page.locator(".network__lead");
+	await expect(lead).toContainText("226 collaborations between 305 artists of the 1950s");
+	const before = await page.locator(".playlist").getAttribute("src");
+	await page.locator('.picker input[value="1980s"]').check({ force: true });
+	await expect(lead).toContainText("artists of the 1980s");
+	await expect(page.locator(".network__decade")).toHaveText("1980s");
+	expect(await page.locator(".playlist").getAttribute("src")).not.toBe(before);
+});
+
+test("without its data the page is a plain article", async ({ page }) => {
+	await page.route("**/data/**", route => route.abort());
+	await page.reload();
+	await expect(page.locator("html")).not.toHaveClass(/js/);
+	await expect(page.locator(".stage").first()).toBeHidden();
+	await expect(page.getByText("The defining sound of the emergent youth culture")).toBeVisible();
+	errors.length = 0; // the failed loads are the point here
 });

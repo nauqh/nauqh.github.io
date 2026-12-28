@@ -1,45 +1,45 @@
 /* Styles for visualisation.html. The homepage has its own in assets/css/. */
+/* ========== Global CSS ========= */
 :root {
 	--paper: #f5f4f0;
 	--ink: #1b1b1b;
 	--quiet: #5f5c56;
-	--sound: #2f5f8f;
-	--rhythm: #c4506a;
 	--gutter: clamp(1.5rem, 6vw, 5rem);
 	--page: min(100vw - 2 * var(--gutter), 84rem);
-	--room: min(100svh - 12rem, var(--page) / 2, 48rem);
-	--disc: max(9rem, var(--room));
+	--side: max(var(--gutter), (100vw - 84rem) / 2);
 }
 
 * {
 	box-sizing: border-box;
-	margin: 0;
 	padding: 0;
+	margin: 0;
 }
 
 body {
-	background: var(--paper);
-	color: var(--ink);
 	font-family: "Inter", sans-serif;
 	font-size: 1.0625rem;
-	line-height: 1.55;
+	line-height: 1.6;
 	overflow-x: clip;
+	color: var(--ink);
+	background-color: var(--paper);
 }
 
 h1,
 h2 {
-	font-weight: 600;
-	letter-spacing: -0.045em;
-	line-height: 1;
-	text-wrap: balance;
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	line-height: 1.05;
 }
 
 h2 {
-	font-size: clamp(2.5rem, 6vw, 4.5rem);
+	font-size: clamp(2.75rem, 5.4vw, 5rem);
 }
 
-a,
-summary {
+p {
+	text-wrap: pretty;
+}
+
+a {
 	color: inherit;
 	text-underline-offset: 0.25em;
 }
@@ -49,7 +49,7 @@ summary {
 	outline-offset: 4px;
 }
 
-.js .sr {
+.sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -59,169 +59,491 @@ summary {
 }
 
 .sound {
-	color: var(--sound);
+	color: #3f6f9b;
 }
 
 .rhythm {
-	color: var(--rhythm);
+	color: #b9607a;
 }
 
-/* ========== Story ========== */
-.story {
-	position: relative;
+p :is(.sound, .rhythm) {
+	font-weight: 700;
 }
 
-.story__back {
-	position: absolute;
-	z-index: 1;
-	top: 1.5rem;
-	left: max(var(--gutter), (100vw - var(--page)) / 2);
+.container {
+	width: var(--page);
+	margin-inline: auto;
+}
+
+/* ========== Header ========== */
+.header {
+	display: grid;
+	grid-template-rows: auto auto minmax(10rem, 1fr);
+	gap: clamp(0.75rem, 2.5svh, 2rem);
+	min-height: 100svh;
+	padding: 1.25rem var(--side) 2rem;
+
+	/* Ref: https://codepen.io/LauraAddams/pen/eBjrgj */
+	/* Ref: https://css-tricks.com/a-complete-guide-to-css-gradients/ */
+	/* From bottom left to top right, add % to minimse the blue color */
+	background: linear-gradient(120deg, #6dd5fa 0%, #f5f4f0 30%, #f4d6db 100%);
+}
+
+.back {
+	justify-self: start;
 	padding-block: 0.625rem;
 	font-size: 0.9375rem;
 	text-decoration: none;
 }
 
-.story__back:hover {
+.back:hover {
 	text-decoration: underline;
 }
 
-.stage {
-	width: var(--page);
-	margin-inline: auto;
-	padding-top: 6rem;
+.header-content {
+	display: grid;
+	grid-template-columns: 1.35fr 1fr;
+	gap: 3rem;
 }
 
-.stage__art {
+.title {
+	margin-left: -0.04em;
+	font-size: clamp(2.75rem, min(6.6vw, 11svh), 7rem);
+}
+
+.header-tagline {
+	margin-top: 0.75rem;
+	font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.header-subtitle {
+	padding-top: 0.5rem;
+	font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+	line-height: 1.5;
+}
+
+.header-info {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+	margin-top: 1rem;
+}
+
+.header-images {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	align-self: end;
+	height: 100%;
+	max-height: 26rem;
+}
+
+.header-image-item {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 0.375rem;
+	font-weight: 600;
+}
+
+.header-image-item img {
+	width: 100%;
+	height: 100%;
+	border-radius: 8px;
+	object-fit: cover;
+	object-position: 50% 60%;
+}
+
+/* ========== Introduction ========== */
+.intro {
+	padding-block: clamp(4rem, 14svh, 7rem);
+}
+
+.intro p {
+	max-width: 46rem;
+	font-size: 1.25rem;
+}
+
+.metrics-intro {
+	margin-top: clamp(3rem, 10svh, 5rem);
+	color: var(--quiet);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+.header-metrics {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	margin-block: 0.75rem clamp(3rem, 10svh, 5rem);
+}
+
+.metric-number {
+	margin-left: -0.04em;
+	font-size: clamp(3rem, 7.6vw, 7.5rem);
+	font-weight: 700;
+	letter-spacing: -0.05em;
+	line-height: 1.1;
+}
+
+.metric-label {
+	color: var(--quiet);
+	font-size: 0.9375rem;
+	letter-spacing: 0.08em;
+}
+
+/* ========== Quotes ========== */
+blockquote {
+	width: var(--page);
+	margin: 0 auto;
+	padding-block: clamp(3rem, 14svh, 8rem) clamp(6rem, 24svh, 12rem);
+}
+
+blockquote p {
+	max-width: 20ch;
+	font-size: clamp(2rem, 4.4vw, 4rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	text-indent: -0.42em;
+	text-wrap: balance;
+}
+
+blockquote cite {
+	display: block;
+	margin-top: 1.5rem;
+	color: var(--quiet);
+}
+
+/* ========== Section headings ========== */
+.heading-container {
+	padding: clamp(4rem, 17svh, 9rem) var(--side);
+}
+
+.heading-content {
+	display: grid;
+	grid-template-columns: 1fr 1.25fr;
+	gap: 3rem;
+	align-items: end;
+}
+
+.heading-subtitle {
+	margin-bottom: 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+.heading-discussion {
+	font-size: 1.1875rem;
+}
+
+/* Ref: https://uigradients.com/#CalmDarya */
+#heading-genres {
+	background: linear-gradient(140deg, #ebf4f5, #6dd5fa);
+}
+
+/* Ref: https://uigradients.com/#Cherryblossoms */
+#heading-sound {
+	background: linear-gradient(140deg, #fbd3e9, #ffafbd);
+}
+
+/* Ref: https://uigradients.com/#HoneyDew */
+#heading-collaboration {
+	background: linear-gradient(140deg, #f8ffae, #43c6ac);
+}
+
+/* ========== Charts that stay while their text scrolls by ========== */
+.step {
+	max-width: 34rem;
+	margin-block: 2rem;
+}
+
+.step h3 {
+	font-size: clamp(2rem, 3.6vw, 3.25rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	line-height: 1.1;
+}
+
+.step h3::before {
+	content: "";
+	display: block;
+	width: 2.5rem;
+	height: 0.625rem;
+	margin-bottom: 0.75rem;
+	background: var(--own);
+}
+
+.step h3 + p {
+	margin-top: 0.625rem;
+}
+
+/* Without scripts or data there are no charts, only the text */
+html:not(.js) :is(.stage, #tempo, #charts-container, .picker, .network) {
 	display: none;
 }
 
-.js .story {
-	/* 35svh more, so the last drawing rests before the stage leaves. */
-	height: calc(100svh + (var(--steps, 16) - 1) * 87.5svh + 35svh);
-}
-
-.js .stage {
-	position: sticky;
-	top: 0;
+.js .scene {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) var(--disc);
-	gap: clamp(1.5rem, 4vw, 3rem);
-	align-items: center;
-	height: 100svh;
-	padding-top: 0;
-}
-
-.js .stage__art {
-	display: block;
-	width: var(--disc);
-	height: var(--disc);
-}
-
-.js .stage__text {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	height: var(--disc);
-}
-
-.act {
-	font-size: 1.25rem;
-	font-weight: 600;
-	letter-spacing: -0.015em;
-}
-
-.stage__words {
-	position: relative;
-}
-
-.figure {
-	--weight: 500;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 0.75rem;
-	margin-bottom: 1.5rem;
-	font-size: 1.375rem;
-	font-weight: 500;
-	line-height: 1.2;
-}
-
-.figure b {
-	margin-left: -0.05em;
-	font-size: clamp(4.5rem, min(12.5vw, 24svh), 12rem);
-	font-weight: var(--weight);
-	letter-spacing: -0.05em;
-	line-height: 0.85;
-	transition: font-weight 0.3s;
-}
-
-.figure.is-long b {
-	font-size: clamp(3.75rem, min(9vw, 18svh), 9rem);
-}
-
-.is-cover .figure {
-	visibility: hidden;
-}
-
-.step {
-	margin-block: 2rem;
-	font-size: clamp(1.125rem, 1.2vw + 0.4rem, 1.5rem);
-	line-height: 1.45;
-}
-
-.step p {
-	max-width: 34rem;
-	text-wrap: pretty;
-}
-
-.step h2 {
-	margin-block: 5rem 1.5rem;
+	grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
 }
 
 .js .steps {
-	display: grid;
+	padding-block: 20svh;
 }
 
 .js .step {
-	grid-area: 1 / 1;
+	display: grid;
+	align-content: center;
+	min-height: 60svh;
 	margin-block: 0;
-	opacity: 0;
-	translate: 0 0.5rem;
-	transition: opacity 0.15s, translate 0s 0.15s;
+	opacity: 0.18;
+	transition: opacity 0.3s;
 }
 
 .js .step.is-on {
 	opacity: 1;
-	translate: 0 0;
-	transition: opacity 0.4s 0.15s, translate 0.5s 0.15s;
 }
 
-.js .step--cover {
-	position: absolute;
-	bottom: 0;
-	left: 0;
+.stage {
+	position: sticky;
+	top: 0;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 1rem;
+	height: 100svh;
+	padding-block: clamp(1.25rem, 7svh, 5rem);
+}
+
+.chart-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.chart-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.5rem;
+	white-space: nowrap;
+}
+
+.chart svg {
+	display: block;
+	overflow: visible;
+	user-select: none;
+}
+
+#genre-bar-chart-container svg,
+#audio-loudness-chart-container svg {
+	cursor: pointer;
+}
+
+.chart-note {
+	color: var(--quiet);
+	font-size: 0.9375rem;
+}
+
+/* Text inside the charts */
+.chart text {
+	font-size: 12.5px;
+	fill: var(--ink);
+}
+
+.chart .tick {
+	fill: var(--quiet);
+	font-variant-numeric: tabular-nums;
+}
+
+.chart .decade-label {
+	font-weight: 500;
+	text-anchor: middle;
+}
+
+.chart .value {
+	font-size: clamp(11px, 1.1vw, 15px);
+	font-weight: 600;
+	text-anchor: middle;
+}
+
+.chart .genre-name {
+	font-weight: 600;
 	pointer-events: none;
 }
 
-h1 {
-	margin: 0 0 1.75rem -0.04em;
-	font-size: clamp(2.25rem, min(7.4vw, 15svh), 7.5rem);
-	line-height: 0.95;
+.chart rect.is-over {
+	filter: brightness(0.82);
 }
 
-.byline {
-	margin-top: 0.75rem;
-	color: var(--quiet);
-	font-size: 1rem;
+.chart .note {
+	font-weight: 600;
+	text-anchor: middle;
+	paint-order: stroke;
+	stroke: var(--paper);
+	stroke-width: 5px;
+	stroke-linejoin: round;
 }
 
-/* ========== Play it yourself ========== */
-.play,
-.notes,
-.footer {
-	width: var(--page);
-	margin-inline: auto;
-	padding-block: clamp(4rem, 12svh, 7rem);
+/* Tooltip */
+/* Ref: https://d3-graph-gallery.com/graph/interactivity_tooltip.html */
+.tooltip {
+	position: fixed;
+	z-index: 2;
+	top: 0;
+	left: 0;
+	padding: 0.375rem 0.625rem;
+	border-radius: 4px;
+	color: #fff;
+	background: var(--ink);
+	font-size: 0.875rem;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+.tooltip.is-on {
+	opacity: 1;
+}
+
+/* Toggle between tracks and genres */
+.switch {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.5rem;
+	cursor: pointer;
+	transition: opacity 0.3s, visibility 0.3s;
+}
+
+.switch.is-off {
+	visibility: hidden;
+	opacity: 0;
+}
+
+.switch input {
+	appearance: none;
+	width: 2.75rem;
+	height: 1.5rem;
+	border-radius: 1rem;
+	background: #33a8c7;
+	cursor: pointer;
+	transition: background 0.3s;
+}
+
+.switch input::before {
+	content: "";
+	display: block;
+	width: 1rem;
+	height: 1rem;
+	margin: 0.25rem;
+	border-radius: 50%;
+	background: #fff;
+	transition: translate 0.3s;
+}
+
+.switch input:checked {
+	background: #43c6ac;
+}
+
+.switch input:checked::before {
+	translate: 1.25rem;
+}
+
+/* ========== Radar and loudness ========== */
+#charts-container {
+	height: 380svh;
+}
+
+#charts-container .stage {
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.century {
+	display: grid;
+	grid-template-rows: 3.5rem minmax(0, 1fr) auto;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.century .chart-title {
+	align-self: end;
+}
+
+.century-decade {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font-size: 3.25rem;
+	font-weight: 700;
+	letter-spacing: -0.045em;
+	line-height: 1;
+}
+
+.century-decade::before {
+	content: "";
+	width: 2.5rem;
+	height: 2.25rem;
+	background: var(--own);
+}
+
+.radar-now {
+	fill-opacity: 0.55;
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.chart .axislabel {
+	font-size: 14px;
+	fill: var(--quiet);
+}
+
+.chart .axisvalue {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	fill: var(--ink);
+}
+
+.chart .row-label,
+.chart .row-value {
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.chart .row-value {
+	font-weight: 600;
+}
+
+/* ========== Audio features ========== */
+#features-scene h3 {
+	font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+}
+
+#features-scene .chart-title {
+	font-size: 1.25rem;
+}
+
+/* ========== Tempo ========== */
+#tempo {
+	padding-block: clamp(3rem, 12svh, 7rem);
+}
+
+#audio-tempo-chart-container {
+	height: min(66svh, 34rem);
+	margin-block: 1rem 1.25rem;
+}
+
+/* ========== Collaboration ========== */
+#network-section {
+	padding-block: clamp(2rem, 8svh, 5rem) 4rem;
 }
 
 /* It stays in view, so the decade can change under the network too. */
@@ -231,7 +553,6 @@ h1 {
 	top: 0;
 	display: flex;
 	justify-content: space-between;
-	margin-block: 1.75rem;
 	padding-block: 0.75rem;
 	border: 0;
 	background: var(--paper);
@@ -275,45 +596,15 @@ h1 {
 	outline-offset: 4px;
 }
 
-.play__row {
-	display: grid;
-	gap: 4rem;
-	align-items: center;
-}
-
-.js .play__row {
-	grid-template-columns: min(28rem, 42%) minmax(0, 1fr);
-}
-
-.play__record {
-	display: none;
-	width: 100%;
-	aspect-ratio: 1;
-}
-
-.js .play__record {
-	display: block;
-}
-
-.play__words {
-	display: grid;
-	align-content: end;
-	min-height: 6lh;
-	margin-bottom: 1.5rem;
-}
-
-.play__list {
-	display: block;
-	width: 100%;
-	border: 0;
-	border-radius: 0.75rem;
-}
-
 .network {
-	margin-top: 3rem;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem 4rem;
+	margin-top: 1.5rem;
 }
 
 .network canvas {
+	grid-column: 1 / -1;
 	display: block;
 	width: 100%;
 	height: min(72svh, 44rem);
@@ -325,15 +616,22 @@ h1 {
 	cursor: grabbing;
 }
 
-.network figcaption {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1rem 4rem;
-	margin-top: 1.5rem;
+.network__decade {
+	font-size: clamp(2.75rem, 5.4vw, 5rem);
+	font-weight: 700;
+	letter-spacing: -0.045em;
+	line-height: 1;
 }
 
-.network figcaption p + p {
-	color: var(--quiet);
+.network figcaption p {
+	margin-top: 1rem;
+}
+
+.playlist {
+	display: block;
+	width: 100%;
+	border: 0;
+	border-radius: 0.75rem;
 }
 
 .by-touch {
@@ -350,126 +648,96 @@ h1 {
 	}
 }
 
-/* ========== Notes ========== */
-.notes dl {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 2rem;
-	margin-block: 2.5rem;
-}
-
-.notes dt {
-	font-weight: 600;
-}
-
-.notes dd {
-	color: var(--quiet);
-}
-
-.notes summary {
-	width: fit-content;
-	padding-block: 0.625rem;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
-.numbers {
-	margin-top: 1rem;
-	overflow-x: auto;
-}
-
-.numbers table {
-	border-collapse: collapse;
-	font-size: 0.9375rem;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-}
-
-.numbers :is(th, td) {
-	padding: 0.5rem 1.5rem 0.5rem 0;
-	border-bottom: 1px solid #d9d6cd;
-	font-weight: 400;
-	text-align: left;
-}
-
-.numbers th {
-	font-weight: 600;
-}
-
+/* ========== Footer ========== */
 .footer {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 1rem 3rem;
-	padding-top: 0;
-	font-size: 0.9375rem;
-}
-
-.footer p {
+	width: var(--page);
+	margin-inline: auto;
+	padding-block: 2rem 4rem;
 	color: var(--quiet);
+	font-size: 0.9375rem;
 }
 
 /* ========== Windows that are taller than wide ========== */
-@media (orientation: portrait) {
-	:root {
-		--room: min(var(--page), max(30svh, 100svh - 22rem - 13vw));
-	}
-
-	.js .stage {
-		grid-template: auto auto 1fr / minmax(0, 1fr);
+@media (orientation: portrait), (width < 640px) {
+	.header-content,
+	.heading-content {
+		grid-template-columns: 1fr;
 		gap: 1.25rem;
-		align-items: start;
-		padding-block: 4rem 1.5rem;
 	}
 
-	/* The words sit on both sides of the drawing: the act above it, the step below. */
-	.js .stage__text {
-		display: contents;
+	.title {
+		font-size: clamp(2.5rem, min(13vw, 9svh), 7rem);
 	}
 
-	.act {
-		min-height: 1lh;
+	.header {
+		min-height: 0;
 	}
 
-	.js .stage__art {
-		grid-row: 2;
-		justify-self: center;
+	.header-images {
+		gap: 0.5rem;
+		max-height: none;
+		margin-top: 1rem;
 	}
 
-	.stage__words {
-		grid-row: 3;
+	.header-image-item img {
+		aspect-ratio: 1;
 	}
 
-	.figure {
-		margin-block: 0.5rem 0.75rem;
+	.chart-title {
 		font-size: 1.125rem;
 	}
 
-	.js .step--cover {
-		top: 0.5rem;
-		bottom: auto;
+	.switch {
+		font-size: 0.8125rem;
 	}
 
-	h1 {
-		margin-bottom: 1rem;
-		font-size: clamp(2.25rem, min(13vw, 6.5svh), 4rem);
-	}
-}
-
-/* ========== Phones held sideways ========== */
-@media (orientation: landscape) and (height < 480px) {
-	:root {
-		--room: min(100svh - 7rem, var(--page) / 2);
+	/* The chart keeps the upper half and the text passes below it */
+	.js .scene {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 
-	h1 {
-		margin-bottom: 1rem;
-		font-size: 11svh;
+	.scene .stage {
+		z-index: 1;
+		order: -1;
+		gap: 0.5rem;
+		height: 54svh;
+		padding-block: 1rem 0.75rem;
+		background: var(--paper);
 	}
-}
 
-/* ========== Narrow windows ========== */
-@media (width < 768px) {
+	.js .steps {
+		padding-block: 0 16svh;
+	}
+
+	#charts-container .stage {
+		grid-template: minmax(0, 1.25fr) minmax(0, 1fr) / minmax(0, 1fr);
+		gap: 1rem;
+		padding-block: 1.25rem;
+	}
+
+	.century {
+		grid-template-rows: auto minmax(0, 1fr);
+		gap: 0.5rem;
+	}
+
+	.century .chart-note {
+		display: none;
+	}
+
+	.century-decade {
+		font-size: 2.25rem;
+	}
+
+	.century-decade::before {
+		width: 1.75rem;
+		height: 1.5rem;
+	}
+
+	.chart :is(.axislabel, .row-label, .row-value) {
+		font-size: 12px;
+	}
+
 	.picker {
 		position: static;
 		display: grid;
@@ -477,25 +745,74 @@ h1 {
 		gap: 0.25rem 1.25rem;
 	}
 
-	.js .play__row {
+	.network {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2rem;
-	}
-
-	.play__words {
-		min-height: 0;
 	}
 
 	.network canvas {
 		height: 68svh;
 	}
+}
 
-	.network figcaption {
-		grid-template-columns: 1fr;
+/* ========== Phones held sideways ========== */
+@media (orientation: landscape) and (height < 480px) {
+	.js .step {
+		min-height: 90svh;
+		font-size: 0.8125rem;
+		line-height: 1.5;
 	}
 
-	.notes dl {
-		grid-template-columns: 1fr 1fr;
+	.js .step h3 {
+		font-size: 1.5rem;
+	}
+
+	.century-decade {
+		font-size: 2.25rem;
+	}
+
+	.header {
+		min-height: 0;
+	}
+}
+
+/* ========== Entrances ========== */
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 2rem;
+		}
+	}
+
+	.header-left,
+	.header-right,
+	.header-image-item {
+		animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+
+	.header-right {
+		animation-delay: 0.2s;
+	}
+
+	.header-image-item {
+		animation-delay: calc(0.35s + 0.15s * var(--turn, 0));
+	}
+
+	.header-image-item:nth-child(2) {
+		--turn: 1;
+	}
+
+	.header-image-item:nth-child(3) {
+		--turn: 2;
+	}
+
+	@supports (animation-timeline: view()) {
+		.metric-item,
+		blockquote > * {
+			animation: rise linear backwards;
+			animation-timeline: view();
+			animation-range: entry 10% entry 110%;
+		}
 	}
 }
 
