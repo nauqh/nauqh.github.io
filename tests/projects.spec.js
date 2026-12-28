@@ -77,6 +77,7 @@ for (const [width, height, product] of [[1280, 680, "beside"], [1920, 950, "besi
 			expect(await sceneNow(page), names[step - 1]).toEqual({ ...still, shown: [names[step - 1]] });
 		}
 		// The page last moved up, so the header is back. On a phone it lies over the question.
+		await expect(page.locator("#header")).toHaveCSS("transform", "none");
 		const [header, question, ...rest] = await page.evaluate(() => [document.querySelector("#header").getBoundingClientRect().bottom,
 			...["question", "line", "shot"].map((part) => document.querySelector(`.is-now .project-card__${part}`).getBoundingClientRect().top)]);
 		expect(header).toBeGreaterThan(40);
