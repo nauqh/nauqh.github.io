@@ -984,25 +984,25 @@ body:has(#project-drawer.active) .deck {
 	transform-origin: 50% 100%;
 }
 
-/* Closed, one card leans out on each side and any other waits unseen behind the front one. */
+/* Fan towards the page so all three white edges show while the deck is tucked away. */
 .deck__card:not(.is-now) {
-	translate: 0 -0.47rem;
-	rotate: var(--lean);
-	scale: 0.88;
+	translate: -11% -15%;
+	rotate: calc(var(--under) * -9deg);
+	scale: 0.75;
 }
 
-/* It waits tucked behind the page's edge, and its drawing keeps to the part that shows. */
-.deck:not([aria-expanded="true"]) {
-	scale: 0.85;
-	transform: translateX(40%) rotate(-7deg);
+.deck[aria-expanded="false"] {
+	scale: 0.72;
+	transform: translateX(64%) rotate(-6deg);
 }
 
-.deck:not([aria-expanded="true"]) :is(b, small) {
+.deck[aria-expanded="false"] :is(b, small),
+.deck[aria-expanded="false"] .deck__card:not(.is-now) svg {
 	opacity: 0;
 }
 
-.deck:not([aria-expanded="true"]) svg {
-	translate: -28%;
+.deck[aria-expanded="false"] svg {
+	transform: translate(-23%, 0.3rem) scale(1.15);
 }
 
 .deck__card.is-now {
@@ -1049,20 +1049,30 @@ body:has(#project-drawer.active) .deck {
 
 /* Hover draws it out, with its words. */
 @media (hover: hover) {
-	.deck:not([aria-expanded="true"]):hover {
+	.deck[aria-expanded="false"]:hover {
+		scale: 0.85;
 		transform: translateX(6%) rotate(-3deg);
 	}
 
-	.deck:not([aria-expanded="true"]):hover .is-now :is(b, small) {
+	/* Keep the pointer over the deck as it pulls away from the edge. */
+	.deck[aria-expanded="false"]:hover::after {
+		content: "";
+		position: absolute;
+		inset: min(0px, 100vw - 22rem) -2rem -0.5rem 0;
+	}
+
+	.deck[aria-expanded="false"]:hover .is-now :is(b, small) {
 		opacity: 1;
 	}
 
-	.deck:not([aria-expanded="true"]):hover .deck__card:not(.is-now) {
+	.deck[aria-expanded="false"]:hover .deck__card:not(.is-now) {
+		translate: 0 -0.47rem;
 		rotate: calc(var(--lean) * 0.75);
+		scale: 0.88;
 	}
 
-	.deck:not([aria-expanded="true"]):hover svg {
-		translate: 0;
+	.deck[aria-expanded="false"]:hover svg {
+		transform: none;
 	}
 }
 
@@ -1072,8 +1082,10 @@ body:has(#project-drawer.active) .deck {
 		height: 7.6rem;
 	}
 
-	.deck:not([aria-expanded="true"]) {
-		transform: translateX(52%) rotate(-7deg);
+	.deck[aria-expanded="false"] {
+		/* Lift the fan clear of the hero title on narrow phones. */
+		scale: 0.64;
+		transform: translate(80%, min(0px, 100vw - 24rem)) rotate(-6deg);
 	}
 
 	.deck__card {
@@ -1101,7 +1113,7 @@ body:has(#loading-screen) .deck,
 	}
 
 	.deck__card :is(svg, b, small) {
-		transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
+		transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
 	}
 
 	/* Fanned out one after another; folding back stays in step. */
