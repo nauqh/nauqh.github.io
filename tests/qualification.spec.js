@@ -82,3 +82,59 @@ test("on phones each degree keeps its title on one line, with where and when sid
 		expect(degrees, `${width}px`).toEqual(Array(3).fill({ lines: 1, level: true, apart: true }));
 	}
 });
+
+test("each project note keeps its own words on the paper and lies clear of everyone else's", async ({ page }) => {
+	await page.goto("/");
+	for (const width of [320, 390, 600, 767, 768, 900, 1024, 1199, 1200, 1440, 2048]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.evaluate(() => document.fonts.ready);
+		const notes = await page.locator("#qualification .note").evaluateAll(els => {
+			const words = el => {
+				const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+				const boxes = [];
+				while (walker.nextNode()) {
+					if (!walker.currentNode.data.trim()) continue;
+					const range = document.createRange();
+					range.selectNodeContents(walker.currentNode);
+					boxes.push(...[...range.getClientRects()].map(box => ({ box, text: walker.currentNode.data.trim(), note: walker.currentNode.parentElement.closest(".note") })));
+				}
+				return boxes.filter(({ box }) => box.width);
+			};
+			// The paper is tilted, so measure on the paper itself.
+			const onPaper = (note, x, y) => {
+				const sheet = note.querySelector("svg").getScreenCTM().inverse();
+				const at = new DOMPoint(x, y).matrixTransform(sheet);
+				return at.x >= 0 && at.x <= 300 && at.y >= 0 && at.y <= 200;
+			};
+			const all = [...words(document.querySelector("#qualification")), ...[...document.querySelectorAll(".ruler__strips span")].map(el => ({ box: el.getBoundingClientRect(), text: el.textContent }))];
+			return els.map(note => {
+				const corners = ({ left, right, top, bottom }) => [[left, top], [right, top], [left, bottom], [right, bottom], [(left + right) / 2, (top + bottom) / 2]];
+				const box = note.getBoundingClientRect();
+				return {
+					covered: all.filter(word => word.note !== note && corners(word.box).some(at => onPaper(note, ...at))).map(({ text }) => text),
+					spilled: all.filter(word => word.note === note && !corners(word.box).every(at => onPaper(note, ...at))).map(({ text }) => text),
+					inPage: box.left >= 0 && box.right <= innerWidth,
+				};
+			});
+		});
+		expect(notes, `${width}px`).toEqual(Array(2).fill({ covered: [], spilled: [], inPage: true }));
+	}
+	expect(await page.locator("#qualification .note").evaluateAll(els => els.map(el => el.getAttribute("href")))).toEqual(["visualisation.html", "https://www.minuri.tech/"]);
+});
+
+test("the notes wait out of sight, then stick to the page as you reach them", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await page.setViewportSize({ width: 390, height: 664 });
+	await page.goto("/");
+	await page.keyboard.press("Escape");
+	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
+	const notes = page.locator("#qualification .note");
+	await expect(notes).toHaveCount(2);
+	for (const note of await notes.all()) {
+		await expect(note).toHaveCSS("opacity", "0");
+		await note.evaluate(el => lenis.scrollTo(scrollY + el.getBoundingClientRect().top - innerHeight / 3, { immediate: true }));
+		await expect(note).toHaveCSS("opacity", "1");
+		await expect.poll(() => note.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+		await expect(note.locator(".note__paper")).toHaveCSS("transform", "none");
+	}
+});

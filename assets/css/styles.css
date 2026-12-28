@@ -9,6 +9,8 @@
 	/* Shared height for the nav controls, so the logo and the menu button always
 	   line up as a pair rather than drifting apart per breakpoint. */
 	--nav-control-height: 2.75rem;
+	/* The header and its menu reach as far out as the Greyfall card. */
+	--nav-edge: clamp(1.25rem, 5vw, 4rem);
 	--first-hue: 250;
 	--sat: 66%;
 	--lig: 75%;
@@ -27,6 +29,10 @@
 	--card-gutter: clamp(0.75rem, 2.5vw, 2rem);
 	--card-radius: clamp(1.5rem, 4vw, 4rem);
 	--container-color: #f4f4f4;
+	/* The graph paper that the whole page is drawn on. */
+	--paper:
+		linear-gradient(#1d4ed80d 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+		linear-gradient(90deg, #1d4ed80d 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
 
 	/*========== Font and typography ==========*/
 	--body-font: "Poppins", sans-serif;
@@ -75,7 +81,7 @@
 		font-size: clamp(100%, 50% + 0.96vw, 110%);
 	}
 
-	:root:has(.home__data) .container {
+	:root:has(.home__data) .container:not(.nav) {
 		margin-inline: auto;
 	}
 }
@@ -220,6 +226,8 @@ img {
 }
 
 .main {
+	/* Keeps the margin of the last card inside. */
+	display: flow-root;
 	/* clip, not hidden: hidden makes .main a scroller and breaks the sticky project stack. */
 	overflow: clip;
 	/* Lift the page content above the footer curtain so the dark contact panel
@@ -227,7 +235,7 @@ img {
 	   last one as you scroll to the end. */
 	position: relative;
 	z-index: 1;
-	background-color: var(--body-color);
+	background: var(--paper), var(--body-color);
 	/* Rounded bottom edge, so the page reads as a sheet lifting off the footer. */
 	border-radius: 0 0 var(--sheet-radius) var(--sheet-radius);
 }
@@ -243,11 +251,8 @@ img {
 }
 
 /*=============== SECTION RHYTHM ===============*/
-/* The page doesn't stack same-shaped colour blocks. Like a magazine spread it
-   mixes three treatments on the white page: white sections that breathe
-   (hero, skills), colour cards inset from the edges with rounded corners
-   (about, building), and full-width colour bands (experience, work, github),
-   one of which, education, is a rounded sheet lying over its neighbours. */
+/* The page is one sheet of graph paper. The hero, skills and projects are drawn straight on
+   it, and every other section is a coloured card laid on top, all with the same margin. */
 .section--card {
 	margin: var(--card-gutter);
 	border-radius: var(--card-radius);
@@ -258,24 +263,6 @@ img {
 	.section--card {
 		margin-inline: 0;
 	}
-}
-
-/* Education: rounded on all four corners and lying one radius over the
-   sections above and below, so its corners show their colours. */
-.qualification.section {
-	border-radius: var(--card-radius);
-	margin-block: calc(-1 * var(--card-radius));
-	padding-block: var(--section-space);
-	z-index: 6;
-}
-
-/* Its neighbours lose one radius under it; give that space back. */
-.section:has(+ .qualification.section) {
-	padding-bottom: calc(var(--section-space) + var(--card-radius));
-}
-
-.qualification.section + .section {
-	padding-top: calc(var(--section-space) + var(--card-radius));
 }
 
 /* Stacks above the next section so its sticker crosses the edge on top. */
@@ -295,14 +282,14 @@ img {
 	pointer-events: none;
 }
 
-@media screen and (width < 768px) {
+@media (width < 992px) {
 	.side-note {
 		display: none;
 	}
 }
 
 /* A small sticker slapped across a seam: centred on the white gap between
-   a band and the card below, so it overlaps the edge of both. It lives in
+   a card and the one below, so it overlaps the edge of both. It lives in
    the upper section, which stacks above the lower one. */
 .seam-sticker {
 	position: absolute;
@@ -332,7 +319,6 @@ img {
 /*=============== SECTION BACKGROUNDS ===============*/
 .home.section {
 	--cursor-tag: #374151;
-	background-color: #ffffff;
 	--section-accent: #6b7280;
 }
 .about.section {
@@ -346,11 +332,6 @@ img {
 }
 .skills.section {
 	--cursor-tag: #1d4ed8;
-	background-color: white;
-	background-image:
-		linear-gradient(#1d4ed80d 1px, transparent 1px),
-		linear-gradient(90deg, #1d4ed80d 1px, transparent 1px);
-	background-size: 1.5rem 1.5rem;
 	--section-accent: #3b82f6;
 }
 .agents.section {
@@ -441,13 +422,18 @@ img {
 }
 
 .nav {
-	height: var(--header-height);
+	--nav-height: 5rem;
+	flex-shrink: 0;
+	height: var(--nav-height);
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	max-width: 75rem;
-	margin-left: auto;
-	margin-right: auto;
+}
+
+.nav.container {
+	max-width: none;
+	margin: 0;
+	padding-inline: var(--nav-edge);
 }
 
 .nav__identity {
@@ -476,16 +462,10 @@ img {
 }
 
 @media (width < 768px) {
-	.nav__identity ~ .nav__menu-btn .nav__menu-btn-text {
-		display: none;
-	}
-
 	.nav:has(.nav__identity) {
-		--menu-width: 3.25rem;
-		--menu-bar-scale: 1.2;
 		flex-wrap: wrap;
 		height: auto;
-		padding-block: 0.75rem;
+		padding-block: calc((var(--nav-height) - var(--nav-control-height)) / 2) 0.75rem;
 	}
 
 	.nav__identity {
@@ -588,136 +568,100 @@ img {
 }
 
 @media (width >= 768px) {
-	.nav:has(.nav__identity) {
+	:root {
+		--nav-edge: var(--card-gutter);
+	}
+
+	.nav {
 		--nav-control-height: 2.75rem;
-		--menu-padding: 0 1.75rem;
-		--menu-font-size: 0.9375rem;
-		--menu-width: 3.25rem;
 	}
 }
 
+@media (width >= 992px) {
+	.nav {
+		--nav-height: 5.5rem;
+	}
+}
+
+/* Two lines, as thick as the logo's. The close button lies exactly on the menu button,
+   so the same two lines seem to turn into a cross. */
 .nav__menu-btn {
-	display: flex;
-	align-items: stretch;
+	--gap: 0.3rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
 	height: var(--nav-control-height);
-	border: 1px solid var(--header-fg, var(--title-color));
+	/* The lines, not the tap area, end at the page's edge. */
+	margin-right: -0.25rem;
+	border: 0;
 	background: none;
-	cursor: pointer;
-	padding: 0;
 	color: var(--header-fg, var(--title-color));
-	overflow: hidden;
+	cursor: pointer;
 }
 
-.nav__menu-btn-text {
-	height: var(--nav-control-height);
-	border-right: 1px solid var(--header-fg, var(--title-color));
-	overflow: hidden;
-	transition:
-		background 0s,
-		color 0s;
-}
-
-.nav__menu-btn:hover .nav__menu-btn-text {
-	background: var(--section-color, var(--first-color));
-	color: #fff;
-}
-
-.nav__menu-btn-text-roller {
-	display: flex;
-	flex-direction: column;
-	transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.nav__menu-btn-text-roller span {
-	height: var(--nav-control-height);
-	display: flex;
-	align-items: center;
-	padding: var(--menu-padding, 0 4rem 0 1.5rem);
-	font-size: var(--menu-font-size, 1rem);
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	flex-shrink: 0;
-	white-space: nowrap;
-}
-
-.nav__menu-btn:hover .nav__menu-btn-text-roller {
-	transform: translateY(-50%);
-}
-
-.nav__menu-btn-icon {
-	display: flex;
-	align-items: center;
-	width: var(--menu-width, 3.5rem);
-	overflow: hidden;
-	transition: background 0s;
-}
-
-.nav__menu-btn:hover .nav__menu-btn-icon {
-	background: var(--title-color);
-}
-
-.nav__menu-icon-roller {
-	display: flex;
-	transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.nav__menu-btn:hover .nav__menu-icon-roller {
-	transform: translateX(-50%);
-}
-
-.nav__menu-icon-face {
-	width: var(--menu-width, 3.5rem);
-	height: min(var(--nav-control-height) - 2px, 2.5rem);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
-}
-
-.nav__menu-icon-face--hover {
-	color: #fff;
-}
-
-.nav__identity ~ .nav__menu-btn .nav__menu-bars {
-	scale: var(--menu-bar-scale, 1);
-}
-
-.nav__menu-bars {
-	display: flex;
-	flex-direction: column;
-	gap: 5px;
-}
-
-.nav__menu-bars::before,
-.nav__menu-bars::after {
+.nav__menu-btn::before,
+.nav__menu-btn::after {
 	content: "";
-	display: block;
-	width: 18px;
-	height: 1.5px;
+	grid-area: 1 / 1;
+	width: 2.25rem;
+	height: 3px;
+	border-radius: 3px;
 	background: currentColor;
+	translate: 0 calc(-1 * var(--gap));
+}
+
+.nav__menu-btn::after {
+	translate: 0 var(--gap);
+}
+
+.nav-overlay.active .nav__menu-btn::before {
+	translate: 0;
+	rotate: 45deg;
+}
+
+.nav-overlay.active .nav__menu-btn::after {
+	translate: 0;
+	rotate: -45deg;
+}
+
+@media (hover: hover) {
+	.nav__menu-btn:hover {
+		--gap: 0.45rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.nav__menu-btn::before,
+	.nav__menu-btn::after {
+		transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+		transition-property: translate, rotate;
+	}
+
+	/* Waits until the sheet has passed the button. */
+	.nav-overlay.active .nav__menu-btn::before,
+	.nav-overlay.active .nav__menu-btn::after {
+		transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+		transition-property: translate, rotate;
+	}
 }
 
 /*=============== NAV OVERLAY ===============*/
+/* A sheet that comes down over the header, as wide as the page. */
 .nav-overlay {
 	position: fixed;
-	top: 0.5rem;
-	right: 0.5rem;
-	bottom: 0.5rem;
-	width: min(26.25rem, calc(100vw - 2rem));
-	background: var(--body-color);
+	inset: 0 0 auto;
 	z-index: var(--z-modal);
 	display: flex;
 	flex-direction: column;
-	padding: 0 2rem;
-	/* Same hairline frame as the rest of the site, no soft shadow. */
-	border: 1px solid var(--title-color);
-	clip-path: inset(0 0 0 100%);
-	transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+	max-height: 100dvh;
+	border-radius: 0 0 var(--card-radius) var(--card-radius);
+	background: var(--paper), var(--body-color);
+	clip-path: inset(0 0 100% round 0 0 var(--card-radius) var(--card-radius));
 	pointer-events: none;
 }
 
 .nav-overlay.active {
-	clip-path: inset(0 0 0 0%);
+	clip-path: inset(0 round 0 0 var(--card-radius) var(--card-radius));
 	pointer-events: all;
 }
 
@@ -728,183 +672,288 @@ img {
 	z-index: calc(var(--z-modal) - 1);
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity 0.4s ease;
 }
 
 .nav-backdrop.active {
 	opacity: 1;
 	pointer-events: all;
-	backdrop-filter: blur(6px);
-	-webkit-backdrop-filter: blur(6px);
-}
-
-.nav-overlay__header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin: 0 -2rem;
-	padding: 1.25rem 1.5rem;
-	flex-shrink: 0;
-}
-
-.nav-overlay__logo {
-	display: inline-block;
-	height: clamp(28px, 6vw, 44px);
-	aspect-ratio: 1;
-	background-color: var(--title-color);
-	-webkit-mask-image: url("../img/logo.svg");
-	-webkit-mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	-webkit-mask-size: contain;
-	mask-image: url("../img/logo.svg");
-	mask-repeat: no-repeat;
-	mask-position: center;
-	mask-size: contain;
-}
-
-.nav-overlay__brand {
-	font-size: 1rem;
-	font-weight: 500;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: var(--text-color-light);
-}
-
-.nav-overlay__close {
-	font-size: 1rem;
-	color: var(--title-color);
-	background: none;
-	border: none;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 3rem;
-	height: 3rem;
-	transition:
-		background 0.12s,
-		color 0.12s;
-}
-
-.nav-overlay__close:hover {
-	background: var(--title-color);
-	color: #fff;
 }
 
 .nav-overlay__menu {
-	flex: 1;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	counter-reset: nav-link;
-	/* 8 links can outgrow short viewports; scroll instead of clipping.
-	   The bleed margin lives here since overflow would clip the links'. */
+	/* Scrolls in a low window instead of losing links. */
 	min-height: 0;
 	overflow-y: auto;
-	margin: 0 -2rem;
+	gap: 0.4rem;
+	padding: 1.5rem var(--nav-edge) 2rem;
 }
 
 .nav-overlay__link {
-	position: relative;
 	display: flex;
 	align-items: center;
-	gap: 1rem;
-	font-size: clamp(1.5rem, 4vw, 2rem);
-	font-weight: 600;
+	justify-content: space-between;
+	font-size: min(2.6rem, 11vw);
+	letter-spacing: -0.055em;
+	line-height: 1.2;
+	white-space: nowrap;
 	color: var(--title-color);
-	letter-spacing: -0.01em;
-	line-height: 1;
-	padding: 1.1rem 1.25rem;
-	flex-shrink: 0;
-	counter-increment: nav-link;
-	clip-path: inset(0 0 100% 0);
-	transition:
-		clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1),
-		color 0.1s;
 }
 
-.nav-overlay.active .nav-overlay__link {
-	clip-path: inset(0 0 0% 0);
-	transition:
-		clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.2s,
-		color 0.08s;
-}
-
-.nav-overlay__link + .nav-overlay__link::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 1px;
-	background: #000;
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.nav-overlay.active .nav-overlay__link + .nav-overlay__link::before {
-	transform: scaleX(1);
-	transition-delay: 0.2s;
-}
-
-/* Index number: 01, 02, ... */
-.nav-overlay__link::after {
-	content: counter(nav-link, decimal-leading-zero);
-	order: -1;
-	min-width: 1.5rem;
-	font-size: var(--smaller-font-size);
+.nav-overlay__link b {
+	position: relative;
 	font-weight: var(--font-medium);
-	letter-spacing: 0.1em;
-	color: var(--text-color-light);
-	transition: color 0.15s;
 }
 
-.nav-overlay__link:hover {
-	color: var(--text-color-light);
+/* Each word comes with the object from its section. */
+.nav-overlay__link img {
+	order: 1;
+	width: auto;
+	height: min(4.6rem, 10.5svh);
 }
 
-.nav-overlay__link:hover::after {
-	color: var(--title-color);
+/* The strap of the pass is long enough to hang from the top of the page. In a list it is cut short. */
+.nav-overlay__link:nth-child(2) img {
+	aspect-ratio: 196 / 200;
+	object-fit: cover;
+	object-position: bottom;
+	transform-origin: top;
 }
 
-/* One row of links; the column wrappers in the markup are flattened. */
+.nav-overlay__link span {
+	display: none;
+}
+
 .nav-overlay__footer {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem 1.5rem;
-	border-top: 1px solid #000;
-	margin: 0 -2rem;
-	padding: 1.25rem;
 	flex-shrink: 0;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.75rem;
+	padding: 0 var(--nav-edge) 1.75rem;
 }
 
-.nav-overlay__footer-col {
-	display: contents;
+.nav-overlay__footer a {
+	color: var(--text-color-light);
+	transition: color 0.3s;
 }
 
-.nav-overlay__footer-col a {
-	font-size: 0.85rem;
-	color: var(--text-color);
-	transition: opacity 0.2s;
+.nav-overlay__footer a:is(:hover, :focus-visible) {
+	color: var(--title-color);
 }
 
-.nav-overlay__footer-col a:hover {
-	color: var(--first-color);
-	opacity: 1;
+@media (height < 480px) {
+	.nav-overlay__menu {
+		padding-block: 0 0.5rem;
+	}
+
+	.nav-overlay__link {
+		padding-block: 0.25rem;
+		font-size: 1.6rem;
+	}
+
+	.nav-overlay__link img {
+		display: none;
+	}
+
+	.nav-overlay__footer {
+		padding-bottom: 1rem;
+	}
+}
+
+/* One line of words from edge to edge, each under its object. */
+@media (width >= 992px) {
+	.nav-overlay__menu {
+		--art: min(11.5vw, 26svh);
+		flex-direction: row;
+		justify-content: space-between;
+		overflow: visible;
+		padding-block: 1rem min(2.5rem, 5svh);
+	}
+
+	.nav-overlay__link {
+		flex-direction: column;
+		align-items: start;
+		justify-content: end;
+		padding-block: 0;
+		font-size: 3.4vw;
+	}
+
+	.nav-overlay__link img {
+		order: 0;
+		height: var(--art);
+		margin-bottom: 1.25rem;
+	}
+
+	.nav-overlay__link:nth-child(2) img {
+		aspect-ratio: auto;
+		height: calc(var(--art) * 391 / 230);
+		margin-top: calc(var(--art) * -161 / 230);
+	}
+
+	/* A pen stroke, only for the word being pointed at. */
+	.nav-overlay__link b::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		height: 0.16em;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C70 3 150 4 297 7' fill='none' stroke='%231d4ed8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100%;
+		clip-path: inset(0 100% 0 0);
+	}
+
+	.nav-overlay__link span {
+		display: block;
+		margin-top: 1rem;
+		font: 1.15rem/1.3 "Shantell Sans", "Segoe Print", cursive;
+		letter-spacing: 0;
+	}
+
+	.nav-overlay__link:is(:hover, :focus-visible) b::after {
+		clip-path: inset(0);
+	}
+}
+
+/* The others step back. */
+.nav-overlay__menu:has(:hover, :focus-visible) .nav-overlay__link:not(:hover, :focus-visible) {
+	color: #aaa;
+}
+
+.nav-overlay.active .nav-overlay__menu:has(:hover, :focus-visible) .nav-overlay__link:not(:hover, :focus-visible) img {
+	opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.nav-overlay {
+		transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	.nav-overlay.active {
+		transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.15, 1);
+	}
+
+	.nav-backdrop {
+		transition: opacity 0.6s ease;
+	}
+
+	.nav-overlay__link {
+		--wait: calc(0.3s + var(--i, 0) * 0.06s);
+		transition: color 0.35s;
+	}
+
+	/* The sheet lands first, then the words rise out of a hidden edge, one after another. */
+	.nav-overlay__link b {
+		clip-path: inset(0 0 100%);
+		translate: 0 100%;
+		transition: clip-path 0s 0.5s, translate 0s 0.5s;
+	}
+
+	.nav-overlay.active .nav-overlay__link b {
+		clip-path: inset(-1rem);
+		translate: 0;
+		transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait);
+	}
+
+	/* The objects hop onto the page. The pass drops in on its strap and swings. */
+	.nav-overlay__link img {
+		transition: opacity 0.35s, translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.nav-overlay.active .nav-overlay__link img {
+		animation: menu-hop 0.6s ease-in-out var(--wait) backwards;
+	}
+
+	.nav-overlay.active .nav-overlay__link:nth-child(2) img {
+		animation: menu-drop 1.5s ease-in-out var(--wait) backwards;
+	}
+
+	.nav-overlay__link:is(:hover, :focus-visible) img {
+		translate: 0 -0.5rem;
+		rotate: -3deg;
+	}
+
+	.nav-overlay__link:nth-child(2):is(:hover, :focus-visible) img {
+		translate: 0;
+		rotate: 3deg;
+	}
+
+	.nav-overlay__link:nth-child(2) {
+		--i: 1;
+	}
+
+	.nav-overlay__link:nth-child(3) {
+		--i: 2;
+	}
+
+	.nav-overlay__link:nth-child(4) {
+		--i: 3;
+	}
+
+	.nav-overlay__link:nth-child(5) {
+		--i: 4;
+	}
+
+	.nav-overlay__link b::after {
+		transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.nav-overlay__link span {
+		opacity: 0;
+		transition: opacity 0s 0.5s;
+	}
+
+	.nav-overlay.active .nav-overlay__link span {
+		opacity: 1;
+		transition: opacity 0.5s calc(var(--wait) + 0.5s);
+	}
+}
+
+@keyframes menu-hop {
+	from {
+		opacity: 0;
+		translate: 0 3rem;
+		rotate: -10deg;
+	}
+	50% {
+		opacity: 1;
+		translate: 0 -0.75rem;
+		rotate: 3deg;
+	}
+}
+
+@keyframes menu-drop {
+	from {
+		translate: 0 -100%;
+		rotate: 6deg;
+		animation-timing-function: ease-in;
+	}
+	24% {
+		translate: 0;
+		rotate: 6deg;
+	}
+	46% {
+		rotate: -4deg;
+	}
+	68% {
+		rotate: 2deg;
+	}
+	86% {
+		rotate: -0.6deg;
+	}
 }
 
 /*=============== STATUS DECK ===============*/
 /* A small closed fan of cards, the current status in front. A click opens the whole day as a hand. */
 .deck {
-	--card: 5.9rem;
+	--card: 7.4rem;
 	position: fixed;
 	right: 0.6rem;
 	bottom: 1rem;
 	z-index: var(--z-fixed);
 	width: var(--card);
-	height: 7.6rem;
+	height: 9.4rem;
 	padding: 0;
+	border-radius: 1rem;
 	background: none;
 	color: var(--title-color);
 	cursor: pointer;
@@ -927,11 +976,11 @@ body:has(#project-drawer.active) .deck {
 	flex-direction: column;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0.4rem 0 0.55rem;
-	border: 2.5px solid var(--title-color);
+	padding: 0.5rem 0 0.7rem;
+	border: 3px solid var(--title-color);
 	border-radius: 0.8rem;
 	background: white;
-	font: 0.9rem/1.05 "Shantell Sans", "Segoe Print", cursive;
+	font: 1.1rem/1.05 "Shantell Sans", "Segoe Print", cursive;
 	transform-origin: 50% 100%;
 }
 
@@ -942,8 +991,10 @@ body:has(#project-drawer.active) .deck {
 	scale: 0.88;
 }
 
+/* It waits tucked behind the page's edge, and its drawing keeps to the part that shows. */
 .deck:not([aria-expanded="true"]) {
-	scale: 0.7;
+	scale: 0.85;
+	transform: translateX(40%) rotate(-7deg);
 }
 
 .deck:not([aria-expanded="true"]) :is(b, small) {
@@ -951,7 +1002,7 @@ body:has(#project-drawer.active) .deck {
 }
 
 .deck:not([aria-expanded="true"]) svg {
-	scale: 1.3;
+	translate: -28%;
 }
 
 .deck__card.is-now {
@@ -961,20 +1012,20 @@ body:has(#project-drawer.active) .deck {
 
 .deck__card small {
 	align-self: flex-start;
-	margin-left: 0.55rem;
+	margin-left: 0.7rem;
 	font: inherit;
-	font-size: 0.8rem;
+	font-size: 0.88em;
 }
 
 .deck__card b {
-	max-width: min(5rem, 92%);
+	max-width: min(6.2rem, 92%);
 	font-weight: 500;
 }
 
 .deck__card svg {
 	position: absolute;
 	inset: 0 0 0.6rem;
-	width: 3.1rem;
+	width: 52%;
 	margin: auto;
 	fill: none;
 	stroke: currentColor;
@@ -996,10 +1047,10 @@ body:has(#project-drawer.active) .deck {
 	translate: calc((var(--i) - var(--last)) * 94%) calc(var(--from-middle) * var(--from-middle) * 0.4rem - 2.2rem);
 }
 
-/* Hover brings the front card closer, with its words. */
+/* Hover draws it out, with its words. */
 @media (hover: hover) {
 	.deck:not([aria-expanded="true"]):hover {
-		scale: 0.9;
+		transform: translateX(6%) rotate(-3deg);
 	}
 
 	.deck:not([aria-expanded="true"]):hover .is-now :is(b, small) {
@@ -1011,18 +1062,18 @@ body:has(#project-drawer.active) .deck {
 	}
 
 	.deck:not([aria-expanded="true"]):hover svg {
-		scale: 1;
+		translate: 0;
 	}
 }
 
 @media (width < 768px) {
 	.deck {
 		--card: min(5.9rem, (100vw - 2.5rem) / 4);
-		transform-origin: 90% 100%;
+		height: 7.6rem;
 	}
 
 	.deck:not([aria-expanded="true"]) {
-		scale: 0.6;
+		transform: translateX(52%) rotate(-7deg);
 	}
 
 	.deck__card {
@@ -1041,7 +1092,7 @@ body:has(#loading-screen) .deck,
 @media (prefers-reduced-motion: no-preference) {
 	/* Arrives as the intro's last beat, just after the keys. */
 	.deck {
-		transition: translate 700ms linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1) 250ms, scale 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 950ms;
+		transition: translate 700ms linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1) 250ms, scale 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 950ms;
 	}
 
 	.deck__card {
@@ -1050,7 +1101,7 @@ body:has(#loading-screen) .deck,
 	}
 
 	.deck__card :is(svg, b, small) {
-		transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
+		transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
 	}
 
 	/* Fanned out one after another; folding back stays in step. */
@@ -1060,7 +1111,6 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== HOME ===============*/
-.nav.container:has(.nav__identity),
 .home__container.container {
 	max-width: var(--content-width);
 	margin-inline: auto;
@@ -1788,7 +1838,7 @@ body:has(#loading-screen) .deck,
 	gap: 0.25rem 1rem;
 }
 
-.degrees svg {
+.degrees__art svg {
 	height: 4.25rem;
 	color: var(--title-color);
 }
@@ -1811,14 +1861,179 @@ body:has(#loading-screen) .deck,
 	font-size: var(--small-font-size);
 }
 
-.degrees .building__link {
-	margin-top: 0.6rem;
+/* A sticky note under its degree. Everything on it is in em, so it scales as one. */
+.note {
+	position: relative;
+	width: 12em;
+	aspect-ratio: 3 / 2;
+	margin: 1.5em 0 0 0.25em;
+	font: 1.2rem/1.25 "Shantell Sans", "Segoe Print", cursive;
+	color: var(--title-color);
+	rotate: var(--tilt);
+}
+
+/* Its shadow stays on the page when the note lifts. */
+.note::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--title-color);
+	clip-path: polygon(0 0, 100% 0, 99.5% 96%, 66% 100%, 1% 100%);
+	translate: 5px 5px;
+}
+
+/* The tape. */
+.note::after {
+	content: "";
+	position: absolute;
+	top: -0.55em;
+	left: 4.25em;
+	width: 3.5em;
+	height: 1.1em;
+	background: #fffc;
+	clip-path: polygon(0 0, 3% 17%, 0 33%, 3% 50%, 0 67%, 3% 83%, 0 100%, 100% 100%, 97% 83%, 100% 67%, 97% 50%, 100% 33%, 97% 17%, 100% 0);
+	rotate: -2deg;
+}
+
+.note__paper {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: end;
+	padding: 0 0 0.85em 0.8em;
+	white-space: nowrap;
+	transform-origin: top;
+	isolation: isolate;
+}
+
+.note svg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.note :is(.note__sheet, .note__bank) {
+	fill: var(--paint);
+}
+
+.note__ink {
+	fill: currentColor;
+}
+
+/* A pen stroke under the words that matter. */
+.note b {
+	padding-bottom: 0.1em;
+	font-weight: inherit;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C70 3 150 4 297 7' fill='none' stroke='%23be185d' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 0.3em no-repeat;
+}
+
+@media (768px <= width < 1200px) {
+	.note {
+		font-size: 1.05rem;
+	}
 }
 
 /* Time passes once, left to right, so the overlaps appear as they happened. */
 @media (prefers-reduced-motion: no-preference) {
 	.ruler[data-play] .ruler__strips {
 		animation: ruler-sweep 1.8s linear 0.2s both var(--play, running);
+	}
+}
+
+/* A note lands with its top edge, the tape is pressed on, then the rest falls flat. */
+@media (prefers-reduced-motion: no-preference) {
+	.note {
+		--wait: calc(var(--i) * 0.35s);
+		animation: note-stick 0.6s var(--wait) backwards var(--play, running);
+	}
+
+	.note::before {
+		transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+		animation: note-shadow 1.1s var(--wait) backwards var(--play, running);
+	}
+
+	.note__paper {
+		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+		animation: note-settle 1.1s var(--wait) backwards var(--play, running);
+	}
+
+	.note::after {
+		animation: note-tape 0.2s cubic-bezier(0.4, 0, 0.9, 0.6) calc(var(--wait) + 0.36s) backwards var(--play, running);
+	}
+}
+
+.note:is(:hover, :focus-visible)::before {
+	translate: 7px 12px;
+}
+
+.note:is(:hover, :focus-visible) .note__paper {
+	transform: perspective(30em) rotateX(16deg);
+}
+
+@keyframes note-stick {
+	from {
+		opacity: 0;
+		translate: 2.5em -5em;
+		rotate: 12deg;
+		scale: 1.35;
+		animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.45);
+	}
+	20% {
+		opacity: 1;
+	}
+	62% {
+		translate: none;
+		rotate: var(--tilt);
+		scale: 0.97;
+		animation-timing-function: ease-out;
+	}
+}
+
+@keyframes note-tape {
+	from {
+		opacity: 0;
+		translate: 0 -1.5em;
+		scale: 1.5;
+	}
+}
+
+@keyframes note-shadow {
+	from {
+		opacity: 0.15;
+		translate: 1.5em 3em;
+	}
+	26% {
+		opacity: 0.15;
+	}
+	34% {
+		opacity: 1;
+		translate: 8px 16px;
+	}
+	50% {
+		translate: 8px 16px;
+	}
+	68%, to {
+		translate: 5px 5px;
+	}
+}
+
+@keyframes note-settle {
+	from, 50% {
+		transform: perspective(30em) rotateX(34deg);
+		animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+	}
+	68% {
+		transform: perspective(30em) rotateX(0deg);
+		animation-timing-function: ease-out;
+	}
+	82% {
+		transform: perspective(30em) rotateX(9deg);
+		animation-timing-function: ease-in;
 	}
 }
 
@@ -2010,6 +2225,8 @@ body:has(#loading-screen) .deck,
 .project-card__folder {
 	position: relative;
 	isolation: isolate;
+	container-type: inline-size;
+	aspect-ratio: 620 / 480;
 	color: var(--title-color);
 }
 
@@ -2018,7 +2235,7 @@ body:has(#loading-screen) .deck,
 	content: "";
 	position: absolute;
 	z-index: -1;
-	inset: 0.85rem 1.4rem auto 3rem;
+	inset: 3.4% 4.5% auto 12%;
 	height: 4rem;
 	border: 3px solid;
 	border-radius: 0.35rem;
@@ -2027,55 +2244,63 @@ body:has(#loading-screen) .deck,
 	rotate: 1deg;
 }
 
-/* The tab hides the folder's edge. Its 7px shadow is shrunk to stop short of the folder. */
+/* The same outline twice: once as the hard shadow, once in the project's colour. */
+.project-card__shape {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: var(--paint);
+	stroke: currentColor;
+	stroke-width: 3px;
+	stroke-linejoin: round;
+}
+
+.project-card__shape use:first-child {
+	translate: 7px 7px;
+	fill: currentColor;
+}
+
+/* The words fill the tab, so they grow with the folder. */
 .project-card .project-card__meta {
-	position: relative;
-	z-index: 1;
-	width: max-content;
-	margin-bottom: -6px;
-	padding: 0.35rem 1.1rem 0.3rem;
-	border: solid;
-	border-width: 3px 3px 0;
-	border-radius: 1rem 1rem 0 0;
-	background: var(--paint);
-	box-shadow: 11.5px 2.5px 0 -4.5px;
-	font: 1.15rem/1.35 "Shantell Sans", "Segoe Print", cursive;
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 72%;
+	height: 10%;
+	padding: 1.7cqw 0 0 3.7cqw;
+	font: 4cqw/1.4 "Shantell Sans", "Segoe Print", cursive;
+	white-space: nowrap;
 	color: inherit;
 }
 
-/* Its foot curves into the folder's edge. */
-.project-card .project-card__meta::after {
-	content: "";
-	position: absolute;
-	bottom: 0;
-	left: calc(100% - 1px);
-	width: calc(1rem + 1px);
-	height: calc(1rem + 3px);
-	background: radial-gradient(circle at 100% 0, #0000 calc(1rem - 3.4px), currentColor calc(1rem - 3px) calc(1rem - 0.4px), var(--paint) 1rem);
-}
-
 .project-card .project-card__window {
-	position: relative;
-	aspect-ratio: 10 / 7;
-	border: 3px solid;
-	border-radius: 0 1.1rem 1.1rem;
-	background: var(--paint);
-	box-shadow: 7px 7px;
+	position: absolute;
+	inset: 9.6% 0 0;
 }
 
 .project-card .project-card__img {
 	position: absolute;
 	inset: max(11%, 2.75rem) 9% 11%;
+	display: grid;
+	place-items: center;
 }
 
-/* The product is cut out and inked like every other drawing on the page. */
+/* A screen has a true border. The phone and the notes have their ink in the picture. */
 .project-card__shot {
-	--ink: var(--title-color);
 	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	filter: drop-shadow(2.5px 0 var(--ink)) drop-shadow(-2.5px 0 var(--ink)) drop-shadow(0 2.5px var(--ink)) drop-shadow(0 -2.5px var(--ink)) drop-shadow(5px 5px var(--ink));
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 100%;
+	min-height: 0;
+}
+
+.project-card__shot:not([src*="tierra"], [src*="minuri"]) {
+	border: max(2px, 0.5cqw) solid var(--title-color);
+	border-radius: 2.6cqw;
+	background: var(--title-color);
+	box-shadow: 0.95cqw 0.95cqw var(--title-color);
 }
 
 .project-card .project-card__title {
@@ -2096,13 +2321,6 @@ body:has(#loading-screen) .deck,
 	display: none;
 }
 
-@media (width < 768px) {
-	/* The longest tab still ends before the folder's corner. */
-	.project-card .project-card__meta {
-		font-size: min(1.15rem, 4.1vw);
-	}
-}
-
 @media (width >= 768px) {
 	/* As wide as the Greyfall card. */
 	.work {
@@ -2111,10 +2329,6 @@ body:has(#loading-screen) .deck,
 
 	.projects-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.project-card .project-card__meta {
-		font-size: min(1.15rem, 2.1vw);
 	}
 }
 
@@ -2342,7 +2556,7 @@ body:has(#loading-screen) .deck,
 }
 
 /* The clicked folder grows into the sheet; the product and the title travel on their own. */
-.project-card.is-open .project-card__window,
+.project-card.is-open .project-card__shape,
 #project-drawer.active .project-drawer__panel {
 	view-transition-name: project-sheet;
 }
@@ -2741,10 +2955,6 @@ body:has(#loading-screen) .deck,
 		padding-right: 0;
 	}
 
-	.nav {
-		height: calc(var(--header-height) + 1rem);
-	}
-
 
 
 	.home__education {
@@ -2850,13 +3060,6 @@ body:has(#loading-screen) .deck,
 		text-align: center;
 	}
 
-	.nav.container {
-		padding-left: 1.25rem;
-		padding-right: 1.25rem;
-		margin-left: 0;
-		margin-right: 0;
-	}
-
 	.home__scroll,
 	.home__social {
 		display: none !important;
@@ -2868,17 +3071,6 @@ body:has(#loading-screen) .deck,
 
 	.stack-btn {
 		font-size: 1rem;
-	}
-
-	/* The menu button's generous desktop padding crowds the bar on a phone,
-	   so tighten it to keep the logo and button comfortably apart. */
-	.nav__menu-btn-text-roller span {
-		padding: 0 1.75rem 0 1rem;
-		font-size: 0.9375rem;
-	}
-
-	.nav__menu-btn-icon {
-		width: var(--menu-width, 2.75rem);
 	}
 
 	/* Fix 5: container side breathing room */
@@ -3485,7 +3677,7 @@ body:has(#loading-screen) .deck,
 	grid-template-columns: 1.9fr repeat(3, minmax(0, 1fr));
 	align-items: start;
 	column-gap: 1.4rem;
-	min-height: 27.5rem;
+	min-height: 28.5rem;
 	list-style: none;
 }
 
@@ -3493,10 +3685,10 @@ body:has(#loading-screen) .deck,
 	content: "";
 	position: absolute;
 	z-index: 5;
-	inset: -1px calc(50% - 50vw) auto;
+	inset: -1px calc(-1 * clamp(0.2rem, (100vw - var(--content-width)) / 8 - 1rem, 1.5rem)) auto;
 	height: 0.7rem;
-	border: solid var(--title-color);
-	border-width: 3px 0;
+	border: 3px solid var(--title-color);
+	border-radius: 1rem;
 	background: white;
 }
 
@@ -3748,14 +3940,73 @@ body:has(#loading-screen) .deck,
 	margin-top: 1.2rem;
 }
 
-.job-parts:has(dl) {
-	grid-template-columns: 1.25fr 1.1fr 0.85fr;
+/* Each fact is drawn first, and the sentence under it says the same. */
+.job-art {
+	display: block;
+	width: 100%;
+	max-width: 21rem;
+	margin-bottom: 0.8rem;
+	overflow: visible;
+	fill: white;
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.job-art .on,
+[id^="art-"] .on {
+	fill: #fcd34d;
+}
+
+.job-art :is(.line, .dash),
+[id^="art-"] .line {
+	fill: none;
+}
+
+/* On the front of a pass the drawing takes the room that is left. */
+.pass .job-art {
+	flex: 1 1 6.2rem;
+	min-height: 6.2rem;
+	max-width: none;
+	margin-bottom: 1.1rem;
+}
+
+/* The current job is twice as wide, and so is its drawing. Phones have one width for all. */
+.pass .job-art--wide {
+	flex: none;
+	min-height: 0;
+	margin-block: auto 1.1rem;
+}
+
+.job-art--wide + .job-art {
+	display: none;
+}
+
+@media (width < 768px) {
+	.job-art--wide {
+		display: none;
+	}
+
+	.job-art--wide + .job-art {
+		display: block;
+	}
+}
+
+.job-art .dash {
+	stroke-dasharray: 1 9;
+}
+
+.job-art text,
+[id^="art-"] text {
+	fill: currentColor;
+	stroke: none;
+	font-size: 16px;
+	font-weight: var(--font-medium);
 }
 
 .job-parts h4 {
-	margin-bottom: 0.4rem;
-	padding-bottom: 0.35rem;
-	border-bottom: 3px solid;
+	margin-bottom: 0.3rem;
 	font-size: 1.3rem;
 	font-weight: var(--font-semibold);
 	letter-spacing: -0.035em;
@@ -3764,26 +4015,8 @@ body:has(#loading-screen) .deck,
 }
 
 .job-parts p {
-	font-size: 1.2rem;
-}
-
-.job-parts > div:only-child {
-	grid-column: 1 / -1;
-	max-width: 34rem;
-}
-
-.job-parts dl > div {
-	margin-bottom: 0.4rem;
-	line-height: 1.4;
-	text-wrap: pretty;
-}
-
-.job-parts :is(dt, dd) {
-	display: inline;
-}
-
-.job-parts dt {
-	font-weight: var(--font-semibold);
+	font-size: 1.05rem;
+	line-height: 1.45;
 }
 
 .job-panel .building__link {
@@ -3862,20 +4095,11 @@ body:has(#loading-screen) .deck,
 	.roles > li:first-child {
 		grid-column: 1 / -1;
 	}
-
-	.job-parts:has(dl) {
-		grid-template-columns: 1fr 1fr;
-	}
-
-	.job-parts:has(dl) > div:first-child {
-		grid-column: 1 / -1;
-	}
 }
 
 @media (width < 768px) {
 	.roles,
-	.job-parts,
-	.job-parts:has(dl) {
+	.job-parts {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -4709,37 +4933,6 @@ body:has(#loading-screen) .deck,
 	--cursor-tag: #6d28d9;
 	background-color: #e6e0ff;
 	--section-accent: #8b5cf6;
-	/* A soft footer-coloured shadow along the bottom edge: it covers the seam
-	   between this section and the footer, so no light line shows through
-	   the page's rounded bottom edge (fractional-pixel anti-aliasing). */
-	box-shadow: 0 8px 16px -8px rgba(15, 23, 42, 0.45);
-}
-
-/* Subtle rounded folded corners on both bottom edges of the page: small
-   curved triangles in the footer colour, so as the footer slides up from
-   behind each fold merges seamlessly with it. Flat fills, no gradients. */
-.github.section::after {
-	content: "";
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	width: clamp(36px, 5vw, 56px);
-	height: clamp(36px, 5vw, 56px);
-	background-size: 100% 100%;
-	background-repeat: no-repeat;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0 C97 45 45 97 0 100 L100 100 Z' fill='%230f172a'/%3E%3C/svg%3E");
-}
-
-.github.section::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	bottom: 0;
-	width: clamp(36px, 5vw, 56px);
-	height: clamp(36px, 5vw, 56px);
-	background-size: 100% 100%;
-	background-repeat: no-repeat;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 C3 45 55 97 100 100 L0 100 Z' fill='%230f172a'/%3E%3C/svg%3E");
 }
 
 .github__body {
@@ -4884,6 +5077,15 @@ body:has(#loading-screen) .deck,
 }
 
 @media (width < 992px) {
+	/* The drawing shrinks with the screen, its words do not. */
+	.github__year text {
+		font-size: 24px;
+	}
+
+	.github__year .github__note {
+		font-size: 28px;
+	}
+
 	.github__head {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -4898,18 +5100,31 @@ body:has(#loading-screen) .deck,
 		width: calc(100% - 2.5rem);
 	}
 
-	/* Blocks stay big enough to read: the recent months fill the screen, the rest runs off its left edge. */
 	.github__year {
-		width: 210%;
-		margin: 1rem 0 1.5rem -110%;
+		margin-block: 1rem 1.5rem;
 	}
 
 	.github__year text {
-		font-size: 25px;
+		font-size: 30px;
 	}
 
 	.github__year .github__note {
-		font-size: 30px;
+		font-size: 34px;
+	}
+}
+
+/* The script draws the year in two rows here. */
+@media (width < 600px) {
+	.github__year {
+		aspect-ratio: 600 / 690;
+	}
+
+	.github__year text {
+		font-size: 24px;
+	}
+
+	.github__year .github__note {
+		font-size: 27px;
 	}
 }
 

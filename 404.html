@@ -13,7 +13,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,800&family=Shantell+Sans:wght@400&display=swap" rel="stylesheet">
 
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="/assets/css/styles.css" />
@@ -35,7 +35,7 @@
             <a href="/index.html" class="nav__logo" aria-label="Nauqh">
                 <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
                     stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <g class="nav__logo-art">
+                    <g class="nav__logo-art" id="logo">
                         <path class="nav__logo-path nav__logo-path--box"
                             d="M 29.02,16.73 C 30.96,16.75 34.91,16.78 37.86,16.78 C 40.81,16.79 43.76,16.77 46.71,16.76 C 49.67,16.75 52.62,16.73 55.57,16.72 C 58.52,16.70 61.48,16.69 64.43,16.69 C 67.38,16.69 70.33,16.70 73.29,16.72 C 76.24,16.73 79.19,16.76 82.14,16.78 C 85.09,16.81 89.05,16.79 90.98,16.86 C 92.90,16.93 92.81,17.01 93.69,17.21 C 94.57,17.40 95.44,17.69 96.27,18.06 C 97.10,18.42 97.91,18.86 98.68,19.37 C 99.44,19.89 100.18,20.48 100.85,21.14 C 101.52,21.81 102.16,22.56 102.69,23.37 C 103.22,24.19 103.69,25.09 104.03,26.03 C 104.37,26.96 104.56,27.01 104.71,28.98 C 104.87,30.95 104.90,34.90 104.96,37.86 C 105.02,40.81 105.06,43.76 105.08,46.71 C 105.09,49.67 105.08,52.62 105.07,55.57 C 105.05,58.52 105.00,61.48 104.96,64.43 C 104.92,67.38 104.86,70.33 104.81,73.29 C 104.77,76.24 104.71,79.19 104.68,82.14 C 104.64,85.10 104.67,89.04 104.59,91.02 C 104.51,93.00 104.44,93.04 104.21,94.02 C 103.98,94.99 103.64,95.97 103.20,96.88 C 102.76,97.78 102.21,98.66 101.57,99.43 C 100.93,100.20 100.18,100.91 99.37,101.50 C 98.57,102.08 97.66,102.58 96.75,102.94 C 95.83,103.29 94.85,103.53 93.89,103.65 C 92.93,103.76 92.95,103.69 90.99,103.63 C 89.03,103.56 85.09,103.38 82.14,103.27 C 79.19,103.16 76.24,103.05 73.29,102.97 C 70.33,102.89 67.38,102.82 64.43,102.78 C 61.48,102.74 58.52,102.73 55.57,102.74 C 52.62,102.75 49.67,102.79 46.71,102.83 C 43.76,102.88 40.81,102.96 37.86,103.04 C 34.91,103.11 30.96,103.26 29.02,103.29 C 27.08,103.32 27.14,103.35 26.21,103.21 C 25.29,103.07 24.35,102.82 23.48,102.45 C 22.62,102.09 21.76,101.60 21.00,101.03 C 20.24,100.46 19.53,99.78 18.92,99.04 C 18.31,98.30 17.77,97.47 17.34,96.62 C 16.90,95.76 16.55,94.83 16.30,93.90 C 16.04,92.96 15.94,92.96 15.82,91.00 C 15.70,89.05 15.68,85.10 15.60,82.14 C 15.51,79.19 15.41,76.24 15.32,73.29 C 15.23,70.33 15.12,67.38 15.04,64.43 C 14.96,61.48 14.87,58.52 14.82,55.57 C 14.76,52.62 14.72,49.67 14.71,46.71 C 14.70,43.76 14.71,40.81 14.75,37.86 C 14.79,34.90 14.80,30.96 14.93,28.97 C 15.07,26.98 15.24,26.90 15.57,25.93 C 15.89,24.97 16.36,24.02 16.89,23.17 C 17.42,22.32 18.06,21.52 18.74,20.82 C 19.42,20.11 20.18,19.48 20.97,18.94 C 21.76,18.39 22.61,17.92 23.48,17.55 C 24.35,17.17 25.27,16.82 26.19,16.68 C 27.11,16.55 27.08,16.71 29.02,16.73 Z" />
                         <path class="nav__logo-path nav__logo-path--circle"
@@ -45,14 +45,7 @@
                     </g>
                 </svg>
             </a>
-            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
-                <span class="nav__menu-btn-text"><span
-                        class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
-                <span class="nav__menu-btn-icon"><span class="nav__menu-icon-roller"><span
-                            class="nav__menu-icon-face"><span class="nav__menu-bars"></span></span><span
-                                class="nav__menu-icon-face nav__menu-icon-face--hover"><span
-                                    class="nav__menu-bars"></span></span></span></span>
-            </button>
+            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"></button>
         </nav>
     </header>
 
@@ -61,32 +54,26 @@
 
     <!--=============== NAV OVERLAY ===============-->
     <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="nav-overlay__header">
-            <a href="/index.html" class="nav-overlay__brand">Minh Quan</a>
-            <button class="nav-overlay__close" id="navClose" aria-label="Close menu">
-                ✕
-            </button>
+        <div class="nav container">
+            <a href="/index.html" class="nav__logo" aria-label="Nauqh">
+                <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
+                    stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#logo" /></svg>
+            </a>
+            <button class="nav__menu-btn" id="navClose" aria-label="Close menu"></button>
         </div>
 
         <nav class="nav-overlay__menu">
-            <a href="/index.html#about" class="nav-overlay__link" data-close>About</a>
-            <a href="/index.html#skills" class="nav-overlay__link" data-close>Tech Stack</a>
-            <a href="/index.html#qualification" class="nav-overlay__link" data-close>Qualifications</a>
-            <a href="/index.html#experience" class="nav-overlay__link" data-close>Experience</a>
-            <a href="/index.html#building" class="nav-overlay__link" data-close>Now Building</a>
-            <a href="/index.html#work" class="nav-overlay__link" data-close>Projects</a>
-            <a href="/index.html#github" class="nav-overlay__link" data-close>GitHub</a>
-            <a href="/index.html#contact" class="nav-overlay__link" data-close>Contact</a>
+            <a href="/index.html#about" class="nav-overlay__link" data-close><img src="/assets/img/menu/about.svg" alt="" width="272" height="230"><b>About</b> <span>who I am</span></a>
+            <a href="/index.html#experience" class="nav-overlay__link" data-close><img src="/assets/img/menu/experience.svg" alt="" width="196" height="391"><b>Experience</b> <span>where I've worked</span></a>
+            <a href="/index.html#building" class="nav-overlay__link" data-close><img src="/assets/img/menu/building.svg" alt="" width="256" height="230"><b>Now Building</b> <span>Greyfall, an RPG</span></a>
+            <a href="/index.html#work" class="nav-overlay__link" data-close><img src="/assets/img/menu/projects.svg" alt="" width="296" height="230"><b>Projects</b> <span>things I've built</span></a>
+            <a href="/index.html#contact" class="nav-overlay__link" data-close><img src="/assets/img/menu/contact.svg" alt="" width="300" height="230"><b>Contact</b> <span>come say hello</span></a>
         </nav>
 
         <div class="nav-overlay__footer">
-            <div class="nav-overlay__footer-col">
-                <a href="https://github.com/nauqh" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/nauqh/" target="_blank">LinkedIn</a>
-            </div>
-            <div class="nav-overlay__footer-col">
-                <a href="/assets/pdf/resume.pdf" target="_blank">Resume</a>
-            </div>
+            <a href="https://github.com/nauqh" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/nauqh/" target="_blank">LinkedIn</a>
+            <a href="/assets/pdf/resume.pdf" target="_blank">Resume</a>
         </div>
     </div>
 

@@ -69,6 +69,10 @@ test("the fanned deck fits every window, and the stack stays clear of the page o
 	for (const [width, height] of [[320, 568], [390, 664], [844, 390], [834, 1112], [1280, 680], [1920, 950]]) {
 		await page.setViewportSize({ width, height });
 		await expect(deck.locator(".is-now svg")).toBeInViewport({ ratio: 0.99 });
+		// Tucked partly behind the edge, with its drawing still whole.
+		const hidden = await deck.locator(".is-now").evaluate((el) => (el.getBoundingClientRect().right - innerWidth) / el.getBoundingClientRect().width);
+		expect(hidden, `${width}`).toBeGreaterThan(0.15);
+		expect(hidden, `${width}`).toBeLessThan(0.45);
 		const [left, column] = await page.evaluate(() => [
 			Math.min(...[...document.querySelectorAll(".deck__card")].map((el) => el.getBoundingClientRect().left)),
 			document.querySelector(".roles").getBoundingClientRect().right,

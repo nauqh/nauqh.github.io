@@ -76,29 +76,96 @@
 	transition: transform var(--landing);
 }
 
-#loading-screen :is(.desk__base, .desk__case, .desk__panel, .desk__mouse) {
-	animation: desk-assemble 720ms cubic-bezier(0.42, 0, 0.22, 1.18) backwards;
-	--offset: 0 70px;
+/* The outline is drawn on the graph paper first. The parts then cover it. */
+#loading-screen :is(.desk__plan, .desk__inside, .desk__beam) {
+	display: inline;
+}
+
+#loading-screen .desk__plan {
+	stroke-dasharray: 1 1.1;
+	animation: desk-draw 700ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+
+@keyframes desk-draw {
+	from { stroke-dashoffset: 1.05; }
+}
+
+/* Each part glides home along its own axis in one move, and the next sets off before it lands.
+   --from follows the drawing: straight down, or along the depth of the case. */
+#loading-screen :is(.desk__base, .desk__board, .desk__tube, .desk__case, .desk__panel, .desk__badge, .desk__mouse) {
+	animation: desk-assemble 850ms cubic-bezier(0.45, 0, 0.1, 1) var(--at) backwards;
+}
+
+#loading-screen .desk__base {
+	--from: 0 -120px;
+	--at: 200ms;
+}
+
+#loading-screen .desk__board {
+	--from: 0 -150px;
+	--at: 380ms;
+}
+
+#loading-screen .desk__tube {
+	--from: -150px 71px;
+	--at: 580ms;
 }
 
 #loading-screen .desk__case {
-	--offset: 90px -110px;
-	animation-delay: 190ms;
+	--from: 0 -190px;
+	--at: 900ms;
 }
 
 #loading-screen .desk__panel {
-	--offset: -120px -35px;
-	animation-delay: 360ms;
+	--from: -160px 76px;
+	--at: 1280ms;
+}
+
+#loading-screen .desk__badge {
+	--from: -70px 33px;
+	--at: 1560ms;
 }
 
 #loading-screen .desk__mouse {
-	--offset: 95px 60px;
-	animation-duration: 480ms;
-	animation-delay: 730ms;
+	--from: 130px 52px;
+	--at: 1450ms;
 }
 
 @keyframes desk-assemble {
-	from { opacity: 0; translate: var(--offset); }
+	0% { opacity: 0; translate: var(--from); }
+	35% { opacity: 1; }
+	100% { translate: 0 0; }
+}
+
+/* The shadow lands with the stand. */
+#loading-screen .desk__shadow {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: desk-shadow 850ms 200ms cubic-bezier(0.45, 0, 0.1, 1) backwards;
+}
+
+@keyframes desk-shadow {
+	from { opacity: 0; scale: 0.55; }
+}
+
+#loading-screen .desk__wire {
+	stroke-dasharray: 1 1.1;
+	animation: desk-draw 420ms 1050ms ease-in-out backwards;
+}
+
+/* The tube warms up: a line of light opens into the picture, then dims. */
+#loading-screen .desk__beam {
+	transform-box: fill-box;
+	transform-origin: center;
+	opacity: 0;
+	animation: desk-warm-up 560ms calc(var(--type-at) - 420ms) ease-in-out both;
+}
+
+@keyframes desk-warm-up {
+	0% { opacity: 1; scale: 0 0.03; }
+	40% { opacity: 1; scale: 1 0.03; }
+	70% { opacity: 1; scale: 1 1; }
+	100% { opacity: 0; scale: 1 1; }
 }
 
 /* Leave both endpoints inside the dash gap to avoid subpixel marks. */
@@ -109,7 +176,7 @@
 }
 
 #loading-screen .desk__mouse-cable {
-	animation: desk-connect 590ms ease-in-out 620ms forwards;
+	animation: desk-connect 700ms ease-in-out 1650ms forwards;
 }
 
 #loading-screen.loading--exit:not(.loading--fade) .desk__key-cable {
@@ -122,6 +189,11 @@
 
 #loading-screen .desk__light {
 	fill: #fff1b8;
+	animation: desk-off 300ms calc(var(--type-at) - 420ms) backwards;
+}
+
+@keyframes desk-off {
+	from { fill: white; }
 }
 
 #loading-screen .desk__hello text {

@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".about__postmark, .ruler, .github__year, .stack__art, .roles > li").forEach((el) => {
+	document.querySelectorAll(".about__postmark, .ruler, .note, .github__year, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
@@ -1312,52 +1312,65 @@ document.addEventListener("DOMContentLoaded", function () {
 		return new Intl.RelativeTimeFormat("en", { numeric: unit === "day" ? "auto" : "always" }).format(-n, unit);
 	}
 
+	// One row of 53 weeks is too fine to see on a phone, so there the year stands in two.
+	const phone = matchMedia("(width < 600px)");
+
 	// The year as blocks on a slab: weeks run right, days run towards the reader, height is the count.
 	function renderYear({ contributions }) {
 		const rowOf = (date) => (date.getUTCDay() + 6) % 7; // Monday is 0
-		const end = Math.ceil((contributions.length + rowOf(new Date(contributions[0].date))) / 7);
-		// A year touches 53 or 54 weeks. Either way the slab spans the 1400 units edge to edge.
-		const step = 1296 / (end + 0.8);
-		const at = (week, day, height = 0) => [97.5 + (week + 0.4) * step - day * 13, 150 + week * 2.6 + day * 10.5 - height];
-		const face = (fill, ...points) => `<path fill="${fill}" d="M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
-		const block = (w1, w2, d1, d2, base, top, [lid, front, side]) =>
-			face(front, at(w1, d2, base), at(w2, d2, base), at(w2, d2, top), at(w1, d2, top)) +
-			face(side, at(w2, d2, base), at(w2, d1, base), at(w2, d1, top), at(w2, d2, top)) +
-			face(lid, at(w1, d1, top), at(w2, d1, top), at(w2, d2, top), at(w1, d2, top));
-
+		const early = rowOf(new Date(contributions[0].date));
+		const end = Math.ceil((contributions.length + early) / 7);
 		const active = contributions.filter((day) => day.count);
 		const total = active.reduce((sum, day) => sum + day.count, 0);
 		const busiest = active.reduce((best, day) => (day.count > best.count ? day : best), { count: 0 });
-		const weeks = [];
-		const months = [];
-		let note = "";
-		for (const day of contributions) {
-			const date = new Date(day.date);
-			const row = rowOf(date);
-			if (!weeks.length || row === 0) weeks.push("");
-			const week = weeks.length - 1;
-			const label = `${dayOf.format(date)}: ${count(day.count)}`;
-			const height = 195 * day.count / (busiest.count || 1);
-			const colors = !day.count ? ["#f5f2ff"] : day === busiest ? ["#fff1b8", "#ffd24a", "#d9a514"] : ["#c4b5fd", "#8b5cf6", "#5b21b6"];
-			const [w1, w2, d1, d2] = [week + 0.1, week + 0.9, row + 0.1, row + 0.9];
-			weeks[week] += `<g class="github__day" data-cursor="${label}">${day.count
-				? block(w1, w2, d1, d2, 0, height, colors)
-				: face(colors[0], at(w1, d1), at(w2, d1), at(w2, d2), at(w1, d2))}</g>`;
-			if (date.getUTCDate() === 1 && week < end - 2) {
-				const [x, y] = at(week, 7, -46);
-				months.push(`<text x="${x}" y="${y}">${monthOf.format(date)}</text>`);
-			}
-			if (day === busiest) {
-				const [x, y] = at(week + 0.5, row + 0.5, height + 16);
-				note = `<text class="github__note" x="${x}" y="${y}" text-anchor="${week > 26 ? "end" : "start"}">${day.count} on ${dayOf.format(date).replace(/ \d+$/, "")}, my busiest day</text>`;
-			}
+		const [width, height, tallest] = phone.matches ? [600, 690, 150] : [1400, 440, 195];
+
+		// A year touches 53 or 54 weeks. However many a slab holds, it spans the width edge to edge.
+		function slab(from, to, top) {
+			const step = (width - 104) / (to - from + 0.8);
+			const at = (week, day, height = 0) => [97.5 + (week - from + 0.4) * step - day * 13, top + (week - from) * 2.6 + day * 10.5 - height];
+			const face = (fill, ...points) => `<path fill="${fill}" d="M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
+			const block = (w1, w2, d1, d2, base, top, [lid, front, side]) =>
+				face(front, at(w1, d2, base), at(w2, d2, base), at(w2, d2, top), at(w1, d2, top)) +
+				face(side, at(w2, d2, base), at(w2, d1, base), at(w2, d1, top), at(w2, d2, top)) +
+				face(lid, at(w1, d1, top), at(w2, d1, top), at(w2, d2, top), at(w1, d2, top));
+
+			const weeks = Array(to - from).fill("");
+			const months = [];
+			let note = "";
+			contributions.forEach((day, i) => {
+				const week = Math.floor((i + early) / 7);
+				if (week < from || week >= to) return;
+				const date = new Date(day.date);
+				const row = rowOf(date);
+				const label = `${dayOf.format(date)}: ${count(day.count)}`;
+				const height = tallest * day.count / (busiest.count || 1);
+				const colors = !day.count ? ["#f5f2ff"] : day === busiest ? ["#fff1b8", "#ffd24a", "#d9a514"] : ["#c4b5fd", "#8b5cf6", "#5b21b6"];
+				const [w1, w2, d1, d2] = [week + 0.1, week + 0.9, row + 0.1, row + 0.9];
+				weeks[week - from] += `<g class="github__day" data-cursor="${label}">${day.count
+					? block(w1, w2, d1, d2, 0, height, colors)
+					: face(colors[0], at(w1, d1), at(w2, d1), at(w2, d2), at(w1, d2))}</g>`;
+				if (date.getUTCDate() === 1 && week < end - 2) {
+					// Hung from its top, so larger type grows away from the slab.
+					const [x, y] = at(week, 7, -33);
+					months.push(`<text x="${x}" y="${y}" dy=".75em">${monthOf.format(date)}</text>`);
+				}
+				if (day === busiest) {
+					const [x, y] = at(week + 0.5, row + 0.5, height + 16);
+					// It runs over its block towards the middle, and starts early enough to end on the slab.
+					const [side, start] = x > width / 2 ? ["end", Math.max(x, 420)] : ["start", Math.min(x, width - 420)];
+					note = `<text class="github__note" x="${start}" y="${y}" text-anchor="${side}">${day.count} on ${dayOf.format(date).replace(/ \d+$/, "")}, my busiest day</text>`;
+				}
+			});
+			return `${block(from - 0.4, to + 0.4, -0.4, 7.4, -20, 0, ["white", "#181520", "#181520"])}
+			${weeks.map((days, i) => `<g class="github__week" style="--i: ${from + i}">${days}</g>`).join("")}
+			${months.join("")}${note}`;
 		}
 
+		const half = Math.ceil(end / 2);
 		statsEl.textContent = `${count(total)} in the past year, on ${active.length} different days. Every block is one day.`;
-		yearEl.innerHTML = `<svg viewBox="0 0 1400 440" role="img" aria-label="Contributions per day over the past year.${busiest.count ? ` The busiest day was ${dayOf.format(new Date(busiest.date))}, with ${count(busiest.count)}.` : ""}">
-			${block(-0.4, end + 0.4, -0.4, 7.4, -20, 0, ["white", "#181520", "#181520"])}
-			${weeks.map((days, i) => `<g class="github__week" style="--i: ${i}">${days}</g>`).join("")}
-			${months.join("")}${note}
+		yearEl.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Contributions per day over the past year.${busiest.count ? ` The busiest day was ${dayOf.format(new Date(busiest.date))}, with ${count(busiest.count)}.` : ""}">
+			${phone.matches ? slab(0, half, 160) + slab(half, end, 475) : slab(0, end, 150)}
 		</svg>`;
 	}
 
@@ -1411,7 +1424,10 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 	}
 
-	load("gh-year-v2", `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`, renderYear, () => {
+	load("gh-year-v2", `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`, (year) => {
+		renderYear(year);
+		phone.addEventListener("change", () => renderYear(year));
+	}, () => {
 		yearEl.remove();
 		statsEl.textContent = "The activity drawing didn’t load. My code is still on GitHub.";
 	});

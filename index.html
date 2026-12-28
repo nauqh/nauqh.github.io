@@ -78,7 +78,7 @@
             <a href="index.html" class="nav__logo" aria-label="Nauqh">
                 <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
                     stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <g class="nav__logo-art">
+                    <g class="nav__logo-art" id="logo">
                         <path class="nav__logo-path nav__logo-path--box"
                             d="M 29.02,16.73 C 30.96,16.75 34.91,16.78 37.86,16.78 C 40.81,16.79 43.76,16.77 46.71,16.76 C 49.67,16.75 52.62,16.73 55.57,16.72 C 58.52,16.70 61.48,16.69 64.43,16.69 C 67.38,16.69 70.33,16.70 73.29,16.72 C 76.24,16.73 79.19,16.76 82.14,16.78 C 85.09,16.81 89.05,16.79 90.98,16.86 C 92.90,16.93 92.81,17.01 93.69,17.21 C 94.57,17.40 95.44,17.69 96.27,18.06 C 97.10,18.42 97.91,18.86 98.68,19.37 C 99.44,19.89 100.18,20.48 100.85,21.14 C 101.52,21.81 102.16,22.56 102.69,23.37 C 103.22,24.19 103.69,25.09 104.03,26.03 C 104.37,26.96 104.56,27.01 104.71,28.98 C 104.87,30.95 104.90,34.90 104.96,37.86 C 105.02,40.81 105.06,43.76 105.08,46.71 C 105.09,49.67 105.08,52.62 105.07,55.57 C 105.05,58.52 105.00,61.48 104.96,64.43 C 104.92,67.38 104.86,70.33 104.81,73.29 C 104.77,76.24 104.71,79.19 104.68,82.14 C 104.64,85.10 104.67,89.04 104.59,91.02 C 104.51,93.00 104.44,93.04 104.21,94.02 C 103.98,94.99 103.64,95.97 103.20,96.88 C 102.76,97.78 102.21,98.66 101.57,99.43 C 100.93,100.20 100.18,100.91 99.37,101.50 C 98.57,102.08 97.66,102.58 96.75,102.94 C 95.83,103.29 94.85,103.53 93.89,103.65 C 92.93,103.76 92.95,103.69 90.99,103.63 C 89.03,103.56 85.09,103.38 82.14,103.27 C 79.19,103.16 76.24,103.05 73.29,102.97 C 70.33,102.89 67.38,102.82 64.43,102.78 C 61.48,102.74 58.52,102.73 55.57,102.74 C 52.62,102.75 49.67,102.79 46.71,102.83 C 43.76,102.88 40.81,102.96 37.86,103.04 C 34.91,103.11 30.96,103.26 29.02,103.29 C 27.08,103.32 27.14,103.35 26.21,103.21 C 25.29,103.07 24.35,102.82 23.48,102.45 C 22.62,102.09 21.76,101.60 21.00,101.03 C 20.24,100.46 19.53,99.78 18.92,99.04 C 18.31,98.30 17.77,97.47 17.34,96.62 C 16.90,95.76 16.55,94.83 16.30,93.90 C 16.04,92.96 15.94,92.96 15.82,91.00 C 15.70,89.05 15.68,85.10 15.60,82.14 C 15.51,79.19 15.41,76.24 15.32,73.29 C 15.23,70.33 15.12,67.38 15.04,64.43 C 14.96,61.48 14.87,58.52 14.82,55.57 C 14.76,52.62 14.72,49.67 14.71,46.71 C 14.70,43.76 14.71,40.81 14.75,37.86 C 14.79,34.90 14.80,30.96 14.93,28.97 C 15.07,26.98 15.24,26.90 15.57,25.93 C 15.89,24.97 16.36,24.02 16.89,23.17 C 17.42,22.32 18.06,21.52 18.74,20.82 C 19.42,20.11 20.18,19.48 20.97,18.94 C 21.76,18.39 22.61,17.92 23.48,17.55 C 24.35,17.17 25.27,16.82 26.19,16.68 C 27.11,16.55 27.08,16.71 29.02,16.73 Z" />
                         <path class="nav__logo-path nav__logo-path--circle"
@@ -92,14 +92,7 @@
                 <p>Minh Quan <span>Software Engineer</span></p>
                 <p>Melbourne, Australia <time id="melbourne-time"></time></p>
             </div>
-            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
-                <span class="nav__menu-btn-text"><span
-                        class="nav__menu-btn-text-roller"><span>menu</span><span>menu</span></span></span>
-                <span class="nav__menu-btn-icon"><span class="nav__menu-icon-roller"><span
-                            class="nav__menu-icon-face"><span class="nav__menu-bars"></span></span><span
-                            class="nav__menu-icon-face nav__menu-icon-face--hover"><span
-                                class="nav__menu-bars"></span></span></span></span>
-            </button>
+            <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"></button>
         </nav>
     </header>
 
@@ -108,29 +101,26 @@
 
     <!--=============== NAV OVERLAY ===============-->
     <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="nav-overlay__header">
-            <a href="index.html" class="nav-overlay__brand">Minh Quan</a>
-            <button class="nav-overlay__close" id="navClose" aria-label="Close menu">
-                ✕
-            </button>
+        <div class="nav container">
+            <a href="index.html" class="nav__logo" aria-label="Nauqh">
+                <svg class="nav__logo-svg" viewBox="9.2 9.2 101.4 101.4" fill="none" stroke="currentColor"
+                    stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#logo" /></svg>
+            </a>
+            <button class="nav__menu-btn" id="navClose" aria-label="Close menu"></button>
         </div>
 
         <nav class="nav-overlay__menu">
-            <a href="#about" class="nav-overlay__link" data-close>About</a>
-            <a href="#experience" class="nav-overlay__link" data-close>Experience</a>
-            <a href="#building" class="nav-overlay__link" data-close>Now Building</a>
-            <a href="#work" class="nav-overlay__link" data-close>Projects</a>
-            <a href="#contact" class="nav-overlay__link" data-close>Contact</a>
+            <a href="#about" class="nav-overlay__link" data-close><img src="assets/img/menu/about.svg" alt="" width="272" height="230"><b>About</b> <span>who I am</span></a>
+            <a href="#experience" class="nav-overlay__link" data-close><img src="assets/img/menu/experience.svg" alt="" width="196" height="391"><b>Experience</b> <span>where I've worked</span></a>
+            <a href="#building" class="nav-overlay__link" data-close><img src="assets/img/menu/building.svg" alt="" width="256" height="230"><b>Now Building</b> <span>Greyfall, an RPG</span></a>
+            <a href="#work" class="nav-overlay__link" data-close><img src="assets/img/menu/projects.svg" alt="" width="296" height="230"><b>Projects</b> <span>things I've built</span></a>
+            <a href="#contact" class="nav-overlay__link" data-close><img src="assets/img/menu/contact.svg" alt="" width="300" height="230"><b>Contact</b> <span>come say hello</span></a>
         </nav>
 
         <div class="nav-overlay__footer">
-            <div class="nav-overlay__footer-col">
-                <a href="https://github.com/nauqh" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/nauqh/" target="_blank">LinkedIn</a>
-            </div>
-            <div class="nav-overlay__footer-col">
-                <a href="assets/pdf/resume.pdf" target="_blank">Resume</a>
-            </div>
+            <a href="https://github.com/nauqh" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/nauqh/" target="_blank">LinkedIn</a>
+            <a href="assets/pdf/resume.pdf" target="_blank">Resume</a>
         </div>
     </div>
 
@@ -152,14 +142,33 @@
                         <div class="desk__setup">
                             <button class="desk__computer" type="button" aria-label="Show Melbourne time" data-screen="hello" data-cursor="click me">
                                 <svg viewBox="0 0 560 430" width="560" height="430" aria-hidden="true" fill="#d4e5ff" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+                                    <!-- Only the boot intro shows the plan, the parts inside and the beam -->
+                                    <path class="desk__plan" pathLength="1" display="none" fill="none" stroke="#2563eb" stroke-width="2" d="M124 65Q124 47 142 49L358 70Q376 72 376 90V302Q376 320 358 318L142 297Q124 295 124 277ZM132 51L205 15Q214 11 226 12L440 34Q457 36 457 54V244Q457 260 446 266L367 304M369 80L451 40M143 301L351 322L437 280"/>
                                     <!-- Cables and contact shadows -->
                                     <path class="desk__key-cable" pathLength="1" fill="none" d="M137 253C36 232 20 278 53 296C78 310 94 273 51 281C8 289 13 318 49 309C69 304 84 301 82 321.78"/>
                                     <path class="desk__mouse-cable" pathLength="1" fill="none" d="M437 247C554 238 541 321 498 295C463 274 553 256 539 309C531 336 481 311 472.63 336.65"/>
-                                    <path class="desk__base" fill="#111" stroke="none" d="M116 298L208 254L478 280L374 332Z"/>
+                                    <path class="desk__shadow" fill="#111" stroke="none" d="M116 298L208 254L478 280L374 332Z"/>
                                     <path class="desk__base" d="M143 278V301L351 322L437 280V264Z"/>
                                     <path class="desk__base" d="M351 322V302L437 261V280Z" fill="#2563eb"/>
+                                    <g class="desk__inside desk__board" display="none">
+                                        <path d="M143 278V284L351 306L437 270V264L222 243Z" fill="white"/>
+                                        <path d="M166 273L350 291L413 265L225 247Z" fill="#2563eb"/>
+                                        <path d="M202 269L246 273L268 263L224 259Z" fill="#111"/>
+                                        <path d="M286 276L330 280L354 270L310 266Z" fill="#fff1b8"/>
+                                    </g>
+                                    <g class="desk__inside desk__tube" display="none">
+                                        <path d="M167 228V276H179V228ZM333 245V292H345V245Z" fill="white"/>
+                                        <path d="M155 71L352 91L405 71L245 55Z" fill="white"/>
+                                        <path d="M352 91L357 250L405 161V71Z"/>
+                                        <path d="M203 62L379 80V208" fill="none" stroke-width="15"/>
+                                        <path d="M203 62L379 80V208" fill="none" stroke="#fff1b8" stroke-width="8"/>
+                                        <rect x="22" y="24" width="208" height="160" rx="20" fill="#111" transform="matrix(1 .1 0 1 127 45.5)"/>
+                                        <path d="M172 100Q172 90 184 91L222 95" fill="none" stroke="white" stroke-width="4"/>
+                                    </g>
+                                    <path class="desk__inside desk__wire" pathLength="1" display="none" fill="none" d="M345 275C400 286 436 246 424 206C416 180 398 190 396 152"/>
+                                    <path class="desk__inside desk__case" display="none" fill="none" d="M124 65Q124 47 142 49L358 70Q376 72 376 90V302Q376 320 358 318L142 297Q124 295 124 277Z"/>
                                     <!-- Case and vents -->
-                                    <path class="desk__case" d="M132 51L205 15Q214 11 226 12L440 34Q457 36 457 54V244Q457 260 446 266L367 304Z" fill="#f6f9ff"/>
+                                    <path class="desk__case" d="M132 51L205 15Q214 11 226 12L440 34Q450 35 454 42L369 80Z" fill="#f6f9ff"/>
                                     <path class="desk__case" d="M369 80L451 40Q457 45 457 55V244Q457 260 446 266L364 306Z" fill="#2563eb"/>
                                     <path class="desk__case" d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
                                     <g class="desk__panel" transform="matrix(1 .1 0 1 124 47)">
@@ -175,9 +184,10 @@
                                             <text x="127" y="90" fill="white">Melbourne</text>
                                             <text class="desk__time" x="127" y="126" font-weight="bold"></text>
                                         </g>
+                                        <g class="desk__beam" display="none" fill="#fff1b8" stroke="none"><rect x="42" y="44" width="170" height="118" rx="12"/></g>
                                         <path d="M120 210H220" stroke-width="9"/>
                                         <rect class="desk__light" x="201" y="224" width="22" height="6" rx="3" fill="white" stroke-width="2"/>
-                                        <g transform="translate(22 203) rotate(-7)">
+                                        <g class="desk__badge" transform="translate(22 203) rotate(-7)">
                                             <rect width="64" height="34" rx="7" fill="#fff1b8" stroke-width="2.5"/>
                                             <path d="M19 11L11 17L19 23M36 7L28 27M45 11L53 17L45 23" fill="none"/>
                                         </g>
@@ -209,7 +219,7 @@
 
                 const computer = document.querySelector('.desk__computer svg');
                 const intro = document.createElement('div');
-                const timeline = { typeAt: 1050, readyAt: 2400, landAt: 2700 };
+                const timeline = { buildAt: 420, typeAt: 2500, readyAt: 3080, landAt: 3300 };
                 intro.id = 'loading-screen';
                 intro.style.setProperty('--type-at', timeline.typeAt + 'ms');
                 intro.setAttribute('aria-hidden', 'true');
@@ -237,22 +247,27 @@
                 const start = performance.now();
                 let previous = start;
                 let elapsed = 0;
-                let speed = 0.68;
+                let speed = 0.2;
+                let steady = 0;
 
                 let frame = requestAnimationFrame(boot);
                 function boot(now) {
-                    const delta = Math.max(0, now - previous);
+                    // A busy page pauses the build for a moment instead of skipping part of it.
+                    const delta = Math.min(40, Math.max(0, now - previous));
                     previous = now;
                     const age = now - start;
-                    const ready = document.readyState === 'complete' || age >= 1900;
-                    if (ready && age >= 1100) {
-                        speed += (1.25 - speed) * (1 - Math.exp(-delta / 450));
+                    // The browser stalls while the page sets up, so only the plan is drawn until frames run evenly.
+                    if (steady < 3) steady = age >= 1900 ? 3 : document.readyState === 'complete' && delta < 34 ? steady + 1 : 0;
+                    if (steady < 3) {
+                        elapsed += (190 - elapsed) * (1 - Math.exp(-delta / 400));
+                    } else {
+                        speed += (1.2 - speed) * (1 - Math.exp(-delta / 350));
+                        elapsed += delta * speed;
                     }
-                    elapsed += delta * speed;
                     for (const part of parts) part.currentTime = elapsed;
 
                     const progress = Math.min(1, elapsed / timeline.readyAt) ** 1.35;
-                    const label = elapsed < timeline.typeAt ? 'Assembling' : progress < 1 ? 'Booting' : 'Ready';
+                    const label = elapsed < timeline.buildAt ? 'Drawing the plan' : elapsed < timeline.typeAt ? 'Assembling' : progress < 1 ? 'Booting' : 'Ready';
                     if (stage.textContent !== label) stage.textContent = label;
                     counter.textContent = Math.floor(progress * 100) + '%';
                     meter.style.setProperty('--progress', progress);
@@ -526,7 +541,7 @@
         </section>
 
         <!--=============== AGENTS ===============-->
-        <section class="agents section" id="agents" data-header-color="#FFE4CC" data-header-accent="#EA580C">
+        <section class="agents section section--card" id="agents" data-header-color="#FFFFFF" data-header-accent="#EA580C">
             <div class="agents__stage">
                 <h2 class="section__title">how I run agent <em>teams</em></h2>
                 <p class="agents__lead"><span>Most tasks only need one agent.</span> <span>I use a team when the work</span> <span>can run in parallel.</span></p>
@@ -563,7 +578,7 @@
         </section>
 
         <!--=============== QUALIFICATIONS ===============-->
-        <section class="qualification section" id="qualification" data-header-color="#FDD5E6"
+        <section class="qualification section section--card" id="qualification" data-header-color="#FFFFFF"
             data-header-accent="#DB2777">
             <h2 class="section__title">where I've <em>studied</em></h2>
             <div class="studied">
@@ -628,7 +643,12 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2021-03">Mar 2021</time> - <time datetime="2024-06">Jun 2024</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in software development.</p>
-                        <a href="visualisation.html" class="building__link">see a century of music, charted</a>
+                        <a href="visualisation.html" class="note" style="--paint: #fcd34d; --tilt: -2.5deg; --i: 0">
+                            <span class="note__paper">
+                                <svg viewBox="0 0 300 200" aria-hidden="true"><path class="note__sheet" d="M1 1H299Q301 100 297 190Q200 202 4 199Q0 100 1 1Z" /><path stroke-width="1" opacity="0.45" d="M2 34H298M2 45H298M2 56H298M2 67H298M2 78H298" /><path d="M34 64c-6 1 -9 -7 -3 -11c9 -5 17 3 15 12c-2 10 -17 12 -23 3c-6 -10 1 -19 9 -27c7 -7 10 -17 5 -23c-6 -1 -9 8 -8 16l7 48c1 9 -9 11 -12 4" /><path class="note__ink" d="M77.4 80.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM90.3 76v-30" /><path class="note__ink" d="M113.4 69.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM126.3 65v-30" /><path class="note__ink" d="M149.4 74.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM162.3 70.5v-30" /><path class="note__ink" d="M185.4 58.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM198.3 54v-30" /><path class="note__ink" d="M221.4 52.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM234.3 48.5v-30" /><path class="note__ink" d="M257.4 41.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM270.3 37.5v-30" /><path stroke-width="5" stroke-linecap="butt" d="M89.3 47.2L127.3 35.8M161.3 41.7L199.3 24.8M233.3 19.7L271.3 8.3" /></svg>
+                                <span>see a century <br>of <b>music, charted</b></span>
+                            </span>
+                        </a>
                     </li>
                     <li style="--from: 46; --months: 24">
                         <div class="degrees__art">
@@ -648,15 +668,19 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2024-07">Jul 2024</time> - <time datetime="2026-06">Jun 2026</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in applied data analysis.</p>
-                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener"
-                            class="building__link">see Minuri, my team’s capstone</a>
+                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener" class="note" style="--paint: #5eead4; --tilt: 2deg; --i: 1">
+                            <span class="note__paper">
+                                <svg viewBox="0 0 300 200" aria-hidden="true"><path class="note__sheet" d="M1 1H299Q301 100 297 190Q200 202 4 199Q0 100 1 1Z" /><clipPath id="note-map"><path d="M2.3 2.3H297.8L295.8 189Q200 200 5.2 197.8Q1.4 100 2.3 2.3Z" /></clipPath><g clip-path="url(#note-map)"><path stroke="#fff" stroke-width="5" d="M-6 44L170 8M-6 72L230 23M10 96L306 34M40 118L306 62M34 -6L60 118M84 -6L112 118M134 -6L163 118M186 -6L214 112M238 -6L262 104" /><path class="note__bank" stroke="#7dd3fc" stroke-width="13" d="M-10 107C50 84 90 112 146 100S230 78 310 98V220H-10Z" /></g><path stroke-dasharray="1 7" d="M59 79L48 61L144 41L152 60L217 47" /><circle class="note__ink" cx="59" cy="79" r="4" /><path fill="#f9a8d4" d="M222 58C208 42 202 34 202 25a20 20 0 0 1 40 0c0 9 -6 17 -20 33z" /><circle fill="#fff" cx="222" cy="25" r="6.5" /></svg>
+                                <span>see <b>Minuri</b>, <br>my team’s capstone</span>
+                            </span>
+                        </a>
                     </li>
                 </ol>
             </div>
         </section>
 
         <!--=============== EXPERIENCE ===============-->
-        <section class="experience section" id="experience" data-header-color="#FFF1B8" data-header-accent="#D97706">
+        <section class="experience section section--card" id="experience" data-header-color="#FFFFFF" data-header-accent="#D97706">
             <h2 class="section__title">where I've <em>worked</em></h2>
 
             <ul class="roles">
@@ -666,6 +690,8 @@
                         <p class="job-org">CoderSchool</p>
                         <p class="job-dates"><time datetime="2024-10">Oct 2024</time> - Present</p>
                         <p class="job-names"><b>Data management</b> <span>Learning platform</span> <span>AI teaching assistant</span></p>
+                        <svg class="job-art job-art--wide" viewBox="0 0 480 130" aria-hidden="true"><rect x="3" y="4" width="46" height="27" rx="5" /><path class="line" d="M12 17.5h28" /><rect x="3" y="39.5" width="46" height="27" rx="5" /><path class="line" d="M12 53.0h28" /><rect x="3" y="75" width="46" height="27" rx="5" /><path class="line" d="M12 88.5h28" /><path class="line" d="M56 17.5C78 17.5 74 53 94 53M56 88.5C78 88.5 74 53 94 53" /><path class="line" d="M56 53h44m-8 -7l8 7l-8 7" /><path class="on" d="M106 25H164L143 56V83L127 76V56Z" /><path class="line" d="M153 53h44m-8 -7l8 7l-8 7" /><path class="on" d="M205 21V87C205 103 273 103 273 87V21" /><ellipse cx="239" cy="21" rx="34" ry="13" /><path class="line" d="M205 43C205 59 273 59 273 43M205 65C205 81 273 81 273 65" /><path class="line" d="M281 53h24m-8 -7l8 7l-8 7" /><circle cx="339" cy="53" r="26" /><path class="line" d="M339 37V53L350 60" /><path class="line" d="M372 53h20m-8 -7l8 7l-8 7" /><rect x="400" y="5" width="77" height="96" rx="8" /><path class="line" d="M400 25H477" /><rect class="on" x="411" y="66" width="13" height="27" rx="0" /><rect class="on" x="432" y="52" width="13" height="41" rx="0" /><rect class="on" x="453" y="38" width="13" height="55" rx="0" /><text x="28" y="126" text-anchor="middle">sources</text><text x="135" y="126" text-anchor="middle">ETL</text><text x="239" y="126" text-anchor="middle">PostgreSQL</text><text x="339" y="126" text-anchor="middle">scheduled</text><text x="439" y="126" text-anchor="middle">Metabase</text></svg>
+                        <svg class="job-art" viewBox="0 0 300 142" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#art-flow" /></svg>
                     </article>
                     <div class="job-panel" id="job-engineer" role="region" aria-label="Automation Engineer, CoderSchool" hidden>
                         <div class="job-inside">
@@ -674,30 +700,20 @@
                             <p class="job-title">Automation Engineer</p>
                             <div class="job-parts">
                                 <div>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><g id="art-flow"><rect x="3" y="12" width="44" height="26" rx="5" /><path class="line" d="M11 25h28" /><rect x="3" y="48" width="44" height="26" rx="5" /><path class="line" d="M11 61h28" /><rect x="3" y="84" width="44" height="26" rx="5" /><path class="line" d="M11 97h28" /><path class="line" d="M54 25C74 25 68 61 88 61M54 97C74 97 68 61 88 61" /><path class="line" d="M54 61h44m-8 -7l8 7l-8 7" /><path class="on" d="M106 28V94C106 109 172 109 172 94V28" /><ellipse cx="139" cy="28" rx="33" ry="13" /><path class="line" d="M106 50C106 65 172 65 172 50M106 72C106 87 172 87 172 72" /><path class="line" d="M180 61h24m-8 -7l8 7l-8 7" /><rect x="212" y="14" width="85" height="94" rx="8" /><path class="line" d="M212 34H297" /><rect class="on" x="224" y="72" width="14" height="26" rx="0" /><rect class="on" x="247" y="58" width="14" height="40" rx="0" /><rect class="on" x="270" y="46" width="14" height="52" rx="0" /><text x="3" y="136" text-anchor="start">sources</text><text x="139" y="136" text-anchor="middle">PostgreSQL</text><text x="254" y="136" text-anchor="middle">Metabase</text></g></svg>
                                     <h4>Data management</h4>
-                                    <dl>
-                                        <div><dt>Platform.</dt> <dd>I set up and maintain the company’s BI platform on PostgreSQL, Google Cloud Run and Metabase.</dd></div>
-                                        <div><dt>Pipelines.</dt> <dd>ETL pipelines bring data from internal systems into one central database.</dd></div>
-                                        <div><dt>Automation.</dt> <dd>Scheduled jobs on Cloud Run prepare the monthly reports.</dd></div>
-                                        <div><dt>Dashboards.</dt> <dd>Staff follow enrolment, learner progress and operations.</dd></div>
-                                    </dl>
+                                    <p>I run the company’s data platform on Google Cloud: ETL pipelines, scheduled reports and staff dashboards.</p>
                                 </div>
                                 <div>
+                                    <svg class="job-art" viewBox="0 0 300 142" role="img" aria-label="Exam results took 24 hours before, and take 5 minutes now"><text x="3" y="20" text-anchor="start">before</text><rect x="3" y="28" width="294" height="28" rx="6" /><text x="284" y="48" text-anchor="end">24 hours</text><text x="3" y="88" text-anchor="start">now</text><rect class="on" x="3" y="96" width="7" height="28" rx="2" /><text x="20" y="116" text-anchor="start">5 minutes</text></svg>
                                     <h4>Learning platform</h4>
-                                    <dl>
-                                        <div><dt>Scale.</dt> <dd>500+ learners across 5 courses.</dd></div>
-                                        <div><dt>Practice.</dt> <dd>Python and SQL run live in the browser.</dd></div>
-                                        <div><dt>Grading.</dt> <dd>Fixed scoring with LLM feedback. Results take 5 minutes, not 24 hours.</dd></div>
-                                        <div><dt>Content.</dt> <dd>400+ lesson files sync from AWS S3.</dd></div>
-                                    </dl>
+                                    <p>Code exams grade themselves, with LLM feedback, for 500+ learners in 5 courses.</p>
                                     <a href="https://eassess.vercel.app/" target="_blank" rel="noopener" class="building__link" data-cursor="no account needed">sit the demo exam</a>
                                 </div>
                                 <div>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><path class="on" d="M12 8h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M73 8h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M134 8h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M195 8h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M256 8h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M12 74h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M73 74h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path class="on" d="M134 74h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path d="M195 74h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /><path d="M256 74h32q8 0 8 8v20q0 8 -8 8h-18l-9 11v-11h-5q-8 0 -8 -8v-20q0 -8 8 -8z" /></svg>
                                     <h4>AI teaching assistant</h4>
-                                    <dl>
-                                        <div><dt>Answers.</dt> <dd>A RAG pipeline searches the course materials.</dd></div>
-                                        <div><dt>Result.</dt> <dd>80% of general questions need no teaching staff.</dd></div>
-                                    </dl>
+                                    <p>It looks answers up in the course materials. 8 in 10 general questions need no teaching staff.</p>
                                     <a href="https://github.com/nauqh/ti" target="_blank" rel="noopener" class="building__link">read the code</a>
                                 </div>
                             </div>
@@ -709,6 +725,7 @@
                         <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-executive">Operations Executive</button></h3>
                         <p class="job-org">CoderSchool</p>
                         <p class="job-dates"><time datetime="2023-09">Sep 2023</time> - <time datetime="2026-07">Jul 2026</time></p>
+                        <svg class="job-art" viewBox="0 0 300 142" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#art-graduates" /></svg>
                     </article>
                     <div class="job-panel" id="job-executive" role="region" aria-label="Operations Executive, CoderSchool" hidden>
                         <div class="job-inside">
@@ -717,16 +734,19 @@
                             <p class="job-title">Operations Executive</p>
                             <div class="job-parts">
                                 <div>
-                                    <h4>Coordination</h4>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><text x="3" y="24" text-anchor="start">Data Science</text><path class="line" d="M12 44H288" /><circle class="on" cx="12" cy="44" r="9" /><circle class="on" cx="81" cy="44" r="9" /><circle class="on" cx="150" cy="44" r="9" /><circle class="on" cx="219" cy="44" r="9" /><circle class="on" cx="288" cy="44" r="9" /><text x="3" y="94" text-anchor="start">Full Stack Web</text><path class="line" d="M12 114H288" /><circle class="on" cx="12" cy="114" r="9" /><circle class="on" cx="81" cy="114" r="9" /><circle class="on" cx="150" cy="114" r="9" /><circle class="on" cx="219" cy="114" r="9" /><circle class="on" cx="288" cy="114" r="9" /></svg>
+                                    <h4>Two tracks</h4>
                                     <p>Coordinated the Data Science and Full Stack Web Development tracks.</p>
                                 </div>
                                 <div>
-                                    <h4>Data and access</h4>
-                                    <p>Main contact for curriculum, data quality, access and reporting requests across teams.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><path class="line" d="M150 70L70 26M150 70L230 26M150 70L70 114M150 70L230 114" /><rect x="8" y="8" width="106" height="32" rx="16" /><text x="61.0" y="30" text-anchor="middle">curriculum</text><rect x="182" y="8" width="115" height="32" rx="16" /><text x="239.5" y="30" text-anchor="middle">data quality</text><rect x="8" y="100" width="106" height="32" rx="16" /><text x="61.0" y="122" text-anchor="middle">access</text><rect x="182" y="100" width="115" height="32" rx="16" /><text x="239.5" y="122" text-anchor="middle">reporting</text><circle class="on" cx="150" cy="70" r="24" /><text x="150" y="76" text-anchor="middle">me</text></svg>
+                                    <h4>One contact</h4>
+                                    <p>Teams came to me about curriculum, data quality, access and reporting.</p>
                                 </div>
                                 <div>
-                                    <h4>Mentoring</h4>
-                                    <p>Supported 50+ learners to graduate, 20 of them with CS50x and CS50P certificates.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><g id="art-graduates"><circle class="on" cx="15" cy="14" r="9" /><circle class="on" cx="45" cy="14" r="9" /><circle class="on" cx="75" cy="14" r="9" /><circle class="on" cx="105" cy="14" r="9" /><circle class="on" cx="135" cy="14" r="9" /><circle class="on" cx="165" cy="14" r="9" /><circle class="on" cx="195" cy="14" r="9" /><circle class="on" cx="225" cy="14" r="9" /><circle class="on" cx="255" cy="14" r="9" /><circle class="on" cx="285" cy="14" r="9" /><circle class="on" cx="15" cy="42" r="9" /><circle class="on" cx="45" cy="42" r="9" /><circle class="on" cx="75" cy="42" r="9" /><circle class="on" cx="105" cy="42" r="9" /><circle class="on" cx="135" cy="42" r="9" /><circle class="on" cx="165" cy="42" r="9" /><circle class="on" cx="195" cy="42" r="9" /><circle class="on" cx="225" cy="42" r="9" /><circle class="on" cx="255" cy="42" r="9" /><circle class="on" cx="285" cy="42" r="9" /><circle cx="15" cy="70" r="9" /><circle cx="45" cy="70" r="9" /><circle cx="75" cy="70" r="9" /><circle cx="105" cy="70" r="9" /><circle cx="135" cy="70" r="9" /><circle cx="165" cy="70" r="9" /><circle cx="195" cy="70" r="9" /><circle cx="225" cy="70" r="9" /><circle cx="255" cy="70" r="9" /><circle cx="285" cy="70" r="9" /><circle cx="15" cy="98" r="9" /><circle cx="45" cy="98" r="9" /><circle cx="75" cy="98" r="9" /><circle cx="105" cy="98" r="9" /><circle cx="135" cy="98" r="9" /><circle cx="165" cy="98" r="9" /><circle cx="195" cy="98" r="9" /><circle cx="225" cy="98" r="9" /><circle cx="255" cy="98" r="9" /><circle cx="285" cy="98" r="9" /><circle cx="15" cy="126" r="9" /><circle cx="45" cy="126" r="9" /><circle cx="75" cy="126" r="9" /><circle cx="105" cy="126" r="9" /><circle cx="135" cy="126" r="9" /><circle cx="165" cy="126" r="9" /><circle cx="195" cy="126" r="9" /><circle cx="225" cy="126" r="9" /><circle cx="255" cy="126" r="9" /><circle cx="285" cy="126" r="9" /></g></svg>
+                                    <h4>50+ graduates</h4>
+                                    <p>I mentored them to the end of their course. 20 also hold CS50x and CS50P certificates.</p>
                                 </div>
                             </div>
                         </div>
@@ -737,6 +757,7 @@
                         <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-lead">Operations Lead</button></h3>
                         <p class="job-org">Google Developer Group on Campus</p>
                         <p class="job-dates"><time datetime="2020-10">Oct 2020</time> - <time datetime="2024-10">Oct 2024</time></p>
+                        <svg class="job-art" viewBox="0 0 300 142" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#art-events" /></svg>
                     </article>
                     <div class="job-panel" id="job-lead" role="region" aria-label="Operations Lead, Google Developer Group on Campus" hidden>
                         <div class="job-inside">
@@ -745,16 +766,19 @@
                             <p class="job-title">Operations Lead</p>
                             <div class="job-parts">
                                 <div>
-                                    <h4>Events</h4>
-                                    <p>Led the operations team for 12 workshops and community events on Google technologies.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><g id="art-events"><path class="on" d="M5 5h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M22 23h24" /><path class="on" d="M82 5h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M99 23h24" /><path class="on" d="M159 5h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M176 23h24" /><path class="on" d="M236 5h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M253 23h24" /><path class="on" d="M5 53h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M22 71h24" /><path class="on" d="M82 53h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M99 71h24" /><path class="on" d="M159 53h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M176 71h24" /><path class="on" d="M236 53h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M253 71h24" /><path class="on" d="M5 101h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M22 119h24" /><path class="on" d="M82 101h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M99 119h24" /><path class="on" d="M159 101h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M176 119h24" /><path class="on" d="M236 101h58v11a7 7 0 0 0 0 14v11h-58v-11a7 7 0 0 0 0 -14z" /><path class="line" d="M253 119h24" /></g></svg>
+                                    <h4>12 events</h4>
+                                    <p>Led the operations team for workshops and community events on Google technologies.</p>
                                 </div>
                                 <div>
-                                    <h4>Reach</h4>
-                                    <p>Chapters in Vietnam and Australia, with 100+ people per event on average.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><path class="dash" d="M58 98Q150 10 242 98" /><path class="on" d="M58 98c-26 -30 -26 -56 0 -56s26 26 0 56z" /><circle cx="58" cy="64" r="7" /><path class="on" d="M242 98c-26 -30 -26 -56 0 -56s26 26 0 56z" /><circle cx="242" cy="64" r="7" /><text x="58" y="128" text-anchor="middle">Vietnam</text><text x="242" y="128" text-anchor="middle">Australia</text></svg>
+                                    <h4>100+ people per event</h4>
+                                    <p>On average, across chapters in Vietnam and Australia.</p>
                                 </div>
                                 <div>
-                                    <h4>Teamwork</h4>
-                                    <p>Managed logistics, speakers and members, together with the marketing, content and technical leads.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><circle cx="50" cy="36" r="17" /><path class="on" d="M18 100c0 -52 64 -52 64 0z" /><text x="50" y="128" text-anchor="middle">logistics</text><circle cx="150" cy="36" r="17" /><path class="on" d="M118 100c0 -52 64 -52 64 0z" /><text x="150" y="128" text-anchor="middle">speakers</text><circle cx="250" cy="36" r="17" /><path class="on" d="M218 100c0 -52 64 -52 64 0z" /><text x="250" y="128" text-anchor="middle">members</text></svg>
+                                    <h4>One team</h4>
+                                    <p>Ran logistics, speakers and members with the marketing, content and technical leads.</p>
                                 </div>
                             </div>
                         </div>
@@ -765,6 +789,7 @@
                         <h3><button type="button" class="job-open" aria-expanded="false" aria-controls="job-mentor">Peer Mentor</button></h3>
                         <p class="job-org">Monash IT Faculty</p>
                         <p class="job-dates"><time datetime="2023-03">Mar</time> - <time datetime="2023-11">Nov 2023</time></p>
+                        <svg class="job-art" viewBox="0 0 300 142" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#art-week" /></svg>
                     </article>
                     <div class="job-panel" id="job-mentor" role="region" aria-label="Peer Mentor, Monash IT Faculty" hidden>
                         <div class="job-inside">
@@ -773,8 +798,19 @@
                             <p class="job-title">Peer Mentor</p>
                             <div class="job-parts">
                                 <div>
-                                    <h4>Guidance</h4>
-                                    <p>Helped new IT students choose units, plan their schedules and manage their workload.</p>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><rect class="on" x="5" y="6" width="88" height="52" rx="7" /><path class="line" d="M35 32l10 10l18 -20" /><rect x="105" y="6" width="88" height="52" rx="7" /><path class="line" d="M130 32h38" /><rect class="on" x="205" y="6" width="88" height="52" rx="7" /><path class="line" d="M235 32l10 10l18 -20" /><rect x="5" y="72" width="88" height="52" rx="7" /><path class="line" d="M30 98h38" /><rect class="on" x="105" y="72" width="88" height="52" rx="7" /><path class="line" d="M135 98l10 10l18 -20" /><rect class="on" x="205" y="72" width="88" height="52" rx="7" /><path class="line" d="M235 98l10 10l18 -20" /></svg>
+                                    <h4>Choose units</h4>
+                                    <p>Helped new IT students pick the units that suit them.</p>
+                                </div>
+                                <div>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><g id="art-week"><rect x="3" y="28" width="294" height="100" rx="8" /><path class="line" d="M62 28V128" /><path class="line" d="M121 28V128" /><path class="line" d="M179 28V128" /><path class="line" d="M238 28V128" /><text x="32" y="18" text-anchor="middle">Mon</text><text x="91" y="18" text-anchor="middle">Tue</text><text x="150" y="18" text-anchor="middle">Wed</text><text x="208" y="18" text-anchor="middle">Thu</text><text x="267" y="18" text-anchor="middle">Fri</text><rect class="on" x="12" y="40" width="41" height="34" rx="4" /><rect class="on" x="71" y="72" width="41" height="44" rx="4" /><rect class="on" x="130" y="40" width="41" height="24" rx="4" /><rect class="on" x="188" y="58" width="41" height="34" rx="4" /><rect class="on" x="247" y="88" width="41" height="28" rx="4" /></g></svg>
+                                    <h4>Plan the week</h4>
+                                    <p>Fitted their classes into a schedule that works.</p>
+                                </div>
+                                <div>
+                                    <svg class="job-art" viewBox="0 0 300 142" aria-hidden="true"><rect class="on" x="12" y="104" width="56" height="22" rx="4" /><rect class="on" x="12" y="78" width="56" height="22" rx="4" /><rect class="on" x="12" y="52" width="56" height="22" rx="4" /><rect class="on" x="84" y="104" width="56" height="22" rx="4" /><rect class="on" x="84" y="78" width="56" height="22" rx="4" /><rect class="on" x="156" y="104" width="56" height="22" rx="4" /><rect class="on" x="156" y="78" width="56" height="22" rx="4" /><rect class="on" x="156" y="52" width="56" height="22" rx="4" /><rect class="on" x="228" y="104" width="56" height="22" rx="4" /><rect class="on" x="228" y="78" width="56" height="22" rx="4" /><path class="line" d="M3 130H297" /><path class="dash" d="M3 38H297" /><text x="3" y="26" text-anchor="start">enough for one week</text></svg>
+                                    <h4>Keep it manageable</h4>
+                                    <p>Helped them spread the workload before it piled up.</p>
                                 </div>
                             </div>
                         </div>
@@ -878,6 +914,8 @@
         <section class="work section" id="work" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
             <h2 class="section__title">things I've <em>built</em></h2>
 
+            <!-- One line around tab and folder, used by every project -->
+            <svg width="0" height="0" style="position: absolute" aria-hidden="true"><path id="folder" vector-effect="non-scaling-stroke" d="M2 25A23 23 0 0 1 25 2H424A23 23 0 0 1 447 25V28A18 18 0 0 0 465 46H595A23 23 0 0 1 618 69V455A23 23 0 0 1 595 478H25A23 23 0 0 1 2 455Z" /></svg>
             <div class="projects-grid">
                 <a class="project-card" style="--paint: #f9a8d4" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
                     data-url="tierra-agent.vercel.app"
@@ -887,10 +925,11 @@
                     data-link="try the English demo"
                     data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">AI shopping assistant</span>, <span class="project-card__year">2025</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/tierra-shot.webp" srcset="assets/img/covers/tierra-shot-1000.webp 1000w, assets/img/covers/tierra-shot.webp 1200w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="1200" height="1500" loading="lazy" alt="Tierra’s support agent answering a question about engagement rings">
+                                <img class="project-card__shot" src="assets/img/covers/tierra-shot.webp" srcset="assets/img/covers/tierra-shot-1000.webp 1000w, assets/img/covers/tierra-shot.webp 772w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="772" height="1538" loading="lazy" alt="Tierra’s support agent answering a question about engagement rings">
                             </div>
                         </div>
                     </div>
@@ -909,10 +948,11 @@
                     data-link="read the code"
                     data-tech="Python, FastAPI, LangChain, OpenAI">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">Discord teaching assistant</span>, <span class="project-card__year">2024</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/ti-shot.webp" srcset="assets/img/covers/ti-shot-1000.webp 1000w, assets/img/covers/ti-shot.webp 2400w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="2400" height="1008" loading="lazy" alt="T.i. answering a student’s question in Discord">
+                                <img class="project-card__shot" src="assets/img/covers/ti-shot.webp" srcset="assets/img/covers/ti-shot-1000.webp 1000w, assets/img/covers/ti-shot.webp 2400w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="2400" height="1008" loading="lazy" alt="T.i. answering a student’s question in Discord">
                             </div>
                         </div>
                     </div>
@@ -931,10 +971,11 @@
                     data-link="read the code"
                     data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">Publishing automation</span>, <span class="project-card__year">2026</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/fb-agent-shot.webp" srcset="assets/img/covers/fb-agent-shot-1000.webp 1000w, assets/img/covers/fb-agent-shot.webp 2400w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="2400" height="1328" loading="lazy" alt="fb-agent’s overview page, with the reach and engagement of a Facebook page">
+                                <img class="project-card__shot" src="assets/img/covers/fb-agent-shot.webp" srcset="assets/img/covers/fb-agent-shot-1000.webp 1000w, assets/img/covers/fb-agent-shot.webp 2400w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="2400" height="1328" loading="lazy" alt="fb-agent’s overview page, with the reach and engagement of a Facebook page">
                             </div>
                         </div>
                     </div>
@@ -953,10 +994,11 @@
                     data-link="sit the demo exam"
                     data-tech="FastAPI, React, PostgreSQL, Docker">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">Code assessment</span>, <span class="project-card__year">2024</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/eassess-shot.webp" srcset="assets/img/covers/eassess-shot-1000.webp 1000w, assets/img/covers/eassess-shot.webp 1620w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="1620" height="1560" loading="lazy" alt="eAssess marking a Python answer: three of three tests passed">
+                                <img class="project-card__shot" src="assets/img/covers/eassess-shot.webp" srcset="assets/img/covers/eassess-shot-1000.webp 1000w, assets/img/covers/eassess-shot.webp 1618w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1618" height="1558" loading="lazy" alt="eAssess marking a Python answer: three of three tests passed">
                             </div>
                         </div>
                     </div>
@@ -973,10 +1015,11 @@
                     data-link="visit the site"
                     data-tech="Next.js, React, FastAPI, PostgreSQL">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">Mobile city guide</span>, <span class="project-card__year">2025</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/minuri-shot.webp" srcset="assets/img/covers/minuri-shot-1000.webp 1000w, assets/img/covers/minuri-shot.webp 1800w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="1800" height="1778" loading="lazy" alt="Minuri’s sticky notes, one for each part of settling in">
+                                <img class="project-card__shot" src="assets/img/covers/minuri-shot.webp" srcset="assets/img/covers/minuri-shot-1000.webp 1000w, assets/img/covers/minuri-shot.webp 1994w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1994" height="1923" loading="lazy" alt="Minuri’s sticky notes, one for each part of settling in">
                             </div>
                         </div>
                     </div>
@@ -995,10 +1038,11 @@
                     data-tech="Python, hikari, lightbulb, Lavalink"
                     data-github="https://github.com/nauqh/alfred">
                     <div class="project-card__folder">
+                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
                         <p class="project-card__meta"><span class="project-card__tag">Self-hosted music bot</span>, <span class="project-card__year">2026</span></p>
                         <div class="project-card__window">
                             <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/alfred-shot.webp" srcset="assets/img/covers/alfred-shot-1000.webp 1000w, assets/img/covers/alfred-shot.webp 1600w" sizes="(width < 768px) 74vw, (width < 1200px) 38vw, 25vw" width="1600" height="1000" loading="lazy" alt="alfred’s website, with a mansion at night">
+                                <img class="project-card__shot" src="assets/img/covers/alfred-shot.webp" srcset="assets/img/covers/alfred-shot-1000.webp 1000w, assets/img/covers/alfred-shot.webp 1598w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1598" height="998" loading="lazy" alt="alfred’s website, with a mansion at night">
                             </div>
                         </div>
                     </div>
@@ -1029,7 +1073,7 @@
         </section>
 
         <!--=============== GITHUB ===============-->
-        <section class="github section" id="github" data-header-color="#E6E0FF" data-header-accent="#8B5CF6">
+        <section class="github section section--card" id="github" data-header-color="#FFFFFF" data-header-accent="#8B5CF6">
             <div class="github__body">
                 <div class="github__head">
                     <h2 class="section__title">my work on <em>GitHub</em></h2>

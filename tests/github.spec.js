@@ -37,19 +37,20 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 	await expect(section.getByRole("heading", { name: "what I pushed last" })).toBeVisible();
 	await expect(repos.first().locator("time")).toHaveText(/ago$/);
 
-	for (const width of [320, 390, 768, 992, 1440]) {
+	for (const width of [320, 390, 480, 600, 767, 768, 992, 1440, 2048]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.evaluate(() => document.fonts.ready);
 		expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-		// The slab, first of all the blocks, spans the column. Phones let it run off the left edge.
+		// The slab spans the column and shows every day. Narrow windows get the year in two slabs.
+		await expect(drawing.locator(":scope > path"), `at ${width}`).toHaveCount(width < 600 ? 6 : 3);
+		await expect(days).toHaveCount(365);
 		const [column, slab] = await Promise.all([section.locator(".github__repos"), drawing]
 			.map(el => el.evaluate(el => {
 				const boxes = [...(el.matches("svg") ? el.querySelectorAll(":scope > path") : [el])].map(part => part.getBoundingClientRect());
 				return { left: Math.min(...boxes.map(b => b.left)), right: Math.max(...boxes.map(b => b.right)) };
 			})));
-		expect(Math.abs(slab.right - column.right)).toBeLessThan(3);
-		if (width < 768) expect(slab.left).toBeLessThan(0);
-		else expect(Math.abs(slab.left - column.left)).toBeLessThan(3);
+		expect(Math.abs(slab.right - column.right), `at ${width}`).toBeLessThan(3);
+		expect(Math.abs(slab.left - column.left), `at ${width}`).toBeLessThan(3);
 	}
 
 	await page.emulateMedia({ reducedMotion: "no-preference" });

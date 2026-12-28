@@ -16,8 +16,18 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Sections used to have seven widths and start on six different lines, and most
   put a second giant under a 60px title, so the page felt scattered and
   crowded in a 1280x680 window. Now each section has one big thing and its
-  main block fits that window. Only the project grid is wider. A margin note
+  main block fits that window. Only the project grid and the header are wider. A margin note
   must sit beside what it explains; the free-floating ones were removed.
+- **Header and menu.** Logo and menu button stand at the page's outer edges, as
+  wide as the Greyfall card. In the text column they made the whole page look narrow.
+  The menu is a sheet that comes down over the header, after tucciostudio.com,
+  and the button's two lines turn into a cross where they are. As a word it was
+  loud beside the logo. From 992px its five links are one
+  line of large words from edge to edge, below that a list. No rules and no
+  boxes: a grid of black lines and coloured cells looked like a table. Pointing
+  at a word draws a pen stroke under it, writes a note on what it leads to, and
+  the other words step back to grey. The sheet lands first, then the words rise
+  one after another. A side panel left most of a wide window unused.
 - **Computer sketch.** The blue case borrows the work section's palette.
   It types "Hello, World!" while the page opens and keeps it on screen.
   A click swaps it for the live Melbourne time.
@@ -28,12 +38,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   drawing now shows what the object does: message lines, a prompt, a button.
 - **Status deck.** A small closed fan of cards in the corner says what Quan is
   doing now. Closed, it is only shapes: the current card in black with its line
-  drawing (moon, mug, laptop, game controller) and one white card leaning out
-  evenly on each side. Hover brings it closer with its handwritten name and the
-  hour it lasts until, and a click opens the whole day as a hand of cards with the
-  current one lifted. Black and white only. Cards of 144 x 128 were too large, and
-  words on the closed stack looked heavy. At 1280px it stands in the margin, clear
-  of the column. No "Melbourne time": the header already says it. Every day has the
+  drawing (moon, mug, laptop, game controller) and a white card leaning out behind
+  it. It waits tilted, with about a third tucked behind the right edge of the page,
+  so it can be large and still take little room. Hover draws it out with its
+  handwritten name and the hour it lasts until, and a click opens the whole day as a
+  hand of cards with the current one lifted. Black and white only. Words on the
+  closed stack looked heavy. At 1280px it stands in the margin, clear of the
+  column. No "Melbourne time": the header already says it. Every day has the
   same four cards. It is the boot intro's last beat, springing in from the edge just
   after the keys. Scrolling, Esc or a click elsewhere gathers the cards, but not the
   rest of a glide that began before the click. After the intro it is on screen
@@ -117,10 +128,12 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   motion, or in a low window, the last drawing stands under all four steps.
 - **Staff passes.** Each job is the staff pass it came with, hung on one rail.
   The colour is the employer, so the two CoderSchool jobs share one. A pass
-  shows only the job, employer and dates, because even one line of detail per
-  job read as too many words. A click wipes the pass's colour across the whole
-  row, over the other passes, with the details on it: three short parts per job,
-  from the resume. Automation Engineer also
+  shows the job, employer, dates and one drawing from its inside. It carries no
+  detail in words, because even one line per job read as too many. A click wipes the pass's colour across the whole
+  row, over the other passes, with the details on it: three parts per job, each a
+  drawing with one or two short sentences. A drawing counts something real from
+  the resume (50 graduates are 50 dots, 12 events are 12 tickets) or shows how
+  the work went. Peer Mentor has no numbers, so its drawings claim none. Automation Engineer also
   names its three parts, data management first and largest: the data platform is
   the engineering work to be seen, and is never sold with a number about
   reports. From 1200px all four fit one window side by side. Below that the
@@ -133,7 +146,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   colour, the page's black outline and hard shadow, its kind and year by hand on
   the tab, the product inked on the front. Gradients behind soft product shots
   looked good alone but came from another site. The folder is the picture's only
-  background, so the section stays white.
+  background, so the section stays white. Tab and folder are one SVG outline
+  (`#folder`), because CSS boxes joined at the tab left nubs. Screens get a CSS
+  border, the phone and the notes carry their ink in the picture.
   Name and one plain sentence stand under it, because words on the picture got
   mixed up with the product. The project's question waits in its sheet.
   Title and grid run as wide as the Greyfall card, three to a row from 1200px,
@@ -175,9 +190,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 - **Flat fills only.** No glows, no radial gradients, no blur. Depth comes
   from the hard offset shadow.
 - **Motion has a job or it goes.** On every homepage load, the computer
-  assembles on graph paper, types “Hello, World!” and settles into the hero.
-  First visits and reloads share a slow opening. The parts and counter
-  ease up to speed together once the page loads or after 1.9s.
+  is built on graph paper from its blue outline: stand, circuit board, picture
+  tube, case, front, then the mouse plugs in and the screen warms up. It types
+  “Hello, World!” and settles into the hero. Each part makes one eased move and
+  the next starts before it lands, because stops and knocks looked clunky. A
+  slow frame pauses the build, it never skips part of it.
+  The page's own setup stalls the browser, so until it has loaded (or for
+  1.9s) only the plan is drawn. Then the parts and counter ease up to speed.
   The percentage tracks the boot sequence, not downloaded bytes.
   Titles rise word by word and get one emphasis pass, papers land at a slant
   and settle straight, leads ink in as you read them, the ruler's strips grow
