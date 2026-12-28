@@ -24,53 +24,64 @@ const sceneNow = (page) => page.evaluate(async () => {
 	for (const part of section.getAnimations({ subtree: true })) part.finish();
 	const rect = (el) => el.getBoundingClientRect();
 	const style = (el) => getComputedStyle(el);
-	const cards = [...section.querySelectorAll(".project-card")];
-	const names = (all) => all.map((card) => card.querySelector(".project-card__title").textContent);
 	const pane = (card) => card.querySelector(".project-card__window");
-	const shown = cards.filter((card) => style(pane(card)).visibility === "visible" && !/100%/.test(style(pane(card)).clipPath));
-	const named = cards.filter((card) => [...card.querySelectorAll(".word > span")].every((word) => style(word).translate === "none"));
+	const shown = [...section.querySelectorAll(".project-card")].filter((card) => style(pane(card)).visibility === "visible" && style(pane(card)).translate === "none");
 	const card = section.querySelector(".is-now");
-	const img = card.querySelector("img");
-	while (!img.complete || !img.naturalWidth) await new Promise(requestAnimationFrame);
+	const [question, line, shot, title, meta] = ["question", "line", "shot", "title", "meta"].map((part) => card.querySelector(`.project-card__${part}`));
+	for (const img of [line, shot]) while (!img.complete || !img.naturalWidth) await new Promise(requestAnimationFrame);
+	// The words alone, without the room their box has.
+	const words = (el) => {
+		const range = document.createRange();
+		range.selectNodeContents(el);
+		return rect(range);
+	};
+	// The product as it is drawn: all of it, in the room it has.
+	const drawn = (img) => {
+		const box = rect(img);
+		const top = box.top + parseFloat(style(img).paddingTop);
+		const scale = Math.min(box.width / img.naturalWidth, (box.bottom - top) / img.naturalHeight);
+		const [width, height] = [img.naturalWidth * scale, img.naturalHeight * scale];
+		return new DOMRect(box.left + (box.width - width) * parseFloat(style(img).objectPosition) / 100, top + (box.bottom - top - height) / 2, width, height);
+	};
 	const panel = rect(pane(card));
-	const picture = rect(img);
-	const texts = ["title", "question", "meta"].map((part) => card.querySelector(`.project-card__${part}`));
-	const boxes = texts.map(rect);
+	const product = drawn(shot);
+	const parts = [words(question), rect(line), product, rect(title), words(meta)];
+	const sides = [panel.left, panel.top, document.documentElement.clientWidth - panel.right, innerHeight - panel.bottom];
 	return {
-		shown: names(shown),
-		named: names(named),
-		// The same room on both sides, and none on a phone.
-		wide: Math.abs(panel.left - (document.documentElement.clientWidth - panel.right)) < 1 && panel.width > innerWidth * 0.93,
-		filled: picture.left <= panel.left + 0.6 && picture.right >= panel.right - 0.6 && picture.top <= panel.top + 0.6 && picture.bottom >= panel.bottom - 0.6,
-		// The covers keep about 5% empty at the top and the bottom.
-		whole: panel.height / panel.width > 0.89 * img.naturalHeight / img.naturalWidth && panel.height / panel.width < 1.01 * img.naturalHeight / img.naturalWidth,
-		readable: texts.every((el) => style(el).opacity === "1" && el.offsetHeight < 2.2 * parseFloat(style(el).fontSize)),
-		apart: boxes.every((a, i) => boxes.every((b, j) => i === j || Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom) >= -1)),
-		inside: panel.top >= 0 && boxes.every((box) => box.left >= 0 && box.right <= innerWidth && box.top >= panel.bottom && box.bottom <= innerHeight),
+		shown: shown.map((card) => card.querySelector(".project-card__title").textContent),
+		// The same narrow room on all four sides.
+		full: Math.max(...sides) - Math.min(...sides) < 1 && sides[0] > 10 && sides[0] < 42,
+		large: style(shot).objectFit === "contain" && (product.width > panel.width / 3 || product.height > panel.height / 3),
+		apart: parts.every((a, i) => parts.every((b, j) => i === j || Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom) >= -1)),
+		inside: parts.every((part) => part.left >= panel.left + 10 && part.right <= panel.right - 10 && part.top >= panel.top + 10 && part.bottom <= panel.bottom - 10),
+		// The name takes one line, the others two at most.
+		readable: [title, question, meta].every((el, i) => style(el).opacity === "1" && parseFloat(style(el).fontSize) >= 14 && words(el).height < (i ? 3 : 2) * parseFloat(style(el).fontSize)),
+		// A wider box would stretch the name on its way into the opened project.
+		tight: rect(title).width < words(title).width + 4,
+		product: product.top >= rect(line).bottom - 1 ? "below" : "beside",
 		sideways: document.documentElement.scrollWidth - innerWidth,
 	};
 });
 
-for (const [width, height, cover] of [[1280, 680, "wide"], [1920, 950, "wide"], [1440, 900, "wide"], [1024, 700, "wide"], [1180, 560, "wide"], [834, 1112, "wide"], [767, 900, "wide"], [640, 680, "wide"], [390, 664, "phone"], [320, 568, "phone"]]) {
+for (const [width, height, product] of [[1280, 680, "beside"], [1920, 950, "beside"], [1440, 900, "beside"], [1024, 700, "beside"], [1180, 560, "beside"], [834, 1112, "below"], [767, 900, "below"], [640, 680, "below"], [390, 664, "below"], [320, 568, "below"]]) {
 	test(`the scroll brings one project after another at ${width} x ${height}`, async ({ page }) => {
 		await page.setViewportSize({ width, height });
 		await open(page);
-		const still = { wide: true, filled: true, whole: true, readable: true, apart: true, inside: true, sideways: 0 };
+		const still = { full: true, large: true, apart: true, inside: true, readable: true, tight: true, product, sideways: 0 };
 		await scrollTo(page, 0);
 		const gap = await page.evaluate(() => document.querySelector(".is-now .project-card__window").getBoundingClientRect().top
 			- document.querySelector("#work .section__title").getBoundingClientRect().bottom);
-		expect(gap, "from the title to the picture").toBeGreaterThan(40);
+		expect(gap, "from the title to the panel").toBeGreaterThan(40);
 		for (const step of [1, 2, 3, 4, 5, 6, 3, 1]) {
 			await scrollTo(page, step);
-			const now = [names[step - 1]];
-			expect(await sceneNow(page), now[0]).toEqual({ ...still, shown: now, named: now });
+			expect(await sceneNow(page), names[step - 1]).toEqual({ ...still, shown: [names[step - 1]] });
 		}
-		expect(await page.locator(".is-now img").evaluate((img) => img.currentSrc.endsWith("-phone.webp") ? "phone" : "wide")).toBe(cover);
-		// The page last moved up, so the header is back.
-		if (width >= 1280) {
-			const [panel, header] = await page.evaluate(() => [document.querySelector(".is-now .project-card__window").getBoundingClientRect().top, document.querySelector("#header").offsetHeight]);
-			expect(panel, "clear of the header").toBeGreaterThanOrEqual(header - 1);
-		}
+		// The page last moved up, so the header is back. On a phone it lies over the question.
+		const [header, question, ...rest] = await page.evaluate(() => [document.querySelector("#header").getBoundingClientRect().bottom,
+			...["question", "line", "shot"].map((part) => document.querySelector(`.is-now .project-card__${part}`).getBoundingClientRect().top)]);
+		expect(header).toBeGreaterThan(40);
+		expect(Math.min(...rest), "clear of the header").toBeGreaterThanOrEqual(header);
+		if (width >= 768) expect(question, "clear of the header").toBeGreaterThanOrEqual(header);
 	});
 }
 
@@ -80,24 +91,28 @@ test("a picture stays until the next one covers it, also when the scroll turns b
 	await scrollTo(page, 1);
 	await sceneNow(page);
 	for (const step of [2, 6, 1]) {
-		await scrollTo(page, step);
-		const seen = await page.evaluate(async () => {
+		// Looks before the scroll starts, so a busy computer misses no part of the slide.
+		const look = page.evaluate(async () => {
 			const held = document.querySelector(".work__held");
 			const panes = [...held.querySelectorAll(".project-card__window")];
+			const sliding = () => held.getAnimations({ subtree: true }).some((part) => part.playState === "running");
+			while (!sliding()) await new Promise(requestAnimationFrame);
 			let [bare, frames] = [0, 0];
-			for (; held.getAnimations({ subtree: true }).some((part) => part.playState === "running"); frames++) {
-				if (!panes.some((pane) => getComputedStyle(pane).visibility === "visible" && /^inset\(0(px|%)? round/.test(getComputedStyle(pane).clipPath))) bare++;
+			for (; sliding(); frames++) {
+				if (!panes.some((pane) => getComputedStyle(pane).visibility === "visible" && getComputedStyle(pane).translate === "none")) bare++;
 				await new Promise(requestAnimationFrame);
 			}
 			return { bare, frames };
 		});
+		await scrollTo(page, step);
+		const seen = await look;
 		expect(seen.frames).toBeGreaterThan(5);
 		expect(seen.bare, "frames with paper showing through").toBe(0);
 	}
 	await scrollTo(page, 4);
 	await page.waitForTimeout(200);
 	await scrollTo(page, 2);
-	expect(await sceneNow(page)).toMatchObject({ shown: ["eAssess"], named: ["eAssess"] });
+	expect(await sceneNow(page)).toMatchObject({ shown: ["eAssess"] });
 });
 
 test("a normal scroll skips no project", async ({ page }) => {
@@ -108,7 +123,7 @@ test("a normal scroll skips no project", async ({ page }) => {
 		window.arrived = new Set();
 		const look = () => {
 			const card = document.querySelector(".project-card.is-now");
-			if (/^inset\(0(px|%)? round/.test(getComputedStyle(card.querySelector(".project-card__window")).clipPath)) arrived.add(card.querySelector(".project-card__title").textContent);
+			if (getComputedStyle(card.querySelector(".project-card__window")).translate === "none") arrived.add(card.querySelector(".project-card__title").textContent);
 			requestAnimationFrame(look);
 		};
 		look();
@@ -183,7 +198,7 @@ for (const [width, height, reducedMotion] of [[1280, 680, "reduce"], [390, 664, 
 				[el, ...el.querySelectorAll(".word > span")].every((part) => getComputedStyle(part).opacity === "1" && ["none", "0px"].includes(getComputedStyle(part).translate)))).toBe(true);
 			await expect(card.locator(".project-card__question")).toBeVisible();
 			await expect(card.locator(".project-card__desc")).toBeVisible();
-			await expect(card.locator("img:visible")).toHaveCount(1);
+			await expect(card.locator("img:visible")).toHaveCount(2);
 		}
 		await expect(page.locator(".projects-grid")).toHaveCSS("position", "static");
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

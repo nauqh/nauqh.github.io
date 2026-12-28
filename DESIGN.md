@@ -103,28 +103,36 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   earlier ones hang from the current one, and on phones they form a chain. They
   drop once, swing until they hang still, and swing again when the mouse
   brushes past.
-- **Giant type is the one big thing.** Only the agent steps and the project
-  names have it. It never shares a window with a second giant.
-- **Project panel.** One project at a time fills a panel as wide as the page's
-  colour cards, about 1220px at 1280x680. The scroll picks the project, and its
-  cover slides up over the last one like a sheet of paper. That is the only
-  move: a cover never changes size or shifts, and the mouse changes nothing,
-  not even a cursor label, because hover on top of scroll felt messy. The name,
-  question and tag change in one place below, in line with the cover's words.
-  Each project holds for 0.8 of a window of scrolling and slides in within 0.6s.
-  With half of that, a normal scroll skipped projects.
+- **Giant type is the one big thing.** Only the agent steps have it. It never
+  shares a window with a second giant.
+- **Project panel.** One project at a time fills the window: a panel in the
+  project's own colour, with the page's card margin on all four sides. Shorter
+  covers with the name under them made the whole section look short, so the name
+  is now printed on the panel, as quynh.moe does. It reads from top to bottom: the
+  project's question by hand, its line in the product's own type as the answer,
+  then the name and tag on one bottom line. The line is the one big text; a giant
+  name beside it fought with it, and without the line the panel looked empty.
+  The product stands at the right, whole and as large as fits.
+  The scroll picks the project, and its panel slides up over the last one like a
+  sheet of paper. That is the only move: nothing on a panel changes size or
+  shifts, and the mouse changes nothing, not even a cursor label, because hover on
+  top of scroll felt messy. Each project holds for 0.8 of a window of scrolling
+  and slides in within 0.6s. With half of that, a normal scroll skipped projects.
+  The next panel is drawn while this one is read, or its first slide stutters.
   The section title scrolls away first. Outlined screenshots looked ugly,
-  touching strips felt compact, and a row of small prints was too narrow and
-  cut its pictures up, so a cover always shows its product whole and large.
+  touching strips felt compact, and a row of small prints was too narrow.
+  Upright windows stack the same parts: question, line, product, name. A phone's
+  header is two rows tall, so there it may cover the question but never the line.
   The keyboard brings each project up, and a click or tap opens it. Without
-  motion, or in a low window, the projects are a plain list with descriptions.
-  Each cover is one short headline and one piece of the real product on its own
-  colour: 1600x600, with the words starting at 111 and ending at 1489 to match
-  the column, and 30px at the top and bottom that a low window may cut. It is
-  saved at 1600 and 3600 wide. Upright phones get their own cover, 880x920,
-  because a wide one shrinks to nothing there.
+  motion, or in a low window, the panels are a plain list with descriptions.
+  A panel is built from two pictures on a clear background, `<name>-line.webp` and
+  `<name>-shot.webp` (with a 1000px copy), so it fits any window. `--paper` and
+  `--ink` are its colours. A line is set on a panel 1600 units wide, `--line` is
+  its width in those units, and it keeps 12 of them free at its left, so every
+  first letter stands on one edge.
   A clicked project grows into its sheet, which shows the whole screenshot: the
-  picture and title travel, the rest swaps. Closing puts it back in its place.
+  picture and title travel, the rest swaps, and the header steps aside. Closing
+  puts it back in its place.
   Opened, the text keeps one order: title, question, what it does, then ruled
   rows for who it was made for, what changed and what it is built with. The
   title always sits at the same height. A project without a result the resume

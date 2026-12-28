@@ -30,7 +30,7 @@ test("project pictures have the shape their markup says", async ({ page }) => {
 	// A wrong shape makes the page jump as a picture loads.
 	const shapes = await page.locator(".project-card").evaluateAll((cards) => Promise.all(cards.flatMap((card) => [
 		[card.dataset.shot, ...card.dataset.shape.split(" / ")],
-		...[...card.querySelectorAll("source, img")].flatMap((el) => el.srcset.split(",").map((file) => [file.trim().split(" ")[0], el.getAttribute("width"), el.getAttribute("height")])),
+		...[...card.querySelectorAll("img")].flatMap((el) => (el.srcset || el.getAttribute("src")).split(",").map((file) => [file.trim().split(" ")[0], el.getAttribute("width"), el.getAttribute("height")])),
 	]).map(async ([src, width, height]) => {
 		const img = Object.assign(new Image(), { src });
 		await img.decode();

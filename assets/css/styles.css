@@ -1873,15 +1873,15 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== WORK ===============*/
-/* Without the scene below, the projects are a plain list. */
-.work .section__title,
-.project-card__text {
+.work .section__title {
 	width: var(--content-width);
-	margin-inline: auto;
-	text-align: left;
 }
 
+/* Each project is one panel in its own colour, as tall as the window: its line at the top, the product
+   at the right, the name along the bottom. */
 .projects-grid {
+	--wide: calc(100vw - 2 * var(--card-gutter));
+	--tall: max(20rem, 100svh - 2 * var(--card-gutter));
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 5rem;
@@ -1890,87 +1890,140 @@ body:has(#loading-screen) .deck,
 
 .project-card {
 	display: grid;
-	gap: 1.75rem;
-	color: var(--title-color);
+	gap: 1.25rem;
 	cursor: pointer;
 }
 
-/* As wide as the page's colour cards, and with their corners. */
 .project-card .project-card__window {
+	height: var(--tall);
 	margin-inline: var(--card-gutter);
 }
 
+/* The lines were set on a panel 1600 units wide, and keep 12 of them free at their left. */
 .project-card .project-card__img {
+	--unit: min(var(--wide) / 1600, var(--tall) / 800);
+	display: grid;
+	grid-template: "ask shot shot" auto "line shot shot" minmax(0, 1fr) "name name tag" auto / auto minmax(0, 1fr) auto;
+	column-gap: calc(var(--wide) * 0.04);
+	height: 100%;
+	padding: calc(var(--tall) * 0.09) calc(var(--wide) * 0.0695) calc(var(--tall) * 0.06);
 	overflow: hidden;
+	background: var(--paper);
 	border-radius: var(--card-radius);
+	color: var(--ink);
 }
 
-.project-card .project-card__img img {
-	display: block;
-	width: 100%;
+.project-card__line {
+	grid-area: line;
+	width: calc(var(--line) * var(--unit));
 	height: auto;
+	margin: calc(var(--tall) * 0.03) 0 0 calc(-12 * var(--unit));
 }
 
-.project-card__question {
-	font: 500 1.45rem/1.3 "Shantell Sans", "Segoe Print", cursive;
-	color: var(--cursor-tag);
+.project-card__shot {
+	grid-area: shot;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: right;
+}
+
+/* Its three lines stand on their own in the panel. */
+.project-card__text {
+	display: contents;
+}
+
+.project-card .project-card__question {
+	grid-area: ask;
+	/* As wide as the line, which sets the column. */
+	width: 0;
+	min-width: 100%;
+	font: 500 max(1.1rem, 32 * var(--unit))/1.2 "Shantell Sans", "Segoe Print", cursive;
+}
+
+.project-card :is(.project-card__question, .project-card__meta) {
 	text-wrap: balance;
 }
 
-.project-card__title {
-	font-size: 2.5rem;
-	font-weight: 600;
-	letter-spacing: -0.05em;
-	line-height: 1.1;
-	color: var(--title-color);
+.project-card :is(.project-card__title, .project-card__meta) {
+	align-self: last baseline;
+	margin-top: calc(var(--tall) * 0.045);
 }
 
-.project-card__desc {
-	max-width: 46ch;
-	margin-top: 0.5rem;
+.project-card .project-card__title {
+	grid-area: name;
+	/* No wider than the word, or it stretches on its way into the opened project. */
+	justify-self: start;
+	margin-left: -0.05em;
+	font-size: max(1.6rem, 48 * var(--unit));
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	line-height: 1.1;
+	color: inherit;
+}
+
+.project-card .project-card__meta {
+	grid-area: tag;
+}
+
+/* The status cards lie over the right end of the bottom line here. */
+@media (width < 1100px) {
+	.project-card .project-card__img {
+		grid-template-areas: "ask shot shot" "line shot shot" "name tag tag";
+	}
+}
+
+/* Upright windows: the question, the line, the product, then the name. */
+@media (aspect-ratio <= 5/4) {
+	.project-card .project-card__img {
+		--unit: min(var(--wide) / 750, var(--tall) / 1300);
+		grid-template: "ask" auto "line" auto "shot" minmax(0, 1fr) "name" auto "tag" auto / minmax(0, 1fr);
+		padding: calc(var(--tall) * 0.055) calc(var(--wide) * 0.067) calc(var(--tall) * 0.045);
+	}
+
+	.project-card__shot {
+		padding-top: calc(var(--tall) * 0.035);
+		object-position: center;
+	}
+
+	.project-card .project-card__meta {
+		margin-top: 0.2rem;
+	}
+}
+
+/* The phone's header is two rows tall: on the way up it covers the question, and never cuts the line. */
+@media (width < 768px) and (aspect-ratio <= 5/4) {
+	.project-card .project-card__question {
+		min-height: calc(8.4rem - var(--card-gutter) - var(--tall) * 0.085);
+	}
+}
+
+.project-card .project-card__desc {
+	width: var(--content-width);
+	margin-inline: auto;
 	line-height: 1.6;
 	color: var(--text-color);
 }
 
-.project-card__more {
-	display: inline-block;
-	color: var(--cursor-tag);
-}
-
-/* Phones held upright get their own covers, 880 by 920, from one edge to the other. */
-@media (width < 768px) and (aspect-ratio <= 7/10) {
-	.project-card .project-card__window {
-		margin-inline: 0;
-	}
-}
-
-/* One wide picture is held on screen. main.js picks the project, and its picture slides up over the
-   one before it like a sheet of paper, while the names roll in one place below. */
+/* One panel is held on screen. main.js picks the project, and its panel slides up over the one before it
+   like a sheet of paper. */
 @media (prefers-reduced-motion: no-preference) and (height >= 34rem) {
 	.work__held.is-live {
 		height: 540svh;
 	}
 
 	.is-live .projects-grid {
-		--giant: min(6.9vw, 13svh, 6rem);
-		--foot: calc(var(--giant) + 1.75rem);
-		--wide: calc(100vw - 2 * var(--card-gutter));
-		/* The covers are 1600 by 600. In a low window up to 4% goes at the top and the bottom, where they are empty. */
-		--tall: clamp(var(--wide) / 2.9, 100svh - var(--foot) - 6rem, var(--wide) * 0.375);
-		--turn: 0.6s cubic-bezier(0.65, 0, 0.15, 1);
 		position: sticky;
 		top: 0;
 		gap: 0;
 		height: 100svh;
-		/* Takes back the room above the picture, so the title stands close to it in any window. */
-		margin-top: calc((var(--tall) + var(--foot) - 100svh) / 2 + 0.25rem);
+		margin-top: 0;
+		overflow: clip;
 	}
 
 	.is-live .project-card {
 		grid-area: 1 / 1;
 		align-content: center;
-		/* The header comes back over the top of the window on the way up. */
-		padding-top: 3rem;
 		pointer-events: none;
 	}
 
@@ -1978,134 +2031,28 @@ body:has(#loading-screen) .deck,
 		pointer-events: auto;
 	}
 
-	.is-live .project-card .project-card__window {
-		height: var(--tall);
-		clip-path: inset(100% 0 0 round var(--card-radius));
-		transition: clip-path var(--turn), visibility 0s;
+	.is-live .project-card__window {
+		translate: 0 100svh;
+		transition: translate 0.6s cubic-bezier(0.65, 0, 0.15, 1), visibility 0s;
 	}
 
 	.is-live .project-card:is(.is-now, :has(~ .is-now)) .project-card__window {
-		clip-path: inset(0 round var(--card-radius));
+		translate: none;
 	}
 
-	/* A covered picture goes away once it is covered, or its edge shows round the corners. */
+	/* The next panel is drawn while this one is read, or its first slide stutters. */
+	.is-live .is-now + .project-card .project-card__window {
+		will-change: translate;
+	}
+
+	/* A covered panel goes away once it is covered, or its edge shows round the corners. */
 	.is-live .project-card:has(~ .is-now) .project-card__window {
 		visibility: hidden;
-		transition: clip-path var(--turn), visibility 0s 0.6s;
+		transition: visibility 0s 0.6s;
 	}
 
-	.is-live .project-card .project-card__img {
-		height: 100%;
-	}
-
-	.is-live .project-card .project-card__img img {
-		height: 100%;
-		object-fit: cover;
-		translate: 0 100%;
-		transition: translate var(--turn);
-	}
-
-	/* A covered picture keeps still and keeps its size. */
-	.is-live .project-card:is(.is-now, :has(~ .is-now)) .project-card__img img {
-		translate: none;
-	}
-
-	.is-live .project-card__text {
-		display: grid;
-		grid-template: "name ask" 1fr "name tag" auto / 1fr auto;
-		/* In line with the words on the covers. */
-		width: calc(var(--wide) * 0.861);
-	}
-
-	.is-live .project-card__title {
-		grid-area: name;
-		width: fit-content;
-		margin-left: -0.05em;
-		font-size: var(--giant);
-		letter-spacing: -0.065em;
-		line-height: 1;
-		white-space: nowrap;
-	}
-
-	.is-live .project-card__question {
-		grid-area: ask;
-		align-self: end;
-	}
-
-	.is-live .project-card__meta {
-		grid-area: tag;
-		padding-bottom: 0.35rem;
-	}
-
-	.is-live :is(.project-card__question, .project-card__meta) {
-		text-align: right;
-		opacity: 0;
-		transition: opacity 0.15s;
-	}
-
-	.is-live .is-now :is(.project-card__question, .project-card__meta) {
-		opacity: 1;
-		transition: opacity 0.3s 0.3s;
-	}
-
-	.is-live .project-card__desc {
+	.is-live .project-card .project-card__desc {
 		display: none;
-	}
-
-	/* The names share one place, and their words roll like the section titles. */
-	.is-live .project-card .word {
-		clip-path: inset(-0.04em -0.15em -0.18em);
-	}
-
-	.is-live .project-card .word > span {
-		translate: 0 122%;
-	}
-
-	.is-live .project-card:has(~ .is-now) .word > span {
-		translate: 0 -122%;
-	}
-
-	.is-live .project-card.is-now .word > span {
-		translate: none;
-	}
-
-	/* The status cards lie over the right end of the column here, so the question stands next to the name. */
-	@media (width < 1240px) {
-		.is-live .project-card__text {
-			grid-template-columns: auto 1fr;
-			column-gap: 2.25rem;
-		}
-
-		.is-live :is(.project-card__question, .project-card__meta) {
-			text-align: left;
-		}
-	}
-
-	@media (width < 768px), (orientation: portrait) {
-		.is-live .projects-grid {
-			--giant: min(13.4vw, 13svh, 6rem);
-			--foot: calc(var(--giant) + 6rem);
-		}
-
-		.is-live .project-card__text {
-			grid-template: "name" "ask" "tag" / minmax(0, 1fr);
-		}
-
-		.is-live .project-card__question {
-			margin-top: 0.5rem;
-			/* The longest one still fits on one line of a phone. */
-			font-size: min(1.45rem, 4.9vw);
-		}
-	}
-
-	@media (width < 768px) and (aspect-ratio <= 7/10) {
-		.is-live .projects-grid {
-			--tall: clamp(94vw, 100svh - var(--foot) - 6rem, 104.5vw);
-		}
-
-		.is-live .project-card__text {
-			width: var(--content-width);
-		}
 	}
 }
 
@@ -2114,7 +2061,7 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card:focus-visible .project-card__img {
-	outline: 4px solid var(--cursor-tag);
+	outline: 4px solid var(--ink);
 	outline-offset: -4px;
 }
 
@@ -2319,6 +2266,12 @@ body:has(#loading-screen) .deck,
 	view-transition-name: project-title;
 }
 
+/* The sheet turns into the panel's colour, or white shows beside the picture. */
+.project-card.is-open .project-card__window {
+	border-radius: var(--card-radius);
+	background: var(--paper);
+}
+
 /* They are in the sheet now, so their place in the page stays empty until they return. */
 .project-card.is-away :is(.project-card__img, .project-card__title) {
 	visibility: hidden;
@@ -2327,6 +2280,11 @@ body:has(#loading-screen) .deck,
 .is-turning::view-transition-group(*) {
 	animation-duration: 0.65s;
 	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The picture passes over the name's place on the way back. */
+.is-turning::view-transition-group(project-title) {
+	z-index: 1;
 }
 
 /* On the way, the panel's corners turn into the sheet's, or back. */

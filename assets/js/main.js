@@ -293,7 +293,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		document.querySelector(".ruler"),
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
-		...document.querySelectorAll(".projects-grid .project-card__title"),
 		document.querySelector(".about__portrait"),
 		document.querySelector(".github__grid"),
 		document.querySelector(".building__name"),
@@ -305,7 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
 	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
-	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .projects-grid .project-card__title, .building__name, .agents__lead, .studied__lead");
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .agents__lead, .studied__lead");
 	for (const title of spoken) {
 		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
@@ -429,6 +428,8 @@ document.addEventListener("DOMContentLoaded", function () {
 		const turn = document.startViewTransition(() => {
 			update();
 			card.classList.toggle("is-open", closing);
+			// The panel passes over the header, which would jump back on top at the end.
+			_header.classList.add("header--hidden");
 		});
 		turning = turn;
 		// Rejects when a newer turn cuts this one short, which is fine.
