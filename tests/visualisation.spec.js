@@ -271,6 +271,22 @@ test("on a large screen the charts grow with the text and still answer the point
 test.describe("on any screen", () => {
 	test.use({ isMobile: true, hasTouch: true }); // a phone zooms out as soon as something is wider than the page
 
+	test("a tap reads a line, and a decade can be picked beside its playlist", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 664 });
+		await page.locator("#features-scene .stage").evaluate(stage => stage.scrollIntoView({ behavior: "instant" }));
+		const chart = page.locator("#features-scene .chart svg");
+		await page.waitForTimeout(900); // the lines have to be drawn before they answer
+		await chart.tap({ position: { x: 60, y: 60 } });
+		await expect(page.locator(".tooltip")).toHaveClass(/is-on/);
+		await expect(page.locator(".tooltip")).toContainText("acousticness");
+
+		await page.locator(".playlist").evaluate(list => list.scrollIntoView({ block: "end", behavior: "instant" }));
+		await page.locator(".picker input[value='1980s']").tap();
+		await expect(page.locator(".network__decade")).toHaveText("1980s");
+		await expect(page.locator(".picker label", { hasText: "1980s" })).toBeInViewport({ ratio: 1 });
+		await expect(page.locator(".playlist")).toBeInViewport();
+	});
+
 	for (const [width, height] of [[320, 568], [390, 664], [667, 375], [768, 1024], [1024, 768], [2560, 1440]]) {
 		test(`every step can be read at ${width} x ${height}`, async ({ page }) => {
 			await page.setViewportSize({ width, height });

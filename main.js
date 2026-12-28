@@ -637,7 +637,7 @@ function createWaveChart() {
 	let scale = tall;
 	let shape = "";
 
-	svg.on("pointermove", (event) => {
+	svg.on("pointermove click", (event) => {
 		const [px, py] = d3.pointer(event, svg.node());
 		const j = Math.min(decades.length - 1, Math.max(0, Math.round((px - x(0)) / x.step())));
 		// The frontmost wave under the pointer, or else the nearest line
@@ -1132,8 +1132,15 @@ function createAudioLineChart(scene) {
 	/* ========== Graph interaction ========== */
 	// When the pointer moves, find the closest point, update the interactive tip
 	const points = series.flatMap(({ feature, color, values }) => values.map((d) => ({ ...d, feature, color })));
-	svg.on("pointermove", (event) => {
-		if (event.pointerType !== "mouse" || last[1] < 1) return;
+	const leave = () => {
+		if (!over) return;
+		over = null;
+		dot.attr("display", "none");
+		hideTooltip();
+	};
+	svg.on("pointermove click", (event) => {
+		// A finger that moves is scrolling, one that taps is asking
+		if ((event.type === "pointermove" && event.pointerType !== "mouse") || last[1] < 1) return;
 		const [px, py] = d3.pointer(event, svg.node());
 		const near = d3.least(points, (d) => Math.hypot(x(d.decade) - px, y(d.value) - py));
 		over = near.feature;
@@ -1141,12 +1148,12 @@ function createAudioLineChart(scene) {
 		dot.attr("display", null).attr("transform", `translate(${x(near.decade)},${y(near.value)})`).attr("fill", near.color);
 		showTooltip(event, `${near.feature}, ${near.decade}`, near.value.toFixed(3));
 	}).on("pointerleave", () => {
-		if (!over) return;
-		over = null;
-		dot.attr("display", "none");
-		hideTooltip();
+		leave();
 		draw(...last);
 	});
 
-	return draw;
+	return (position, grow) => {
+		if (position !== last[0]) leave(); // the reader scrolled on
+		draw(position, grow);
+	};
 }

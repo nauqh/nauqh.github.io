@@ -36,6 +36,9 @@ for (const [name, { ink, weight }] of Object.entries(decades)) {
 
 function choose(name) {
 	chosen = name;
+	// On a phone the decades are one row that slides
+	const label = picker.querySelector(":checked").parentElement;
+	picker.scrollTo({ left: label.offsetLeft - (picker.clientWidth - label.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
 	section.querySelector(".network__decade").textContent = name;
 	// A fresh frame, because a new address in the old one adds a step to the Back button.
 	const old = section.querySelector(".playlist");
@@ -125,7 +128,7 @@ function createNetwork(view, story) {
 		size.domain([0, d3.max(named, (dot) => dot.followers)]);
 
 		const [w, h] = room();
-		const tall = h > w;
+		const tall = h - (story ? 100 : 0) > w; // the rows below take about 100
 		// Pairs and small groups are held closer, so they do not push the big network into a corner.
 		const pull = (strong) => (dot) => strong * (dot.near.length < 3 ? 1.6 : 1);
 		simulation = d3
