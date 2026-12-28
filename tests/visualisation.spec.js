@@ -6,6 +6,8 @@ const errors = [];
 const rows = file =>
 	readFileSync(path.join(__dirname, "../data", file), "utf8").trim().split(/\r?\n/).slice(1).map(row => row.split(","));
 
+const decadesInData = rows("tracks_by_decade.csv").slice(1).map(([decade]) => decade);
+
 // Moves the text beside a chart until the given step is the one being read
 const read = (page, scene, step, kind = ".step") =>
 	page.locator(`${scene} ${kind}`).nth(step).evaluate(element => {
@@ -268,6 +270,107 @@ test("on a large screen the charts grow with the text and still answer the point
 	await expect(page.locator(".century-decade")).toHaveText("1920s");
 });
 
+// A silent song, as long as asked for
+function silence(seconds) {
+	const length = 8000 * seconds;
+	const wav = Buffer.alloc(44 + length, 128);
+	wav.write("RIFF", 0);
+	wav.writeUInt32LE(36 + length, 4);
+	wav.write("WAVEfmt ", 8);
+	wav.writeUInt32LE(16, 16);
+	wav.writeUInt32LE(0x00010001, 20); // plain samples, one channel
+	wav.writeUInt32LE(8000, 24);
+	wav.writeUInt32LE(8000, 28);
+	wav.writeUInt32LE(0x00080001, 32); // one byte a sample
+	wav.write("data", 36);
+	wav.writeUInt32LE(length, 40);
+	return { contentType: "audio/wav", body: wav };
+}
+
+test("the music waits for a click, follows the decade being read and says what is playing", async ({ page }) => {
+	const asked = [];
+	await page.route("https://audio-ssl.itunes.apple.com/**", route => {
+		asked.push(route.request().url());
+		return route.fulfill(silence(20));
+	});
+	const record = page.locator(".record");
+	const title = page.locator(".credits-title");
+	const artist = page.locator(".credits-artist");
+	await read(page, "#genres-scene", 9);
+	await expect(record).toHaveAttribute("aria-pressed", "false");
+	await expect(page.locator(".credits")).toBeHidden();
+	expect(asked).toEqual([]);
+
+	await record.click();
+	await expect(artist).toHaveText(/, 198\d$/);
+	await expect(page.locator(".credits")).toHaveAttribute("href", /^https:\/\/music\.apple\.com\//);
+	const first = await title.textContent();
+	await read(page, "#genres-scene", 5);
+	await expect(artist).toHaveText(/, 194\d$/);
+	const forties = await artist.textContent();
+	await read(page, "#features-scene", 1); // about no decade: the song goes on
+	await page.waitForTimeout(1200);
+	await expect(artist).toHaveText(forties);
+	await read(page, "#genres-scene", 9);
+	await expect(artist).toHaveText(/, 198\d$/);
+	await expect(title).not.toHaveText(first);
+
+	await page.locator("#audio-tempo-chart-container").evaluate(chart => chart.scrollIntoView({ block: "center", behavior: "instant" }));
+	await page.locator("#audio-tempo-chart-container rect").nth(10).click();
+	await expect(artist).toHaveText(/, 202\d$/);
+	await record.click();
+	await expect(page.locator(".credits")).toBeHidden();
+	expect(new Set(asked).size).toBe(asked.length);
+});
+
+test("a song that ends makes way for the next one, and songs that do not load stop the record", async ({ page }) => {
+	const audio = "https://audio-ssl.itunes.apple.com/**";
+	const record = page.locator(".record");
+	const title = page.locator(".credits-title");
+	await page.route(audio, route => route.fulfill(silence(1)));
+	await record.click();
+	const first = await title.textContent();
+	await expect(title).not.toHaveText(first);
+	await page.route(audio, route => route.abort());
+	await expect(record).toHaveAttribute("aria-pressed", "false");
+});
+
+test("a song that is ready only while it is being changed does not stay", async ({ page }) => {
+	const titles = await page.evaluate(async () => {
+		const { createPlayer } = await import("/songs.js");
+		const item = decade => `<li data-decade="${decade}" data-preview="x"><a href="#">${decade}</a></li>`;
+		return Promise.all([0, 450, 550, 750, 900, 1100].map(async ready => {
+			const player = document.querySelector(".player").cloneNode(true);
+			const list = document.createElement("ul");
+			list.innerHTML = item("old") + item("new");
+			let plays = 0;
+			window.Audio = function () {
+				const play = () => new Promise(resolve => setTimeout(resolve, plays++ ? 0 : ready));
+				return Object.assign(new EventTarget(), { volume: 1, pause() {}, play });
+			};
+			const { choose } = createPlayer(player, list);
+			player.querySelector(".record").click();
+			choose("new");
+			await new Promise(resolve => setTimeout(resolve, 2500));
+			return player.querySelector(".credits-title").textContent;
+		}));
+	});
+	expect(titles).toEqual(Array(6).fill("new"));
+});
+
+test("every song is credited, once, in its own decade", async ({ page }) => {
+	const songs = await page.locator(".songs li").evaluateAll(items => items.map(({ dataset, textContent }) => ({ ...dataset, text: textContent.trim() })));
+	expect([...new Set(songs.map(song => song.decade))]).toEqual(decadesInData);
+	expect(new Set(songs.map(song => song.preview)).size).toBe(songs.length);
+	for (const { decade, year, artist, preview, cover, text } of songs) {
+		expect(`${year.slice(0, 3)}0s`, text).toBe(decade);
+		expect(text).toContain(artist);
+		expect(text).toContain(year);
+		expect(preview).toMatch(/^https:/);
+		expect(cover).toMatch(/^https:/);
+	}
+});
+
 test.describe("on any screen", () => {
 	test.use({ isMobile: true, hasTouch: true }); // a phone zooms out as soon as something is wider than the page
 
@@ -301,6 +404,12 @@ test.describe("on any screen", () => {
 						for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
 						const from = step.firstElementChild.getBoundingClientRect().top;
 						const to = step.lastElementChild.getBoundingClientRect().bottom;
+						const ring = document.querySelector(".ring").getBoundingClientRect();
+						const covered = [...step.children].some(text => {
+							const box = text.getBoundingClientRect();
+							return box.right > ring.left && box.left < ring.right && box.bottom > ring.top && box.top < ring.bottom;
+						});
+						if (covered) bad.push(`under the record: ${step.textContent.trim().slice(0, 30)}`);
 						if (from < top - 1 || to > innerHeight + 1 || innerWidth !== width) bad.push(`${step.textContent.trim().slice(0, 30)}: ${[from, to, top, innerWidth].map(Math.round)}`);
 					}
 				}

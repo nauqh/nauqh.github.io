@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "sirv . --dev --host 127.0.0.1 --port 4173",
-    "check:js": "node --check assets/js/main.js && node --check assets/js/archive.js && node --check main.js && node --check network.js",
+    "check:js": "node --check assets/js/main.js && node --check assets/js/archive.js && node --check main.js && node --check network.js && node --check songs.js",
     "test": "playwright test",
     "test:hero": "playwright test tests/hero.spec.js",
     "lint": "biome lint",

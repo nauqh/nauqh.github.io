@@ -1,3 +1,5 @@
+import { createPlayer } from "./songs.js";
+
 // Decade and colors
 // Color palette: https://coolors.co/palette/33a8c7-52e3e1-a0e426-fdf148-ffab00-f77976-f050ae-d883ff-9336fd
 const decadeColors = {
@@ -105,7 +107,17 @@ function positionOf({ stage, steps, track, count }) {
 	return next - 1 + (line - middles[next - 1]) / (middles[next] - middles[next - 1]);
 }
 
+/* ========== Sound ========== */
+const player = createPlayer(select(".player"), select(".songs"));
+
+// The decade a text is about, by its heading or by the color it shares with the charts
+function decadeOf(step) {
+	const own = step?.style.getPropertyValue("--own");
+	return step?.dataset.decade ?? decades.find((d) => d === step?.querySelector("h3")?.textContent || decadeColors[d] === own) ?? null;
+}
+
 function update(force) {
+	let heard = null;
 	for (const [i, scene] of scenes.entries()) {
 		const box = scene.stage.getBoundingClientRect();
 		if (!force && (box.bottom < 0 || box.top > innerHeight)) continue;
@@ -113,6 +125,7 @@ function update(force) {
 		if (box.top <= innerHeight / 2 && box.bottom > innerHeight / 2) {
 			document.documentElement.style.setProperty("--mood", scene.mood?.(step) ?? scene.steps?.[step].style.getPropertyValue("--own") ?? "");
 			document.documentElement.style.setProperty("--turn", `${i * 40 + step * 12}deg`);
+			heard = scene.decade ? scene.decade(step) : decadeOf(scene.steps?.[step]);
 		}
 		scene.steps?.forEach((element, i) => element.classList.toggle("is-on", i === step));
 		const grow = scene.grow || Number((innerHeight - box.top) / box.height > 0.45);
@@ -120,6 +133,7 @@ function update(force) {
 		Object.assign(scene, { step, grow });
 		play(scene, force || calm.matches);
 	}
+	player.choose(heard);
 }
 
 // The scroll only picks the step. The change always plays to its end, so a chart never rests
@@ -203,8 +217,9 @@ async function start() {
 		count: decades.length,
 		create: createCenturyCharts,
 		mood: (step) => decadeColors[decades[step]],
+		decade: (step) => decades[step],
 	};
-	const tempo = { stage: select("#audio-tempo-chart-container"), create: createTempoChart };
+	const tempo = { stage: select("#audio-tempo-chart-container"), create: createTempoChart, picked: null, decade: () => tempo.picked };
 	const audio = { stage: select("#features-scene .stage"), steps: stepsOf("#features-scene"), create: createAudioLineChart };
 	scenes.push(opening, genres, waves, century, tempo, audio);
 
@@ -872,7 +887,7 @@ function createLoudnessChart(onPick) {
 /* ========== Tempo ========== */
 let beat = 0; // the running animation frame
 
-function createTempoChart() {
+function createTempoChart(scene) {
 	const { svg, width, height } = createChart("#audio-tempo-chart-container");
 	const base = height - 34;
 	const jump = Math.min(84, height * 0.2);
@@ -921,6 +936,16 @@ function createTempoChart() {
 		.attr("opacity", (_, i) => (x.bandwidth() < 34 && i % 2 ? 0 : 1))
 		.text((d) => d.decade);
 	svg.append("line").attr("x2", width).attr("y1", base).attr("y2", base).attr("stroke", INK);
+
+	const mark = () => bars.attr("opacity", (d) => (scene.picked && scene.picked !== d.decade ? 0.35 : 1));
+	mark();
+	svg.on("click", (event) => {
+		const [px] = d3.pointer(event, svg.node());
+		const { decade } = d3.least(audioData, (d) => Math.abs(middle(d) - px));
+		scene.picked = scene.picked === decade ? null : decade;
+		mark();
+		player.choose(scene.picked);
+	});
 
 	let grown = 0;
 	const place = (seconds) => {
