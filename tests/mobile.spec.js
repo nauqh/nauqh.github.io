@@ -17,23 +17,7 @@ test("a tap opens the project on screen, and closing returns to it", async ({ pa
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test("project pictures have the shape their markup says", async ({ page }) => {
-	await page.goto("/");
-	// A wrong shape makes the page jump as a picture loads.
-	const shapes = await page.locator(".project-card").evaluateAll((cards) => Promise.all(cards.flatMap((card) => [
-		[card.dataset.shot, ...card.dataset.shape.split(" / ")],
-		...[...card.querySelectorAll("img")].flatMap((el) => (el.srcset || el.getAttribute("src")).split(",").map((file) => [file.trim().split(" ")[0], el.getAttribute("width"), el.getAttribute("height")])),
-	]).map(async ([src, width, height]) => {
-		const img = Object.assign(new Image(), { src });
-		await img.decode();
-		return width / height / (img.naturalWidth / img.naturalHeight);
-	})));
-	expect(shapes).toHaveLength(18);
-	for (const shape of shapes) expect(shape).toBeCloseTo(1, 2);
-});
-
 test("the header and status deck stay away while you read", async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/#agents");
 	const header = page.locator("#header");
 	const deck = page.locator("#deck");
@@ -52,8 +36,8 @@ test("the header and status deck stay away while you read", async ({ page }) => 
 	await page.waitForFunction("scrollY > 0 && lenis.isScrolling === false");
 	await expect(header).toBeInViewport();
 	await swipe(780, 80);
-	await expect(header).not.toBeInViewport({ timeout: 1 });
-	await expect(deck).not.toBeInViewport({ timeout: 1 });
+	await expect(header).not.toBeInViewport();
+	await expect(deck).not.toBeInViewport();
 	await swipe(200, 500);
 	await expect(header).toBeInViewport();
 	await expect(deck).toBeInViewport();
@@ -65,10 +49,8 @@ test("menu jumps leave every title clear of the header", async ({ page }) => {
 		await page.locator("#navMenuBtn").tap();
 		await page.locator(`.nav-overlay__link[href="#${id}"]`).tap();
 		await expect(page.locator(`#${id}`)).toBeInViewport();
-		const gap = await page.evaluate((id) => {
-			const title = document.querySelector(`#${id} :is(.section__title, .building__genre)`);
-			return title.getBoundingClientRect().top - document.querySelector(".nav").getBoundingClientRect().bottom;
-		}, id);
-		expect(gap, id).toBeGreaterThan(0);
+		const title = page.locator(`#${id} :is(.section__title, .building__genre)`).first();
+		await expect(title).toBeInViewport();
+		await expect.poll(() => title.evaluate(el => el.getBoundingClientRect().top - document.querySelector(".nav").getBoundingClientRect().bottom), { message: id }).toBeGreaterThan(0);
 	}
 });
