@@ -4430,8 +4430,8 @@ body:has(#loading-screen) .deck,
 }
 
 @keyframes stride {
-	from { background-position-x: 0; }
-	from, 99% { scale: var(--facing, 1) 1; }
+	from { background-position-x: 0; scale: var(--facing, 1) 1; }
+	99% { scale: var(--facing, 1) 1; }
 }
 
 @keyframes kindle {
