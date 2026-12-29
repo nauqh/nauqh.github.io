@@ -252,6 +252,60 @@ lenis.on("scroll", ({ scroll, limit }) => {
 	syncHeaderColor();
 });
 
+/*=============== PAPER PLANE ===============*/
+const flights = document.querySelectorAll(".flight");
+if (flights.length) {
+	const word = document.querySelector(".home__name-hand > span");
+	const card = document.querySelector(".about__layout");
+	const paper = document.querySelector(".stack__art");
+	const notes = document.querySelectorAll(".skills .section__title, .skills .side-note");
+	const main = document.querySelector(".main");
+
+	const plot = (flight, route) => {
+		flight.firstElementChild.setAttribute("d", route);
+		flight.lastElementChild.style.offsetPath = `path("${route}")`;
+	};
+
+	// The card is measured at rest, not where its landing has it.
+	const plotFlights = () => {
+		const base = flights[0].getBoundingClientRect();
+		const pen = word.getBoundingClientRect();
+		const top = card.offsetTop;
+		const foot = top + card.offsetHeight;
+		const edge = card.offsetLeft + card.offsetWidth;
+
+		// Out of the last letter, once round, and in behind the card.
+		const x = pen.right - pen.height * 0.05 - base.x;
+		const y = pen.y + pen.height * 0.72 - base.y;
+		const h = top - y;
+		const w = Math.min(edge - x - 12, h * 1.9);
+		const p = (u, v) => `${x + u * w} ${y + v * h}`;
+		plot(flights[0], `M${p(0, 0)}C${p(0.3, 0.12)} ${p(0.95, 0.1)} ${p(0.98, -0.3)}C${p(1, -0.62)} ${p(0.58, -0.66)} ${p(0.55, -0.32)}C${p(0.52, 0.05)} ${p(0.85, 0.45)} ${p(0.78, 1)}V${top + 70}`);
+
+		// Out from under it, and round to the top edge of the sheet.
+		const art = paper.getBoundingClientRect();
+		const unit = Math.min(art.width / 276, art.height / 188);
+		const toX = art.x + art.width / 2 + 11.7 * unit - base.x;
+		const toY = art.y + art.height / 2 - 86.2 * unit - base.y;
+		const drop = toY - foot;
+		const fromX = Math.min(edge - card.offsetWidth * 0.1, toX + drop * 1.5);
+		const clear = Math.max(...[...notes].map((note) => {
+			const range = document.createRange();
+			range.selectNodeContents(note);
+			return range.getBoundingClientRect().right - base.x;
+		})) + 30;
+		const bend = Math.max(clear, toX - drop * 1.2);
+		const start = `M${fromX} ${foot - 70}V${foot}`;
+		plot(flights[1], bend < toX
+			? `${start}C${fromX} ${foot + drop * 0.5} ${bend} ${foot + drop * 0.1} ${bend} ${foot + drop * 0.55}C${bend} ${foot + drop * 0.85} ${toX - (toX - bend) * 0.35} ${toY - drop * 0.3} ${toX} ${toY}`
+			: `${start}C${fromX} ${foot + drop * 0.55} ${toX + (fromX - toX) * 0.1} ${toY - drop * 0.5} ${toX} ${toY}`);
+	};
+
+	const flightObserver = new ResizeObserver(plotFlights);
+	flightObserver.observe(main);
+	flightObserver.observe(word);
+}
+
 // Set up job span and contact button interactions safely
 document.addEventListener("DOMContentLoaded", function () {
 	const jobSpan = document.getElementById("jobSpan");
@@ -293,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".section__title"),
 		...document.querySelectorAll(".about__content p"),
 		...document.querySelectorAll(".about__address > *"),
-		document.querySelector(".stack"),
+		...document.querySelectorAll(".stack__card"),
 		document.querySelector(".agents__lead"),
 		document.querySelector(".studied__lead"),
 		...document.querySelectorAll(".degrees li"),
@@ -374,40 +428,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
-
-	// Fit each colour to the object it comes from and the word it leaves behind.
-	// Only layout changes need a measurement. CSS handles the scroll in both directions.
-	if (document.querySelector(".home") && CSS.supports("animation-timeline: view()")) {
-		const joins = [
-			["#about", ".home__name-hand > span", "#skills h2 em"],
-			[".agents-paper", ".art-button", "#qualification h2 em"],
-			["#experience", ".ruler__scale", ".seam-sticker"],
-			["#building", ".seam-sticker", "#work h2 em"],
-			["#github", ".work__all-link span"],
-		].map((row) => row.map((selector) => document.querySelector(selector)));
-		const fit = (card, target) => {
-			let { left, top, width, height } = target.getBoundingClientRect();
-			const word = target.matches("em, span");
-			if (word) {
-				left -= height * 0.06;
-				width += height * 0.2;
-				top += height * 0.53;
-				height *= 0.36;
-			}
-			return `translate(${left - card.left}px, ${top - card.top}px) skewX(${word ? -10 : 0}deg) scale(${width / card.width}, ${height / card.height})`;
-		};
-		const size = new ResizeObserver(() => {
-			const positions = joins.map(([section, from, to]) => {
-				const card = section.getBoundingClientRect();
-				return [section, fit(card, from), to && fit(card, to)];
-			});
-			for (const [section, from, to] of positions) {
-				section.style.setProperty("--from-ink", from);
-				if (to) section.style.setProperty("--to-ink", to);
-			}
-		});
-		for (const el of document.querySelectorAll(".main .section, .home__name-hand > span, .section__title em .word")) size.observe(el);
-	}
 
 	/*=============== SCROLL PROGRESS BAR ===============*/
 	const scrollProgress = document.getElementById("scroll-progress");
@@ -706,11 +726,11 @@ const held = matchMedia("(prefers-reduced-motion: no-preference) and (min-height
 const heldStep = (section, count) => {
 	// In stage heights: the section shows from 0 and holds still from 1.
 	const shown = 1 - section.getBoundingClientRect().top / section.firstElementChild.offsetHeight;
-	return shown < 0.6 ? 0 : Math.min(count, Math.max(1, Math.floor((shown - 0.8) / 0.45 + 1)));
+	return shown < 0.4 ? 0 : Math.min(count, Math.max(1, Math.floor((shown - 0.8) / 0.45 + 1)));
 };
 
 /*=============== AGENT SCENE ===============*/
-// Three threads draw every step: a tangle, a loop each, handwriting, then a braid that flows into one line and winds up.
+// Three threads draw every step: a tangle, a loop each, handwriting, then one line they join in turn, with a larger loop after each join.
 // The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
 const team = document.getElementById("agents");
 if (team) {
@@ -738,13 +758,6 @@ if (team) {
 		for (let i = 0; i <= count; i++) points.push(at(i / count));
 		return points;
 	};
-	const curve = (...points) =>
-		trace(60, (t) => {
-			const left = points.map(([x, y]) => [x, y]);
-			for (let n = left.length - 1; n > 0; n--)
-				for (let i = 0; i < n; i++) for (const k of [0, 1]) left[i][k] += (left[i + 1][k] - left[i][k]) * t;
-			return left[0];
-		});
 	// Points at equal distances along a line, so any drawing can turn into any other.
 	const even = (line) => {
 		const far = [0];
@@ -795,8 +808,8 @@ if (team) {
 				return [x0 + (x1 - x0) * out, y0 + (y1 - y0) * out, false, ramp(-0.03, 0.1, t)];
 			});
 
-		const curl = (x, y, high, step, swing, lean, over) =>
-			trace(40, (u) => {
+		const curl = (x, y, high, step, swing, lean, over, count = 40) =>
+			trace(count, (u) => {
 				const up = (1 - Math.cos(TURN * u)) / 2;
 				return [x + step * u + swing * Math.sin(TURN * u) + lean * up, y - high * up, u > over];
 			});
@@ -814,7 +827,7 @@ if (team) {
 
 		const letter = Math.min(H * 0.1, W * 0.052);
 		const line = (s) => lane(s) + letter * 1.15;
-		// done takes the letters to the coil, from 0 to 1. First their loops are pulled into the line, from the right.
+		// done takes the letters to the joined line, from 0 to 1. First their loops are pulled into the line, from the right.
 		const writing = (done) => (s) => {
 			const points = [[0, line(s)]];
 			let x = type * 3;
@@ -831,53 +844,22 @@ if (team) {
 			return [...points, [W, line(s)]];
 		};
 
-		// Then the threads twist, and flow into one heavy line that winds up on the sun.
+		// Then each thread joins the lowest one, and the line loops after every join. It never gets heavier.
 		const last = [W - halo, H * (tall ? 0.4 : 0.5)];
 		const merge = (done) => (s) => {
-			const [sun, mid] = last;
-			const tight = ramp(0.1, 0.45, done);
-			const wound = ramp(0.36, 1, done);
-			const heavy = 1 + ((R * 0.09) / nib - 1) * ramp(0.35, 0.6, done);
-			const from = tall ? 0 : links[0] + say;
-			const end = sun - R * 1.6;
-			const apart = tall ? (s - 1) * H * 0.2 : lane(s) - mid;
-			// The thread is the underline of the link it carries.
-			const under = (px) => (tall || s > 1 ? 1 : 1.8 - 0.8 * ramp(links[s], links[s] + say, px));
-			// The twist slows to a stop, so the threads meet without one last crossing.
-			const twists = tall ? 4 / 3 : 2;
-			const twist = (u) => (twists / 0.65) * (u < 0.3 ? u : u - (u - 0.3) ** 2 / 1.4);
-			const sweep = Math.min(H * 0.15, ((end - from) / twists) * 0.34);
-			let y = mid + apart;
-			const braid = trace(400, (t) => {
-				const px = end * t;
-				const u = (px - from) / (end - from);
-				const near = tight * ramp(0, 0.4, u);
-				const before = y;
-				y = mid + near * sweep * (1 - ramp(0.72, 1, u)) * Math.sin(TURN * (twist(Math.min(1, u / 0.9)) + s / 3)) + apart * (1 - near);
-				// At a crossing the thread that moves away from the middle lies on top.
-				return [px, y, near > 0.12 && u < 0.86 && (y - mid) * (y - before) > 0, under(px) + (heavy - 1) * ramp(0.8, 1, u)];
-			});
-
-			// n turns in from the rim, or out from it below 0.
-			const coil = (n) => {
-				const a = TURN * (0.25 + 0.11 * wound - n);
-				const r = R * (0.04 + 0.82 * (wound - n / 2.3));
-				return [sun - R * 0.07 * wound + r * Math.cos(a), mid - R * 0.07 * wound + r * Math.sin(a)];
-			};
-			// The line arrives with the direction and the bend of the coil, so the join does not show.
-			const rim = [0, -0.042, -0.084].map(coil);
-			const mix = (...parts) => [0, 1].map((k) => rim.reduce((sum, at, i) => sum + at[k] * parts[i], 0));
-			const line = [
-				...curve([end, y], [end + R * 0.24, y], [end + R * 0.48, y], mix(-0.75, 1.5, 0.25), mix(-0.5, 2, -0.5), rim[0]).map((at) => [...at, heavy]),
-				...trace(300, (t) => [...coil(2.3 * wound * t), heavy * (1 - 0.9 * t)]),
-			];
-			// The slant of the pen would make a coil thick on one side, so here it is taken out.
-			const upright = line.map(([x, y, weight], i) => {
-				const [x0, y0] = line[Math.max(0, i - 1)];
-				const [x1, y1] = line[Math.min(line.length - 1, i + 1)];
-				return [x, y, false, (weight * 0.85) / (0.85 + (0.4 * (y1 - y0)) / (Math.hypot(x1 - x0, y1 - y0) || 1))];
-			});
-			return [...braid, ...upright];
+			const near = last[0] - halo;
+			const [leaves, meets] = [[0.48, 1], [0.27, 0.62], [0.1, 0.3]][s].map((at) => at * near);
+			const from = tall ? leaves : Math.max(leaves, links[s] + say || 0);
+			const own = tall ? last[1] + (s - 1) * H * 0.2 : lane(s);
+			const drop = (last[1] + R * 0.98 - own) * ramp(0.1, 0.55, done);
+			const points = trace(200, (t) => [meets * t, own + drop * ramp(from, meets, meets * t)]);
+			// The first two stay clear of the thread that joins after them. The last is the size of the sun behind it.
+			const loops = [[near * 0.38, Math.min(R * 0.43, near * 0.11), 0.3], [near * 0.72, Math.min(R * 0.62, near * 0.16), 0.4], [last[0], R * 1.85, 0.5]];
+			for (const [middle, size, opens] of loops.slice(2 - s)) {
+				const high = size * ramp(opens, opens + 0.45, done);
+				points.push(...curl(middle - high * 0.565, own + drop, high, high * 1.1, high * 0.68, high * 0.06, high > 40 ? 0.82 : 1, 120));
+			}
+			return [...points, [W, own + drop]];
 		};
 
 		const each = (at) => [0, 1, 2].map(at);
@@ -984,7 +966,7 @@ if (team) {
 			const t = Math.max(0, now - began) / 1000;
 			if (t > 2.1) return rest();
 			done = step === 4 ? Math.min(1, from.done + t / 1.9) : Math.max(0, from.done - t / 1.4);
-			// Between the letters and the coil the drawing moves by itself. Any other change blends the old one into the new one.
+			// Between the letters and the joined line the drawing moves by itself. Any other change blends the old one into the new one.
 			if (done !== from.done) pulled = plan.pull(done);
 			lines = step > 2 ? pulled : plan.lines[step || 1];
 			if (from.pen && (step < 3 || from.lines !== from.pulled))
@@ -1012,6 +994,10 @@ if (team) {
 		const { clientWidth: W, clientHeight: H } = art;
 		const { color, fontSize: type } = getComputedStyle(written[3]);
 		plan = draw(W, H, phone.matches, Math.min(3.6, 2.2 + W / 750), parseFloat(type), parseFloat(getComputedStyle(art).fontSize), links.map((link) => link.offsetWidth));
+		// The backdrop and drawing share a centre line, not a top left corner.
+		const sun = ([x, y]) => `calc(50% + ${x - W / 2}px) calc(50% + ${art.offsetTop + y - stage.offsetHeight / 2}px)`;
+		stage.style.setProperty("--sunrise", sun(plan.suns[1]));
+		stage.style.setProperty("--sunset", sun(plan.suns[4]));
 		canvas.width = (W + BLEED[0] * 2) * devicePixelRatio;
 		canvas.height = (H + BLEED[1] * 2) * devicePixelRatio;
 		ink.scale(devicePixelRatio, devicePixelRatio);
@@ -1022,7 +1008,7 @@ if (team) {
 		rest();
 	});
 	// The links too: they change width when their font arrives.
-	for (const el of [art, ...links]) fit.observe(el);
+	for (const el of [stage, art, ...links]) fit.observe(el);
 
 	if (!calm) {
 		const turn = () => {
@@ -1307,6 +1293,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	const USERNAME = "nauqh";
 	const GITHUB_URL = `https://github.com/${USERNAME}`;
 	const statsEl = document.getElementById("githubStats");
+	const edgeEl = document.getElementById("githubEdge");
 	const yearEl = document.getElementById("githubYear");
 	const reposEl = document.getElementById("githubRepos");
 	if (!statsEl || !yearEl || !reposEl) return;
@@ -1371,6 +1358,10 @@ document.addEventListener("DOMContentLoaded", function () {
 			return Math.min(scale, (room - (day === busiest ? 48 : 8)) / day.count);
 		}, tallest / (busiest.count || 1));
 		pushPoints.clear();
+		const weekly = Array(end).fill(0);
+		contributions.forEach((day, i) => { weekly[weekOf(i)] += day.count; });
+		const most = Math.max(...weekly, 1);
+		edgeEl.innerHTML = weekly.map((n, i) => `<i style="--n: ${n / most}; --i: ${i}"></i>`).join("");
 
 		function slab(from, to, bottom) {
 			const step = faceWidth / (to - from + 0.8);

@@ -33,3 +33,44 @@ test("nothing stays hidden after scrolling past it", async ({ page }) => {
 	await expect(page.locator("[data-reveal]:not(.revealed)")).toHaveCount(0);
 	await expect(page.locator('[data-play=""]')).toHaveCount(0);
 });
+
+test("the paper plane stays on the end of its string", async ({ page }) => {
+	const path = await page.evaluate(async () => {
+		const frame = () => new Promise(requestAnimationFrame);
+		const flights = [...document.querySelectorAll(".flight")];
+		const landing = document.querySelector(".stack__art").getBoundingClientRect().bottom;
+		const seen = [];
+		for (let y = 0; y < landing; y += innerHeight / 10) {
+			lenis.scrollTo(y, { immediate: true });
+			for (let i = 0; i < 2; i++) await frame();
+			seen.push(flights.map((flight) => {
+				const [string, plane] = flight.children;
+				const drawn = 1 - parseFloat(string.computedStyleMap().get("stroke-dashoffset"));
+				const at = string.getPointAtLength(drawn * string.getTotalLength()).matrixTransform(string.getScreenCTM());
+				const { left, right, top, bottom, width } = plane.getBoundingClientRect();
+				return { drawn, width, off: Math.max(left - at.x, at.x - right, top - at.y, at.y - bottom) };
+			}));
+		}
+		return seen;
+	});
+	expect(path[0].map(({ drawn, width }) => [drawn, width])).toEqual([[0, 0], [0, 0]]);
+	expect(path.at(-1).map(({ drawn }) => drawn)).toEqual([1, 1]);
+	for (const flight of [0, 1]) {
+		const flying = path.map((both) => both[flight]).filter(({ width }) => width > 1);
+		expect(flying.length).toBeGreaterThan(2);
+		expect(Math.max(...flying.map(({ off }) => off))).toBeLessThan(1);
+	}
+});
+
+test("the rail holds once the passes hang from it", async ({ page }) => {
+	const railAt = (share) => page.evaluate(async (share) => {
+		const roles = document.querySelector(".roles");
+		lenis.scrollTo(scrollY + roles.getBoundingClientRect().top - innerHeight * share, { immediate: true });
+		for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+		return getComputedStyle(roles, "::before").scale;
+	}, share);
+	expect(await railAt(0.9)).not.toBe("none");
+	await railAt(0.2);
+	await expect(page.locator('.roles > [data-play="on"]')).not.toHaveCount(0);
+	expect(await railAt(0.9)).toBe("none");
+});

@@ -1,31 +1,40 @@
 # Design direction
 
 Personal portfolio for hiring managers in AI, automation and data roles.
-It should read as a working notebook, made by hand: playful, but every claim
-checkable.
+It should feel made by hand: playful, but every claim checkable.
 
 Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 ## Choices and why
 
-- **One notebook.** The graph paper stays put. The highlight under “Systems”
-  opens into the postcard, then shrinks under “use”. The button in the last
-  tool drawing starts the agent scene, which leaves its colour under “studied”.
-  The ruler opens into the staff passes. The “currently building” sticker joins
-  the passes to Greyfall, which underlines “built”. The archive link opens into
-  the GitHub background, which reaches the edge as the footer appears.
-  Only the colour moves between sections. The text stays on the page, and
-  scrolling back reverses the change. No line runs over the work.
+- **Each join belongs to the drawing it leads to.** No two sections change the
+  same way. The scroll drives every join and plays it backwards on the way up,
+  and the text stays on the page. A string leaves the last letter of “Systems”
+  with a paper plane on its end, runs behind the postcard and opens into the
+  sheet of the first tool drawing. String and plane read one number (`--flown`),
+  because as two animations the string could hang there without its plane.
+  Without motion only the part from postcard to tools is drawn, so the hero
+  stays clean. The agent scene's colour opens out of its own sun and closes back
+  into it. The last stroke of the ruler becomes the yellow rail that the passes
+  drop from. The Greyfall island stands across the edge of its section and is
+  built up height by height. The projects begin at a white file tab with their
+  title on it. The GitHub section's top edge is the year in weeks, each as tall
+  as its count. Before this, the same highlighter block opened and closed at
+  every section, and by the third time it was only a habit.
+- **White page, no frames.** The page is plain white, and a section's colour
+  runs to both edges of the window. Graph paper behind everything looked like a
+  template. Colour cards with a thin white margin around them made every section
+  feel squeezed. Only objects have an outline and a hard shadow.
 - **One column.** Every section starts on the same left edge and shares one
   width (`--content-width`, 70rem) and one title size (`--section-title`).
   Sections used to have seven widths and start on six different lines, and most
   put a second giant under a 60px title, so the page felt scattered and
   crowded in a 1280x680 window. Now each section has one big thing and its
-  main block fits that window. Only the project grid, the GitHub drawing and
-  the header are wider. A margin note must sit beside what it explains;
-  the free-floating ones were removed.
-- **Header and menu.** Logo and menu button stand at the page's outer edges, as
-  wide as the Greyfall card. In the text column they made the whole page look narrow.
+  main block fits that window. Only the postcard's edge, the project grid, the
+  GitHub drawing and the header are wider. A margin note must sit beside what
+  it explains; the free-floating ones were removed.
+- **Header and menu.** Logo and menu button stand at the page's outer edges. In
+  the text column they made the whole page look narrow.
   The menu is a sheet that comes down over the header, after tucciostudio.com,
   and the button's two lines turn into a cross where they are. As a word it was
   loud beside the logo. From 992px its five links are one
@@ -56,7 +65,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   rest of a glide that began before the click. After the intro it is on screen
   exactly when the nav is: both leave as you scroll down and come back as you scroll
   up, in every section. Only an opened project hides it.
-- **About is a postcard.** The section card is the postcard itself: the message
+- **About is a postcard.** It lies on the white page as an object: the message
   on the left, the stamp, the postmark and the address on the right, a fold
   line between them. Text alone always leaned to one side, and a giant title
   would sit right under the hero's. An object gives both halves weight without
@@ -95,8 +104,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   one cannot hide the other.
 - **Study ruler.** Study and work ran side by side for years, and a list hides
   that. Paper strips lie under a ruler, to scale, one track per month. Study
-  strips use the section's ink, work strips the yellow of the Worked band
-  below. Labels sit on the strips and the cursor tag gives the dates. Every
+  strips use the section's ink, work strips a light yellow.
+  Labels sit on the strips and the cursor tag gives the dates. Every
   strip closes at both ends, the current job too. On phones names never fit
   in the strips, across the page or down it. There the strips become plain
   lines, still to scale, and two underlined words in the sentence above them
@@ -108,28 +117,47 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
+- **Study cards.** Two of the degrees end in a project you can open. Each card
+  shows what is in it: the music chart's own count of genres, from 85 in the
+  1920s to 3,731 in the 2010s, and Minuri's five topics as stops on the way to a
+  home. They are the same kind of object as the small drawings above them:
+  straight, outlined, in the section's pink, with the part that matters in
+  yellow. Tilted sticky notes with tape and a stock clef looked cheap beside
+  those. The same line of every degree shares a row, so both cards stand level.
+- **Greyfall island.** A piece of the game itself, in its own art and by its own
+  map rules: a 64px grid, one green per height, a clear row of ground in front
+  of every cliff, stairs outside the higher ground, no long straight edge. Every
+  height has a landmark and someone who lives there, and there is one bonfire.
+  The hero runs to it only while the page moves. A teal silhouette could have
+  been any game, a strip of tiles off the grid broke the rules the game keeps,
+  and a castle alone on grass looked empty. The page ships flattened pictures,
+  because the licence of the art (Tiny Swords) forbids passing on the tiles.
 - **Greyfall demo.** The picture sits straight on the band with an ink
   outline and no card around it. It stays at 720px or less, because the clip
   and screenshots are 1440px wide and look soft any larger. The browser's
   player bar waits for the first play, so the poster stays clean.
 - **Agent scene.** Three threads in one ink draw all four steps: a tangle, a
-  loop each, handwriting, then a braid that flows into one heavy line and winds
-  up on the sun, the answer to the tangle. That coil stays one line with wide
-  gaps: three thin threads looked messy, and a tick looked like a stock icon.
+  loop each, handwriting, then one thin line. The threads join it in turn, as
+  branches do, and after each join it makes a larger loop. The last one goes
+  round the sun, the answer to the tangle. A braid that grew into one heavy line
+  broke the flow, the spiral it wound up in matched nothing before it, and a tick
+  looked like a stock icon.
   One flat sun moves behind them from left to right. Terminal windows with cards
   and taped briefs stood here before and were too much, so no boxes, no outlines
   and no second ink. The section holds still while its steps go by in giant
   type. It states the process and tells no story. Text always sits on a thread:
   the sentence on the loose ends of the tangle, the branch names, the parts of a
-  brief, and at the end the two links, where the thread grows heavier as their
+  brief, and at the end the two links, with the thread as their
   underline. Phones have no room for that last one, so the links keep a line of
   their own, and the ball sits at the right with its threads turning back under
   it. The line is a pen stroke, heavy on the way down and light on the way up.
   It is a canvas because SVG paths took half as long again per frame, and a
-  canvas can cut a thread where another lies on it. Each drawing is the same
+  canvas can cut a thread where another lies on it. Small loops stay uncut, or
+  they look like hooks. Each drawing is the same
   number of points, so any step turns into any other, also from halfway. Only
-  handwriting and coil do not blend, because that crumples the letters: their
-  loops shrink into the thread, then it twists and winds. The scroll only picks
+  handwriting and the joined line do not blend, because that crumples the
+  letters: their loops shrink into the thread, then it comes down and opens its
+  own. The scroll only picks
   the step, and the change then runs along the threads from the left and plays
   to its end. Nothing may cross the column or the padding. Without motion,
   or in a low window, the last drawing stands under all four steps.
@@ -158,7 +186,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   border, the phone and the notes carry their ink in the picture.
   Name and one plain sentence stand under it, because words on the picture got
   mixed up with the product. The project's question waits in its sheet.
-  Title and grid run as wide as the Greyfall card, three to a row from 1200px,
+  Title and grid run wider than the text, three to a row from 1200px,
   two from 768px and one on phones. With two to a row they looked too large.
   The plus is the one the staff passes use. Under the mouse a sheet of paper
   slides up and the product lifts off its folder.
@@ -185,8 +213,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
 - **Pastel backgrounds and darker ink.** Only the ink (`--cursor-tag`) is
-  used for text. The pastel (`--wash`) sits behind it. Tools, degrees and
-  project folders sit directly on graph paper. With reduced motion or without
+  used for text. The pastel (`--wash`) sits behind it. Tools, degrees, jobs
+  and projects sit on white. With reduced motion or without
   scroll timelines, the colours stay in place and the ruler is already full.
   Neutrals are black, #222, #666 and white. This is the palette system; do
   not add hues outside it.
@@ -196,7 +224,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 - **Flat fills only.** No glows, no radial gradients, no blur. Depth comes
   from the hard offset shadow.
 - **Motion has a job or it goes.** On every homepage load, the computer
-  is built on graph paper from its blue outline: stand, circuit board, picture
+  is built from its blue outline: stand, circuit board, picture
   tube, case, front, then the mouse plugs in and the screen warms up. It types
   “Hello, World!” and settles into the hero. Each part makes one eased move and
   the next starts before it lands, because stops and knocks looked clunky. A
@@ -204,8 +232,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   The page's own setup stalls the browser, so until it has loaded (or for
   1.9s) only the plan is drawn. Then the parts and counter ease up to speed.
   The percentage tracks the boot sequence, not downloaded bytes.
-  Titles rise word by word and get one emphasis pass, papers land at a slant
-  and settle straight, leads ink in as you read them, and the gallery
+  Titles rise word by word, then their key word takes its ink. Papers land at a
+  slant and settle straight, leads ink in as you read them, and the gallery
   advances with a pause button. Nothing loops in the background. Everything
   checks `prefers-reduced-motion`; without motion the agent steps are all open
   at once.

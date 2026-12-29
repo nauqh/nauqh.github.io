@@ -9,7 +9,7 @@
 	/* Shared height for the nav controls, so the logo and the menu button always
 	   line up as a pair rather than drifting apart per breakpoint. */
 	--nav-control-height: 2.75rem;
-	/* The header and its menu reach as far out as the Greyfall card. */
+	/* The header, project folders and contribution drawing share an outer edge. */
 	--nav-edge: clamp(1.25rem, 5vw, 4rem);
 	--first-hue: 250;
 	--sat: 66%;
@@ -25,14 +25,8 @@
 	--body-color: #ffffff;
 	/* Corner radius for the rounded "sheet" edges between sections. */
 	--sheet-radius: clamp(2rem, 6vw, 6rem);
-	/* Inset colour cards: the white margin around them, and their corners. */
-	--card-gutter: clamp(0.75rem, 2.5vw, 2rem);
 	--card-radius: clamp(1.5rem, 4vw, 4rem);
 	--container-color: #f4f4f4;
-	/* The graph paper that the whole page is drawn on. */
-	--paper:
-		linear-gradient(#1d4ed80d 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-		linear-gradient(90deg, #1d4ed80d 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
 
 	/*========== Font and typography ==========*/
 	--body-font: "Poppins", sans-serif;
@@ -59,18 +53,20 @@
    The header and every section share one column, so their left edges line up. */
 :root:has(.home__data) {
 	font-size: clamp(100%, 60% + 1.64vw, 120%);
-	--content-width: min(70rem, 100vw - 2 * clamp(1.25rem, 5vw, 4rem));
-	--section-space: 6rem;
-	--section-title: clamp(2rem, 8vw, 2.75rem);
+	--content-width: min(70rem, 100vw - 2 * var(--nav-edge));
+	--section-space: clamp(6rem, 8vw, 8rem);
+	--section-title: clamp(2rem, 8.5vw, 3.25rem);
 }
 
 :root:has(.home__data) .section__title {
 	padding-inline: 0;
+	letter-spacing: -0.05em;
+	line-height: 1.15;
 }
 
 @media (width < 768px) {
 	:root:has(.home__data) {
-		--section-space: 4.5rem;
+		--section-space: 5rem;
 		/* Jumped-to titles land below the taller phone header. */
 		scroll-padding-top: 4.25rem;
 	}
@@ -227,16 +223,15 @@ img {
 }
 
 .main {
-	/* Keeps the margin of the last card inside. */
 	display: flow-root;
-	/* clip, not hidden: hidden makes .main a scroller and breaks the sticky project stack. */
+	/* Hidden would make .main a scroller and break the pinned agent scene. */
 	overflow: clip;
 	/* Lift the page content above the footer curtain so the dark contact panel
 	   stays hidden behind the sections and only slides up out from under the
 	   last one as you scroll to the end. */
 	position: relative;
 	z-index: 1;
-	background: var(--paper), var(--body-color);
+	background: var(--body-color);
 	/* Rounded bottom edge, so the page reads as a sheet lifting off the footer. */
 	border-radius: 0 0 var(--sheet-radius) var(--sheet-radius);
 }
@@ -251,91 +246,11 @@ img {
 	padding-block: 0;
 }
 
-/*=============== SECTION RHYTHM ===============*/
-/* The colours share one layer behind the ink, even when they cross a section boundary. */
-.main:has(> .home) > .section {
-	z-index: auto;
-}
-
-.section--card {
-	margin: var(--card-gutter);
-	border-radius: var(--card-radius);
-}
-
-.section--card::before {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	inset: 0;
-	border-radius: inherit;
-	background: var(--wash);
-	pointer-events: none;
-}
-
-/* On phones the cards reach both edges, so their text keeps the shared left edge. */
-@media (width < 768px) {
-	.section--card {
-		margin-inline: 0;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) {
-		.main:has(> .home) {
-			timeline-scope: --years;
-			--filled-at: 46svh;
-		}
-
-		.section--card {
-			view-timeline: --card;
-		}
-
-		/* A tall tablet already shows the top of the postcard at rest. */
-		.about.section--card {
-			view-timeline-inset: 0 calc(100svh - var(--hero-height, 100svh));
-		}
-
-		.section--card::before {
-			transform-origin: top left;
-			animation: spread-ink ease-in-out backwards, gather-ink ease-in-out forwards;
-			animation-timeline: --card;
-			animation-range: entry 5% entry 55%, exit 32% exit 85%;
-		}
-
-		/* The ruler finishes before its colour drops behind the passes. */
-		.experience::before {
-			animation-timeline: --years, --card;
-			animation-range: cover var(--filled-at) cover 86svh, exit 32% exit 85%;
-		}
-
-		/* The last wash runs to the edge of the paper as it lifts off the footer. */
-		.github.section {
-			--to-ink: translate(-5%, 0) scale(1.1, 1.2);
-		}
-
-		/* The button that starts the next colour must not slide away from it. */
-		.stack[data-reveal] {
-			transform: none;
-		}
-	}
-}
-
-@keyframes spread-ink {
-	from { transform: var(--from-ink); }
-}
-
-@keyframes gather-ink {
-	to {
-		transform: var(--to-ink);
-		background-color: var(--highlight, var(--wash));
-	}
-}
-
 /* A handwritten aside beside the section title it explains. */
 .side-note {
 	position: absolute;
 	top: calc(var(--section-space) + 1rem);
-	left: calc((100% - var(--content-width)) / 2 + 16rem);
+	left: calc((100% - var(--content-width)) / 2 + 18rem);
 	rotate: -3deg;
 	margin: 0;
 	font: 1.3rem/1.25 "Shantell Sans", "Segoe Print", cursive;
@@ -349,13 +264,11 @@ img {
 	}
 }
 
-/* The two colours meet under the sticker. */
 .seam-sticker {
 	position: absolute;
-	z-index: 5;
-	left: max(1.5rem, calc((100% - var(--content-width)) / 2 + 1rem));
-	bottom: 0;
-	translate: 0 calc(50% + var(--card-gutter) / 2);
+	left: calc((100% - var(--content-width)) / 2);
+	top: 0;
+	translate: 0 -60%;
 	rotate: -4deg;
 	margin: 0;
 	padding: 0.45rem 1rem;
@@ -384,24 +297,19 @@ img {
 .about.section {
 	--cursor-tag: #047857;
 	--wash: #c8f2dc;
-	--highlight: #7dd3fc;
 	--section-accent: #059669;
-	min-height: 100vh;
-	display: grid;
-	align-content: center;
-	padding-block: 4.5rem;
+	--post-gap: clamp(3rem, 8svh, 6rem);
+	padding-block: var(--post-gap) 0;
 }
 .skills.section {
 	--cursor-tag: #1d4ed8;
 	--section-accent: #3b82f6;
 }
-/* The scroll background outlives the pinned scene's four finite transitions. */
 .agents-paper {
-	position: relative;
 	--cursor-tag: #c2410c;
 	--wash: #ffe4cc;
-	--highlight: #f9a8d4;
 	--section-accent: #ea580c;
+	background: var(--wash);
 }
 .qualification.section {
 	--cursor-tag: #be185d;
@@ -410,7 +318,6 @@ img {
 }
 .experience.section {
 	--cursor-tag: #b45309;
-	--wash: #fff1b8;
 	--section-accent: #d97706;
 }
 .work.section {
@@ -438,26 +345,17 @@ img {
 }
 
 .section__title em {
-	font-style: normal;
 	font-weight: var(--font-semibold);
+	letter-spacing: -0.025em;
 }
 
 .section__title.is-visible em {
-	animation: titleEmphasis 0.5s ease-out 0.5s forwards;
+	color: var(--cursor-tag, var(--section-accent, var(--first-color)));
 }
 
-@keyframes titleEmphasis {
-	0% {
-		font-style: normal;
-		font-weight: var(--font-semibold);
-		color: inherit;
-		letter-spacing: normal;
-	}
-	100% {
-		font-style: italic;
-		font-weight: var(--font-semibold);
-		color: var(--cursor-tag, var(--section-accent, var(--first-color)));
-		letter-spacing: 0.03em;
+@media (prefers-reduced-motion: no-preference) {
+	.section__title em {
+		transition: color 0.45s ease-out 0.3s;
 	}
 }
 
@@ -630,10 +528,6 @@ img {
 }
 
 @media (width >= 768px) {
-	:root {
-		--nav-edge: var(--card-gutter);
-	}
-
 	.nav {
 		--nav-control-height: 2.75rem;
 	}
@@ -717,7 +611,7 @@ img {
 	flex-direction: column;
 	max-height: 100dvh;
 	border-radius: 0 0 var(--card-radius) var(--card-radius);
-	background: var(--paper), var(--body-color);
+	background: var(--body-color);
 	clip-path: inset(0 0 100% round 0 0 var(--card-radius) var(--card-radius));
 	pointer-events: none;
 }
@@ -1557,12 +1451,113 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== ABOUT ===============*/
-/* The card is a postcard: the message, then the stamp, the postmark and the address lines. */
 .about__layout {
 	--faded: #04785766;
+	--inset: clamp(2rem, 4.5vw, 5rem);
+	position: relative;
 	display: grid;
-	width: var(--content-width);
+	width: min(var(--content-width) + 2 * var(--inset), 100% - 2 * var(--nav-edge));
 	margin-inline: auto;
+	/* Short enough to read whole in one window. */
+	padding: clamp(2.6rem, 5svh, var(--inset)) var(--inset);
+	background: var(--wash);
+	border: 2px solid var(--title-color);
+	border-radius: 0.5rem;
+	box-shadow: 7px 7px var(--title-color);
+}
+
+/* 0 to 1 along the string. The plane and the string's end both read it, so they cannot part. */
+@property --flown {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.flight {
+	--plane: 1.3;
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: visible;
+	fill: none;
+	stroke: #111;
+	stroke-width: 0.18rem;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+/* Without motion the hero stays clean, and only the postcard is tied to what follows it. */
+.flight + .flight {
+	--flown: 1;
+}
+
+.flight__string {
+	stroke-dasharray: 1;
+	stroke-dashoffset: calc(1 - var(--flown));
+}
+
+/* It grows out of the last letter, and folds away as the paper opens. */
+.flight__plane {
+	stroke-width: 2;
+	offset-distance: calc(var(--flown) * 100%);
+	transform: scale(calc(var(--plane) * min(1, var(--flown) * 8, (1 - var(--flown)) * 12)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.main {
+			timeline-scope: --paper;
+		}
+
+		.stack__item:first-child > .stack__art {
+			view-timeline: --paper;
+		}
+
+		.flight {
+			animation: fly linear both;
+			animation-timeline: --post;
+			animation-range: entry 0% entry 62%;
+		}
+
+		.flight + .flight {
+			animation-timeline: --paper;
+			animation-range: cover -22svh cover 25svh;
+		}
+
+		.art-sheet {
+			transform-origin: 187.7px 19.8px;
+			animation: unfold linear both;
+			animation-timeline: --paper;
+			animation-range: cover 21svh cover 34svh;
+		}
+
+		.about.section {
+			view-timeline: --post;
+			view-timeline-inset: 0 calc(100svh - var(--hero-height, 100svh));
+		}
+
+		.about__layout {
+			transform-origin: 50% 15%;
+			animation: postcard-land cubic-bezier(0.25, 0.6, 0.25, 1) backwards;
+			animation-timeline: --post;
+			animation-range: entry 5% entry 85%;
+		}
+	}
+}
+
+@keyframes fly {
+	from { --flown: 0; }
+	to { --flown: 1; }
+}
+
+/* Drops open from the string, then spreads. */
+@keyframes unfold {
+	from { scale: 0.3 0; }
+	50% { scale: 0.3 1; }
+}
+
+@keyframes postcard-land {
+	from { transform: translate(6%, 3rem) rotate(-6deg) scale(0.88); }
 }
 
 .about__layout .section__title {
@@ -1669,8 +1664,15 @@ body:has(#loading-screen) .deck,
 @media (width < 768px) {
 	/* The stamp sits beside the title, so the message starts on the same screen. */
 	.about__layout {
+		--inset: var(--nav-edge);
 		--stamp: min(9.75rem, 40vw);
 		grid-template-columns: 1fr auto;
+		width: 100%;
+		padding-block: 3rem;
+		border: none;
+		border-radius: 0;
+		box-shadow: none;
+		animation: none;
 		row-gap: 1.75rem;
 	}
 
@@ -1679,6 +1681,11 @@ body:has(#loading-screen) .deck,
 		align-self: end;
 		text-align: left;
 		line-height: 1.1;
+	}
+
+	.flight {
+		--plane: 0.7;
+		stroke-width: 2;
 	}
 
 	.about__back {
@@ -1901,7 +1908,7 @@ body:has(#loading-screen) .deck,
 .degrees {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+	gap: 0 clamp(1.5rem, 4vw, 4rem);
 	list-style: none;
 	line-height: 1.6;
 }
@@ -1910,6 +1917,18 @@ body:has(#loading-screen) .deck,
 	display: grid;
 	align-content: start;
 	justify-items: start;
+}
+
+/* The same line of every degree shares a row, so the two cards stand level. */
+@media (width >= 768px) {
+	.degrees li {
+		grid-row: span 6;
+		grid-template-rows: subgrid;
+	}
+
+	.degrees p:last-child {
+		grid-row: span 2;
+	}
 }
 
 .degrees__art {
@@ -1942,55 +1961,86 @@ body:has(#loading-screen) .deck,
 	font-size: var(--small-font-size);
 }
 
-/* A sticky note under its degree. Everything on it is in em, so it scales as one. */
+/* A project under its degree, drawn from what it really holds: its own numbers, its own five topics. */
 .note {
 	position: relative;
-	width: 12em;
-	aspect-ratio: 3 / 2;
-	margin: 1.5em 0 0 0.25em;
-	font: 1.2rem/1.25 "Shantell Sans", "Segoe Print", cursive;
+	display: block;
+	justify-self: stretch;
+	max-width: 27rem;
+	margin: 1.25rem 7px 7px 0;
+	padding-bottom: 0.7rem;
 	color: var(--title-color);
-	rotate: var(--tilt);
+	background: white;
+	border: 3px solid;
+	border-radius: 1rem;
+	box-shadow: 7px 7px var(--title-color);
+	line-height: 1.3;
+	overflow: clip;
 }
 
-/* Its shadow stays on the page when the note lifts. */
-.note::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: var(--title-color);
-	clip-path: polygon(0 0, 100% 0, 99.5% 96%, 66% 100%, 1% 100%);
-	translate: 5px 5px;
+.note__art {
+	--fill: white;
+	display: block;
+	width: 100%;
+	margin-bottom: 0.65rem;
+	background: #f9a8d4;
+	border-bottom: 3px solid;
+	fill: var(--fill);
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
-/* The tape. */
-.note::after {
-	content: "";
-	position: absolute;
-	top: -0.55em;
-	left: 4.25em;
-	width: 3.5em;
-	height: 1.1em;
-	background: #fffc;
-	clip-path: polygon(0 0, 3% 17%, 0 33%, 3% 50%, 0 67%, 3% 83%, 0 100%, 100% 100%, 97% 83%, 100% 67%, 97% 50%, 100% 33%, 97% 17%, 100% 0);
-	rotate: -2deg;
+.note__art text {
+	fill: currentColor;
+	stroke: none;
+	font: 20px "Shantell Sans", "Segoe Print", cursive;
+	text-anchor: middle;
 }
 
-.note__paper {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	align-items: end;
-	padding: 0 0 0.85em 0.8em;
-	white-space: nowrap;
-	transform-origin: top;
-	isolation: isolate;
+.note__art .note__end {
+	text-anchor: end;
 }
 
-.note svg {
+/* The one that matters is yellow, as on the GitHub year. */
+.note__art :is(.note__peak, .note__label, .note__home) {
+	--fill: #fcd34d;
+	fill: var(--fill);
+}
+
+.note__route {
+	fill: none;
+	stroke-width: 4;
+	stroke-dasharray: 0.5 9;
+}
+
+.note__stop path {
+	fill: none;
+}
+
+.note__name,
+.note__what {
+	display: block;
+	padding-inline: 1rem 3rem;
+}
+
+.note__name {
+	font-size: 1.1rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+}
+
+.note__what {
+	font-family: "Shantell Sans", "Segoe Print", cursive;
+	color: var(--cursor-tag);
+}
+
+.note__arrow {
 	position: absolute;
-	inset: 0;
-	z-index: -1;
+	right: 1rem;
+	bottom: 1.25rem;
+	width: 1.4rem;
 	fill: none;
 	stroke: currentColor;
 	stroke-width: 2.4;
@@ -1998,24 +2048,23 @@ body:has(#loading-screen) .deck,
 	stroke-linejoin: round;
 }
 
-.note :is(.note__sheet, .note__bank) {
-	fill: var(--paint);
-}
+@media (768px <= width < 1000px) {
+	.note__name,
+	.note__what {
+		padding-inline: 0.85rem 2.1rem;
+	}
 
-.note__ink {
-	fill: currentColor;
-}
+	.note__name {
+		font-size: 1rem;
+	}
 
-/* A pen stroke under the words that matter. */
-.note b {
-	padding-bottom: 0.1em;
-	font-weight: inherit;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C70 3 150 4 297 7' fill='none' stroke='%23be185d' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 0.3em no-repeat;
-}
+	.note__art text {
+		font-size: 26px;
+	}
 
-@media (768px <= width < 1200px) {
-	.note {
-		font-size: 1.05rem;
+	.note__arrow {
+		right: 0.75rem;
+		width: 1.2rem;
 	}
 }
 
@@ -2023,6 +2072,7 @@ body:has(#loading-screen) .deck,
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) {
 		.ruler {
+			--filled-at: 46svh;
 			view-timeline: --years;
 			--step: calc((var(--filled-at) - 8svh) / var(--tracks));
 		}
@@ -2055,96 +2105,75 @@ body:has(#loading-screen) .deck,
 	from { background-size: 0% 100%; }
 }
 
-/* A note lands with its top edge, the tape is pressed on, then the rest falls flat. */
+/* The decades rise in order, and the route is walked stop by stop. */
 @media (prefers-reduced-motion: no-preference) {
-	.note[data-play] {
-		--wait: calc(var(--i) * 0.35s);
-		animation: note-stick 0.6s var(--wait) backwards var(--play, running);
+	.note {
+		transition: translate 0.25s ease-out, box-shadow 0.25s ease-out;
 	}
 
-	.note[data-play]::before {
-		transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: note-shadow 1.1s var(--wait) backwards var(--play, running);
+	.note[data-play] .note__bars path {
+		transform-origin: 50% 170px;
+		animation: note-rise 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--i) * 0.06s) backwards var(--play, running);
 	}
 
-	.note[data-play] .note__paper {
-		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-		animation: note-settle 1.1s var(--wait) backwards var(--play, running);
+	.note[data-play] text {
+		animation: note-appear 0.3s 0.95s backwards var(--play, running);
 	}
 
-	.note[data-play]::after {
-		animation: note-tape 0.2s cubic-bezier(0.4, 0, 0.9, 0.6) calc(var(--wait) + 0.36s) backwards var(--play, running);
+	.note__record {
+		transform-origin: 70px 58px;
+		transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.note:is(:hover, :focus-visible) .note__record {
+		rotate: 180deg;
+	}
+
+	.note__home {
+		transition: scale 0.25s ease-out;
+	}
+
+	.note:is(:hover, :focus-visible) .note__home {
+		scale: 1.1;
+	}
+
+	.note[data-play] .note__route {
+		animation: note-walk 1.1s linear backwards var(--play, running);
+	}
+
+	.note[data-play] .note__stop {
+		animation: note-pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.1s + var(--i) * 0.22s) backwards var(--play, running);
+	}
+
+	.note__arrow {
+		transition: translate 0.25s ease-out;
+	}
+
+	.note:is(:hover, :focus-visible) .note__arrow {
+		translate: 0.2rem 0;
 	}
 }
 
-.note:is(:hover, :focus-visible)::before {
-	translate: 7px 12px;
+.note:is(:hover, :focus-visible) {
+	translate: -3px -3px;
+	box-shadow: 10px 10px var(--title-color);
 }
 
-.note:is(:hover, :focus-visible) .note__paper {
-	transform: perspective(30em) rotateX(16deg);
+@keyframes note-rise {
+	from { scale: 1 0; }
 }
 
-@keyframes note-stick {
-	from {
-		opacity: 0;
-		translate: 2.5em -5em;
-		rotate: 12deg;
-		scale: 1.35;
-		animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.45);
-	}
-	20% {
-		opacity: 1;
-	}
-	62% {
-		translate: none;
-		rotate: var(--tilt);
-		scale: 0.97;
-		animation-timing-function: ease-out;
-	}
+@keyframes note-appear {
+	from { opacity: 0; }
 }
 
-@keyframes note-tape {
-	from {
-		opacity: 0;
-		translate: 0 -1.5em;
-		scale: 1.5;
-	}
+@keyframes note-walk {
+	from { clip-path: inset(-10px 100% -10px -10px); }
+	to { clip-path: inset(-10px); }
 }
 
-@keyframes note-shadow {
-	from {
-		opacity: 0.15;
-		translate: 1.5em 3em;
-	}
-	26% {
-		opacity: 0.15;
-	}
-	34% {
-		opacity: 1;
-		translate: 8px 16px;
-	}
-	50% {
-		translate: 8px 16px;
-	}
-	68%, to {
-		translate: 5px 5px;
-	}
-}
-
-@keyframes note-settle {
-	from, 50% {
-		transform: perspective(30em) rotateX(34deg);
-		animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-	}
-	68% {
-		transform: perspective(30em) rotateX(0deg);
-		animation-timing-function: ease-out;
-	}
-	82% {
-		transform: perspective(30em) rotateX(9deg);
-		animation-timing-function: ease-in;
-	}
+@keyframes note-pop {
+	from { scale: 0; }
 }
 
 @media (width < 768px) {
@@ -2296,15 +2325,62 @@ body:has(#loading-screen) .deck,
 }
 
 /*=============== WORK ===============*/
+/* The heading sits on the first file tab. */
+.work.section {
+	--tab-height: calc(4rem + 1.15 * var(--section-title));
+	padding-top: 2.5rem;
+	scroll-margin-top: calc(var(--section-space) - 2.5rem);
+	background: linear-gradient(#c6f1ec 0 0) top / 100% var(--tab-height) no-repeat;
+}
+
+.work::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0 auto auto 0;
+	width: min(100%, (100% - var(--content-width)) / 2 + 9.5 * var(--section-title));
+	height: calc(var(--tab-height) + 1px);
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0H390Q435 0 435 45V75Q435 120 480 120H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
 .work .section__title {
 	width: var(--content-width);
+	text-align: left;
 }
 
 .projects-grid {
 	display: grid;
 	gap: 3.2rem 2.2rem;
 	width: var(--content-width);
-	margin: 3rem auto 0;
+	margin: 4rem auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.work.section {
+			view-timeline: --files;
+		}
+
+		.work::before {
+			transform-origin: bottom;
+			animation: file-tab cubic-bezier(0.22, 0.7, 0.24, 1) backwards;
+			animation-timeline: --files;
+			animation-range: cover 0svh cover 38svh;
+		}
+	}
+
+	@media (768px <= width < 1200px) {
+		.project-card:nth-child(even) { transition-delay: 90ms; }
+	}
+
+	@media (width >= 1200px) {
+		.project-card:nth-child(3n + 2) { transition-delay: 90ms; }
+		.project-card:nth-child(3n) { transition-delay: 180ms; }
+	}
+}
+
+@keyframes file-tab {
+	from { scale: 1 0; }
 }
 
 /* Every project is the folder it is kept in, with its kind written on the tab. */
@@ -2414,9 +2490,8 @@ body:has(#loading-screen) .deck,
 }
 
 @media (width >= 768px) {
-	/* As wide as the Greyfall card. */
 	.work {
-		--content-width: calc(100% - 2 * var(--card-gutter));
+		--content-width: min(82rem, 100% - 2 * var(--nav-edge));
 	}
 
 	.projects-grid {
@@ -3747,6 +3822,7 @@ body:has(#loading-screen) .deck,
 /*=============== EXPERIENCE SECTION ===============*/
 .experience.section {
 	overflow-x: clip;
+	padding-bottom: 3.5rem;
 }
 
 .experience .section__title,
@@ -3781,7 +3857,32 @@ body:has(#loading-screen) .deck,
 	height: 0.7rem;
 	border: 3px solid var(--title-color);
 	border-radius: 1rem;
-	background: white;
+	background: #fcd34d;
+}
+
+/* The last stroke of the ruler becomes the rail before the passes drop. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.roles {
+			view-timeline: --rail;
+		}
+
+		.roles::before {
+			transform-origin: left;
+			animation: extend-rail cubic-bezier(0.4, 0, 0.2, 1) backwards;
+			animation-timeline: --rail;
+			animation-range: cover 0svh cover 32svh;
+		}
+
+		/* It holds once the passes hang from it, whichever way the page scrolls. */
+		.roles:has(> [data-play="on"])::before {
+			animation: none;
+		}
+	}
+}
+
+@keyframes extend-rail {
+	from { scale: 0 1; }
 }
 
 /* Cut at the top, so a pass drops out from under what it hangs on: the rail, or the pass above. */
@@ -4224,10 +4325,122 @@ body:has(#loading-screen) .deck,
 .building.section {
 	--cursor-tag: #0f766e;
 	--wash: #c6f1ec;
-	--highlight: #7dd3fc;
+	--gap: clamp(2rem, 4vw, 3.5rem);
+	/* The island is as wide as the game's picture under it and stands across the section's edge. */
+	--coast: min(100vw, (var(--content-width) - var(--gap)) * 2 / 3);
+	--coast-height: calc(var(--coast) * 789 / 1557);
+	margin-top: calc(var(--coast-height) * 0.56);
+	/* The menu lands with the whole island under the header. */
+	scroll-margin-top: calc(var(--coast-height) * 0.56 + 1.6 * var(--header-height));
+	padding-top: calc(var(--coast-height) * 0.44 + clamp(3rem, 4vw, 5rem));
+	background: var(--wash);
 	--section-accent: #0d9488;
 	/* darker teal for small text on white so accordant labels hold 4.5:1 */
 	--building-accent-ink: #0f766e;
+}
+
+.coast {
+	position: absolute;
+	z-index: -1;
+	top: calc(var(--coast-height) * -0.56);
+	right: calc((100% - var(--content-width)) / 2);
+	width: var(--coast);
+	height: var(--coast-height);
+	pointer-events: none;
+}
+
+.coast :is(div, img) {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+}
+
+.coast i {
+	position: absolute;
+	left: 68.36%;
+	top: 73.76%;
+	width: 5.97%;
+	aspect-ratio: 93 / 91;
+	background: url(../img/greyfall-warrior.webp) 100% 0 / 700% 100%;
+}
+
+.coast .coast__fire {
+	left: 75.05%;
+	top: 78%;
+	width: 3.4%;
+	aspect-ratio: 75 / 101;
+	background-image: url(../img/greyfall-fire.webp);
+	background-position-x: 0;
+	transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.coast {
+			view-timeline: --landfall;
+		}
+
+		/* Each height comes up by one tile, as the game builds them. */
+		.coast__lift {
+			animation: raise-land ease-in-out backwards;
+			animation-timeline: --landfall;
+			animation-range: cover 30svh cover 58svh;
+		}
+
+		.coast__lift .coast__lift {
+			animation-range: cover 48svh cover 76svh;
+		}
+
+		/* He runs only while the page moves, and turns round when it scrolls back up. */
+		.coast__walk {
+			animation: walk-ashore linear backwards;
+			animation-timeline: --landfall;
+			animation-range: cover 54svh cover 100svh;
+		}
+
+		.coast__hero {
+			animation: stride steps(6) 6 backwards;
+			animation-timeline: --landfall;
+			animation-range: cover 54svh cover 100svh;
+		}
+
+		body:not(:has(.header--hidden)) .coast__hero {
+			--facing: -1;
+		}
+
+		.coast__fire {
+			animation: kindle ease-out backwards, flicker steps(7, jump-none) 6 backwards;
+			animation-timeline: --landfall;
+			animation-range: cover 97svh cover 105svh, cover 97svh cover 150svh;
+		}
+	}
+}
+
+@keyframes raise-land {
+	from { transform: translateY(8.11%); }
+}
+
+/* From the inlet, round the foot of the cliff, to the bonfire. */
+@keyframes walk-ashore {
+	from { translate: -45.22% -21.09%; }
+	14.4% { translate: -38.23% -21.5%; }
+	26.1% { translate: -33.71% -14.6%; }
+	41.6% { translate: -27.54% -6.08%; }
+	54.3% { translate: -22.2% 0; }
+}
+
+@keyframes stride {
+	from { background-position-x: 0; }
+	from, 99% { scale: var(--facing, 1) 1; }
+}
+
+@keyframes kindle {
+	from { scale: 0; }
+	60% { scale: 1.2; }
+}
+
+@keyframes flicker {
+	to { background-position-x: 100%; }
 }
 
 /* Keeps the picture at 720px or less: its files are 1440px wide and look soft any larger. */
@@ -4235,7 +4448,7 @@ body:has(#loading-screen) .deck,
 	display: grid;
 	grid-template-columns: 1fr 2fr;
 	align-items: center;
-	gap: clamp(2rem, 4vw, 3.5rem);
+	gap: var(--gap);
 }
 
 .building__mount {
@@ -4605,6 +4818,21 @@ body:has(#loading-screen) .deck,
 }
 
 @media screen and (width < 992px) {
+	.building.section {
+		--coast: min(100vw, var(--content-width) + 2.5rem);
+		padding-top: calc(var(--coast-height) * 0.44 + 4.5rem);
+	}
+
+	.coast {
+		right: calc((100% - var(--coast)) / 2);
+	}
+
+	/* The island fills the edge here, so the sticker hangs under it. */
+	.building .seam-sticker {
+		top: calc(var(--coast-height) * 0.44);
+		translate: 0;
+	}
+
 	.building__card {
 		grid-template-columns: 1fr;
 	}
@@ -4751,7 +4979,7 @@ body:has(#loading-screen) .deck,
 		--giant: min(8.8vw, 17svh, 9rem);
 		--tall: max(20rem, 36svh);
 		height: 285svh;
-		padding-top: 0;
+		padding-block: 0;
 	}
 
 	.is-live .agents__stage {
@@ -4762,6 +4990,28 @@ body:has(#loading-screen) .deck,
 		gap: 1.2rem 2rem;
 		height: 100svh;
 		padding-block: 3.5rem 1rem;
+	}
+
+	@supports (animation-timeline: view()) {
+		.agents-paper:has(.is-live) {
+			position: relative;
+			z-index: 1;
+			background: transparent;
+			view-timeline: --scene;
+		}
+
+		/* Only the colour is cut. The threads and their links stay on the page. */
+		.is-live .agents__stage::before {
+			content: "";
+			position: absolute;
+			inset: -50svh calc(50% - 50vw);
+			z-index: -1;
+			background: var(--wash);
+			pointer-events: none;
+			animation: sunrise ease-in-out backwards, sunset ease-in-out forwards;
+			animation-timeline: --scene;
+			animation-range: entry 35% entry 100%, exit 0% exit 65%;
+		}
 	}
 
 	@media (width < 1024px) {
@@ -4883,6 +5133,16 @@ body:has(#loading-screen) .deck,
 		opacity: 1;
 		transition: opacity 0.4s 1.2s;
 	}
+}
+
+@keyframes sunrise {
+	from { clip-path: circle(0 at var(--sunrise)); }
+	to { clip-path: circle(110vmax at var(--sunrise)); }
+}
+
+@keyframes sunset {
+	from { clip-path: circle(110vmax at var(--sunset)); }
+	to { clip-path: circle(0 at var(--sunset)); }
 }
 
 @media (width < 1024px) {
@@ -5026,11 +5286,52 @@ body:has(#loading-screen) .deck,
 	--cursor-tag: #6d28d9;
 	--wash: #e6e0ff;
 	--section-accent: #8b5cf6;
+	--edge: max(7vw, 3.5rem);
+	margin-top: calc(var(--edge) * 0.4);
+	background: var(--wash);
+}
+
+/* The section's top edge is the year in weeks, each as tall as its count. */
+.github__edge {
+	position: absolute;
+	inset: auto 0 calc(100% - 1px);
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	align-items: end;
+	height: var(--edge);
+	pointer-events: none;
+}
+
+.github__edge i {
+	height: calc(var(--n) * 100%);
+	/* Neighbours overlap, so no seam shows between them. */
+	margin-right: -1px;
+	background: var(--wash);
+	transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.github.section {
+			view-timeline: --skyline;
+		}
+
+		.github__edge i {
+			animation: raise-week cubic-bezier(0.3, 0.9, 0.4, 1) backwards;
+			animation-timeline: --skyline;
+			animation-range: entry calc(5% + var(--i) * 0.6%) entry calc(30% + var(--i) * 0.6%);
+		}
+	}
+}
+
+@keyframes raise-week {
+	from { scale: 1 0; }
 }
 
 .github__body {
 	--depth: 0%;
-	width: min(82rem, 100% - 2 * var(--card-gutter));
+	width: min(82rem, 100% - 2 * var(--nav-edge));
 	margin-inline: auto;
 }
 

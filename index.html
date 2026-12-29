@@ -311,7 +311,16 @@
         </script>
 
         <!--=============== ABOUT ===============-->
-        <section class="about section section--card" id="about" data-header-color="#FFFFFF" data-header-accent="#059669">
+        <section class="about section" id="about" data-header-color="#FFFFFF" data-header-accent="#059669">
+            <!-- One string runs from "Systems", behind the postcard, to the paper in the first tool drawing. main.js plots both halves. -->
+            <svg class="flight" width="1" height="1" aria-hidden="true">
+                <path class="flight__string" pathLength="1"/>
+                <g class="flight__plane"><path fill="white" d="M24 0L-17 -16L-10 0L-17 16Z"/><path fill="#5eead4" d="M24 0L-10 0L-15 8Z"/></g>
+            </svg>
+            <svg class="flight" width="1" height="1" aria-hidden="true">
+                <path class="flight__string" pathLength="1"/>
+                <g class="flight__plane"><path fill="white" d="M24 0L-17 -16L-10 0L-17 16Z"/><path fill="#5eead4" d="M24 0L-10 0L-15 8Z"/></g>
+            </svg>
             <div class="about__layout">
                 <h2 class="section__title">about <em>me</em></h2>
                 <div class="about__content">
@@ -374,12 +383,12 @@
                             <path fill="#d4e5ff" d="M52 38h100v142H52z"/>
                             <path d="M68 62h50M68 78h66M68 94h66"/>
                         </g>
-                        <g transform="rotate(5 186 108)">
+                        <g class="art-sheet"><g transform="rotate(5 186 108)">
                             <path fill="#111" d="M127 26h118v166H127z"/>
                             <path d="M121 20h118v166H121z"/>
                             <path class="art-mark" pathLength="1" stroke="#fcd34d" stroke-width="15" stroke-linecap="butt" d="M136 104h88"/>
                             <path d="M138 44h52M138 64h84M138 84h84M138 104h84M138 124h84M138 144h84M138 164h48"/>
-                        </g>
+                        </g></g>
                         <g class="art-lens">
                             <path stroke-width="15" d="m250 146 36 40"/>
                             <circle cx="222" cy="114" r="42" fill="#7dd3fc"/>
@@ -541,7 +550,7 @@
         </section>
 
         <!--=============== AGENTS ===============-->
-        <div class="agents-paper section--card">
+        <div class="agents-paper">
             <section class="agents section" id="agents" data-header-color="#FFFFFF" data-header-accent="#EA580C">
                 <div class="agents__stage">
                     <h2 class="section__title">how I run agent <em>teams</em></h2>
@@ -621,11 +630,15 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2021-03">Mar 2021</time> - <time datetime="2024-06">Jun 2024</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in software development.</p>
-                        <a href="visualisation.html" class="note" style="--paint: #fcd34d; --tilt: -2.5deg; --i: 0">
-                            <span class="note__paper">
-                                <svg viewBox="0 0 300 200" aria-hidden="true"><path class="note__sheet" d="M1 1H299Q301 100 297 190Q200 202 4 199Q0 100 1 1Z" /><path stroke-width="1" opacity="0.45" d="M2 34H298M2 45H298M2 56H298M2 67H298M2 78H298" /><path d="M34 64c-6 1 -9 -7 -3 -11c9 -5 17 3 15 12c-2 10 -17 12 -23 3c-6 -10 1 -19 9 -27c7 -7 10 -17 5 -23c-6 -1 -9 8 -8 16l7 48c1 9 -9 11 -12 4" /><path class="note__ink" d="M77.4 80.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM90.3 76v-30" /><path class="note__ink" d="M113.4 69.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM126.3 65v-30" /><path class="note__ink" d="M149.4 74.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM162.3 70.5v-30" /><path class="note__ink" d="M185.4 58.4a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM198.3 54v-30" /><path class="note__ink" d="M221.4 52.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM234.3 48.5v-30" /><path class="note__ink" d="M257.4 41.9a7 5.2 -22 1 1 13.2 -5.2a7 5.2 -22 1 1 -13.2 5.2zM270.3 37.5v-30" /><path stroke-width="5" stroke-linecap="butt" d="M89.3 47.2L127.3 35.8M161.3 41.7L199.3 24.8M233.3 19.7L271.3 8.3" /></svg>
-                                <span>see a century <br>of <b>music, charted</b></span>
-                            </span>
+                        <a href="visualisation.html" class="note">
+                            <svg class="note__art" viewBox="0 0 400 170" aria-hidden="true">
+                                <g class="note__record"><circle cx="70" cy="58" r="43" fill="#111"/><path fill="none" stroke="#fff" stroke-width="1.5" opacity="0.6" d="M36 58a34 34 0 0 1 34-34M104 58a34 34 0 0 1-34 34M45 58a25 25 0 0 1 25-25M95 58a25 25 0 0 1-25 25"/><circle class="note__label" cx="70" cy="58" r="15"/><circle cx="70" cy="58" r="2" fill="#111"/></g>
+                                <g class="note__bars"><path style="--i: 0" d="M29.0 172v-4.7h24V172"/><path style="--i: 1" d="M60.4 172v-10.0h24V172"/><path style="--i: 2" d="M91.8 172v-12.2h24V172"/><path style="--i: 3" d="M123.2 172v-22.3h24V172"/><path style="--i: 4" d="M154.6 172v-33.3h24V172"/><path style="--i: 5" d="M186.0 172v-46.3h24V172"/><path style="--i: 6" d="M217.4 172v-63.2h24V172"/><path style="--i: 7" d="M248.8 172v-93.9h24V172"/><path style="--i: 8" d="M280.2 172v-105.5h24V172"/><path style="--i: 9" class="note__peak" d="M311.6 172v-120.0h24V172"/><path style="--i: 10" d="M343.0 172v-59.7h24V172"/></g>
+                                <text x="41" y="157">85</text><text class="note__end" x="367" y="36">3,731 genres</text>
+                            </svg>
+                            <span class="note__name">A century of music</span>
+                            <span class="note__what">charted by decade</span>
+                            <svg class="note__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
                         </a>
                     </li>
                     <li style="--from: 46; --months: 24">
@@ -646,11 +659,14 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2024-07">Jul 2024</time> - <time datetime="2026-06">Jun 2026</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in applied data analysis.</p>
-                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener" class="note" style="--paint: #5eead4; --tilt: 2deg; --i: 1">
-                            <span class="note__paper">
-                                <svg viewBox="0 0 300 200" aria-hidden="true"><path class="note__sheet" d="M1 1H299Q301 100 297 190Q200 202 4 199Q0 100 1 1Z" /><clipPath id="note-map"><path d="M2.3 2.3H297.8L295.8 189Q200 200 5.2 197.8Q1.4 100 2.3 2.3Z" /></clipPath><g clip-path="url(#note-map)"><path stroke="#fff" stroke-width="5" d="M-6 44L170 8M-6 72L230 23M10 96L306 34M40 118L306 62M34 -6L60 118M84 -6L112 118M134 -6L163 118M186 -6L214 112M238 -6L262 104" /><path class="note__bank" stroke="#7dd3fc" stroke-width="13" d="M-10 107C50 84 90 112 146 100S230 78 310 98V220H-10Z" /></g><path stroke-dasharray="1 7" d="M59 79L48 61L144 41L152 60L217 47" /><circle class="note__ink" cx="59" cy="79" r="4" /><path fill="#f9a8d4" d="M222 58C208 42 202 34 202 25a20 20 0 0 1 40 0c0 9 -6 17 -20 33z" /><circle fill="#fff" cx="222" cy="25" r="6.5" /></svg>
-                                <span>see <b>Minuri</b>, <br>my team’s capstone</span>
-                            </span>
+                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener" class="note">
+                            <svg class="note__art" viewBox="0 0 400 170" aria-hidden="true">
+                                <path class="note__route" d="M-6 126C16 126 24 114 46 114S92 54 122 54 166 116 198 116 238 54 270 54 316 96 346 96"/>
+                                <g style="--i: 0" transform="translate(46 114)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><circle r="12" fill="none"/><path fill="#111" stroke-width="2" d="M5-6 2 2-5 6-2-2Z"/></g></g><g style="--i: 1" transform="translate(122 54)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><path d="M-13 1H13C13 8 7 12 0 12S-13 8-13 1ZM-5-5c-3-3 2-4 0-7M4-5c-3-3 2-4 0-7"/></g></g><g style="--i: 2" transform="translate(198 116)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><circle cx="-4" cy="-6" r="4.6"/><path d="M-13 11C-13 1 5 1 5 11M6-10a4.6 4.6 0 0 1 0 8M9 2c3 1 5 4 5 9"/></g></g><g style="--i: 3" transform="translate(270 54)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><path d="M0 11C-9 5-13 0-13-5a6.6 6.6 0 0 1 13-2 6.6 6.6 0 0 1 13 2C13 0 9 5 0 11Z"/></g></g><g style="--i: 4" transform="translate(346 96)"><g class="note__stop note__home"><circle cx="3" cy="3" r="35" fill="#111"/><circle r="35"/><path d="M-17 0 0-16 17 0M-11-5V14H11V-5M-3.5 14V4H3.5V14"/></g></g>
+                            </svg>
+                            <span class="note__name">Minuri</span>
+                            <span class="note__what">my team’s capstone</span>
+                            <svg class="note__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
                         </a>
                     </li>
                 </ol>
@@ -682,7 +698,7 @@
         </section>
 
         <!--=============== EXPERIENCE ===============-->
-        <section class="experience section section--card" id="experience" data-header-color="#FFFFFF" data-header-accent="#D97706">
+        <section class="experience section" id="experience" data-header-color="#FFFFFF" data-header-accent="#D97706">
             <h2 class="section__title">where I've <em>worked</em></h2>
 
             <ul class="roles">
@@ -819,11 +835,29 @@
                     </div>
                 </li>
             </ul>
-            <p class="seam-sticker" aria-hidden="true">currently building</p>
         </section>
 
         <!--=============== BUILDING (NOW) ===============-->
-        <section class="building section section--card" id="building" data-header-color="#FFFFFF" data-header-accent="#0D9488">
+        <section class="building section" id="building" data-header-color="#FFFFFF" data-header-accent="#0D9488">
+            <!-- A Greyfall island in the game's own tiles, one picture per height and one of what stands on it. Each lift is clipped where its cliffs meet the ground. -->
+            <div class="coast" aria-hidden="true">
+                <img src="assets/img/greyfall-coast-1.webp" width="1557" height="789" alt="" loading="lazy">
+                <div style="clip-path: polygon(0% 0%, 0% 56.78%, 33.59% 56.78%, 33.59% 64.89%, 41.81% 64.89%, 41.81% 73%, 54.14% 73%, 54.14% 81.12%, 66.47% 81.12%, 66.47% 73%, 74.69% 73%, 74.69% 64.89%, 82.92% 64.89%, 82.92% 56.78%, 100% 56.78%, 100% 0%)">
+                    <div class="coast__lift">
+                        <img src="assets/img/greyfall-coast-2.webp" width="1557" height="789" alt="" loading="lazy">
+                        <div style="clip-path: polygon(0% 0%, 0% 48.67%, 58.25% 48.67%, 58.25% 56.78%, 70.58% 56.78%, 70.58% 48.67%, 74.69% 48.67%, 74.69% 40.56%, 100% 40.56%, 100% 0%)">
+                            <div class="coast__lift">
+                                <img src="assets/img/greyfall-coast-3.webp" width="1557" height="789" alt="" loading="lazy">
+                            </div>
+                        </div>
+                        <img src="assets/img/greyfall-coast-2-things.webp" width="1557" height="789" alt="" loading="lazy">
+                    </div>
+                </div>
+                <img src="assets/img/greyfall-coast-1-things.webp" width="1557" height="789" alt="" loading="lazy">
+                <div class="coast__walk"><i class="coast__hero"></i></div>
+                <i class="coast__fire"></i>
+            </div>
+            <p class="seam-sticker" aria-hidden="true">currently building</p>
             <div class="building__card container">
                 <div class="building__body">
                     <p class="building__genre">a souls-like action RPG</p>
@@ -1075,7 +1109,8 @@
         </section>
 
         <!--=============== GITHUB ===============-->
-        <section class="github section section--card" id="github" data-header-color="#FFFFFF" data-header-accent="#8B5CF6">
+        <section class="github section" id="github" data-header-color="#FFFFFF" data-header-accent="#8B5CF6">
+            <div class="github__edge" id="githubEdge" aria-hidden="true"></div>
             <div class="github__body">
                 <div class="github__head">
                     <h2 class="section__title">my work on <em>GitHub</em></h2>
