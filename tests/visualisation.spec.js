@@ -30,6 +30,8 @@ test("the thumb scrolls the story without reserving a track", async ({ page }) =
 	const thumb = page.getByRole("scrollbar", { name: "Page position" });
 	const { x, y, width, height } = await thumb.boundingBox();
 	const viewport = page.viewportSize();
+	expect(x + width).toBe(viewport.width);
+	await expect(thumb).toHaveCSS("border-right-width", "0px");
 	await expect(page.locator("html")).toHaveCSS("scrollbar-width", "none");
 	expect(await page.locator(".header").evaluate(el => el.getBoundingClientRect().right)).toBe(viewport.width);
 

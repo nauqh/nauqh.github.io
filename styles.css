@@ -45,17 +45,31 @@ body {
 		z-index: 3;
 		top: 0;
 		right: 0;
-		width: 10px;
+		width: 4px;
 		height: min(48px, 50vh);
-		border: 3px solid transparent;
-		border-radius: 1rem;
-		background: #8a8882 padding-box;
+		border-radius: 4px 0 0 4px;
+		background: #8a8882;
+		cursor: grab;
 		touch-action: none;
 		user-select: none;
+		transition: width 0.15s, background-color 0.15s;
 	}
 
-	.scroll-thumb:is(:hover, :active) {
+	/* Keep the grip wider than the visible thumb. */
+	.scroll-thumb::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 16px;
+	}
+
+	.scroll-thumb:is(:hover, :active, :focus-visible) {
+		width: 6px;
 		background-color: var(--quiet);
+	}
+
+	.scroll-thumb:active {
+		cursor: grabbing;
 	}
 }
 
