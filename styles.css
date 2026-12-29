@@ -29,6 +29,36 @@ body {
 	background-color: var(--paper);
 }
 
+.scroll-thumb {
+	display: none;
+}
+
+/* Even a transparent native track reserves a strip beside the paintings. */
+@media (pointer: fine) and (forced-colors: none) {
+	:root.js {
+		scrollbar-width: none;
+	}
+
+	.js .scroll-thumb {
+		display: block;
+		position: fixed;
+		z-index: 3;
+		top: 0;
+		right: 0;
+		width: 10px;
+		height: min(48px, 50vh);
+		border: 3px solid transparent;
+		border-radius: 1rem;
+		background: #8a8882 padding-box;
+		touch-action: none;
+		user-select: none;
+	}
+
+	.scroll-thumb:is(:hover, :active) {
+		background-color: var(--quiet);
+	}
+}
+
 /* Two large circles behind the page, in the color of the decade being read. Every step turns them a little. */
 .backdrop {
 	position: fixed;

@@ -26,6 +26,24 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(() => expect(errors, "Uncaught browser errors").toEqual([]));
 
+test("the thumb scrolls the story without reserving a track", async ({ page }) => {
+	const thumb = page.getByRole("scrollbar", { name: "Page position" });
+	const { x, y, width, height } = await thumb.boundingBox();
+	const viewport = page.viewportSize();
+	await expect(page.locator("html")).toHaveCSS("scrollbar-width", "none");
+	expect(await page.locator(".header").evaluate(el => el.getBoundingClientRect().right)).toBe(viewport.width);
+
+	await page.mouse.move(x + width / 2, y + height / 2);
+	await page.mouse.down();
+	await page.mouse.move(x + width / 2, viewport.height - height / 2);
+	await page.mouse.up();
+	await expect(thumb).toHaveAttribute("aria-valuenow", "100");
+	await expect(page.locator(".footer")).toBeInViewport();
+
+	await page.keyboard.press("Home");
+	await expect(thumb).toHaveAttribute("aria-valuenow", "0");
+});
+
 test("each line of the opening lights up with its own painting", async ({ page }) => {
 	const open = page.locator(".painting.is-on");
 	await expect.poll(() => page.locator(".painting img").evaluateAll(all => all.every(img => img.complete && img.naturalWidth > 0))).toBe(true);

@@ -77,6 +77,26 @@ const lenis =
 		touchMultiplier: 1.5,
 	});
 
+const thumb = select(".scroll-thumb");
+const pageTravel = () => document.documentElement.scrollHeight - innerHeight;
+const thumbTravel = () => innerHeight - thumb.offsetHeight;
+
+thumb.addEventListener("pointerdown", (down) => {
+	if (!down.isPrimary || down.button !== 0) return;
+	thumb.setPointerCapture(down.pointerId);
+	const start = scrollY;
+	const scale = pageTravel() / thumbTravel();
+	thumb.onpointermove = (move) => {
+		const top = start + (move.clientY - down.clientY) * scale;
+		if (lenis) lenis.scrollTo(top, { immediate: true });
+		else scrollTo(0, top);
+	};
+});
+
+thumb.addEventListener("lostpointercapture", () => {
+	thumb.onpointermove = null;
+});
+
 // Every chart is drawn from two numbers: the step the reader is at (0, 1, 2, with the
 // way in between), and how far the chart has grown (0 to 1).
 const scenes = [];
@@ -117,6 +137,12 @@ function decadeOf(step) {
 }
 
 function update(force) {
+	if (thumb.offsetHeight) {
+		const progress = clamp(scrollY / pageTravel());
+		thumb.style.translate = `0 ${progress * thumbTravel()}px`;
+		thumb.setAttribute("aria-valuenow", Math.round(progress * 100));
+	}
+
 	let heard = null;
 	for (const [i, scene] of scenes.entries()) {
 		const box = scene.stage.getBoundingClientRect();
