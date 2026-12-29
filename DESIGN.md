@@ -86,9 +86,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   and the postcard. A ring-bound notebook with folders and a talking cat felt
   childish, and a plain bar chart after it looked poor: half of it was empty. The
   blocks land week by week, once, and the cursor tag gives each day's count. On
-  phones the year steps down in two tiers. The months run along the rim and
-  the four latest repos sit on the front face. One line joins their handwritten
-  push dates, across the face or down its left edge on phones.
+  phones the year stands in two rows. The slab stays thin and tilted. Each
+  recent repo gets a block of its own, with an ink line back to its push date
+  on the rim. On narrow screens the lines follow the left margin.
   When GitHub refuses the list, four known repos show without dates
   and the heading stops calling them the latest. Forks stay out, because the title says
   "my work". The drawing and the repos load apart, so GitHub's request limit on

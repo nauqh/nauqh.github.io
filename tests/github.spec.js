@@ -67,6 +67,30 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 	await expect(page.locator(".cursor-tag")).toContainText("26 May 2025: 10 contributions");
 });
 
+test("an early peak clears the heading and recent pushes stay pinned to the rim", async ({ page }) => {
+	await page.route("https://github-contributions-api.jogruber.de/**", route =>
+		route.fulfill({ json: { contributions: contributions.map((day, i) => i === 0 ? { ...day, count: 20 } : day) } }));
+	await page.route("https://api.github.com/users/nauqh/repos**", route =>
+		route.fulfill({ json: [{ name: "greyfall", pushed_at: "2025-12-20" }, { name: "alfred", pushed_at: "2025-10-01" }] }));
+	await page.goto("/");
+	const section = page.locator("#github");
+	await expect(section.locator(".github__branch")).toHaveCount(2);
+	for (const width of [1280, 390, 834]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.evaluate(() => document.fonts.ready);
+		await expect.poll(() => section.evaluate(el => {
+			const rim = [...el.querySelectorAll("#githubYear rect")].at(-1);
+			const pins = [...el.querySelectorAll(".github__branch path:first-child")].map(line =>
+				line.getPointAtLength(0).matrixTransform(line.getScreenCTM()).matrixTransform(rim.getScreenCTM().inverse()));
+			const edge = rim.getBBox();
+			return pins[0].x > pins[1].x && pins.every(pin => Math.abs(pin.y - edge.y - edge.height) < 1);
+		}), { message: `pins at ${width}px` }).toBe(true);
+		const note = await section.locator(".github__note").boundingBox();
+		const head = await section.locator(".github__head").boundingBox();
+		expect(note.y).toBeGreaterThan(head.y + head.height);
+	}
+});
+
 test("the GitHub drawing stays when only the repo list fails", async ({ page }) => {
 	await serveYear(page);
 	await page.goto("/");
@@ -74,6 +98,7 @@ test("the GitHub drawing stays when only the repo list fails", async ({ page }) 
 	await expect(section.locator(".github__repo")).toHaveCount(4);
 	await expect(section.locator(".github__repo").first()).toHaveAttribute("href", "https://github.com/nauqh/greyfall");
 	await expect(section.locator(".github__repo time")).toHaveCount(0);
+	await expect(section.locator(".github__branch path:first-child[d]")).toHaveCount(0);
 	await expect(section.getByRole("heading", { name: "some of my repos" })).toBeVisible();
 	await expect(section.locator(".github__day")).toHaveCount(365);
 	await expect(section.getByRole("link", { name: "see all repositories" })).toBeVisible();

@@ -5060,7 +5060,7 @@ body:has(#loading-screen) .deck,
 
 /* Reserves the drawing's shape, so nothing jumps when the data arrives. */
 .github__year {
-	aspect-ratio: 1400 / 440;
+	aspect-ratio: 1400 / 406;
 }
 
 .github__year svg {
@@ -5070,11 +5070,6 @@ body:has(#loading-screen) .deck,
 	stroke: var(--title-color);
 	stroke-width: 1.3;
 	stroke-linejoin: round;
-}
-
-.github__year svg > :is(path, rect) {
-	stroke-width: 2;
-	vector-effect: non-scaling-stroke;
 }
 
 .github__year text {
@@ -5092,64 +5087,28 @@ body:has(#loading-screen) .deck,
 	fill: var(--title-color);
 }
 
-/* The front and side of the slab grow with the repository descriptions. */
 .github__base {
-	--inset: clamp(1rem, 2vw, 2rem);
+	--pin: 0.85rem;
 	position: relative;
-	isolation: isolate;
-	padding-block: 1rem 1.4rem;
-}
-
-.github__base::before,
-.github__base::after {
-	position: absolute;
-	z-index: -1;
-	box-sizing: border-box;
-	border: 2px solid var(--title-color);
-	box-shadow: 0 0.35rem var(--title-color);
-}
-
-.github__base::before {
-	content: "";
-	inset: -1px calc(var(--depth) - 1px) 0 -1px;
-	background: white;
-}
-
-.github__year:has(svg) + .github__base::after {
-	content: "";
-	inset: -1px -1px 0 auto;
-	width: var(--depth);
-	transform-origin: left top;
-	transform: skewY(-60deg);
-	background: var(--section-accent);
-	border-left: 0;
-	border-top: 0;
-}
-
-.github__bar,
-.github__repos {
-	padding-inline: var(--inset) calc(var(--depth) + var(--inset));
+	padding-top: 1.5rem;
 }
 
 .github__bar {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	margin-bottom: 1rem;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	margin-bottom: 1.25rem;
 }
 
 .github__bar h3 {
-	font-size: 1.4rem;
-	font-weight: var(--font-semibold);
-	letter-spacing: -0.04em;
+	font: 500 1.5rem/1.3 "Shantell Sans", "Segoe Print", cursive;
 }
 
 .github__repos {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
-	row-gap: 1.5rem;
+	padding-right: var(--depth);
 	line-height: 1.5;
 }
 
@@ -5157,33 +5116,81 @@ body:has(#loading-screen) .deck,
 	position: relative;
 	display: block;
 	height: 100%;
-	padding: 1.9rem 1.125rem 0 0;
+	padding: 0 0.9rem 0 calc(var(--pin) + 1.6rem);
+	direction: ltr;
 	color: var(--text-color);
 	overflow-wrap: anywhere;
 }
 
-/* One commit line joins the push dates. */
-.github__repo::before,
-.github__repo::after {
-	content: "";
+.github__branch {
 	position: absolute;
 	top: 0.75rem;
-	left: 0;
-	translate: 0 -50%;
+	left: var(--pin);
+	overflow: visible;
+	stroke: var(--title-color);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	pointer-events: none;
 }
 
-.github__repo::before {
-	width: 100%;
-	height: 2px;
-	background: var(--title-color);
+/* The labels step down in the calendar's direction, newest on the right. */
+.github__year:has(svg) + .github__base:not(.is-stacked) {
+	padding-top: 4%;
 }
 
-.github__repo::after {
-	width: 0.65rem;
-	aspect-ratio: 1;
-	border: 2px solid var(--title-color);
-	border-radius: 50%;
-	background: #c4b5fd;
+.github__year:has(svg) + .github__base:not(.is-stacked) .github__bar {
+	position: absolute;
+	bottom: 100%;
+	margin-bottom: 5%;
+	transform-origin: top left;
+	transform: skewY(6deg);
+}
+
+.github__base:not(.is-stacked) .github__repos:has(time) {
+	container-type: inline-size;
+	direction: rtl;
+}
+
+.github__repos:has(time) li:nth-last-child(2) { margin-top: 1.8cqw; }
+.github__repos:has(time) li:nth-last-child(3) { margin-top: 3.6cqw; }
+.github__repos:has(time) li:nth-last-child(4) { margin-top: 5.4cqw; }
+
+.github__base.is-stacked {
+	--pin: 2.6rem;
+}
+
+.github__year:has(svg) + .github__base.is-stacked {
+	padding-top: 3rem;
+}
+
+.github__base.is-stacked .github__bar {
+	margin-inline: calc(var(--pin) + 1.4rem) var(--depth);
+}
+
+.github__base.is-stacked .github__repos {
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 1.5rem;
+}
+
+.github__base.is-stacked .github__repos li {
+	margin: 0;
+}
+
+.github__base.is-stacked .github__repo {
+	padding-right: 0;
+}
+
+@media (width >= 600px) {
+	.github__base.is-stacked .github__repo {
+		display: grid;
+		grid-template-columns: 38% 1fr;
+		column-gap: 1.6rem;
+	}
+
+	.github__base.is-stacked .github__repo p {
+		grid-area: 1 / 2 / 4;
+		align-self: center;
+	}
 }
 
 .github__repo strong {
@@ -5197,8 +5204,13 @@ body:has(#loading-screen) .deck,
 	transition: color 0.2s;
 }
 
-.github__repo:is(:hover, :focus-visible)::after {
-	background: #ffd24a;
+.github__repo:is(:hover, :focus-visible) .github__branch path:first-child {
+	stroke: var(--cursor-tag);
+	stroke-width: 3;
+}
+
+.github__repo:is(:hover, :focus-visible) :is(circle, path:last-child) {
+	fill: #ffd24a;
 }
 
 .github__repo:is(:hover, :focus-visible) strong {
@@ -5206,11 +5218,8 @@ body:has(#loading-screen) .deck,
 }
 
 .github__repo time {
-	position: absolute;
-	top: 0;
-	left: 1.1rem;
-	padding-inline: 0.45rem;
-	background: white;
+	display: block;
+	margin-bottom: 0.3rem;
 	font: 1.15rem/1.5rem "Shantell Sans", "Segoe Print", cursive;
 	color: var(--cursor-tag);
 }
@@ -5254,10 +5263,6 @@ body:has(#loading-screen) .deck,
 	.github__head {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
-	.github__repos {
-		grid-template-columns: repeat(auto-fit, minmax(50%, 1fr));
-	}
 }
 
 @media (width < 768px) {
@@ -5273,7 +5278,11 @@ body:has(#loading-screen) .deck,
 /* The script draws the year in two rows here. */
 @media (width < 600px) {
 	.github__year {
-		aspect-ratio: 600 / 720;
+		aspect-ratio: 600 / 690;
+	}
+
+	.github__bar h3 {
+		font-size: clamp(1.1rem, 5.3vw, 1.4rem);
 	}
 
 	.github__year text {
@@ -5282,40 +5291,6 @@ body:has(#loading-screen) .deck,
 
 	.github__year .github__note {
 		font-size: 27px;
-	}
-
-	.github__repos {
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: 0;
-	}
-
-	.github__repo {
-		padding: 0 0 1.25rem 1.25rem;
-	}
-
-	.github__repo::before {
-		translate: none;
-		width: 2px;
-		height: 100%;
-	}
-
-	.github__repo::after {
-		translate: calc(1px - 50%) -50%;
-	}
-
-	.github__repos li:last-child .github__repo {
-		padding-bottom: 0;
-	}
-
-	.github__repos li:last-child .github__repo::before {
-		content: none;
-	}
-
-	.github__repo time {
-		display: block;
-		position: static;
-		padding-inline: 0;
-		margin-bottom: 0.25rem;
 	}
 }
 

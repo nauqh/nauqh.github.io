@@ -1347,6 +1347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	// One row of 53 weeks is too fine to see on a phone, so there the year stands in two.
 	const phone = matchMedia("(width < 600px)");
+	const pushPoints = new Map();
 
 	// The year as blocks on a slab: weeks run right, days run towards the reader, height is the count.
 	function renderYear({ contributions }) {
@@ -1356,18 +1357,26 @@ document.addEventListener("DOMContentLoaded", function () {
 		const active = contributions.filter((day) => day.count);
 		const total = active.reduce((sum, day) => sum + day.count, 0);
 		const busiest = active.reduce((best, day) => (day.count > best.count ? day : best), { count: 0 });
-		const [width, height, depth, tallest] = phone.matches ? [600, 720, 60, 165] : [1400, 440, 70, 230];
-		// The right face continues down the repo list at the same 60 degree angle.
-		const rise = depth * Math.sqrt(3);
-		const faceWidth = width - depth;
-		const rim = 48;
+		const [width, height, tallest, rim] = phone.matches ? [600, 690, 150, 42] : [1400, 406, 195, 38];
+		const faceWidth = width - 104;
+		const half = Math.ceil(end / 2);
+		const weekOf = i => Math.floor((i + early) / 7);
+		const rise = (weeksBack, day) => (weeksBack + 0.4) * 2.6 + (7.4 - day) * 10.5;
+		// An early peak has less headroom. Scale the whole year, not just that block.
+		const unit = contributions.reduce((scale, day, i) => {
+			if (!day.count) return scale;
+			const week = weekOf(i);
+			const last = phone.matches && week < half ? half : end;
+			const room = (phone.matches ? height / 2 : height) - rim - rise(last - week, (i + early) % 7);
+			return Math.min(scale, (room - (day === busiest ? 48 : 8)) / day.count);
+		}, tallest / (busiest.count || 1));
+		pushPoints.clear();
 
 		function slab(from, to, bottom) {
 			const step = faceWidth / (to - from + 0.8);
-			const front = bottom - rim;
-			const at = (week, day, height = 0) => [
-				(week - from + 0.4) * step + (7.4 - day) * depth / 7.8,
-				front - (7.4 - day) * rise / 7.8 - height,
+			const at = (week, day, h = 0) => [
+				97.5 + (week - from + 0.4) * step - day * 13,
+				bottom - rim - rise(to - week, day) - h,
 			];
 			const face = (fill, ...points) => `<path fill="${fill}" d="M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
 			const block = (w1, w2, d1, d2, base, top, [lid, front, side]) =>
@@ -1379,40 +1388,47 @@ document.addEventListener("DOMContentLoaded", function () {
 			const months = [];
 			let note = "";
 			contributions.forEach((day, i) => {
-				const week = Math.floor((i + early) / 7);
+				const week = weekOf(i);
 				if (week < from || week >= to) return;
 				const date = new Date(day.date);
 				const row = rowOf(date);
 				const label = `${dayOf.format(date)}: ${count(day.count)}`;
-				const height = tallest * day.count / (busiest.count || 1);
+				// Spread the seven days across their week's edge, not across the blocks in front.
+				const [px, py] = at(week + (row + 0.5) / 7, 7.4, -rim);
+				pushPoints.set(day.date, { x: px / width, y: py / height, upper: bottom < height });
+				const barHeight = unit * day.count;
 				const colors = !day.count ? ["#f5f2ff"] : day === busiest ? ["#fff1b8", "#ffd24a", "#d9a514"] : ["#c4b5fd", "#8b5cf6", "#5b21b6"];
 				const [w1, w2, d1, d2] = [week + 0.1, week + 0.9, row + 0.1, row + 0.9];
 				weeks[week - from] += `<g class="github__day" data-cursor="${label}">${day.count
-					? block(w1, w2, d1, d2, 0, height, colors)
+					? block(w1, w2, d1, d2, 0, barHeight, colors)
 					: face(colors[0], at(w1, d1), at(w2, d1), at(w2, d2), at(w1, d2))}</g>`;
 				if (date.getUTCDate() === 1 && week < end - 2) {
-					const [x] = at(week, 7.4);
-					months.push(`<text x="${Math.min(x, faceWidth - 60)}" y="${front + rim / 2}" dy=".35em">${monthOf.format(date)}</text>`);
+					const x = (week - from + 0.4) * step;
+					months.push(`<text x="${Math.min(x, faceWidth - 60)}" y="${rim / 2 + 2}" dy=".35em">${monthOf.format(date)}</text>`);
 				}
 				if (day === busiest) {
-					const [x, y] = at(week + 0.5, row + 0.5, height + 16);
+					const [x, y] = at(week + 0.5, row + 0.5, barHeight + 16);
 					// It runs over its block towards the middle, and starts early enough to end on the slab.
 					const [side, start] = x > width / 2 ? ["end", Math.max(x, 420)] : ["start", Math.min(x, width - 420)];
 					note = `<text class="github__note" x="${start}" y="${y}" text-anchor="${side}">${day.count} on ${dayOf.format(date).replace(/ \d+$/, "")}, my busiest day</text>`;
 				}
 			});
-			return `${block(from - 0.4, to + 0.4, -0.4, 7.4, front - height, 0, ["white", "#f5f2ff", "#8b5cf6"])}
-			<rect y="${front}" width="${faceWidth}" height="${rim}" fill="#5b21b6"/>
+			const [left, front] = at(from - 0.4, 7.4);
+			return `${block(from - 0.4, to + 0.4, -0.4, 7.4, -rim, 0, ["white", "white", "#181520"])}
+			<g transform="matrix(1 ${2.6 / step} 0 1 ${left} ${front})">
+				<rect y="4" width="${faceWidth}" height="${rim - 4}" fill="#181520"/>
+				${months.join("")}
+			</g>
 			${weeks.map((days, i) => `<g class="github__week" style="--i: ${from + i}">${days}</g>`).join("")}
-			${months.join("")}${note}`;
+			${note}`;
 		}
 
-		const half = Math.ceil(end / 2);
 		statsEl.textContent = `${count(total)} in the past year, on ${active.length} different days. Every block is one day.`;
 		yearEl.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Contributions per day over the past year.${busiest.count ? ` The busiest day was ${dayOf.format(new Date(busiest.date))}, with ${count(busiest.count)}.` : ""}">
 			${phone.matches ? slab(0, half, height / 2) + slab(half, end, height) : slab(0, end, height)}
 		</svg>`;
-		yearEl.parentElement.style.setProperty("--depth", `${depth / width * 100}%`);
+		yearEl.parentElement.style.setProperty("--depth", `${104 / width * 100}%`);
+		tracePushes();
 	}
 
 	function renderRepos(all) {
@@ -1424,13 +1440,47 @@ document.addEventListener("DOMContentLoaded", function () {
 				const description = repo.description || SUMMARIES.get(repo.name);
 				return `
 				<li><a class="github__repo" href="${GITHUB_URL}/${encodeURIComponent(repo.name)}" target="_blank" rel="noopener">
+					<svg class="github__branch" width="1" height="1" aria-hidden="true">
+						<path fill="none"/><circle r="3" fill="white"/>
+						<path fill="#8b5cf6" d="M-12 -3 4 -1V15L-12 13Z"/>
+						<path fill="#5b21b6" d="M4 -1 14 -9V7L4 15Z"/>
+						<path fill="#c4b5fd" d="M-12 -3 -2 -11 14 -9 4 -1Z"/>
+					</svg>
 					${repo.pushed_at ? `<time datetime="${escapeHtml(repo.pushed_at)}">${pushedAgo(repo.pushed_at)}</time>` : ""}
 					<strong>${escapeHtml(repo.name)}</strong>
 					${description ? `<p>${escapeHtml(description)}</p>` : ""}
 					${repo.language ? `<small>${escapeHtml(repo.language)}</small>` : ""}
 				</a></li>`;
 			}).join("");
+		tracePushes();
 	}
+
+	function tracePushes() {
+		const branches = [...reposEl.querySelectorAll(".github__branch")];
+		const points = branches.map(branch => pushPoints.get(branch.parentElement.querySelector("time")?.dateTime.slice(0, 10)));
+		// Keep the left half of the rim clear for the heading, or take the lines down the margin.
+		const stacked = matchMedia("(width < 992px)").matches || points.some(point => point && point.x < 0.5);
+		reposEl.parentElement.classList.toggle("is-stacked", stacked);
+		const year = yearEl.getBoundingClientRect();
+		const pins = branches.map(branch => branch.getBoundingClientRect());
+		points.forEach((point, i) => {
+			if (!point) return;
+			const x = year.left + point.x * year.width - pins[i].x;
+			const y = year.top + point.y * year.height - pins[i].y;
+			const bottom = year.bottom - pins[i].y;
+			const start = `M${x} ${y}`;
+			let line = `${start} C${x} ${bottom * 0.65} 0 ${y * 0.48} 0 0`;
+			if (stacked) {
+				// A line from the upper shelf passes outside the lower one.
+				const lane = point.upper ? year.left - pins[i].x - 5 : -8 * (i + 1);
+				const bend = point.upper ? bottom - year.height / 2 : bottom + 10 + 8 * (branches.length - 1 - i);
+				line = `${start} C${x} ${bend} ${lane} ${bend - 10} ${lane} ${bend + 20} V-11 Q${lane} 0 0 0`;
+			}
+			branches[i].querySelector("path").setAttribute("d", line);
+			branches[i].querySelector("circle").setAttribute("transform", `translate(${x} ${y})`);
+		});
+	}
+	new ResizeObserver(() => requestAnimationFrame(tracePushes)).observe(reposEl.parentElement);
 
 	const CACHE_TTL = 60 * 60 * 1000; // 1h - avoids re-hitting the GitHub API on every page load
 
