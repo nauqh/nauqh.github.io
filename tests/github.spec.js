@@ -30,6 +30,8 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 	await expect(drawing).toHaveAccessibleName(/busiest day was 26 May 2025, with 10 contributions/);
 	await expect(drawing.locator(".github__note")).toHaveText("10 on 26 May, my busiest day");
 
+	const base = section.locator(".github__base");
+	await expect(base.getByRole("link", { name: "see all repositories" })).toHaveAttribute("href", "https://github.com/nauqh?tab=repositories");
 	const repos = section.locator(".github__repo");
 	await expect(repos).toHaveCount(2);
 	await expect(repos.first()).toHaveAttribute("href", "https://github.com/nauqh/alfred");
@@ -51,6 +53,13 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 			})));
 		expect(Math.abs(slab.right - column.right), `at ${width}`).toBeLessThan(3);
 		expect(Math.abs(slab.left - column.left), `at ${width}`).toBeLessThan(3);
+
+		// The front face starts flush with the last month strip. No link reaches onto the sloping side.
+		const rim = await drawing.locator("rect").last().evaluate(el => el.getBoundingClientRect().toJSON());
+		const panel = await base.boundingBox();
+		expect(Math.abs(rim.bottom - panel.y), `at ${width}`).toBeLessThan(1);
+		const right = await base.locator("a").evaluateAll(links => Math.max(...links.map(link => link.getBoundingClientRect().right)));
+		expect(right, `at ${width}`).toBeLessThanOrEqual(rim.right + 1);
 	}
 
 	await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -75,4 +84,5 @@ test("GitHub says so when nothing loads", async ({ page }) => {
 	const section = page.locator("#github");
 	await expect(section.locator(".github__lead")).toContainText("didn’t load");
 	await expect(section.locator(".github__year")).toBeHidden();
+	await expect(section.locator(".github__base .github__repo")).toHaveCount(4);
 });

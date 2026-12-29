@@ -1356,12 +1356,19 @@ document.addEventListener("DOMContentLoaded", function () {
 		const active = contributions.filter((day) => day.count);
 		const total = active.reduce((sum, day) => sum + day.count, 0);
 		const busiest = active.reduce((best, day) => (day.count > best.count ? day : best), { count: 0 });
-		const [width, height, tallest] = phone.matches ? [600, 690, 150] : [1400, 440, 195];
+		const [width, height, depth, tallest] = phone.matches ? [600, 720, 60, 165] : [1400, 440, 70, 230];
+		// The right face continues down the repo list at the same 60 degree angle.
+		const rise = depth * Math.sqrt(3);
+		const faceWidth = width - depth;
+		const rim = 48;
 
-		// A year touches 53 or 54 weeks. However many a slab holds, it spans the width edge to edge.
-		function slab(from, to, top) {
-			const step = (width - 104) / (to - from + 0.8);
-			const at = (week, day, height = 0) => [97.5 + (week - from + 0.4) * step - day * 13, top + (week - from) * 2.6 + day * 10.5 - height];
+		function slab(from, to, bottom) {
+			const step = faceWidth / (to - from + 0.8);
+			const front = bottom - rim;
+			const at = (week, day, height = 0) => [
+				(week - from + 0.4) * step + (7.4 - day) * depth / 7.8,
+				front - (7.4 - day) * rise / 7.8 - height,
+			];
 			const face = (fill, ...points) => `<path fill="${fill}" d="M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
 			const block = (w1, w2, d1, d2, base, top, [lid, front, side]) =>
 				face(front, at(w1, d2, base), at(w2, d2, base), at(w2, d2, top), at(w1, d2, top)) +
@@ -1384,9 +1391,8 @@ document.addEventListener("DOMContentLoaded", function () {
 					? block(w1, w2, d1, d2, 0, height, colors)
 					: face(colors[0], at(w1, d1), at(w2, d1), at(w2, d2), at(w1, d2))}</g>`;
 				if (date.getUTCDate() === 1 && week < end - 2) {
-					// Hung from its top, so larger type grows away from the slab.
-					const [x, y] = at(week, 7, -33);
-					months.push(`<text x="${x}" y="${y}" dy=".75em">${monthOf.format(date)}</text>`);
+					const [x] = at(week, 7.4);
+					months.push(`<text x="${Math.min(x, faceWidth - 60)}" y="${front + rim / 2}" dy=".35em">${monthOf.format(date)}</text>`);
 				}
 				if (day === busiest) {
 					const [x, y] = at(week + 0.5, row + 0.5, height + 16);
@@ -1395,7 +1401,8 @@ document.addEventListener("DOMContentLoaded", function () {
 					note = `<text class="github__note" x="${start}" y="${y}" text-anchor="${side}">${day.count} on ${dayOf.format(date).replace(/ \d+$/, "")}, my busiest day</text>`;
 				}
 			});
-			return `${block(from - 0.4, to + 0.4, -0.4, 7.4, -20, 0, ["white", "#181520", "#181520"])}
+			return `${block(from - 0.4, to + 0.4, -0.4, 7.4, front - height, 0, ["white", "#f5f2ff", "#8b5cf6"])}
+			<rect y="${front}" width="${faceWidth}" height="${rim}" fill="#5b21b6"/>
 			${weeks.map((days, i) => `<g class="github__week" style="--i: ${from + i}">${days}</g>`).join("")}
 			${months.join("")}${note}`;
 		}
@@ -1403,8 +1410,9 @@ document.addEventListener("DOMContentLoaded", function () {
 		const half = Math.ceil(end / 2);
 		statsEl.textContent = `${count(total)} in the past year, on ${active.length} different days. Every block is one day.`;
 		yearEl.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Contributions per day over the past year.${busiest.count ? ` The busiest day was ${dayOf.format(new Date(busiest.date))}, with ${count(busiest.count)}.` : ""}">
-			${phone.matches ? slab(0, half, 160) + slab(half, end, 475) : slab(0, end, 150)}
+			${phone.matches ? slab(0, half, height / 2) + slab(half, end, height) : slab(0, end, height)}
 		</svg>`;
+		yearEl.parentElement.style.setProperty("--depth", `${depth / width * 100}%`);
 	}
 
 	function renderRepos(all) {

@@ -21,8 +21,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Sections used to have seven widths and start on six different lines, and most
   put a second giant under a 60px title, so the page felt scattered and
   crowded in a 1280x680 window. Now each section has one big thing and its
-  main block fits that window. Only the project grid and the header are wider. A margin note
-  must sit beside what it explains; the free-floating ones were removed.
+  main block fits that window. Only the project grid, the GitHub drawing and
+  the header are wider. A margin note must sit beside what it explains;
+  the free-floating ones were removed.
 - **Header and menu.** Logo and menu button stand at the page's outer edges, as
   wide as the Greyfall card. In the text column they made the whole page look narrow.
   The menu is a sheet that comes down over the header, after tucciostudio.com,
@@ -85,9 +86,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   and the postcard. A ring-bound notebook with folders and a talking cat felt
   childish, and a plain bar chart after it looked poor: half of it was empty. The
   blocks land week by week, once, and the cursor tag gives each day's count. On
-  phones the recent months fill the screen and the rest runs off its left edge.
-  The four latest repos stand under it, each with its last push by hand over
-  the name. When GitHub refuses the list, four known repos show without dates
+  phones the year steps down in two tiers. The months run along the rim and
+  the four latest repos sit on the front face. One line joins their handwritten
+  push dates, across the face or down its left edge on phones.
+  When GitHub refuses the list, four known repos show without dates
   and the heading stops calling them the latest. Forks stay out, because the title says
   "my work". The drawing and the repos load apart, so GitHub's request limit on
   one cannot hide the other.
