@@ -62,10 +62,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   cards, the agent windows, the chip and the database, and looked like any
   robot mascot. A portrait of Quan on the computer screen looked worse. Each
   drawing now shows what the object does: message lines, a prompt, a button.
-- **Status deck.** A small closed fan of cards in the corner says what Quan is
-  doing now. Closed, it is only shapes: the current card in black with its line
+- **Status deck.** A small closed fan of cards says what Quan is doing now. After
+  musign.net/en/project it starts in the hero, beside the computer and under the
+  Melbourne time, and the scroll carries it down the right margin to the corner.
+  Above or below the intro its way crossed the headline. From 1200px it shows its
+  words there. Without motion, or in a window under 34rem high, it starts in the
+  corner. Closed, it is only shapes: the current card in black with its line
   drawing (moon, mug, laptop, game controller) and a white card leaning out behind
-  it. It waits tilted, with about a third tucked behind the right edge of the page,
+  it. In the corner it waits tilted, with about a third tucked behind the right edge,
   so it can be large and still take little room. Hover draws it out with its
   name and the hour it lasts until, and a click opens the whole day as a hand of
   cards with the current one lifted. Black and white only, in Poppins with fine
@@ -75,7 +79,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   day has the same four cards. It is the boot intro's last beat, gliding in from the edge just
   after the keys. The cards glide without a bounce, like the computer's parts.
   Scrolling, Esc or a click elsewhere gathers the cards, but not the rest of a
-  glide that began before the click. After the intro it is on screen exactly when
+  glide that began before the click. Past the hero it is on screen exactly when
   the nav is: both leave as you scroll down and come back as you scroll up, in
   every section. Only an opened project hides it.
 - **About is a postcard.** It lies on the white page as an object: the message
