@@ -3188,45 +3188,6 @@ body:has(#loading-screen) .deck,
 	}
 }
 
-/*=============== ALL WORKS LINK ===============*/
-.work__all {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	width: calc(100% - 2 * var(--side, var(--nav-edge)));
-	margin-inline: auto;
-	padding-block: 1.75rem;
-	border-block: 1px solid #ffffff40;
-	font-size: 1.75rem;
-	font-weight: var(--font-medium);
-	letter-spacing: -0.04em;
-	line-height: 1.15;
-	color: white;
-}
-
-.work__all svg {
-	width: 2.25rem;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.5;
-}
-
-.work__all:is(:hover, :focus-visible) {
-	color: #a9c1ff;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.work__all,
-	.work__all svg {
-		transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-		transition-property: color, translate;
-	}
-
-	.work__all:hover svg {
-		translate: 0.5rem 0;
-	}
-}
-
 /*=============== FOOTER ===============*/
 .contact__footer {
 	display: flex;

@@ -428,7 +428,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
-		document.querySelector(".archive__table"),
 		document.querySelector(".error__card"),
 	].filter(Boolean);
 

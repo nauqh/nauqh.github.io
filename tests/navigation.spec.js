@@ -1,6 +1,6 @@
 const { test, expect } = require("./portfolio");
 
-for (const path of ["/", "/archive.html", "/404.html"]) {
+for (const path of ["/", "/404.html"]) {
 	test(`menu takes focus and Escape returns it on ${path}`, async ({ page }) => {
 		await page.goto(path);
 		const trigger = page.locator("#navMenuBtn");
@@ -15,6 +15,14 @@ for (const path of ["/", "/archive.html", "/404.html"]) {
 		await expect(trigger).toBeFocused();
 	});
 }
+
+test("the 404 page sends visitors back to the portfolio", async ({ page }) => {
+	await page.goto("/404.html");
+	const action = page.getByRole("main").getByRole("link");
+	await expect(action).toHaveCount(1);
+	await action.click();
+	await expect(page.locator("#home")).toBeInViewport();
+});
 
 test("keyboard focus brings back a header that scrolled away", async ({ page }) => {
 	await page.goto("/");

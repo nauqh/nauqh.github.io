@@ -23,8 +23,6 @@ test("the keyboard reaches each project, and closing one returns there", async (
 		await expect(sheet).toBeHidden();
 		await expect(card).toBeFocused();
 	}
-	await page.keyboard.press("Tab");
-	await expect(page.getByRole("link", { name: "all works here" })).toBeFocused();
 });
 
 test("a short scroll finishes on one project, even when reversed mid-transition", async ({ page }) => {
