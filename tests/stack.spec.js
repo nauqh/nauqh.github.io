@@ -16,4 +16,6 @@ test("a tool swaps in its projects without moving the page", async ({ page }) =>
 		await page.keyboard.press("Escape");
 		await expect(trigger).toBeFocused();
 	}
+	await cards.first().locator("li", { hasText: "LangChain" }).click({ position: { x: 4, y: 4 } });
+	await expect(cards.first().getByRole("heading", { name: "LangChain projects" })).toBeVisible();
 });

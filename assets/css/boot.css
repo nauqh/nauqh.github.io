@@ -1,13 +1,26 @@
-/*=============== COMPUTER BOOT ===============*/
+/*=============== LOADING SCENE ===============*/
+/* Ideas into systems: the page opens on the plan of its computer and pulls it apart on a blue sheet. Then the
+   parts slide home, and the sheet folds into the blue side of the case with the finished page under it. */
 #loading-screen {
+	--apart: desk-apart 2300ms 200ms cubic-bezier(0.1, 0.95, 0.2, 1) both;
+	--home: 900ms cubic-bezier(0.7, 0, 0.15, 1) forwards;
+	--parts: var(--apart);
 	position: fixed;
 	inset: 0;
 	z-index: 9999;
 	display: grid;
-	place-items: center;
+	place-content: center;
 	overflow: hidden;
 	cursor: pointer;
-	--landing: 850ms cubic-bezier(0.55, 0, 0.25, 1);
+	background: #2563eb;
+}
+
+#loading-screen.loading--close {
+	--parts: var(--apart), desk-home var(--home);
+}
+
+#loading-screen.loading--exit {
+	pointer-events: none;
 }
 
 /* A reload restores the scroll for the final font. Do not correct it while that font still arrives. */
@@ -15,149 +28,136 @@ body:has(#loading-screen) {
 	overflow-anchor: none;
 }
 
-/* The backdrop lifts away independently of the computer. */
-#loading-screen::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: var(--body-color);
-	transition: transform var(--landing);
-}
-
-#loading-screen.loading--exit:not(.loading--fade)::before {
-	transform: translateY(-100%);
-}
-
-#loading-screen.loading--fade {
-	opacity: 0;
-	transition: opacity 300ms ease-out;
-}
-
-.boot-meter {
-	position: absolute;
-	inset: auto 5% 6svh;
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	color: var(--title-color);
-	font: 500 clamp(1rem, 2.2vw, 2rem)/1.2 "Shantell Sans", cursive;
-	padding-bottom: 0.75rem;
-	border-bottom: 2px solid #2563eb40;
-	transition: opacity 180ms, translate 280ms ease-in;
-}
-
-.boot-meter span:last-child {
-	font: 600 clamp(2rem, 5vw, 5rem)/1 var(--body-font);
-	letter-spacing: -0.06em;
-}
-
-.boot-meter::after {
-	content: "";
-	position: absolute;
-	inset: auto 0 -3px;
-	height: 4px;
-	background: #2563eb;
-	transform: scaleX(var(--progress, 0));
-	transform-origin: left;
-}
-
-.loading--exit .boot-meter {
-	opacity: 0;
-	translate: 0 -1rem;
-}
-
+/* One line weight in white. The fills only hide what lies behind a part. */
 #loading-screen svg {
-	position: relative;
 	overflow: visible;
-	width: min(94vw, 78svh, 42rem);
+	width: min(46vw, 76svh);
 	height: auto;
+	translate: 6% 6%;
 	transform-origin: top left;
-	transition: transform var(--landing);
+	fill: #2563eb;
+	stroke: white;
+	transition: stroke 200ms;
 }
 
-/* Only the boot copy needs the outline and the parts inside the case. */
-#loading-screen :is(.desk__plan, .desk__inside, .desk__beam) {
+/* What is left of the sheet takes the ink of the case it lies on. */
+#loading-screen.loading--ink svg {
+	stroke: #111;
+}
+
+#loading-screen.loading--close svg {
+	animation: desk-land var(--home);
+}
+
+@keyframes desk-land {
+	to { transform: var(--desk); }
+}
+
+#loading-screen svg [fill]:not([fill="none"]) {
+	fill: #2563eb;
+}
+
+#loading-screen svg [stroke]:not([stroke="none"]) {
+	stroke: white;
+}
+
+#loading-screen [stroke-width="9"] {
+	stroke-width: 3.5;
+}
+
+#loading-screen .desk__inside {
 	display: inline;
 }
 
-#loading-screen .desk__plan {
+#loading-screen :is(.desk__key-cable, .desk__shadow, .desk__hello, .desk__mouse ellipse, .desk__panel [stroke="white"]) {
+	display: none;
+}
+
+/* Where each part waits. The long ones run along the depth of the case, 82 across for every 40 down. */
+#loading-screen :is(.desk__base, .desk__case, .desk__board, .desk__coil, .desk__tube, .desk__panel, .desk__badge, .desk__mouse) {
+	animation: var(--parts);
+}
+
+/* Chrome moves a part on the compositor by its transform, not by translate. Only then does it keep going
+   while the page sets itself up. */
+@keyframes desk-apart {
+	from { transform: translate(0, 0); }
+	to { transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes desk-home {
+	to { transform: translate(0, 0); }
+}
+
+#loading-screen .desk__panel { --x: -344px; --y: 168px; }
+#loading-screen .desk__badge { --x: -78px; --y: 46px; }
+#loading-screen .desk__tube { --x: -143px; --y: 70px; }
+#loading-screen .desk__coil { --x: 45px; --y: -22px; }
+#loading-screen .desk__case { --x: 295px; --y: -144px; }
+#loading-screen .desk__board { --x: 20px; --y: 90px; }
+#loading-screen .desk__base { --x: 20px; --y: 160px; }
+#loading-screen .desk__mouse { --x: 150px; --y: 74px; }
+
+/* A tall window has no room for the diagonal, so there they stand above each other. */
+@media (orientation: portrait) {
+	#loading-screen svg { width: min(116vw, 54svh); translate: 0 18%; }
+	#loading-screen .desk__axis { rotate: -64deg; }
+	#loading-screen .desk__case { --x: -36px; --y: -330px; }
+	#loading-screen .desk__coil { --x: 86px; --y: -164px; }
+	#loading-screen .desk__tube { --x: -6px; --y: -120px; }
+	#loading-screen .desk__panel { --x: 3px; --y: 60px; }
+	#loading-screen .desk__board { --x: -37px; --y: 200px; }
+	#loading-screen .desk__base { --x: -37px; --y: 270px; }
+	#loading-screen .desk__mouse { --x: -8px; --y: 170px; }
+}
+
+/* The line all parts hang on runs out to the edges of the window, and closes on the computer with them. */
+#loading-screen .desk__axis {
+	transform-origin: 253px 162px;
+	stroke-width: 2.5;
+	stroke-dasharray: 26 12 2 12;
+	animation: axis-out 900ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#loading-screen.loading--close .desk__axis {
+	animation: axis-out 900ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both, axis-in var(--home);
+}
+
+@keyframes axis-out {
+	from { clip-path: inset(50%) fill-box; }
+	to { clip-path: inset(0) fill-box; }
+}
+
+@keyframes axis-in {
+	to { clip-path: inset(50%) fill-box; }
+}
+
+#loading-screen .desk__mouse-cable {
 	stroke-dasharray: 1 1.1;
-	animation: desk-draw 700ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+	stroke-dashoffset: 1.05;
 }
 
-@keyframes desk-draw {
-	from { stroke-dashoffset: 1.05; }
+#loading-screen.loading--close .desk__mouse-cable {
+	animation: desk-connect 450ms 650ms ease-in-out forwards;
 }
 
-/* Each part glides home along its own axis in one move, and the next sets off before it lands.
-   --from follows the drawing: straight down, or along the depth of the case. */
-#loading-screen :is(.desk__base, .desk__board, .desk__tube, .desk__case, .desk__panel, .desk__badge, .desk__mouse) {
-	animation: desk-assemble 850ms cubic-bezier(0.45, 0, 0.1, 1) var(--at) backwards;
+@keyframes desk-connect {
+	to { stroke-dashoffset: 0; }
 }
 
-#loading-screen .desk__base {
-	--from: 0 -120px;
-	--at: 200ms;
-}
-
-#loading-screen .desk__board {
-	--from: 0 -150px;
-	--at: 380ms;
-}
-
-#loading-screen .desk__tube {
-	--from: -150px 71px;
-	--at: 580ms;
-}
-
-#loading-screen .desk__case {
-	--from: 0 -190px;
-	--at: 900ms;
-}
-
-#loading-screen .desk__panel {
-	--from: -160px 76px;
-	--at: 1280ms;
-}
-
-#loading-screen .desk__badge {
-	--from: -70px 33px;
-	--at: 1560ms;
-}
-
-#loading-screen .desk__mouse {
-	--from: 130px 52px;
-	--at: 1450ms;
-}
-
-@keyframes desk-assemble {
-	0% { opacity: 0; translate: var(--from); }
-	35% { opacity: 1; }
-	100% { translate: 0 0; }
-}
-
-/* The shadow lands with the stand. */
-#loading-screen .desk__shadow {
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: desk-shadow 850ms 200ms cubic-bezier(0.45, 0, 0.1, 1) backwards;
-}
-
-@keyframes desk-shadow {
-	from { opacity: 0; scale: 0.55; }
-}
-
-#loading-screen .desk__wire {
-	stroke-dasharray: 1 1.1;
-	animation: desk-draw 420ms 1050ms ease-in-out backwards;
+/* The page under the sheet waits for its turn: words and logo first, then the screen, then the keys. */
+body:has(#loading-screen:not(.loading--exit)) .home__name-hand > span,
+body:has(#loading-screen:not(.loading--exit)) .nav__logo-path,
+body:has(#loading-screen) .desk__computer text {
+	animation-play-state: paused;
 }
 
 /* The tube warms up: a line of light opens into the picture, then dims. */
-#loading-screen .desk__beam {
+body:has(.loading--exit) .desk__computer .desk__beam {
+	display: inline;
 	transform-box: fill-box;
 	transform-origin: center;
-	opacity: 0;
-	animation: desk-warm-up 560ms calc(var(--type-at) - 420ms) ease-in-out both;
+	animation: desk-warm-up 420ms 180ms ease-in-out both;
 }
 
 @keyframes desk-warm-up {
@@ -167,65 +167,11 @@ body:has(#loading-screen) {
 	100% { opacity: 0; scale: 1 1; }
 }
 
-/* Leave both endpoints inside the dash gap to avoid subpixel marks. */
-#loading-screen :is(.desk__mouse-cable, .desk__key-cable) {
-	stroke-linecap: butt;
-	stroke-dasharray: 1 1.1;
+body:has(#loading-screen) .desk__computer .desk__key-cable {
 	stroke-dashoffset: 1.05;
+	transition: none;
 }
 
-#loading-screen .desk__mouse-cable {
-	animation: desk-connect 700ms ease-in-out 1650ms forwards;
-}
-
-#loading-screen.loading--exit:not(.loading--fade) .desk__key-cable {
-	animation: desk-connect 450ms ease-in-out 400ms forwards;
-}
-
-@keyframes desk-connect {
-	to { stroke-dashoffset: 0; }
-}
-
-#loading-screen .desk__light {
-	fill: #fff1b8;
-	animation: desk-off 300ms calc(var(--type-at) - 420ms) backwards;
-}
-
-@keyframes desk-off {
-	from { fill: white; }
-}
-
-#loading-screen .desk__hello text {
-	animation: desk-type 320ms steps(6) var(--type-at) backwards;
-}
-
-#loading-screen .desk__hello text + text {
-	animation-delay: calc(var(--type-at) + 320ms);
-	animation-duration: 220ms;
-}
-
-#loading-screen.loading--exit {
-	pointer-events: none;
-}
-
-body:has(#loading-screen) .desk__computer svg {
-	visibility: hidden;
-}
-
-body:has(.loading--exit:not(.loading--fade)) .home__intro {
-	animation: intro-arrive 520ms cubic-bezier(0.22, 1, 0.36, 1) 260ms backwards;
-}
-
-@keyframes intro-arrive {
-	from { opacity: 0; translate: 0 1.25rem; }
-}
-
-body:has(#loading-screen:not(.loading--exit)) .home__name-hand > span,
-body:has(#loading-screen:not(.loading--exit)) .nav__logo-path {
-	animation-play-state: paused;
-}
-
-/* Reveal the keys over the real cable, never underneath the moving copy. */
 body:has(#loading-screen) .desk__keys {
 	opacity: 0;
 	translate: 0 0.75rem;
@@ -233,7 +179,12 @@ body:has(#loading-screen) .desk__keys {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	.desk__computer .desk__key-cable {
+		stroke-dasharray: 1 1.1;
+		transition: stroke-dashoffset 450ms ease-in-out;
+	}
+
 	.desk__keys {
-		transition: opacity 300ms ease-out, translate 430ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition: opacity 300ms 250ms ease-out, translate 430ms 250ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 }

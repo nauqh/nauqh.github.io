@@ -1,7 +1,8 @@
 # Design direction
 
 Personal portfolio for hiring managers in AI, automation and data roles.
-It should feel made by hand: playful, but every claim checkable.
+It should look like a designer's portfolio: elegant, professional and modern,
+with drawings where they explain something, and every claim checkable.
 
 Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
@@ -17,14 +18,19 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   stays clean. The agent scene's colour opens out of its own sun and closes back
   into it. The last stroke of the ruler becomes the yellow rail that the passes
   drop from. The Greyfall island stands across the edge of its section and is
-  built up height by height. The projects begin at a white file tab with their
-  title on it. The GitHub section's top edge is the year in weeks, each as tall
-  as its count. Before this, the same highlighter block opened and closed at
-  every section, and by the third time it was only a habit.
+  built up height by height. The first project's page waits behind the Greyfall
+  picture. As that one scrolls off, the page stands still, grows and lets the
+  teal slide away behind it. The GitHub section's top edge is the year in weeks,
+  each as tall as its count. Before this, the same highlighter block opened and
+  closed at every section, and by the third time it was only a habit.
 - **White page, no frames.** The page is plain white, and a section's colour
   runs to both edges of the window. Graph paper behind everything looked like a
   template. Colour cards with a thin white margin around them made every section
   feel squeezed. Only objects have an outline and a hard shadow.
+- **Quiet where the work is.** The tools, the projects and the opened project are set after tucciostudio.com and lucaslima.design: large real
+  pictures, hairlines, white space, one weight of type and one accent under the
+  mouse. No thick outline, hard shadow or pastel box there. Around real title
+  pages they looked like a children's site.
 - **One column.** Every section starts on the same left edge and shares one
   width (`--content-width`, 70rem) and one title size (`--section-title`).
   Sections used to have seven widths and start on six different lines, and most
@@ -44,7 +50,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   the other words step back to grey. The sheet lands first, then the words rise
   one after another. A side panel left most of a wide window unused.
 - **Computer sketch.** The blue case borrows the work section's palette.
-  It types "Hello, World!" while the page opens and keeps it on screen.
+  Its screen warms up and types "Hello, World!" as the loading scene ends.
   A click swaps it for the live Melbourne time.
   The two oversized keys keep Connect and Resume part of the drawing.
 - **No smileys.** The same two eyes and a smile sat on the computer, the tool
@@ -60,11 +66,12 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   hand of cards with the current one lifted. Black and white only. Words on the
   closed stack looked heavy. At 1280px it stands in the margin, clear of the
   column. No "Melbourne time": the header already says it. Every day has the
-  same four cards. It is the boot intro's last beat, springing in from the edge just
-  after the keys. Scrolling, Esc or a click elsewhere gathers the cards, but not the
-  rest of a glide that began before the click. After the intro it is on screen
-  exactly when the nav is: both leave as you scroll down and come back as you scroll
-  up, in every section. Only an opened project hides it.
+  same four cards. It is the boot intro's last beat, gliding in from the edge just
+  after the keys. The cards glide without a bounce, like the computer's parts.
+  Scrolling, Esc or a click elsewhere gathers the cards, but not the rest of a
+  glide that began before the click. After the intro it is on screen exactly when
+  the nav is: both leave as you scroll down and come back as you scroll up, in
+  every section. Only an opened project hides it.
 - **About is a postcard.** It lies on the white page as an object: the message
   on the left, the stamp, the postmark and the address on the right, a fold
   line between them. Text alone always leaned to one side, and a giant title
@@ -96,8 +103,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   childish, and a plain bar chart after it looked poor: half of it was empty. The
   blocks land week by week, once, and the cursor tag gives each day's count. On
   phones the year stands in two rows. The slab stays thin and tilted. Each
-  recent repo gets a block of its own, with an ink line back to its push date
-  on the rim. On narrow screens the lines follow the left margin.
+  recent repo gets a small block of its own. Ink lines from the repos to their
+  push dates only cluttered the drawing.
   When GitHub refuses the list, four known repos show without dates
   and the heading stops calling them the latest. Forks stay out, because the title says
   "my work". The drawing and the repos load apart, so GitHub's request limit on
@@ -117,13 +124,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Screen readers skip it, because the education and role lists hold the same
   facts.
   `tests/qualification.spec.js` checks every strip against those dates.
-- **Study cards.** Two of the degrees end in a project you can open. Each card
-  shows what is in it: the music chart's own count of genres, from 85 in the
-  1920s to 3,731 in the 2010s, and Minuri's five topics as stops on the way to a
-  home. They are the same kind of object as the small drawings above them:
-  straight, outlined, in the section's pink, with the part that matters in
-  yellow. Tilted sticky notes with tape and a stock clef looked cheap beside
-  those. The same line of every degree shares a row, so both cards stand level.
+- **Study notes.** Two of the degrees end in a project you can open: a sticky note
+  with a print of its title page clipped on, after anishdesignn.com. It has to
+  look like the real thing: grained paper, a glued strip, a lower corner that
+  lifts, a metal clip, a print that lies a little crooked and hangs over the edge,
+  and the name by hand. Under the mouse it straightens. Drawn notes with tape, a
+  large pin or a black slab for a shadow looked like a children's book, and a
+  white card was too pale to see and too plain.
 - **Greyfall island.** A piece of the game itself, in its own art and by its own
   map rules: a 64px grid, one green per height, a clear row of ground in front
   of every cliff, stairs outside the higher ground, no long straight edge. Every
@@ -177,24 +184,25 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   brushes past.
 - **Giant type is the one big thing.** Only the agent steps have it. It never
   shares a window with a second giant.
-- **Projects are folders.** Each project is the folder it is kept in: one flat
-  colour, the page's black outline and hard shadow, its kind and year by hand on
-  the tab, the product inked on the front. Gradients behind soft product shots
-  looked good alone but came from another site. The folder is the picture's only
-  background, so the section stays white. Tab and folder are one SVG outline
-  (`#folder`), because CSS boxes joined at the tab left nubs. Screens get a CSS
-  border, the phone and the notes carry their ink in the picture.
-  Name and one plain sentence stand under it, because words on the picture got
-  mixed up with the product. The project's question waits in its sheet.
-  Title and grid run wider than the text, three to a row from 1200px,
-  two from 768px and one on phones. With two to a row they looked too large.
-  The plus is the one the staff passes use. Under the mouse a sheet of paper
-  slides up and the product lifts off its folder.
-  The product is `<name>-shot.webp`, whole and cut out, with a 1000px copy.
-  Tierra's phone is drawn, the chat in it is the real one.
-  A clicked project grows into its sheet, which shows the whole screenshot: the
-  picture and title travel, the rest swaps, and the header steps aside. Closing
-  puts it back in its place.
+- **Projects are their title pages.** Each project shows the first screen of its
+  own site or app, large and uncropped, after tucciostudio.com/work. Name and
+  year stand above it, one plain sentence and its kind below, because words on
+  the picture got mixed up with the product. The project's question waits in its
+  sheet. Title and grid run wider than the text. As on lucaslima.design the sizes
+  differ, the second of a pair hangs lower, and the page between them stays empty.
+  Two tight, even columns looked dumped together. Phones have one column.
+  Under the mouse the page grows a little inside its frame and a label says that
+  it opens. The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy.
+  Coloured folders with the product inked on the front looked childish, and a
+  black section cut the page in two. Plain white behind so much empty page looked
+  unfinished, so the background drifts to a muted tone from each project's own
+  screen, as that project comes up, and ends in a cool blue under the GitHub
+  skyline. Without motion the same tones are one long gradient.
+  A thin line that ran from the Greyfall pictures between the projects was a
+  boring connection: it only decorated the gaps.
+  A clicked project fills the window: only its page travels, the rest fades and
+  the header steps aside. Closing puts it back in its place. The facts stand in
+  one column beside the page and fit a 1280x680 window.
   Opened, the text keeps one order: title, question, what it does, then ruled
   rows for who it was made for, what changed and what it is built with. The
   title always sits at the same height. A project without a result the resume
@@ -205,6 +213,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   its job once as you reach it, and the pipe's shelf runs into the database.
   The section is two windows tall at 1280x680, so each topic and its drawing
   fit in one.
+  Inside, the text is set like an index, after lucaslima.design and
+  tucciostudio.com. The sentence is grey with what I do in black. The tools used
+  most stand in equal columns between two hairlines, logo above name, and a whole
+  column opens its projects. The familiar ones follow as one sentence without
+  logos, in the same black and size, because grey made them look like less.
+  Before, every tool had the same size and a logo, and the rows wrapped with one
+  tool left over.
 - **Answers stay near the tap.** A tapped tool swaps in its projects inside
   its own card, which keeps its height, so nothing else on the screen moves.
   Controls are at least 44px tall, except the Greyfall thumbnails, which
@@ -213,25 +228,29 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   mobile (below 768px), tablet (768px to 991px) and desktop (992px up).
   Scale type and spacing together, with limits so browser zoom still works.
 - **Pastel backgrounds and darker ink.** Only the ink (`--cursor-tag`) is
-  used for text. The pastel (`--wash`) sits behind it. Tools, degrees, jobs
-  and projects sit on white. With reduced motion or without
+  used for text. The pastel (`--wash`) sits behind it. Tools, degrees
+  and jobs sit on white. With reduced motion or without
   scroll timelines, the colours stay in place and the ruler is already full.
   Neutrals are black, #222, #666 and white. This is the palette system; do
   not add hues outside it.
 - **Poppins for body text, Shantell Sans for handwriting only.** Poppins is
   round and friendly at small sizes. Shantell is kept to notes and the
   signature, so it stays an accent.
-- **Flat fills only.** No glows, no radial gradients, no blur. Depth comes
-  from the hard offset shadow.
-- **Motion has a job or it goes.** On every homepage load, the computer
-  is built from its blue outline: stand, circuit board, picture
-  tube, case, front, then the mouse plugs in and the screen warms up. It types
-  “Hello, World!” and settles into the hero. Each part makes one eased move and
-  the next starts before it lands, because stops and knocks looked clunky. A
-  slow frame pauses the build, it never skips part of it.
-  The page's own setup stalls the browser, so until it has loaded (or for
-  1.9s) only the plan is drawn. Then the parts and counter ease up to speed.
-  The percentage tracks the boot sequence, not downloaded bytes.
+- **Flat fills only.** No glows, no radial gradients, no blur. Drawn objects get
+  their depth from the hard offset shadow. The study notes are the one exception.
+- **Motion has a job or it goes.** On every homepage load the
+  loading scene acts out the headline, "Ideas into Systems". The window opens as
+  the plan of the computer, white lines on one blue sheet, as in the link preview.
+  The computer comes apart along the depth of its case, on one centre line, and
+  floats while the page sets up (2.5s at most). Then every part slides home in one
+  move, onto the spot the live computer stands on, and the sheet folds from its far
+  corner into the blue side of the case. The page lies finished underneath, so the
+  sheet's edge turns the drawing into the real thing. Tall windows stack the parts.
+  Whole parts move, no lines are drawn, because the page's own setup stalls the
+  browser and only whole parts keep moving through it. The inner parts are real ones
+  and fit where they sit. No words and no percentage: the number followed the
+  animation, not the loading. The earlier version built a small computer alone on a
+  white page and then moved it.
   Titles rise word by word, then their key word takes its ink. Papers land at a
   slant and settle straight, leads ink in as you read them, and the gallery
   advances with a pause button. Nothing loops in the background. Everything

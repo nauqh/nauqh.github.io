@@ -31,4 +31,8 @@ test("study notes link to the corresponding projects", async ({ page }) => {
 	await page.goto("/");
 	const notes = page.locator("#qualification .note");
 	expect(await notes.evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["visualisation.html", "https://www.minuri.tech/"]);
+	for (const picture of await notes.locator("img").all()) {
+		await picture.scrollIntoViewIfNeeded();
+		await expect.poll(() => picture.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+	}
 });

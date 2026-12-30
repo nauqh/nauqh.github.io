@@ -306,6 +306,30 @@ if (flights.length) {
 	flightObserver.observe(word);
 }
 
+/*=============== FIRST PROJECT ===============*/
+// How far the first project's page is from the Greyfall picture it waits behind.
+const firstPage = document.querySelector(".project-card__window");
+if (firstPage) {
+	const picture = document.querySelector(".building__mount .building__shots");
+	new ResizeObserver(() => {
+		// offsetTop and offsetLeft leave out the transform this very measure sets.
+		const at = (el) => {
+			let [x, y] = [0, 0];
+			for (let node = el; node; node = node.offsetParent) {
+				x += node.offsetLeft;
+				y += node.offsetTop;
+			}
+			return { x, y, width: el.offsetWidth, height: el.offsetHeight };
+		};
+		const [from, to] = [at(picture), at(firstPage)];
+		// The picture's 8px shadow hides a little more than the picture.
+		const scale = Math.min(from.width / to.width, (from.height + 8) / to.height);
+		firstPage.style.setProperty("--from-x", `${from.x + (from.width - to.width * scale) / 2 - to.x}px`);
+		firstPage.style.setProperty("--from-y", `${from.y - to.y}px`);
+		firstPage.style.setProperty("--from-scale", scale);
+	}).observe(document.querySelector(".main"));
+}
+
 // Set up job span and contact button interactions safely
 document.addEventListener("DOMContentLoaded", function () {
 	const jobSpan = document.getElementById("jobSpan");
@@ -354,8 +378,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
 		document.querySelector(".building__name"),
-		document.querySelector(".building__mount"),
-		...document.querySelectorAll(".project-card"),
+		...document.querySelectorAll(".project-card:not(:first-child) .project-card__shot"),
 		document.querySelector(".archive__table"),
 		document.querySelector(".error__card"),
 	].filter(Boolean);
@@ -382,7 +405,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			}));
 		}
 	}
-	for (const paper of document.querySelectorAll(".about__portrait, .building__mount, .error__card")) {
+	for (const paper of document.querySelectorAll(".about__portrait, .error__card")) {
 		paper.dataset.reveal = "paper";
 	}
 
@@ -439,7 +462,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	/*=============== PROJECT DRAWER ===============*/
 	const projectDrawer = document.getElementById("project-drawer");
-	const drawerBackdrop = document.getElementById("drawerBackdrop");
 	const drawerClose = document.getElementById("drawerClose");
 	const drawerTag = document.getElementById("drawerTag");
 	const drawerTitle = document.getElementById("drawerTitle");
@@ -470,7 +492,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	const drawerDesc = document.getElementById("drawerDesc");
 	const drawerLink = document.getElementById("drawerLink");
 	const drawerGithub = document.getElementById("drawerGithub");
-	const drawerGithubWrapper = document.getElementById("drawerGithubWrapper");
 
 	// The card on screen grows into the sheet and shrinks back into its place.
 	// Without motion, support or a card in view, the sheet just appears.
@@ -525,13 +546,11 @@ document.addEventListener("DOMContentLoaded", function () {
 			card.querySelector(".project-card__year")?.textContent || "";
 		drawerQuestion.textContent = card.querySelector(".project-card__question").textContent;
 		drawerUrl.textContent = card.dataset.url;
-		projectDrawer.style.setProperty("--paint", card.style.getPropertyValue("--paint"));
-	// The sheet shows the whole page that the cover was cut from.
-	const { shot, shape } = card.dataset;
+	const cover = card.querySelector(".project-card__shot");
+	const shot = cover.getAttribute("src");
 	// A card can carry data-images="a.png,b.png" for more shots with thumbnails.
 	drawerImg.src = shot;
-	drawerImg.alt = card.querySelector(".project-card__img img").alt;
-	drawerImg.style.aspectRatio = shape;
+	drawerImg.alt = cover.alt;
 	const images = card.dataset.images ? [shot, ...card.dataset.images.split(",")] : [];
 	if (images.length > 0) {
 		drawerImg.onerror = () => {
@@ -614,14 +633,8 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 		drawerLink.href = card.href;
 		drawerLink.textContent = card.dataset.link;
-		const github = card.dataset.github;
-		if (github) {
-			drawerGithub.href = github;
-			drawerGithubWrapper.style.display = "";
-		} else {
-			drawerGithubWrapper.style.display = "none";
-		}
-		card.classList.add("is-away");
+		drawerGithub.href = card.dataset.github || "";
+		drawerGithub.hidden = !card.dataset.github;
 		projectDrawer.classList.add("active");
 		projectDrawer.setAttribute("aria-hidden", "false");
 		projectDrawer.inert = false;
@@ -634,7 +647,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	function hideDrawer() {
 		releaseDrawer?.();
 		releaseDrawer = null;
-		document.querySelector(".project-card.is-away")?.classList.remove("is-away");
 		projectDrawer.classList.remove("active");
 		projectDrawer.setAttribute("aria-hidden", "true");
 		projectDrawer.inert = true;
@@ -654,7 +666,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		});
 	});
 
-	drawerBackdrop.addEventListener("click", closeDrawer);
 	drawerClose.addEventListener("click", closeDrawer);
 	document.addEventListener("keydown", (e) => {
 		if (e.key === "Escape") closeDrawer();
@@ -675,7 +686,7 @@ function setupStack(stack, projects, openDrawer) {
 			if (event.key === "Escape" && panel.isConnected) back.click();
 		};
 
-		for (const item of card.querySelectorAll(".stack__chips li")) {
+		for (const item of card.querySelectorAll("li")) {
 			const tool = item.textContent.trim();
 			const matches = [...projects].filter((project) =>
 				project.dataset.tech?.split(", ").includes(tool),
@@ -1334,7 +1345,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	// One row of 53 weeks is too fine to see on a phone, so there the year stands in two.
 	const phone = matchMedia("(width < 600px)");
-	const pushPoints = new Map();
 
 	// The year as blocks on a slab: weeks run right, days run towards the reader, height is the count.
 	function renderYear({ contributions }) {
@@ -1357,7 +1367,6 @@ document.addEventListener("DOMContentLoaded", function () {
 			const room = (phone.matches ? height / 2 : height) - rim - rise(last - week, (i + early) % 7);
 			return Math.min(scale, (room - (day === busiest ? 48 : 8)) / day.count);
 		}, tallest / (busiest.count || 1));
-		pushPoints.clear();
 		const weekly = Array(end).fill(0);
 		contributions.forEach((day, i) => { weekly[weekOf(i)] += day.count; });
 		const most = Math.max(...weekly, 1);
@@ -1384,9 +1393,6 @@ document.addEventListener("DOMContentLoaded", function () {
 				const date = new Date(day.date);
 				const row = rowOf(date);
 				const label = `${dayOf.format(date)}: ${count(day.count)}`;
-				// Spread the seven days across their week's edge, not across the blocks in front.
-				const [px, py] = at(week + (row + 0.5) / 7, 7.4, -rim);
-				pushPoints.set(day.date, { x: px / width, y: py / height, upper: bottom < height });
 				const barHeight = unit * day.count;
 				const colors = !day.count ? ["#f5f2ff"] : day === busiest ? ["#fff1b8", "#ffd24a", "#d9a514"] : ["#c4b5fd", "#8b5cf6", "#5b21b6"];
 				const [w1, w2, d1, d2] = [week + 0.1, week + 0.9, row + 0.1, row + 0.9];
@@ -1419,7 +1425,6 @@ document.addEventListener("DOMContentLoaded", function () {
 			${phone.matches ? slab(0, half, height / 2) + slab(half, end, height) : slab(0, end, height)}
 		</svg>`;
 		yearEl.parentElement.style.setProperty("--depth", `${104 / width * 100}%`);
-		tracePushes();
 	}
 
 	function renderRepos(all) {
@@ -1431,8 +1436,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				const description = repo.description || SUMMARIES.get(repo.name);
 				return `
 				<li><a class="github__repo" href="${GITHUB_URL}/${encodeURIComponent(repo.name)}" target="_blank" rel="noopener">
-					<svg class="github__branch" width="1" height="1" aria-hidden="true">
-						<path fill="none"/><circle r="3" fill="white"/>
+					<svg class="github__cube" width="1" height="1" aria-hidden="true">
 						<path fill="#8b5cf6" d="M-12 -3 4 -1V15L-12 13Z"/>
 						<path fill="#5b21b6" d="M4 -1 14 -9V7L4 15Z"/>
 						<path fill="#c4b5fd" d="M-12 -3 -2 -11 14 -9 4 -1Z"/>
@@ -1443,35 +1447,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					${repo.language ? `<small>${escapeHtml(repo.language)}</small>` : ""}
 				</a></li>`;
 			}).join("");
-		tracePushes();
 	}
-
-	function tracePushes() {
-		const branches = [...reposEl.querySelectorAll(".github__branch")];
-		const points = branches.map(branch => pushPoints.get(branch.parentElement.querySelector("time")?.dateTime.slice(0, 10)));
-		// Keep the left half of the rim clear for the heading, or take the lines down the margin.
-		const stacked = matchMedia("(width < 992px)").matches || points.some(point => point && point.x < 0.5);
-		reposEl.parentElement.classList.toggle("is-stacked", stacked);
-		const year = yearEl.getBoundingClientRect();
-		const pins = branches.map(branch => branch.getBoundingClientRect());
-		points.forEach((point, i) => {
-			if (!point) return;
-			const x = year.left + point.x * year.width - pins[i].x;
-			const y = year.top + point.y * year.height - pins[i].y;
-			const bottom = year.bottom - pins[i].y;
-			const start = `M${x} ${y}`;
-			let line = `${start} C${x} ${bottom * 0.65} 0 ${y * 0.48} 0 0`;
-			if (stacked) {
-				// A line from the upper shelf passes outside the lower one.
-				const lane = point.upper ? year.left - pins[i].x - 5 : -8 * (i + 1);
-				const bend = point.upper ? bottom - year.height / 2 : bottom + 10 + 8 * (branches.length - 1 - i);
-				line = `${start} C${x} ${bend} ${lane} ${bend - 10} ${lane} ${bend + 20} V-11 Q${lane} 0 0 0`;
-			}
-			branches[i].querySelector("path").setAttribute("d", line);
-			branches[i].querySelector("circle").setAttribute("transform", `translate(${x} ${y})`);
-		});
-	}
-	new ResizeObserver(() => requestAnimationFrame(tracePushes)).observe(reposEl.parentElement);
 
 	const CACHE_TTL = 60 * 60 * 1000; // 1h - avoids re-hitting the GitHub API on every page load
 

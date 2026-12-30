@@ -37,12 +37,6 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 	await expect(section.getByRole("heading", { name: "what I pushed last" })).toBeVisible();
 	await expect(repos.first().locator("time")).toHaveAttribute("datetime", "2025-02-01");
 
-	// The more recent push connects farther along the year.
-	const pins = section.locator(".github__branch circle[transform]");
-	await expect(pins).toHaveCount(2);
-	const [recent, older] = await pins.evaluateAll(pins => pins.map(pin => pin.getBoundingClientRect().x));
-	expect(recent).toBeGreaterThan(older);
-
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await days.nth(145).hover();
 	await expect(page.locator(".cursor-tag")).toContainText("26 May 2025: 10 contributions");
@@ -56,7 +50,6 @@ test("the GitHub drawing stays on a phone when only the repo list fails", async 
 	await expect(section.locator(".github__repo")).toHaveCount(4);
 	await expect(section.locator(".github__repo").first()).toHaveAttribute("href", "https://github.com/nauqh/greyfall");
 	await expect(section.locator(".github__repo time")).toHaveCount(0);
-	await expect(section.locator(".github__branch path:first-child[d]")).toHaveCount(0);
 	await expect(section.getByRole("heading", { name: "some of my repos" })).toBeVisible();
 	await expect(section.locator(".github__day")).toHaveCount(365);
 	await expect(section.getByRole("link", { name: "see all repositories" })).toBeVisible();

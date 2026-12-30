@@ -17,6 +17,35 @@ test.describe("boot sequence", () => {
 		await expect(page.locator(".desk__computer .desk__clock")).toBeVisible();
 	});
 
+	test("starts before the fonts and icons from other servers arrive", async ({ page }) => {
+		let answer;
+		const held = new Promise(resolve => { answer = resolve; });
+		await page.route("https://fonts.googleapis.com/**", async route => { await held; await route.fallback(); });
+		await page.goto("/", { waitUntil: "commit" });
+		await expect(page.locator("#loading-screen")).toBeVisible();
+		answer();
+	});
+
+	test("the sheet folds onto the blue side of the computer", async ({ page }) => {
+		await page.addInitScript(() => {
+			const remove = Element.prototype.remove;
+			Element.prototype.remove = function () {
+				if (this.id === "loading-screen") window.lastSheet = this.style.clipPath;
+				remove.call(this);
+			};
+		});
+		await page.goto("/");
+		await expect(page.locator("#loading-screen")).toHaveCount(0, { timeout: 8000 });
+		const off = await page.evaluate(() => {
+			const corners = window.lastSheet.match(/-?[\d.]+/g).map(Number);
+			const side = document.querySelector(".desk__computer .desk__case path:nth-child(2)").getBoundingClientRect();
+			const xs = corners.filter((_, i) => i % 2 === 0);
+			const ys = corners.filter((_, i) => i % 2);
+			return Math.max(Math.abs(Math.max(...xs) - side.right), Math.abs(Math.min(...ys) - side.top), Math.abs(Math.max(...ys) - side.bottom));
+		});
+		expect(off).toBeLessThan(8);
+	});
+
 	test("lands on the hero and can be skipped on reload", async ({ page }) => {
 		const loader = page.locator("#loading-screen");
 		await page.goto("/", { waitUntil: "commit" });

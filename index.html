@@ -10,14 +10,9 @@
     <!--=============== FAVICON ===============-->
     <link rel="shortcut icon" href="assets/img/logo.svg?v=2" type="image/svg+xml" />
 
-    <!--=============== BOXICONS ===============-->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <link href='https://cdn.boxicons.com/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
-
     <!--=============== FONTS ===============-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,800&family=Shantell+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css" />
@@ -142,36 +137,47 @@
                         <div class="desk__setup">
                             <button class="desk__computer" type="button" aria-label="Show Melbourne time" data-screen="hello" data-cursor="click me">
                                 <svg viewBox="0 0 560 430" width="560" height="430" aria-hidden="true" fill="#d4e5ff" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-                                    <!-- Only the boot intro shows the plan, the parts inside and the beam -->
-                                    <path class="desk__plan" pathLength="1" display="none" fill="none" stroke="#2563eb" stroke-width="2" d="M124 65Q124 47 142 49L358 70Q376 72 376 90V302Q376 320 358 318L142 297Q124 295 124 277ZM132 51L205 15Q214 11 226 12L440 34Q457 36 457 54V244Q457 260 446 266L367 304M369 80L451 40M143 301L351 322L437 280"/>
                                     <!-- Cables and contact shadows -->
                                     <path class="desk__key-cable" pathLength="1" fill="none" d="M137 253C36 232 20 278 53 296C78 310 94 273 51 281C8 289 13 318 49 309C69 304 84 301 82 321.78"/>
                                     <path class="desk__mouse-cable" pathLength="1" fill="none" d="M437 247C554 238 541 321 498 295C463 274 553 256 539 309C531 336 481 311 472.63 336.65"/>
                                     <path class="desk__shadow" fill="#111" stroke="none" d="M116 298L208 254L478 280L374 332Z"/>
-                                    <path class="desk__base" d="M143 278V301L351 322L437 280V264Z"/>
-                                    <path class="desk__base" d="M351 322V302L437 261V280Z" fill="#2563eb"/>
-                                    <g class="desk__inside desk__board" display="none">
-                                        <path d="M143 278V284L351 306L437 270V264L222 243Z" fill="white"/>
-                                        <path d="M166 273L350 291L413 265L225 247Z" fill="#2563eb"/>
-                                        <path d="M202 269L246 273L268 263L224 259Z" fill="#111"/>
-                                        <path d="M286 276L330 280L354 270L310 266Z" fill="#fff1b8"/>
+                                    <g class="desk__base">
+                                        <path d="M143 278V301L351 322L437 280V261L229 237Z"/>
+                                        <path d="M143 278L351 302" fill="none"/>
+                                        <path d="M351 322V302L437 261V280Z" fill="#2563eb"/>
                                     </g>
-                                    <g class="desk__inside desk__tube" display="none">
-                                        <path d="M167 228V276H179V228ZM333 245V292H345V245Z" fill="white"/>
-                                        <path d="M155 71L352 91L405 71L245 55Z" fill="white"/>
-                                        <path d="M352 91L357 250L405 161V71Z"/>
-                                        <path d="M203 62L379 80V208" fill="none" stroke-width="15"/>
-                                        <path d="M203 62L379 80V208" fill="none" stroke="#fff1b8" stroke-width="8"/>
-                                        <rect x="22" y="24" width="208" height="160" rx="20" fill="#111" transform="matrix(1 .1 0 1 127 45.5)"/>
-                                        <path d="M172 100Q172 90 184 91L222 95" fill="none" stroke="white" stroke-width="4"/>
+                                    <!-- Only the loading scene shows the parts inside -->
+                                    <g class="desk__inside" display="none">
+                                        <g class="desk__case"><path d="M132 51L369 80L364 306L136 279ZM143 63V270L353 295L358 89ZM143 270L209 238V71M209 238L354 256"/></g>
+                                        <path class="desk__axis" fill="none" d="M-1387 962L1893 -638"/>
+                                        <g class="desk__board">
+                                            <path d="M143 278V284L351 306L437 270V264L222 243Z"/>
+                                            <path d="M143 278L351 300L437 264M351 300V306" fill="none"/>
+                                            <path d="M190.9 270.7L249.2 276.9L287.7 260.2L229.5 254ZM284.2 284.1L338.3 289.8L359.6 280.6L305.5 274.9ZM318.6 269.2L372.7 274.9L387.5 268.5L333.4 262.8ZM254.9 274.4L296.5 278.8M283.6 261.9L325.2 266.3"/>
+                                        </g>
+                                        <g class="desk__coil">
+                                            <circle cx="126" cy="104" r="15" transform="matrix(1 .1 0 1 197 11.5)"/>
+                                            <path d="M315.5 114.4L265.5 138.8L280.5 166.2L330.5 141.8" stroke="none"/>
+                                            <path d="M315.5 114.4L265.5 138.8M280.5 166.2L330.5 141.8" fill="none"/>
+                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 151 33.8)"/>
+                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 139 39.7)"/>
+                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 127 45.5)"/>
+                                            <circle cx="126" cy="104" r="15" transform="matrix(1 .1 0 1 127 45.5)"/>
+                                        </g>
+                                        <g class="desk__tube">
+                                            <rect x="22" y="24" width="208" height="160" rx="24" transform="matrix(1 .1 0 1 151 33.8)"/>
+                                            <path d="M161 76.1L185 64.4M345 248.1L369 236.4"/>
+                                            <rect x="22" y="24" width="208" height="160" rx="24" transform="matrix(1 .1 0 1 127 45.5)"/>
+                                            <path d="M41 60Q41 44 57 42Q128 37 196 42Q212 44 212 60Q216 102 212 147Q211 161 196 163Q125 169 57 163Q42 161 41 147Q37 104 41 60Z" transform="matrix(1 .1 0 1 124 47)"/>
+                                        </g>
                                     </g>
-                                    <path class="desk__inside desk__wire" pathLength="1" display="none" fill="none" d="M345 275C400 286 436 246 424 206C416 180 398 190 396 152"/>
-                                    <path class="desk__inside desk__case" display="none" fill="none" d="M124 65Q124 47 142 49L358 70Q376 72 376 90V302Q376 320 358 318L142 297Q124 295 124 277Z"/>
                                     <!-- Case and vents -->
-                                    <path class="desk__case" d="M132 51L205 15Q214 11 226 12L440 34Q450 35 454 42L369 80Z" fill="#f6f9ff"/>
-                                    <path class="desk__case" d="M369 80L451 40Q457 45 457 55V244Q457 260 446 266L364 306Z" fill="#2563eb"/>
-                                    <path class="desk__case" d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
-                                    <g class="desk__panel" transform="matrix(1 .1 0 1 124 47)">
+                                    <g class="desk__case">
+                                        <path d="M132 51L205 15Q214 11 226 12L440 34Q450 35 454 42L369 80Z" fill="#f6f9ff"/>
+                                        <path d="M369 80L451 40Q457 45 457 55V244Q457 260 446 266L364 306Z" fill="#2563eb"/>
+                                        <path d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
+                                    </g>
+                                    <g class="desk__panel"><g transform="matrix(1 .1 0 1 124 47)">
                                         <rect width="252" height="248" rx="18"/>
                                         <path d="M8 71V20Q8 8 20 8H126" stroke="white" stroke-width="5" fill="none"/>
                                         <rect x="17" y="20" width="218" height="166" rx="21" fill="#2563eb"/>
@@ -187,18 +193,18 @@
                                         <g class="desk__beam" display="none" fill="#fff1b8" stroke="none"><rect x="42" y="44" width="170" height="118" rx="12"/></g>
                                         <path d="M120 210H220" stroke-width="9"/>
                                         <rect class="desk__light" x="201" y="224" width="22" height="6" rx="3" fill="white" stroke-width="2"/>
-                                        <g class="desk__badge" transform="translate(22 203) rotate(-7)">
+                                        <g class="desk__badge"><g transform="translate(22 203) rotate(-7)">
                                             <rect width="64" height="34" rx="7" fill="#fff1b8" stroke-width="2.5"/>
                                             <path d="M19 11L11 17L19 23M36 7L28 27M45 11L53 17L45 23" fill="none"/>
-                                        </g>
-                                    </g>
+                                        </g></g>
+                                    </g></g>
                                     <!-- Mouse -->
-                                    <g class="desk__mouse" transform="translate(446 328) rotate(18)">
+                                    <g class="desk__mouse"><g transform="translate(446 328) rotate(18)">
                                         <ellipse cx="26" cy="57" rx="37" ry="18" fill="#111"/>
                                         <rect width="56" height="71" rx="26"/>
                                         <path d="M0 30H56M28 0V30"/>
                                         <rect x="23" y="9" width="10" height="16" rx="5" fill="#fff1b8" stroke-width="2"/>
-                                    </g>
+                                    </g></g>
                                 </svg>
                             </button>
                             <div class="desk__keys">
@@ -219,82 +225,82 @@
 
                 const computer = document.querySelector('.desk__computer svg');
                 const intro = document.createElement('div');
-                const timeline = { buildAt: 420, typeAt: 2500, readyAt: 3080, landAt: 3300 };
                 intro.id = 'loading-screen';
-                intro.style.setProperty('--type-at', timeline.typeAt + 'ms');
                 intro.setAttribute('aria-hidden', 'true');
                 const copy = intro.appendChild(computer.cloneNode(true));
-                const meter = intro.appendChild(document.createElement('div'));
-                meter.className = 'boot-meter';
-                const stage = meter.appendChild(document.createElement('span'));
-                const counter = meter.appendChild(document.createElement('span'));
                 document.body.appendChild(intro);
 
                 const events = new AbortController();
+                const options = { signal: events.signal };
                 function dismiss() {
                     cancelAnimationFrame(frame);
                     events.abort();
                     intro.remove();
                 }
 
-                const parts = copy.getAnimations({ subtree: true });
-                if (!parts.length) {
+                // Without boot.css there is nothing to play.
+                if (!copy.getAnimations({ subtree: true }).length) {
                     intro.remove();
                     return;
                 }
-                // Drive the SVG, percentage and bar from one clock, even on slow frames.
-                for (const part of parts) part.pause();
+
                 const start = performance.now();
                 let previous = start;
-                let elapsed = 0;
-                let speed = 0.2;
                 let steady = 0;
-
+                let corners;
+                let elapsed = 0;
                 let frame = requestAnimationFrame(boot);
                 function boot(now) {
-                    // A busy page pauses the build for a moment instead of skipping part of it.
+                    // A busy page holds the sheet for a moment instead of skipping part of the fold.
                     const delta = Math.min(40, Math.max(0, now - previous));
                     previous = now;
-                    const age = now - start;
-                    // The browser stalls while the page sets up, so only the plan is drawn until frames run evenly.
-                    if (steady < 3) steady = age >= 1900 ? 3 : document.readyState === 'complete' && delta < 34 ? steady + 1 : 0;
-                    if (steady < 3) {
-                        elapsed += (190 - elapsed) * (1 - Math.exp(-delta / 400));
+                    if (corners) {
+                        elapsed += delta;
+                        fold();
                     } else {
-                        speed += (1.2 - speed) * (1 - Math.exp(-delta / 350));
-                        elapsed += delta * speed;
+                        // The parts stay apart while the page sets up, until frames run evenly.
+                        steady = document.readyState === 'complete' && delta < 34 ? steady + 1 : 0;
+                        const age = now - start;
+                        if (age >= 2500 || age >= 1000 && steady >= 3) close();
                     }
-                    for (const part of parts) part.currentTime = elapsed;
-
-                    const progress = Math.min(1, elapsed / timeline.readyAt) ** 1.35;
-                    const label = elapsed < timeline.buildAt ? 'Drawing the plan' : elapsed < timeline.typeAt ? 'Assembling' : progress < 1 ? 'Booting' : 'Ready';
-                    if (stage.textContent !== label) stage.textContent = label;
-                    counter.textContent = Math.floor(progress * 100) + '%';
-                    meter.style.setProperty('--progress', progress);
-                    // Show Ready for a moment before the computer moves into the hero.
-                    if (elapsed < timeline.landAt) {
-                        frame = requestAnimationFrame(boot);
-                        return;
-                    }
-
-                    // Match the live SVG after fonts and responsive layout have settled.
-                    const from = copy.getBoundingClientRect();
-                    const to = computer.getBoundingClientRect();
-                    intro.classList.add('loading--exit');
-                    window.addEventListener('resize', dismiss, options);
-                    // Reloads and deep links can leave the hero outside the viewport.
-                    if (to.top >= 0 && to.bottom <= innerHeight && to.width) {
-                        const x = to.left - from.left;
-                        const y = to.top - from.top;
-                        copy.style.transform = `translate(${x}px, ${y}px) scale(${to.width / from.width})`;
-                    } else {
-                        intro.classList.add('loading--fade');
-                    }
-                    const landing = intro.getAnimations({ subtree: true }).filter(animation => !parts.includes(animation));
-                    Promise.allSettled(landing.map(animation => animation.finished)).then(dismiss);
+                    if (elapsed < 1450) frame = requestAnimationFrame(boot);
+                    else dismiss();
                 }
 
-                const options = { signal: events.signal };
+                // Measured once fonts and layout have settled: the parts slide home onto the live computer.
+                function close() {
+                    const from = copy.getBoundingClientRect();
+                    const to = computer.getBoundingClientRect();
+                    const size = to.width / 560;
+                    // The browser draws the live computer on whole pixels.
+                    const left = Math.round(to.left);
+                    // A reload further down the page leaves the computer far above the window.
+                    const top = Math.max(Math.round(to.top), -innerHeight);
+                    intro.style.setProperty('--desk', `translate(${left - from.left}px, ${top - from.top}px) scale(${to.width / from.width})`);
+                    intro.classList.add('loading--close');
+                    window.addEventListener('resize', dismiss, options);
+                    // Each corner of the sheet, where it goes on the blue side of the case, and how late it leaves.
+                    corners = [
+                        [0, 0, 376, 76.6, 100],
+                        [innerWidth, 0, 451, 40, 200],
+                        [innerWidth, 0, 457, 52, 200],
+                        [innerWidth, innerHeight, 457, 248, 100],
+                        [innerWidth, innerHeight, 446, 266, 100],
+                        [0, innerHeight, 376, 300, 0],
+                    ].map(([x, y, toX, toY, late]) => [x, y, left + toX * size, top + toY * size, late]);
+                }
+
+                // The sheet folds from its far corner, along the line the parts came in on.
+                function fold() {
+                    intro.classList.toggle('loading--exit', elapsed >= 850);
+                    intro.classList.toggle('loading--ink', elapsed >= 1150);
+                    intro.style.clipPath = `polygon(${corners.map(([x, y, toX, toY, late]) => {
+                        const t = Math.min(1, Math.max(0, (elapsed - 550 - late) / 700));
+                        const k = t ** 3 * (t * (6 * t - 15) + 10);
+                        return `${x + (toX - x) * k}px ${y + (toY - y) * k}px`;
+                    })})`;
+                }
+
                 function holdScroll(event) {
                     if (event.ctrlKey || event.touches?.length > 1) return;
                     event.preventDefault();
@@ -399,23 +405,20 @@
                     </svg>
                     <div class="stack__card stack__card--message">
                         <h3 class="stack__label">AI &amp; LLMs</h3>
-                        <p class="stack__headline">I build AI assistants that find relevant information, answer questions and hand off complex requests to people.</p>
-                        <div class="stack__tier">
-                            <span class="stack__tier-label">core</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langchain.svg)">LangChain</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pydantic.svg)">Pydantic AI</li>
-                                <li><i class="bx bx-vector" aria-hidden="true"></i>pgvector</li>
-                            </ul>
-                        </div>
-                        <div class="stack__tier stack__tier--muted">
-                            <span class="stack__tier-label">familiar</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/qdrant.svg)">Qdrant</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langgraph.svg)">LangGraph</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/openai.svg)">OpenAI</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlegemini.svg)">Gemini</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/openrouter.svg)">OpenRouter</li>
+                        <p class="stack__headline">I build <b>AI assistants</b> that find relevant information, answer questions and <b>hand off complex requests</b> to people.</p>
+                        <ul class="stack__core" aria-label="Core tools">
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/langchain.svg)">LangChain</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pydantic.svg)">Pydantic AI</li>
+                            <li style="--logo: url(https://unpkg.com/boxicons@2.1.4/svg/regular/bx-vector.svg)">pgvector</li>
+                        </ul>
+                        <div class="stack__also">
+                            <span aria-hidden="true">familiar</span>
+                            <ul aria-label="Familiar tools">
+                                <li>Qdrant</li>
+                                <li>LangGraph</li>
+                                <li>OpenAI</li>
+                                <li>Gemini</li>
+                                <li>OpenRouter</li>
                             </ul>
                         </div>
                     </div>
@@ -445,24 +448,21 @@
                     </svg>
                     <div class="stack__card stack__card--database">
                         <h3 class="stack__label">Data</h3>
-                        <p class="stack__headline">I build pipelines that combine data from different sources and check its quality before teams use it for reporting.</p>
-                        <div class="stack__tier">
-                            <span class="stack__tier-label">core</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/python.svg)">Python</li>
-                                <li><i class="bx bx-data" aria-hidden="true"></i>SQL</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pandas.svg)">Pandas</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apacheairflow.svg)">Airflow</li>
-                            </ul>
-                        </div>
-                        <div class="stack__tier stack__tier--muted">
-                            <span class="stack__tier-label">familiar</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachespark.svg)">PySpark</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apachekafka.svg)">Kafka</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/dbt.svg)">dbt</li>
-                                <li><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>Power BI</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/metabase.svg)">Metabase</li>
+                        <p class="stack__headline">I build <b>pipelines</b> that combine data from different sources and <b>check its quality</b> before teams use it for reporting.</p>
+                        <ul class="stack__core" aria-label="Core tools">
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/python.svg)">Python</li>
+                            <li style="--logo: url(https://unpkg.com/boxicons@2.1.4/svg/regular/bx-data.svg)">SQL</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/pandas.svg)">Pandas</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/apacheairflow.svg)">Airflow</li>
+                        </ul>
+                        <div class="stack__also">
+                            <span aria-hidden="true">familiar</span>
+                            <ul aria-label="Familiar tools">
+                                <li>PySpark</li>
+                                <li>Kafka</li>
+                                <li>dbt</li>
+                                <li>Power BI</li>
+                                <li>Metabase</li>
                             </ul>
                         </div>
                     </div>
@@ -486,24 +486,21 @@
                     </svg>
                     <div class="stack__card stack__card--server">
                         <h3 class="stack__label">Backend &amp; Infra</h3>
-                        <p class="stack__headline">I design APIs, build the services behind them and manage how those services run in production.</p>
-                        <div class="stack__tier">
-                            <span class="stack__tier-label">core</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/fastapi.svg)">FastAPI</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/postgresql.svg)">PostgreSQL</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/docker.svg)">Docker</li>
-                            </ul>
-                        </div>
-                        <div class="stack__tier stack__tier--muted">
-                            <span class="stack__tier-label">familiar</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nestjs.svg)">NestJS</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/supabase.svg)">Supabase</li>
-                                <li style="--logo: url(https://unpkg.com/boxicons@2.1.4/svg/logos/bxl-aws.svg)">AWS</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/terraform.svg)">Terraform</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/googlecloud.svg)">Google Cloud</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/githubactions.svg)">GitHub Actions</li>
+                        <p class="stack__headline">I <b>design APIs</b>, build the services behind them and manage how those services <b>run in production</b>.</p>
+                        <ul class="stack__core" aria-label="Core tools">
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/fastapi.svg)">FastAPI</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/postgresql.svg)">PostgreSQL</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/docker.svg)">Docker</li>
+                        </ul>
+                        <div class="stack__also">
+                            <span aria-hidden="true">familiar</span>
+                            <ul aria-label="Familiar tools">
+                                <li>NestJS</li>
+                                <li>Supabase</li>
+                                <li>AWS</li>
+                                <li>Terraform</li>
+                                <li>Google Cloud</li>
+                                <li>GitHub Actions</li>
                             </ul>
                         </div>
                     </div>
@@ -526,22 +523,19 @@
                     </svg>
                     <div class="stack__card stack__card--browser">
                         <h3 class="stack__label">Frontend</h3>
-                        <p class="stack__headline">I turn designs into responsive interfaces that guide people through tasks and make it clear how to recover from errors.</p>
-                        <div class="stack__tier">
-                            <span class="stack__tier-label">core</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/typescript.svg)">TypeScript</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/react.svg)">React</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nextdotjs.svg)">Next.js</li>
-                            </ul>
-                        </div>
-                        <div class="stack__tier stack__tier--muted">
-                            <span class="stack__tier-label">familiar</span>
-                            <ul class="stack__chips">
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tailwindcss.svg)">Tailwind</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/tanstack.svg)">TanStack Query</li>
-                                <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/shadcnui.svg)">shadcn/ui</li>
-                                <li><i class="bx bx-test-tube" aria-hidden="true"></i>Playwright</li>
+                        <p class="stack__headline">I turn designs into <b>responsive interfaces</b> that guide people through tasks and make it clear how to <b>recover from errors</b>.</p>
+                        <ul class="stack__core" aria-label="Core tools">
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/typescript.svg)">TypeScript</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/react.svg)">React</li>
+                            <li style="--logo: url(https://cdn.jsdelivr.net/npm/simple-icons@16.35.0/icons/nextdotjs.svg)">Next.js</li>
+                        </ul>
+                        <div class="stack__also">
+                            <span aria-hidden="true">familiar</span>
+                            <ul aria-label="Familiar tools">
+                                <li>Tailwind</li>
+                                <li>TanStack Query</li>
+                                <li>shadcn/ui</li>
+                                <li>Playwright</li>
                             </ul>
                         </div>
                     </div>
@@ -630,12 +624,9 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2021-03">Mar 2021</time> - <time datetime="2024-06">Jun 2024</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in software development.</p>
-                        <a href="visualisation.html" class="note">
-                            <svg class="note__art" viewBox="0 0 400 170" aria-hidden="true">
-                                <g class="note__record"><circle cx="70" cy="58" r="43" fill="#111"/><path fill="none" stroke="#fff" stroke-width="1.5" opacity="0.6" d="M36 58a34 34 0 0 1 34-34M104 58a34 34 0 0 1-34 34M45 58a25 25 0 0 1 25-25M95 58a25 25 0 0 1-25 25"/><circle class="note__label" cx="70" cy="58" r="15"/><circle cx="70" cy="58" r="2" fill="#111"/></g>
-                                <g class="note__bars"><path style="--i: 0" d="M29.0 172v-4.7h24V172"/><path style="--i: 1" d="M60.4 172v-10.0h24V172"/><path style="--i: 2" d="M91.8 172v-12.2h24V172"/><path style="--i: 3" d="M123.2 172v-22.3h24V172"/><path style="--i: 4" d="M154.6 172v-33.3h24V172"/><path style="--i: 5" d="M186.0 172v-46.3h24V172"/><path style="--i: 6" d="M217.4 172v-63.2h24V172"/><path style="--i: 7" d="M248.8 172v-93.9h24V172"/><path style="--i: 8" d="M280.2 172v-105.5h24V172"/><path style="--i: 9" class="note__peak" d="M311.6 172v-120.0h24V172"/><path style="--i: 10" d="M343.0 172v-59.7h24V172"/></g>
-                                <text x="41" y="157">85</text><text class="note__end" x="367" y="36">3,731 genres</text>
-                            </svg>
+                        <a href="visualisation.html" class="note" style="--tilt: -1.6deg">
+                            <img class="note__shot" src="assets/img/covers/century-title-1000.webp" alt="" width="1000" height="540" loading="lazy">
+                            <svg class="note__clip" viewBox="0 0 40 100" aria-hidden="true"><path d="M7 32V80a13 13 0 0 0 26 0V16a10 10 0 0 0-20 0V74a7 7 0 0 0 14 0V34" stroke="#85888d" stroke-width="3.6"/><path d="M7 32V80a13 13 0 0 0 26 0V16a10 10 0 0 0-20 0V74a7 7 0 0 0 14 0V34" stroke="#e9ebee" stroke-width="1.3" transform="translate(-.6 -.4)"/></svg>
                             <span class="note__name">A century of music</span>
                             <span class="note__what">charted by decade</span>
                             <svg class="note__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -659,11 +650,9 @@
                         <p>Monash University<span class="degrees__break">, </span>Melbourne</p>
                         <p class="degrees__dates"><time datetime="2024-07">Jul 2024</time> - <time datetime="2026-06">Jun 2026</time><span class="degrees__break">, </span>Distinction</p>
                         <p>I specialised in applied data analysis.</p>
-                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener" class="note">
-                            <svg class="note__art" viewBox="0 0 400 170" aria-hidden="true">
-                                <path class="note__route" d="M-6 126C16 126 24 114 46 114S92 54 122 54 166 116 198 116 238 54 270 54 316 96 346 96"/>
-                                <g style="--i: 0" transform="translate(46 114)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><circle r="12" fill="none"/><path fill="#111" stroke-width="2" d="M5-6 2 2-5 6-2-2Z"/></g></g><g style="--i: 1" transform="translate(122 54)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><path d="M-13 1H13C13 8 7 12 0 12S-13 8-13 1ZM-5-5c-3-3 2-4 0-7M4-5c-3-3 2-4 0-7"/></g></g><g style="--i: 2" transform="translate(198 116)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><circle cx="-4" cy="-6" r="4.6"/><path d="M-13 11C-13 1 5 1 5 11M6-10a4.6 4.6 0 0 1 0 8M9 2c3 1 5 4 5 9"/></g></g><g style="--i: 3" transform="translate(270 54)"><g class="note__stop"><circle cx="3" cy="3" r="24" fill="#111"/><circle r="24"/><path d="M0 11C-9 5-13 0-13-5a6.6 6.6 0 0 1 13-2 6.6 6.6 0 0 1 13 2C13 0 9 5 0 11Z"/></g></g><g style="--i: 4" transform="translate(346 96)"><g class="note__stop note__home"><circle cx="3" cy="3" r="35" fill="#111"/><circle r="35"/><path d="M-17 0 0-16 17 0M-11-5V14H11V-5M-3.5 14V4H3.5V14"/></g></g>
-                            </svg>
+                        <a href="https://www.minuri.tech/" target="_blank" rel="noopener" class="note" style="--tilt: 1.3deg">
+                            <img class="note__shot" src="assets/img/covers/minuri-title-1000.webp" alt="" width="1000" height="540" loading="lazy">
+                            <svg class="note__clip" viewBox="0 0 40 100" aria-hidden="true"><path d="M7 32V80a13 13 0 0 0 26 0V16a10 10 0 0 0-20 0V74a7 7 0 0 0 14 0V34" stroke="#85888d" stroke-width="3.6"/><path d="M7 32V80a13 13 0 0 0 26 0V16a10 10 0 0 0-20 0V74a7 7 0 0 0 14 0V34" stroke="#e9ebee" stroke-width="1.3" transform="translate(-.6 -.4)"/></svg>
                             <span class="note__name">Minuri</span>
                             <span class="note__what">my team’s capstone</span>
                             <svg class="note__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
@@ -950,162 +939,111 @@
         <section class="work section" id="work" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
             <h2 class="section__title">things I've <em>built</em></h2>
 
-            <!-- One line around tab and folder, used by every project -->
-            <svg width="0" height="0" style="position: absolute" aria-hidden="true"><path id="folder" vector-effect="non-scaling-stroke" d="M2 25A23 23 0 0 1 25 2H424A23 23 0 0 1 447 25V28A18 18 0 0 0 465 46H595A23 23 0 0 1 618 69V455A23 23 0 0 1 595 478H25A23 23 0 0 1 2 455Z" /></svg>
             <div class="projects-grid">
-                <a class="project-card" style="--paint: #f9a8d4" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
+                <a class="project-card" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
                     data-url="tierra-agent.vercel.app"
-                    data-shot="assets/img/tierra-agent.png" data-shape="3672 / 2103"
                     data-for="Tierra, a jewellery brand"
                     data-result="Average reply time fell from 2 hours to under 15 minutes"
                     data-link="try the English demo"
                     data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">AI shopping assistant</span>, <span class="project-card__year">2025</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/tierra-shot.webp" srcset="assets/img/covers/tierra-shot-1000.webp 1000w, assets/img/covers/tierra-shot.webp 772w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="772" height="1538" loading="lazy" alt="Tierra’s support agent answering a question about engagement rings">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">Tierra Chatbot</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">AI shopping assistant</span> <span class="project-card__year">2025</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/tierra-title.webp" srcset="assets/img/covers/tierra-title-1000.webp 1000w, assets/img/covers/tierra-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="The title page of Tierra’s support agent, with a chat about an engagement ring">
+                    </div>
                     <p class="project-card__line">Helps shoppers find the right jewellery.</p>
                     <p class="project-card__question">Which ring fits my budget?</p>
                     <p class="project-card__desc">Shoppers can search 1,300+ pieces of jewellery in plain language. The bot answers policy questions and hands tricky cases to Tierra’s staff.</p>
                 </a>
 
-                <a class="project-card" style="--paint: #c4b5fd" href="https://github.com/nauqh/ti" target="_blank" aria-label="T.i.: Discord teaching assistant, view project"
+                <a class="project-card" href="https://github.com/nauqh/ti" target="_blank" aria-label="T.i.: Discord teaching assistant, view project"
                     data-url="github.com/nauqh/ti"
-                    data-shot="assets/img/ti-thumbnail.png" data-shape="2921 / 1549"
                     data-images="assets/img/ti-1.png,assets/img/ti-2.png,assets/img/ti-3.png,assets/img/ti-4.png"
                     data-for="CoderSchool’s students"
                     data-result="Answers 80% of general questions without staff"
                     data-link="read the code"
                     data-tech="Python, FastAPI, LangChain, OpenAI">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">Discord teaching assistant</span>, <span class="project-card__year">2024</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/ti-shot.webp" srcset="assets/img/covers/ti-shot-1000.webp 1000w, assets/img/covers/ti-shot.webp 2400w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="2400" height="1008" loading="lazy" alt="T.i. answering a student’s question in Discord">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">T.i.</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">Discord teaching assistant</span> <span class="project-card__year">2024</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/ti-title.webp" srcset="assets/img/covers/ti-title-1000.webp 1000w, assets/img/covers/ti-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="T.i.’s title page: Answers from your course. In Discord.">
+                    </div>
                     <p class="project-card__line">Answers students in Discord from their course material.</p>
                     <p class="project-card__question">Where did we cover this?</p>
                     <p class="project-card__desc">Students ask questions in Discord. T.i. uses course materials to answer, reviews code and flags questions for a human teaching assistant.</p>
                 </a>
 
-                <a class="project-card" style="--paint: #7dd3fc" href="https://github.com/nauqh/fb-agent" target="_blank" aria-label="fb-agent: Publishing automation, view project"
+                <a class="project-card" href="https://github.com/nauqh/fb-agent" target="_blank" aria-label="fb-agent: Publishing automation, view project"
                     data-url="github.com/nauqh/fb-agent"
-                    data-shot="assets/img/fb-agent-overview.webp" data-shape="2560 / 1418"
-                    data-images="assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
+                    data-images="assets/img/fb-agent-overview.webp,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
                     data-for="A freelance client"
                     data-result="Replaced a manual process across three tools"
                     data-link="read the code"
                     data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">Publishing automation</span>, <span class="project-card__year">2026</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/fb-agent-shot.webp" srcset="assets/img/covers/fb-agent-shot-1000.webp 1000w, assets/img/covers/fb-agent-shot.webp 2400w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="2400" height="1328" loading="lazy" alt="fb-agent’s overview page, with the reach and engagement of a Facebook page">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">fb-agent</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">Publishing automation</span> <span class="project-card__year">2026</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/fb-agent-title.webp" srcset="assets/img/covers/fb-agent-title-1000.webp 1000w, assets/img/covers/fb-agent-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="fb-agent’s title page: The draft factory">
+                    </div>
                     <p class="project-card__line">Turns source material into posts for eight Facebook Pages.</p>
                     <p class="project-card__question">How do we keep each page’s voice?</p>
                     <p class="project-card__desc">The agent turns source material into posts and images tailored to eight Facebook Pages. An editor reviews each one before Metricool schedules it.</p>
                 </a>
 
-                <a class="project-card" style="--paint: #fcd34d" href="https://eassess.vercel.app/" target="_blank" aria-label="eAssess: Code assessment, view project"
+                <a class="project-card" href="https://eassess.vercel.app/" target="_blank" aria-label="eAssess: Code assessment, view project"
                     data-url="eassess.vercel.app"
-                    data-shot="assets/img/exam.png" data-shape="3783 / 2070"
                     data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
                     data-for="CoderSchool, where I work"
                     data-result="Exam results in 5 minutes instead of 24 hours"
                     data-link="sit the demo exam"
                     data-tech="FastAPI, React, PostgreSQL, Docker">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">Code assessment</span>, <span class="project-card__year">2024</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/eassess-shot.webp" srcset="assets/img/covers/eassess-shot-1000.webp 1000w, assets/img/covers/eassess-shot.webp 1618w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1618" height="1558" loading="lazy" alt="eAssess marking a Python answer: three of three tests passed">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">eAssess</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">Code assessment</span> <span class="project-card__year">2024</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/eassess-title.webp" srcset="assets/img/covers/eassess-title-1000.webp 1000w, assets/img/covers/eassess-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="eAssess’s title page: Marking code exams for CoderSchool">
+                    </div>
                     <p class="project-card__line">Grades code exams as soon as students submit.</p>
                     <p class="project-card__question">Did my code pass?</p>
                     <p class="project-card__desc">Students run their code and get a grade as soon as they submit. Instructors can mark programming exams without running each submission by hand.</p>
                 </a>
 
-                <a class="project-card" style="--paint: #5eead4" href="https://www.minuri.tech/" aria-label="Minuri: Mobile city guide, view project"
+                <a class="project-card" href="https://www.minuri.tech/" aria-label="Minuri: Mobile city guide, view project"
                     data-url="minuri.tech"
-                    data-shot="assets/img/minuri.png" data-shape="3808 / 1990"
                     data-for="My team’s capstone at Monash"
                     data-link="visit the site"
                     data-tech="Next.js, React, FastAPI, PostgreSQL">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">Mobile city guide</span>, <span class="project-card__year">2025</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/minuri-shot.webp" srcset="assets/img/covers/minuri-shot-1000.webp 1000w, assets/img/covers/minuri-shot.webp 1994w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1994" height="1923" loading="lazy" alt="Minuri’s sticky notes, one for each part of settling in">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">Minuri</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">Mobile city guide</span> <span class="project-card__year">2025</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/minuri-title.webp" srcset="assets/img/covers/minuri-title-1000.webp 1000w, assets/img/covers/minuri-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="Minuri’s title page: Feeling at home, wherever you belong">
+                    </div>
                     <p class="project-card__line">Helps new arrivals settle into Melbourne.</p>
                     <p class="project-card__question">What do I need to bring?</p>
                     <p class="project-card__desc">New arrivals in Melbourne can check where to go, what to bring and how much it costs, one step at a time.</p>
                 </a>
 
-                <a class="project-card" style="--paint: #fdba74" href="https://nauqh.github.io/alfred/" target="_blank" aria-label="alfred: Self-hosted music bot, view project"
+                <a class="project-card" href="https://nauqh.github.io/alfred/" target="_blank" aria-label="alfred: Self-hosted music bot, view project"
                     data-url="nauqh.github.io/alfred"
-                    data-shot="assets/img/alfred.png" data-shape="3780 / 1956"
                     data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
                     data-for="Friends who game to music"
                     data-link="visit the site"
                     data-tech="Python, hikari, lightbulb, Lavalink"
                     data-github="https://github.com/nauqh/alfred">
-                    <div class="project-card__folder">
-                        <svg class="project-card__shape" viewBox="0 0 620 480" aria-hidden="true"><use href="#folder" /><use href="#folder" /></svg>
-                        <p class="project-card__meta"><span class="project-card__tag">Self-hosted music bot</span>, <span class="project-card__year">2026</span></p>
-                        <div class="project-card__window">
-                            <div class="project-card__img">
-                                <img class="project-card__shot" src="assets/img/covers/alfred-shot.webp" srcset="assets/img/covers/alfred-shot-1000.webp 1000w, assets/img/covers/alfred-shot.webp 1598w" sizes="(width < 768px) 80vw, (width < 1200px) 42vw, 28vw" width="1598" height="998" loading="lazy" alt="alfred’s website, with a mansion at night">
-                            </div>
-                        </div>
-                    </div>
                     <h3 class="project-card__title">alfred</h3>
+                    <p class="project-card__meta"><span class="project-card__tag">Self-hosted music bot</span> <span class="project-card__year">2026</span></p>
+                    <div class="project-card__window">
+                        <img class="project-card__shot" src="assets/img/covers/alfred-title.webp" srcset="assets/img/covers/alfred-title-1000.webp 1000w, assets/img/covers/alfred-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="alfred’s title page, with a mansion at night: The self-hosted music bot for Discord">
+                    </div>
                     <p class="project-card__line">Lets friends queue music together in Discord.</p>
                     <p class="project-card__question">Who’s on DJ duty?</p>
                     <p class="project-card__desc">Friends queue tracks and control playback together in Discord. A self-hosted Lavalink server handles the audio.</p>
                 </a>
             </div>
 
-            <div class="work__all container">
-                <a href="archive.html" class="work__all-link" data-cursor="see everything">
-                    <svg class="work__all-arrow" aria-hidden="true" viewBox="0 0 110 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g class="work__all-ghost" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M 12 22 C 16 2 90 2 82 44" />
-                            <path d="M 75 36 C 77 40 79 43 82 46 C 85 42 88 38 90 36" />
-                        </g>
-                        <path class="work__all-curve" pathLength="1" d="M 12 22 C 16 2 90 2 82 44" stroke="currentColor"
-                            stroke-width="2.5" stroke-linecap="round" fill="none" />
-                        <path class="work__all-head" pathLength="1" d="M 75 36 C 77 40 79 43 82 46 C 85 42 88 38 90 36"
-                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                            fill="none" />
-                    </svg>
-                    <span>all works here</span>
-                </a>
-            </div>
+            <a href="archive.html" class="work__all">
+                all works here
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </a>
         </section>
 
         <!--=============== GITHUB ===============-->
@@ -1167,7 +1105,6 @@
 
     <!--=============== PROJECT DRAWER ===============-->
     <div id="project-drawer" aria-hidden="true">
-        <div class="project-drawer__backdrop" id="drawerBackdrop"></div>
         <aside class="project-drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
             <button class="project-drawer__close" id="drawerClose" aria-label="Close">✕</button>
             <div class="project-drawer__body">
@@ -1182,16 +1119,8 @@
                         <div style="--i: 3"><dt>Built with</dt><dd data-fact="tech"></dd></div>
                     </dl>
                     <div class="project-drawer__actions" style="--i: 4">
-                        <div class="stack-btn-wrapper stack-btn-wrapper--dark">
-                            <div class="stack-btn__shadow-back"></div>
-                            <div class="stack-btn__shadow-mid"></div>
-                            <a id="drawerLink" href="#" target="_blank" class="stack-btn stack-btn--dark"></a>
-                        </div>
-                        <div class="stack-btn-wrapper" id="drawerGithubWrapper">
-                            <div class="stack-btn__shadow-back"></div>
-                            <div class="stack-btn__shadow-mid"></div>
-                            <a id="drawerGithub" href="#" target="_blank" class="stack-btn">read the code</a>
-                        </div>
+                        <a id="drawerLink" href="#" target="_blank"></a>
+                        <a id="drawerGithub" href="#" target="_blank">read the code</a>
                     </div>
                 </div>
                 <div class="project-card__thumbnail">
@@ -1206,6 +1135,12 @@
             </div>
         </aside>
     </div>
+
+    <!--=============== ICONS AND FONTS ===============-->
+    <!-- In the head these keep the window blank until three other servers answer. The scripts below still wait for them. -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link href='https://cdn.boxicons.com/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400;1,800&family=Shantell+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!--=============== LENIS SMOOTH SCROLL ===============-->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha256-dX0IBkhSq6aHJ8NeBIQdMG+pEsR9okxZJYFB2FhSgA4=" crossorigin="anonymous"></script>
