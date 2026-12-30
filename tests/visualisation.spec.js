@@ -69,7 +69,9 @@ test("the bars turn from tracks into genres and open every decade", async ({ pag
 	for (const [i, decade] of decades.entries()) {
 		await read(page, "#genres-scene", i + 3);
 		await expect(page.locator("#genres-scene .is-on h3")).toHaveText(decade);
-		await expect(names).toHaveText(genres.filter(row => row[0] === decade).slice(0, 15).map(row => row[1]));
+		const top = genres.filter(row => row[0] === decade).slice(0, 15);
+		await expect(names).toHaveText(top.map(row => row[1]));
+		await expect(page.locator("#genre-bar-chart-container .genre-count")).toHaveText(top.map(row => Number(row[2]).toLocaleString("en")));
 	}
 	await expect(title).toHaveText("Top Genres by Decade");
 });

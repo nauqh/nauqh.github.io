@@ -412,7 +412,7 @@ function createDots(canvas, tracks, bar) {
 }
 
 /* ========== Tracks, genres and top genres ========== */
-// One bar per decade that splits into its 15 biggest genres.
+// One bar per decade that splits into its 15 biggest genres. An open decade is a list of them.
 // After the dots, the steps are: 0 tracks, 1 genres, 2 top genres, 3 to 13 one decade opened, 14 top genres again
 function createGenreChart(scene) {
 	const BARS = 15;
@@ -422,7 +422,9 @@ function createGenreChart(scene) {
 	const base = height - margin.bottom;
 	const plot = base - margin.top;
 	const small = width < 520;
-	const nameSize = small ? 11 : 13;
+	const slot = width / decades.length;
+	const solidWidth = slot - Math.min(8, slot * 0.1);
+	const thin = solidWidth / BARS;
 
 	const data = decades.map((decade) => {
 		const all = genreData.filter((d) => d.decade === decade);
@@ -440,28 +442,16 @@ function createGenreChart(scene) {
 		.domain([0, d3.max(data, (d) => d.top[0].count)])
 		.range([0, plot]);
 
-	// A name stands in its bar until one does not fit. From there on they stand on top.
-	for (const { top } of data) {
-		const misfit = top.findIndex((d) => textWidth(d.genres, `600 ${nameSize}px`) + 18 > y(d.count));
-		top.forEach((d, i) => (d.outside = misfit >= 0 && i >= misfit));
-	}
-
-	// Where each decade starts and how wide it is, for every step
-	const slots = d3.range(LAST + 1).map((step) => {
-		const open = step >= 3 && step < LAST ? step - 3 : -1;
-		const wide = width * (small ? 0.68 : 0.54);
-		let x = 0;
-		return decades.map((_, i) => {
-			const w = open < 0 ? width / decades.length : i === open ? wide : (width - wide) / (decades.length - 1);
-			x += w;
-			return { x: x - w, w };
-		});
-	});
+	// The list of an open decade: a name, its bar and the number of songs. The longest name of all decades sets the first column.
+	const pitch = (plot - 12) / BARS;
+	const nameSize = Math.min(small ? 12 : 14, pitch * 0.7);
+	const start = d3.max(data, (d) => d3.max(d.top, (genre) => textWidth(genre.genres, `500 ${nameSize}px`))) + 12;
+	const room = width - start - textWidth("7,346", `600 ${nameSize}px`) - 10;
 
 	const ticks = y.ticks(4).slice(1);
 	const grid = svg.append("g").selectAll("g").data(ticks).join("g").attr("transform", (d) => `translate(0,${base - y(d)})`);
 	grid.append("line").attr("x2", width).attr("stroke", QUIET);
-	const gridLabels = grid
+	grid
 		.append("text")
 		.attr("class", "tick")
 		.attr("y", -5)
@@ -470,15 +460,16 @@ function createGenreChart(scene) {
 	const field = svg.append("g");
 	const groups = field.selectAll("g").data(data).join("g");
 	const bars = groups.selectAll("rect").data((d) => d.top).join("rect");
-	const names = groups
-		.selectAll("text")
-		.data((d) => d.top)
-		.join("text")
-		.attr("class", "genre-name")
-		.attr("dy", "0.35em")
-		.style("font-size", `${nameSize}px`)
-		.text((d) => d.genres)
-		.style("fill", (d) => (d.outside ? INK : inkOn(decadeColors[d.decade])));
+	const leaders = groups.append("text").attr("class", "leader").attr("text-anchor", "start");
+	const words = data.map((d) => d.top[0].genres.split(" "));
+	leaders.selectAll("tspan").data((_, i) => words[i]).join("tspan").attr("x", 0).attr("dy", (_, j) => (j ? "1.1em" : 0)).text(String);
+	const roomy = d3.max(words.flat(), (word) => textWidth(word, "600 13px")) < slot;
+
+	const list = svg.append("g").style("font-size", `${nameSize}px`);
+	const rows = list.selectAll("g").data(d3.range(BARS)).join("g").attr("transform", (j) => `translate(${start},${margin.top + (j + 0.5) * pitch})`);
+	const lengths = rows.append("rect").attr("y", -pitch * 0.36).attr("height", pitch * 0.72);
+	const names = rows.append("text").attr("class", "genre-name").attr("x", -12).attr("dy", "0.35em").attr("text-anchor", "end");
+	const counts = rows.append("text").attr("class", "genre-count").attr("dy", "0.35em");
 	const values = svg.append("g").selectAll("text").data(data).join("text").attr("class", "value");
 	const labels = svg
 		.append("g")
@@ -489,6 +480,7 @@ function createGenreChart(scene) {
 		.attr("y", base + 22)
 		.text((d) => d.decade);
 	svg.append("line").attr("x2", width).attr("y1", base).attr("y2", base).attr("stroke", INK);
+	const marker = svg.append("rect").attr("y", base - 1).attr("width", slot).attr("height", 4); // the open decade on the line of all decades
 
 	const place = svg.node().getBoundingClientRect();
 	const stage = scene.stage.getBoundingClientRect();
@@ -497,31 +489,31 @@ function createGenreChart(scene) {
 		data.map((d) => d.tracks),
 		(i) => {
 			const h = (data[i].tracks / maxTracks) * plot;
-			const { x, w } = slots[0][i];
-			return { x: (place.x - stage.x) / unit + x, y: (place.y - stage.y) / unit + base - h, w: w - Math.min(8, w * 0.1), h };
+			return { x: (place.x - stage.x) / unit + i * slot, y: (place.y - stage.y) / unit + base - h, w: solidWidth, h };
 		}
 	);
 
 	const head = select("#genres-scene .chart-head");
 	const title = select("#genres-scene .chart-title");
 	const toggle = select("#tracks-genres-toggle");
-	const compact = width / decades.length < 54;
+	const compact = slot < 54;
 	const format = (value) => (compact && value >= 1000 ? `${(value / 1000).toFixed(value < 9950 ? 1 : 0)}k` : Math.round(value).toLocaleString("en"));
-	let geometry = [];
 	let view = 0;
 	let drawn = "";
 
 	svg.on("pointermove click", (event) => {
 		if (view < 1.5) return;
-		const [px] = d3.pointer(event, svg.node());
-		const i = geometry.findIndex((slot) => px < slot.x + slot.w);
-		if (i < 0) return;
+		const [px, py] = d3.pointer(event, svg.node());
+		const i = Math.min(decades.length - 1, Math.max(0, Math.floor(px / slot)));
+		const open = view > 2.5 && view < LAST - 0.5;
 		if (event.type === "click") {
+			if (open && py < base) return;
 			hideTooltip();
 			goTo(scene, scene.beats + i + 3);
 			return;
 		}
-		const bar = data[i].top[Math.min(BARS - 1, Math.max(0, Math.floor((px - geometry[i].x) / geometry[i].pitch)))];
+		if (open) return hideTooltip();
+		const bar = data[i].top[Math.min(BARS - 1, Math.floor(((px - i * slot) / solidWidth) * BARS))];
 		bars.classed("is-over", (d) => d === bar);
 		showTooltip(event, `tracks of ${bar.genres}, ${bar.decade}`, bar.count.toLocaleString("en"));
 	}).on("pointerleave", () => {
@@ -540,62 +532,63 @@ function createGenreChart(scene) {
 		toggle.disabled = position > 1.5 || landing < 1;
 		if (drawn === `${position} ${grow}`) return; // the bars stand still under the dots
 		drawn = `${position} ${grow}`;
-		const from = Math.floor(position);
-		const to = Math.min(LAST, from + 1);
-		const t = position - from;
 		const split = position < 1.5 ? 0 : 1; // 0: one bar per decade, 1: one per genre
 		// Between the two the bars sink to the ground and the others rise from it
 		const dip = position > 1 && position < 2 ? Math.abs(3 - 2 * position) : 1;
 		const opened = data.map((_, i) => clamp(1 - Math.abs(position - 3 - i)));
 		const closing = clamp(Math.min(position - 2, LAST - position)); // how far any decade is open
 
-		geometry = data.map((_, i) => {
-			const x = lerp(slots[from][i].x, slots[to][i].x, t);
-			const w = lerp(slots[from][i].w, slots[to][i].w, t);
-			return { x, w, pitch: (w - Math.min(8, w * 0.1)) / BARS };
-		});
-
 		groups.each(function (d, i) {
-			const { x, w, pitch } = geometry[i];
-			const end = x + pitch * BARS;
+			const x = i * slot;
+			const end = x + solidWidth;
 			const solid = (position < 1 ? lerp(d.tracks / maxTracks, d.genres / maxGenres, position) : d.genres / maxGenres) * plot;
 			// The bars rise one decade after the other
 			const rise = ease(clamp(grow * 1.8 - (i / decades.length) * 0.8)) * dip;
 			// While they still are one bar, whole pixels keep the shared top edge sharp
 			const tall = (bar) => (split ? lerp(solid, y(bar.count), split) * rise : Math.round(solid * rise));
-			const group = d3.select(this).attr("fill", decadeColors[d.decade]).attr("opacity", lerp(1, lerp(0.28, 1, opened[i]), closing));
+			const group = d3.select(this).attr("fill", decadeColors[d.decade]);
 			group
 				.selectAll("rect")
-				.attr("x", (_, j) => x + j * pitch)
-				.attr("width", (_, j) => lerp(end - x - j * pitch, pitch - Math.min(2, pitch * 0.12), split))
+				.attr("x", (_, j) => x + j * thin)
+				.attr("width", (_, j) => lerp(end - x - j * thin, thin - Math.min(2, thin * 0.12), split))
 				.attr("height", tall)
 				.attr("y", (bar) => base - tall(bar));
-			const shown = clamp((pitch - nameSize) / 5) * opened[i];
 			group
-				.selectAll("text")
-				.attr("display", shown ? null : "none")
-				.attr("opacity", shown)
-				.attr("transform", (bar, j) => `translate(${x + (j + 0.46) * pitch},${bar.outside ? base - y(bar.count) - 7 : base - 9}) rotate(-90)`);
+				.select(".leader")
+				.attr("opacity", roomy ? split * rise : 0)
+				.attr("transform", `translate(${x},${base - y(d.top[0].count) * rise - 8 - (words[i].length - 1) * 14})`);
 			d3.select(values.nodes()[i])
 				.attr("x", (x + end) / 2)
 				.attr("y", base - solid * rise - 9)
 				.attr("opacity", (1 - split) * rise)
 				.text(format(lerp(d.tracks, d.genres, clamp(position))));
 			// Where the names would touch, every second one waits
-			const room = clamp((w - 35) / 3);
-			const other = i % 2 ? 0 : clamp((w * 2 - 40) / 4) * (1 - closing);
+			const other = i % 2 ? 0 : 1 - Math.max(opened[i - 1] ?? 0, opened[i + 1] ?? 0);
 			d3.select(labels.nodes()[i])
 				.attr("x", (x + end) / 2)
-				.attr("opacity", Math.max(room, other, opened[i]))
-				.style("font-size", `${lerp(small ? 11 : 12.5, 17, opened[i])}px`)
+				.attr("opacity", Math.max(slot > 38 ? 1 : other, opened[i]))
+				.style("font-size", `${small ? 11 : 12.5}px`)
 				.style("font-weight", opened[i] > 0.5 ? 700 : 500);
 		});
 
-		grid.attr("opacity", split * dip);
-		gridLabels.attr("opacity", 1 - (small ? closing : opened[0])); // the first bars stand where the labels are
+		// An open decade: the thin bars make room for the list. From one decade to the next only its lengths move.
+		const at = clamp((position - 3) / (decades.length - 1)) * (decades.length - 1);
+		const [before, after, way] = [Math.floor(at), Math.ceil(at), at % 1];
+		const { top } = data[Math.round(at)];
+		const listed = clamp(closing * 2 - 1);
+		const length = (j) => lerp(...[before, after].map((i) => data[i].top[j].count / data[i].top[0].count), way) * room * listed;
+		const color = d3.interpolateRgb(decadeColors[decades[before]], decadeColors[decades[after]])(way);
+		const legible = listed * Math.abs(1 - 2 * way);
+		field.attr("display", closing < 0.5 ? null : "none").attr("opacity", clamp((landing - 0.85) / 0.1) * (1 - closing * 2));
+		lengths.attr("width", length).attr("fill", color);
+		names.attr("display", listed ? null : "none").attr("opacity", legible).text((j) => top[j].genres);
+		counts.attr("x", (j) => length(j) + 8).attr("opacity", legible).text((j) => top[j].count.toLocaleString("en"));
+		marker.attr("x", at * slot - (slot - solidWidth) / 2).attr("fill", color).attr("opacity", listed);
+
+		grid.attr("opacity", split * dip * (1 - closing));
 		const step = Math.round(position);
 		title.textContent = ["Tracks by Decade", "Genres by Decade"][step] ?? "Top Genres by Decade";
-		title.style.opacity = position < 2 ? Math.abs(1 - 2 * t) : 1;
+		title.style.opacity = position < 2 ? Math.abs(1 - 2 * (position % 1)) : 1;
 		toggle.checked = step === 1;
 		toggle.parentElement.classList.toggle("is-off", position > 1.5);
 	};

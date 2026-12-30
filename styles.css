@@ -461,16 +461,15 @@ blockquote {
 
 blockquote p {
 	max-width: 20ch;
-	font-size: clamp(2rem, 4.4vw, 4rem);
-	font-weight: 500;
-	letter-spacing: -0.03em;
-	line-height: 1.15;
+	font: italic 400 clamp(2.375rem, 5vw, 4.75rem) / 1.12 Newsreader, Georgia, serif;
+	letter-spacing: -0.02em;
 	text-indent: -0.42em;
 	text-wrap: balance;
 }
 
 blockquote cite {
 	display: block;
+	font-style: normal;
 	margin-top: 1.5rem;
 	color: var(--quiet);
 }
@@ -724,8 +723,18 @@ html:not(.js) :is(.prelude, .beat, .stage, #tempo, #charts-container, #ending > 
 }
 
 .chart .genre-name {
+	font-weight: 500;
+}
+
+.chart .genre-count {
 	font-weight: 600;
-	pointer-events: none;
+	font-variant-numeric: tabular-nums;
+}
+
+.chart .leader {
+	fill: var(--ink);
+	font-size: 13px;
+	font-weight: 600;
 }
 
 .chart rect.is-over {
@@ -1426,7 +1435,7 @@ html:not(.js) .player {
 	}
 
 	blockquote p {
-		font-size: clamp(2rem, 6.5vw, 4rem);
+		font-size: clamp(2.375rem, 7.4vw, 4.75rem);
 	}
 
 	#charts-container {
