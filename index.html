@@ -654,27 +654,29 @@
                     </li>
                 </ol>
 
-                <p class="studied__lead">I’ve always <span class="studied__key">worked</span> while <span class="studied__key" style="--ink: var(--cursor-tag)">studying</span>.</p>
+                <div class="studied__years">
+                    <p class="studied__lead">I’ve always <span class="studied__key">worked</span> while <span class="studied__key" style="--ink: var(--cursor-tag)">studying</span>.</p>
 
-                <!-- One track per month from October 2020 (1) to December 2026 (75). -->
-                <div class="ruler" aria-hidden="true">
-                    <div class="ruler__scale">
-                        <b style="--from: 4">2021</b>
-                        <b style="--from: 16">2022</b>
-                        <b style="--from: 28">2023</b>
-                        <b style="--from: 40">2024</b>
-                        <b style="--from: 52">2025</b>
-                        <b style="--from: 64">2026</b>
-                    </div>
-                    <div class="ruler__strips">
-                        <span class="ruler__study ruler__short" style="--lane: 1; --from: 1; --months: 5" data-cursor="Oct 2020 - Feb 2021">HCMUT</span>
-                        <span class="ruler__study" style="--lane: 1; --from: 6; --months: 40" data-cursor="Mar 2021 - Jun 2024">Monash, Bachelor’s</span>
-                        <span class="ruler__study" style="--lane: 1; --from: 46; --months: 24" data-cursor="Jul 2024 - Jun 2026">Monash, Master’s</span>
-                        <span style="--lane: 2; --from: 1; --months: 49" data-cursor="Oct 2020 - Oct 2024">Operations Lead @ Google Developer Group on Campus</span>
-                        <em style="--lane: 3; --lanes: 2; --from: 1; --months: 28">meanwhile, at work</em>
-                        <span class="ruler__short" style="--lane: 3; --from: 30; --months: 9" data-cursor="Mar - Nov 2023">Peer Mentor</span>
-                        <span style="--lane: 3; --from: 49; --months: 27" data-cursor="Oct 2024 - Present">Automation Engineer @&nbsp;CoderSchool</span>
-                        <span style="--lane: 4; --from: 36; --months: 35" data-cursor="Sep 2023 - Jul 2026">Operations Executive @&nbsp;CoderSchool</span>
+                    <!-- One track per month from October 2020 (1) to December 2026 (75). -->
+                    <div class="ruler" aria-hidden="true">
+                        <div class="ruler__scale">
+                            <b style="--from: 4">2021</b>
+                            <b style="--from: 16">2022</b>
+                            <b style="--from: 28">2023</b>
+                            <b style="--from: 40">2024</b>
+                            <b style="--from: 52">2025</b>
+                            <b style="--from: 64">2026</b>
+                        </div>
+                        <div class="ruler__strips">
+                            <span class="ruler__study ruler__short" style="--lane: 1; --from: 1; --months: 5" data-cursor="Oct 2020 - Feb 2021">HCMUT</span>
+                            <span class="ruler__study" style="--lane: 1; --from: 6; --months: 40" data-cursor="Mar 2021 - Jun 2024">Monash, Bachelor’s</span>
+                            <span class="ruler__study" style="--lane: 1; --from: 46; --months: 24" data-cursor="Jul 2024 - Jun 2026">Monash, Master’s</span>
+                            <span style="--lane: 2; --from: 1; --months: 49" data-cursor="Oct 2020 - Oct 2024">Operations Lead @ Google Developer Group on Campus</span>
+                            <em style="--lane: 3; --lanes: 2; --from: 1; --months: 28">meanwhile, at work</em>
+                            <span class="ruler__short" style="--lane: 3; --from: 30; --months: 9" data-cursor="Mar - Nov 2023">Peer Mentor</span>
+                            <span style="--lane: 3; --from: 49; --months: 27" data-cursor="Oct 2024 - Present">Automation Engineer @&nbsp;CoderSchool</span>
+                            <span style="--lane: 4; --from: 36; --months: 35" data-cursor="Sep 2023 - Jul 2026">Operations Executive @&nbsp;CoderSchool</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -821,43 +823,23 @@
         </section>
 
         <!--=============== BUILDING (NOW) ===============-->
-        <section class="building section" id="building" data-header-color="#FFFFFF" data-header-accent="#0D9488">
-            <!-- A Greyfall island in the game's own tiles, one picture per height and one of what stands on it. Each lift is clipped where its cliffs meet the ground. -->
-            <div class="coast" aria-hidden="true">
-                <img src="assets/img/greyfall-coast-1.webp" width="1557" height="789" alt="" loading="lazy">
-                <div style="clip-path: polygon(0% 0%, 0% 56.78%, 33.59% 56.78%, 33.59% 64.89%, 41.81% 64.89%, 41.81% 73%, 54.14% 73%, 54.14% 81.12%, 66.47% 81.12%, 66.47% 73%, 74.69% 73%, 74.69% 64.89%, 82.92% 64.89%, 82.92% 56.78%, 100% 56.78%, 100% 0%)">
-                    <div class="coast__lift">
-                        <img src="assets/img/greyfall-coast-2.webp" width="1557" height="789" alt="" loading="lazy">
-                        <div style="clip-path: polygon(0% 0%, 0% 48.67%, 58.25% 48.67%, 58.25% 56.78%, 70.58% 56.78%, 70.58% 48.67%, 74.69% 48.67%, 74.69% 40.56%, 100% 40.56%, 100% 0%)">
-                            <div class="coast__lift">
-                                <img src="assets/img/greyfall-coast-3.webp" width="1557" height="789" alt="" loading="lazy">
-                            </div>
-                        </div>
-                        <img src="assets/img/greyfall-coast-2-things.webp" width="1557" height="789" alt="" loading="lazy">
-                    </div>
+        <section class="building section" id="building" data-header-color="#F1EBE2" data-header-accent="#0D9488">
+            <div class="building__stage">
+                <div class="building__cover" aria-hidden="true">
+                    <img src="assets/img/greyfall-forest.webp" srcset="assets/img/greyfall-forest.webp 1440w, assets/img/greyfall-forest-2560.webp 2560w" sizes="(max-width: 767px) 225vw, 100vw"
+                        width="2560" height="1421" alt="" loading="lazy">
+                    <p class="building__name">Greyfall</p>
                 </div>
-                <img src="assets/img/greyfall-coast-1-things.webp" width="1557" height="789" alt="" loading="lazy">
-                <div class="coast__walk"><i class="coast__hero"></i></div>
-                <i class="coast__fire"></i>
-            </div>
-            <p class="seam-sticker" aria-hidden="true">currently building</p>
-            <div class="building__card container">
                 <div class="building__body">
-                    <p class="building__genre">a souls-like action RPG</p>
+                    <p class="building__now">Currently building</p>
                     <h2 class="building__name">Greyfall</h2>
+                    <p class="building__genre">A souls-like action RPG</p>
                     <p class="building__pitch">You wash ashore in Lanternport with no name.
                         Follow the bonfires across the dying land of Aurum to uncover
                         what happened to the Grey Warlord’s crown.</p>
-                    <div class="building__tech">
-                        <span>phaser</span><span>typescript</span><span>trpc</span><span>tiny swords</span>
-                    </div>
+                    <p class="building__tech"><span>phaser</span>, <span>typescript</span>, <span>trpc</span>, <span>tiny swords</span></p>
                     <div class="building__actions">
-                        <div class="stack-btn-wrapper stack-btn-wrapper--dark">
-                            <div class="stack-btn__shadow-back"></div>
-                            <div class="stack-btn__shadow-mid"></div>
-                            <a href="https://www.greyfall.online/" target="_blank" rel="noopener"
-                                class="stack-btn stack-btn--dark" aria-label="Play Greyfall">Play</a>
-                        </div>
+                        <a href="https://www.greyfall.online/" target="_blank" rel="noopener" class="building__go">Play Greyfall</a>
                         <a href="https://github.com/nauqh/greyfall" target="_blank" rel="noopener"
                             class="building__link">view source</a>
                     </div>
@@ -930,27 +912,31 @@
         </section>
 
         <!--=============== WORK ===============-->
-        <section class="work section" id="work" data-header-color="#FFFFFF" data-header-accent="#3B82F6">
-            <h2 class="section__title">things I've <em>built</em></h2>
-
+        <section class="work section" id="work" data-header-color="#F1EBE2" data-header-accent="#3B82F6">
+            <div class="work__track">
             <div class="projects-grid">
-                <a class="project-card" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
+                <h2 class="section__title">things I've <em>built</em></h2>
+                <img class="work__greyfall" src="assets/img/greyfall-demo.webp" width="1440" height="746" alt="" loading="lazy">
+
+                <a class="project-card" style="--i: 1; --tone: #67463a; --ink: white" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
                     data-url="tierra-agent.vercel.app"
                     data-for="Tierra, a jewellery brand"
                     data-result="Average reply time fell from 2 hours to under 15 minutes"
                     data-link="try the English demo"
                     data-tech="Python, FastAPI, Pydantic AI, OpenRouter, PostgreSQL, pgvector">
-                    <h3 class="project-card__title">Tierra Chatbot</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">AI shopping assistant</span> <span class="project-card__year">2025</span></p>
+                    <h3 class="project-card__title">Tierra<span> Chatbot</span></h3>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/tierra-title.webp" srcset="assets/img/covers/tierra-title-1000.webp 1000w, assets/img/covers/tierra-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="The title page of Tierra’s support agent, with a chat about an engagement ring">
+                        <img class="project-card__shot" src="assets/img/covers/tierra-title.webp" srcset="assets/img/covers/tierra-title-1000.webp 1000w, assets/img/covers/tierra-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="The title page of Tierra’s support agent, with a chat about an engagement ring">
                     </div>
-                    <p class="project-card__line">Helps shoppers find the right jewellery.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">AI shopping assistant</span> <span class="project-card__year">2025</span></p>
+                        <p class="project-card__line">Helps shoppers find the right jewellery.</p>
+                    </div>
                     <p class="project-card__question">Which ring fits my budget?</p>
                     <p class="project-card__desc">Shoppers can search 1,300+ pieces of jewellery in plain language. The bot answers policy questions and hands tricky cases to Tierra’s staff.</p>
                 </a>
 
-                <a class="project-card" href="https://github.com/nauqh/ti" target="_blank" aria-label="T.i.: Discord teaching assistant, view project"
+                <a class="project-card" style="--i: 2; --tone: #bd7a5c; --ink: black" href="https://github.com/nauqh/ti" target="_blank" aria-label="T.i.: Discord teaching assistant, view project"
                     data-url="github.com/nauqh/ti"
                     data-images="assets/img/ti-1.png,assets/img/ti-2.png,assets/img/ti-3.png,assets/img/ti-4.png"
                     data-for="CoderSchool’s students"
@@ -958,16 +944,18 @@
                     data-link="read the code"
                     data-tech="Python, FastAPI, LangChain, OpenAI">
                     <h3 class="project-card__title">T.i.</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">Discord teaching assistant</span> <span class="project-card__year">2024</span></p>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/ti-title.webp" srcset="assets/img/covers/ti-title-1000.webp 1000w, assets/img/covers/ti-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="T.i.’s title page: Answers from your course. In Discord.">
+                        <img class="project-card__shot" src="assets/img/covers/ti-title.webp" srcset="assets/img/covers/ti-title-1000.webp 1000w, assets/img/covers/ti-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="T.i.’s title page: Answers from your course. In Discord.">
                     </div>
-                    <p class="project-card__line">Answers students in Discord from their course material.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">Discord teaching assistant</span> <span class="project-card__year">2024</span></p>
+                        <p class="project-card__line">Answers students in Discord from their course material.</p>
+                    </div>
                     <p class="project-card__question">Where did we cover this?</p>
                     <p class="project-card__desc">Students ask questions in Discord. T.i. uses course materials to answer, reviews code and flags questions for a human teaching assistant.</p>
                 </a>
 
-                <a class="project-card" href="https://github.com/nauqh/fb-agent" target="_blank" aria-label="fb-agent: Publishing automation, view project"
+                <a class="project-card" style="--i: 3; --tone: #e5b53d; --ink: black" href="https://github.com/nauqh/fb-agent" target="_blank" aria-label="fb-agent: Publishing automation, view project"
                     data-url="github.com/nauqh/fb-agent"
                     data-images="assets/img/fb-agent-overview.webp,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
                     data-for="A freelance client"
@@ -975,16 +963,18 @@
                     data-link="read the code"
                     data-tech="Python, FastAPI, Next.js, React, Supabase, Gemini, Metricool API">
                     <h3 class="project-card__title">fb-agent</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">Publishing automation</span> <span class="project-card__year">2026</span></p>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/fb-agent-title.webp" srcset="assets/img/covers/fb-agent-title-1000.webp 1000w, assets/img/covers/fb-agent-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="fb-agent’s title page: The draft factory">
+                        <img class="project-card__shot" src="assets/img/covers/fb-agent-title.webp" srcset="assets/img/covers/fb-agent-title-1000.webp 1000w, assets/img/covers/fb-agent-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="fb-agent’s title page: The draft factory">
                     </div>
-                    <p class="project-card__line">Turns source material into posts for eight Facebook Pages.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">Publishing automation</span> <span class="project-card__year">2026</span></p>
+                        <p class="project-card__line">Turns source material into posts for eight Facebook Pages.</p>
+                    </div>
                     <p class="project-card__question">How do we keep each page’s voice?</p>
                     <p class="project-card__desc">The agent turns source material into posts and images tailored to eight Facebook Pages. An editor reviews each one before Metricool schedules it.</p>
                 </a>
 
-                <a class="project-card" href="https://eassess.vercel.app/" target="_blank" aria-label="eAssess: Code assessment, view project"
+                <a class="project-card" style="--i: 4; --tone: #c8372f; --ink: white" href="https://eassess.vercel.app/" target="_blank" aria-label="eAssess: Code assessment, view project"
                     data-url="eassess.vercel.app"
                     data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
                     data-for="CoderSchool, where I work"
@@ -992,31 +982,35 @@
                     data-link="sit the demo exam"
                     data-tech="FastAPI, React, PostgreSQL, Docker">
                     <h3 class="project-card__title">eAssess</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">Code assessment</span> <span class="project-card__year">2024</span></p>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/eassess-title.webp" srcset="assets/img/covers/eassess-title-1000.webp 1000w, assets/img/covers/eassess-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="eAssess’s title page: Marking code exams for CoderSchool">
+                        <img class="project-card__shot" src="assets/img/covers/eassess-title.webp" srcset="assets/img/covers/eassess-title-1000.webp 1000w, assets/img/covers/eassess-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="eAssess’s title page: Marking code exams for CoderSchool">
                     </div>
-                    <p class="project-card__line">Grades code exams as soon as students submit.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">Code assessment</span> <span class="project-card__year">2024</span></p>
+                        <p class="project-card__line">Grades code exams as soon as students submit.</p>
+                    </div>
                     <p class="project-card__question">Did my code pass?</p>
                     <p class="project-card__desc">Students run their code and get a grade as soon as they submit. Instructors can mark programming exams without running each submission by hand.</p>
                 </a>
 
-                <a class="project-card" href="https://www.minuri.tech/" aria-label="Minuri: Mobile city guide, view project"
+                <a class="project-card" style="--i: 5; --tone: #2c7970; --ink: white" href="https://www.minuri.tech/" aria-label="Minuri: Mobile city guide, view project"
                     data-url="minuri.tech"
                     data-for="My team’s capstone at Monash"
                     data-link="visit the site"
                     data-tech="Next.js, React, FastAPI, PostgreSQL">
                     <h3 class="project-card__title">Minuri</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">Mobile city guide</span> <span class="project-card__year">2025</span></p>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/minuri-title.webp" srcset="assets/img/covers/minuri-title-1000.webp 1000w, assets/img/covers/minuri-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="Minuri’s title page: Feeling at home, wherever you belong">
+                        <img class="project-card__shot" src="assets/img/covers/minuri-title.webp" srcset="assets/img/covers/minuri-title-1000.webp 1000w, assets/img/covers/minuri-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="Minuri’s title page: Feeling at home, wherever you belong">
                     </div>
-                    <p class="project-card__line">Helps new arrivals settle into Melbourne.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">Mobile city guide</span> <span class="project-card__year">2025</span></p>
+                        <p class="project-card__line">Helps new arrivals settle into Melbourne.</p>
+                    </div>
                     <p class="project-card__question">What do I need to bring?</p>
                     <p class="project-card__desc">New arrivals in Melbourne can check where to go, what to bring and how much it costs, one step at a time.</p>
                 </a>
 
-                <a class="project-card" href="https://nauqh.github.io/alfred/" target="_blank" aria-label="alfred: Self-hosted music bot, view project"
+                <a class="project-card" style="--i: 6; --tone: #1d2738; --ink: white" href="https://nauqh.github.io/alfred/" target="_blank" aria-label="alfred: Self-hosted music bot, view project"
                     data-url="nauqh.github.io/alfred"
                     data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
                     data-for="Friends who game to music"
@@ -1024,14 +1018,17 @@
                     data-tech="Python, hikari, lightbulb, Lavalink"
                     data-github="https://github.com/nauqh/alfred">
                     <h3 class="project-card__title">alfred</h3>
-                    <p class="project-card__meta"><span class="project-card__tag">Self-hosted music bot</span> <span class="project-card__year">2026</span></p>
                     <div class="project-card__window">
-                        <img class="project-card__shot" src="assets/img/covers/alfred-title.webp" srcset="assets/img/covers/alfred-title-1000.webp 1000w, assets/img/covers/alfred-title.webp 2000w" sizes="(width < 768px) 90vw, 45vw" width="2000" height="1080" loading="lazy" alt="alfred’s title page, with a mansion at night: The self-hosted music bot for Discord">
+                        <img class="project-card__shot" src="assets/img/covers/alfred-title.webp" srcset="assets/img/covers/alfred-title-1000.webp 1000w, assets/img/covers/alfred-title.webp 2000w" sizes="(width < 768px) 90vw, 64vw" width="2000" height="1080" loading="lazy" alt="alfred’s title page, with a mansion at night: The self-hosted music bot for Discord">
                     </div>
-                    <p class="project-card__line">Lets friends queue music together in Discord.</p>
+                    <div class="project-card__facts">
+                        <p class="project-card__meta"><span class="project-card__tag">Self-hosted music bot</span> <span class="project-card__year">2026</span></p>
+                        <p class="project-card__line">Lets friends queue music together in Discord.</p>
+                    </div>
                     <p class="project-card__question">Who’s on DJ duty?</p>
                     <p class="project-card__desc">Friends queue tracks and control playback together in Discord. A self-hosted Lavalink server handles the audio.</p>
                 </a>
+            </div>
             </div>
 
             <a href="archive.html" class="work__all">

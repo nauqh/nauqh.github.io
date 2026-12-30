@@ -17,12 +17,14 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Without motion only the part from postcard to tools is drawn, so the hero
   stays clean. The agent scene's colour opens out of its own sun and closes back
   into it. The last stroke of the ruler becomes the yellow rail that the passes
-  drop from. The Greyfall island stands across the edge of its section and is
-  built up height by height. The first project's page waits behind the Greyfall
-  picture. As that one scrolls off, the page stands still, grows and lets the
-  teal slide away behind it. The GitHub section's top edge is the year in weeks,
-  each as tall as its count. Before this, the same highlighter block opened and
-  closed at every section, and by the third time it was only a habit.
+  drop from. Greyfall opens as one picture that widens to the
+  whole window and then draws back into its layout. Then the demo
+  picture itself shrinks and becomes the first picture in the row of projects,
+  while the title slides in beside it. The first project's page used to wait
+  behind that picture and stuck out from under its thumbnails. The GitHub
+  section's top edge is the year in weeks, each as tall as its count. Before
+  this, the same highlighter block opened and closed at every section, and by
+  the third time it was only a habit.
 - **White page, no frames.** The page is plain white, and a section's colour
   runs to both edges of the window. Graph paper behind everything looked like a
   template. Colour cards with a thin white margin around them made every section
@@ -36,9 +38,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   Sections used to have seven widths and start on six different lines, and most
   put a second giant under a 60px title, so the page felt scattered and
   crowded in a 1280x680 window. Now each section has one big thing and its
-  main block fits that window. Only the postcard's edge, the project grid, the
-  GitHub drawing and the header are wider. A margin note must sit beside what
-  it explains; the free-floating ones were removed.
+  main block fits that window. Only the postcard's edge, Greyfall, the project
+  grid, the GitHub drawing and the header are wider. A margin note must sit
+  beside what it explains; the free-floating ones were removed.
 - **Header and menu.** Logo and menu button stand at the page's outer edges. In
   the text column they made the whole page look narrow.
   The menu is a sheet that comes down over the header, after tucciostudio.com,
@@ -49,6 +51,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   at a word draws a pen stroke under it, writes a note on what it leads to, and
   the other words step back to grey. The sheet lands first, then the words rise
   one after another. A side panel left most of a wide window unused.
+  The full bar belongs to the top of the page. It slides away whole and comes
+  back as only the logo and the button, because a full bar on every scroll up
+  covered too much. From 1200px that pair has no bar and inverts what is under it.
 - **Computer sketch.** The blue case borrows the work section's palette.
   Its screen warms up and types "Hello, World!" as the loading scene ends.
   A click swaps it for the live Melbourne time.
@@ -62,11 +67,12 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   drawing (moon, mug, laptop, game controller) and a white card leaning out behind
   it. It waits tilted, with about a third tucked behind the right edge of the page,
   so it can be large and still take little room. Hover draws it out with its
-  handwritten name and the hour it lasts until, and a click opens the whole day as a
-  hand of cards with the current one lifted. Black and white only. Words on the
-  closed stack looked heavy. At 1280px it stands in the margin, clear of the
-  column. No "Melbourne time": the header already says it. Every day has the
-  same four cards. It is the boot intro's last beat, gliding in from the edge just
+  name and the hour it lasts until, and a click opens the whole day as a hand of
+  cards with the current one lifted. Black and white only, in Poppins with fine
+  lines. Square picture cards and a plain label replaced the fan and looked worse.
+  Words on the closed stack looked heavy. At 1280px it stands in the margin,
+  clear of the column. No "Melbourne time": the header already says it. Every
+  day has the same four cards. It is the boot intro's last beat, gliding in from the edge just
   after the keys. The cards glide without a bounce, like the computer's parts.
   Scrolling, Esc or a click elsewhere gathers the cards, but not the rest of a
   glide that began before the click. After the intro it is on screen exactly when
@@ -131,18 +137,28 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   and the name by hand. Under the mouse it straightens. Drawn notes with tape, a
   large pin or a black slab for a shadow looked like a children's book, and a
   white card was too pale to see and too plain.
-- **Greyfall island.** A piece of the game itself, in its own art and by its own
-  map rules: a 64px grid, one green per height, a clear row of ground in front
-  of every cliff, stairs outside the higher ground, no long straight edge. Every
-  height has a landmark and someone who lives there, and there is one bonfire.
-  The hero runs to it only while the page moves. A teal silhouette could have
-  been any game, a strip of tiles off the grid broke the rules the game keeps,
-  and a castle alone on grass looked empty. The page ships flattened pictures,
-  because the licence of the art (Tiny Swords) forbids passing on the tiles.
-- **Greyfall demo.** The picture sits straight on the band with an ink
-  outline and no card around it. It stays at 720px or less, because the clip
-  and screenshots are 1440px wide and look soft any larger. The browser's
-  player bar waits for the first play, so the poster stays clean.
+  On wide windows the notes are not there at first. The ruler holds still under
+  the degrees while its years run. Each note starts to land a tenth of the
+  ruler’s length before its degree ends. Scrolling back lifts it off. Notes below
+  the text made the section long, and room kept free for them was a hole. Small
+  windows and reduced motion keep the notes below the text.
+- **Greyfall opening.** After ouiwill.com and casamomo.at, one bright picture of
+  the game fills the window with the name across it in white. The scroll draws
+  both back: the picture to the demo's place, the name to its line, turning from
+  white to black where the picture's edge crosses it. Then the demo appears under
+  the picture. A drawn island stood here before. It looked childish, and next to
+  the demo it was a second island. The dark cave was too dim to open with, and
+  muted colours looked like a veil, so the pictures keep their own colours and
+  no filter or overlay darkens them. Phones, low windows and reduced motion show
+  the picture above the layout, and nothing is held.
+- **Greyfall layout.** Words on the left, the demo and its thumbnails on the
+  right, on the paper the projects start on. No outlines, shadows or
+  handwriting. The text is small and regular: the name at the top, the story and
+  the buttons on the picture's lower edge. Larger and heavier, the story fought
+  with the name and the picture. On a desktop everything you can press stands on
+  one line under the picture. One picture beside a list of names was tried and
+  was less good. The browser's player bar waits for the first play, so the
+  poster stays clean.
 - **Agent scene.** Three threads in one ink draw all four steps: a tangle, a
   loop each, handwriting, then one thin line. The threads join it in turn, as
   branches do, and after each join it makes a larger loop. The last one goes
@@ -182,24 +198,23 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   earlier ones hang from the current one, and on phones they form a chain. They
   drop once, swing until they hang still, and swing again when the mouse
   brushes past.
-- **Giant type is the one big thing.** Only the agent steps have it. It never
-  shares a window with a second giant.
-- **Projects are their title pages.** Each project shows the first screen of its
-  own site or app, large and uncropped, after tucciostudio.com/work. Name and
-  year stand above it, one plain sentence and its kind below, because words on
-  the picture got mixed up with the product. The project's question waits in its
-  sheet. Title and grid run wider than the text. As on lucaslima.design the sizes
-  differ, the second of a pair hangs lower, and the page between them stays empty.
-  Two tight, even columns looked dumped together. Phones have one column.
-  Under the mouse the page grows a little inside its frame and a label says that
-  it opens. The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy.
-  Coloured folders with the product inked on the front looked childish, and a
-  black section cut the page in two. Plain white behind so much empty page looked
-  unfinished, so the background drifts to a muted tone from each project's own
-  screen, as that project comes up, and ends in a cool blue under the GitHub
-  skyline. Without motion the same tones are one long gradient.
-  A thin line that ran from the Greyfall pictures between the projects was a
-  boring connection: it only decorated the gaps.
+- **Giant type is the one big thing.** The agent steps, Greyfall and the project
+  names use it. It never shares a window with a second giant.
+- **Projects are one row on strong colours.** After iamrossmason.com and
+  snp.agency. All title pages stand on one line with Greyfall at its head, and the
+  scroll takes them one by one: the current page grows large in the middle, its
+  colour slides in from the right, and its name stands below as large as it goes.
+  The colours come from the products' own pages and get deeper towards alfred's
+  night blue, on which the GitHub skyline stands. Kind, year and one sentence stay
+  small at the right. One number (`--now`) moves everything, and a third of every
+  step stands still. Clicking anywhere opens the project in front.
+  Before this, six screenshots of different sizes on pale tones were boring, and
+  coloured folders with the product inked on the front looked childish.
+  Phones, tablets held upright and visitors without motion get the same colours,
+  names and pages as tiles in one, two or three columns.
+  The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy. Number and
+  colours of a project stand in its `style` in index.html. A seventh project also
+  needs a step in `@keyframes pass` and a longer `.work__track`.
   A clicked project fills the window: only its page travels, the rest fades and
   the header steps aside. Closing puts it back in its place. The facts stand in
   one column beside the page and fit a 1280x680 window.

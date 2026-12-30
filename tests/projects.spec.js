@@ -27,34 +27,46 @@ test("the keyboard reaches each project, and closing one returns there", async (
 	await expect(page.getByRole("link", { name: "all works here" })).toBeFocused();
 });
 
-test("the first project waits behind the Greyfall picture, then stands still until it is in place", async ({ page }) => {
+test("the Greyfall picture joins the row of projects, and each project takes the window in turn", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await page.goto("/");
 	await page.keyboard.press("Escape");
 	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
-	for (const width of [1280, 390]) {
-		await page.setViewportSize({ width, height: 800 });
-		await expect.poll(() => page.evaluate(async () => {
-			const box = selector => document.querySelector(selector).getBoundingClientRect();
-			const picture = ".building__mount .building__shots";
-			const project = ".project-card__window";
-			// Scrolls until the Greyfall picture has its top at this height of the window.
-			const bring = async top => {
-				lenis.scrollTo(scrollY + box(picture).top - top, { immediate: true });
-				for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-			};
-			await bring(300);
-			const [frame, page] = [box(picture), box(project)];
-			const hidden = page.left >= frame.left - 1 && page.right <= frame.right + 1 && Math.abs(page.top - frame.top) < 2 && page.bottom <= frame.bottom + 9;
-			const { left, top } = frame;
-			const covered = document.querySelector(picture).contains(document.elementFromPoint(left + 40, top + 40));
-			const stop = innerHeight * 0.24;
-			const tops = [];
-			for (const passed of [50, 250, 450]) {
-				await bring(stop - passed);
-				tops.push(box(project).top);
-			}
-			return { hidden, covered, still: tops.every(top => Math.abs(top - stop) < 2) };
-		}), `at ${width}px`).toEqual({ hidden: true, covered: true, still: true });
+	// 0 is the title, then one step for each project. Each stands still in the last third of its step.
+	const at = (step, selector) => page.evaluate(async ([step, selector]) => {
+		const track = document.querySelector(".work__track");
+		const length = (track.offsetHeight - innerHeight) / (track.querySelectorAll(".project-card").length + 1);
+		lenis.scrollTo(track.getBoundingClientRect().top + scrollY + step * length, { immediate: true });
+		for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+		const { left, right, bottom, width } = document.querySelector(selector).getBoundingClientRect();
+		return { left, right, bottom, width };
+	}, [step, selector]);
+
+	// The real picture has shrunk onto the place where its copy takes over, cropped by 2% on both sides.
+	await expect(async () => {
+		const real = await at(2 / 3 - 0.001, ".building__shots");
+		const copy = await at(2 / 3 + 0.1, ".work__greyfall");
+		expect(Math.abs(real.bottom - copy.bottom)).toBeLessThan(2);
+		expect(Math.abs(real.left + real.width * 0.0203 - copy.left)).toBeLessThan(2);
+		expect(Math.abs(real.width * 0.9594 - copy.width)).toBeLessThan(2);
+	}).toPass();
+
+	for (const i of names.keys()) {
+		await expect(async () => {
+			const picture = await at(i + 1 + 5 / 6, `.project-card[style*="--i: ${i + 1};"] .project-card__window`);
+			expect(Math.abs(picture.left + picture.right - 1280)).toBeLessThan(2);
+			expect(picture.width).toBeGreaterThan(600);
+			expect(await page.evaluate(([i, bottom]) => {
+				const card = document.querySelectorAll(".project-card")[i];
+				const hits = (x, y) => document.elementFromPoint(x, y).closest(".project-card") === card;
+				return hits(5, 300) && hits(120, bottom - 30) && hits(innerWidth - 120, bottom - 30);
+			}, [i, picture.bottom])).toBe(true);
+		}, names[i]).toPass();
 	}
+
+	// The cards lie on top of each other, so the script brings the focused one to the front.
+	await page.locator(".project-card").nth(1).focus();
+	await page.keyboard.press("Tab");
+	await expect.poll(() => page.locator(".projects-grid").evaluate(row => Number(getComputedStyle(row).getPropertyValue("--now")))).toBe(3);
 });

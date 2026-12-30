@@ -49,7 +49,7 @@ test("menu jumps leave every title clear of the header", async ({ page }) => {
 		await page.locator("#navMenuBtn").tap();
 		await page.locator(`.nav-overlay__link[href="#${id}"]`).tap();
 		await expect(page.locator(`#${id}`)).toBeInViewport();
-		const title = page.locator(`#${id} :is(.section__title, .building__genre)`).first();
+		const title = page.locator(`#${id} :is(.section__title, .building__now)`).first();
 		await expect(title).toBeInViewport();
 		await expect.poll(() => title.evaluate(el => el.getBoundingClientRect().top - document.querySelector(".nav").getBoundingClientRect().bottom), { message: id }).toBeGreaterThan(0);
 	}

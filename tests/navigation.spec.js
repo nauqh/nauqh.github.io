@@ -25,3 +25,35 @@ test("keyboard focus brings back a header that scrolled away", async ({ page }) 
 	await page.keyboard.press("Tab");
 	await expect(header.locator(":focus-visible")).toBeInViewport();
 });
+
+for (const reducedMotion of ["no-preference", "reduce"]) {
+	test(`the full bar leaves whole, comes back small and grows again at the top (motion: ${reducedMotion})`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion });
+		await page.goto("/");
+		const header = page.locator("#header");
+		const name = header.locator(".nav__identity");
+		const height = async () => (await header.boundingBox()).height;
+		const to = (y) => page.evaluate((y) => lenis.scrollTo(y, { immediate: true }), y);
+		const full = await height();
+		if (reducedMotion === "reduce") await expect(header).toHaveCSS("transition-duration", "0s");
+		await header.evaluate((bar) => {
+			new MutationObserver(() => {
+				if (bar.classList.contains("header--slim")) window.changedAt ??= bar.getBoundingClientRect().bottom;
+			}).observe(bar, { attributeFilter: ["class"] });
+		});
+		await to(30);
+		await to(1200);
+		await expect(header).toHaveClass(/header--slim/);
+		expect(await page.evaluate(() => window.changedAt)).toBeLessThanOrEqual(0);
+		await to(900);
+		await expect(header).toBeInViewport({ ratio: 0.99 });
+		await expect(name).toBeHidden();
+		expect(await height()).toBeLessThan(full);
+		for (const control of await header.locator(".nav__logo, #navMenuBtn").all()) {
+			expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
+		}
+		await to(0);
+		await expect(name).toBeVisible();
+		await expect.poll(height).toBe(full);
+	});
+}

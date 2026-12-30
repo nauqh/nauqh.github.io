@@ -241,6 +241,9 @@ syncHeaderColor();
 lenis.on("scroll", ({ scroll, limit }) => {
 	// A glide settles on a whole pixel, often a fraction backwards. That is not a turn.
 	const moved = Math.abs(scroll - lastScroll) > 4;
+	// Loaded or jumped into the page, so no full bar has slid away first.
+	if (scroll <= 50) _header.classList.remove("header--slim");
+	else if (calm || lastScroll === Infinity) _header.classList.add("header--slim");
 	if (scroll <= 50) {
 		_header.classList.remove("header--hidden");
 	} else if (scroll >= limit - 10) {
@@ -250,6 +253,10 @@ lenis.on("scroll", ({ scroll, limit }) => {
 	}
 	if (moved) lastScroll = scroll;
 	syncHeaderColor();
+});
+// The full bar slides away whole and turns minimal once it is out of sight.
+_header.addEventListener("transitionend", (e) => {
+	if (e.target === _header && e.propertyName === "transform" && _header.classList.contains("header--hidden") && scrollY > 50) _header.classList.add("header--slim");
 });
 
 /*=============== PAPER PLANE ===============*/
@@ -306,28 +313,41 @@ if (flights.length) {
 	flightObserver.observe(word);
 }
 
-/*=============== FIRST PROJECT ===============*/
-// How far the first project's page is from the Greyfall picture it waits behind.
-const firstPage = document.querySelector(".project-card__window");
-if (firstPage) {
-	const picture = document.querySelector(".building__mount .building__shots");
-	new ResizeObserver(() => {
-		// offsetTop and offsetLeft leave out the transform this very measure sets.
-		const at = (el) => {
-			let [x, y] = [0, 0];
-			for (let node = el; node; node = node.offsetParent) {
-				x += node.offsetLeft;
-				y += node.offsetTop;
-			}
-			return { x, y, width: el.offsetWidth, height: el.offsetHeight };
-		};
-		const [from, to] = [at(picture), at(firstPage)];
-		// The picture's 8px shadow hides a little more than the picture.
-		const scale = Math.min(from.width / to.width, (from.height + 8) / to.height);
-		firstPage.style.setProperty("--from-x", `${from.x + (from.width - to.width * scale) / 2 - to.x}px`);
-		firstPage.style.setProperty("--from-y", `${from.y - to.y}px`);
-		firstPage.style.setProperty("--from-scale", scale);
-	}).observe(document.querySelector(".main"));
+/*=============== PROJECTS ===============*/
+const track = document.querySelector(".work__track");
+const staged = () => getComputedStyle(track.firstElementChild).position === "sticky";
+if (track) {
+	const work = track.closest("section");
+	const cards = [...track.querySelectorAll(".project-card")];
+	const paper = work.dataset.headerColor;
+	const demo = document.querySelector(".building__shots video");
+	// The title and each project take one step of the scroll: two thirds to move, one third to stand still.
+	const step = () => (track.offsetHeight - track.firstElementChild.offsetHeight) / (cards.length + 1);
+
+	lenis.on("scroll", () => {
+		const now = staged() ? Math.floor(-track.getBoundingClientRect().top / step() - 1 / 3) : -1;
+		// The projects cover the demo, so it must not play on with its sound.
+		if (now >= 0) demo.pause();
+		const current = cards[now - 1];
+		const color = current?.style.getPropertyValue("--tone") ?? paper;
+		if (color === work.dataset.headerColor) return;
+		for (const card of cards) card.classList.toggle("is-preview", !!current && card !== current);
+		work.dataset.headerColor = color;
+		syncHeaderColor();
+	});
+
+	// Lazy pictures would wait until they slide in from the side, so the whole row loads as the section comes near.
+	new IntersectionObserver(([entry], observer) => {
+		if (!entry.isIntersecting) return;
+		for (const picture of track.querySelectorAll("img")) picture.loading = "eager";
+		observer.disconnect();
+	}, { rootMargin: "100% 0px" }).observe(track);
+
+	// All cards lie on top of each other, so the browser does not scroll to the one the keyboard reaches.
+	track.addEventListener("focusin", ({ target }) => {
+		const i = cards.indexOf(target) + 1;
+		if (i && staged() && target.matches(":focus-visible")) lenis.scrollTo(track.getBoundingClientRect().top + scrollY + (i + 5 / 6) * step());
+	});
 }
 
 // Set up job span and contact button interactions safely
@@ -377,8 +397,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		...document.querySelectorAll(".degrees li"),
 		...document.querySelectorAll(".agents__step h3"),
 		document.querySelector(".about__portrait"),
-		document.querySelector(".building__name"),
-		...document.querySelectorAll(".project-card:not(:first-child) .project-card__shot"),
 		document.querySelector(".archive__table"),
 		document.querySelector(".error__card"),
 	].filter(Boolean);
@@ -386,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
 
 	// Titles rise word by word, each from behind its own line. Leads ink in as you would read them.
-	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .building__name, .about__address p, .agents__lead, .studied__lead");
+	const spoken = calm ? [] : document.querySelectorAll(".section__title, .agents__step h3, .about__address p, .agents__lead, .studied__lead");
 	for (const title of spoken) {
 		title.dataset.reveal = title.matches("p") ? "ink" : "words";
 		const texts = [];
@@ -447,10 +465,46 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{ rootMargin: "0px 0px -35% 0px" },
 	);
-	document.querySelectorAll(".about__postmark, .note, .github__year, .stack__art, .roles > li").forEach((el) => {
+	document.querySelectorAll(".about__postmark, .github__year, .stack__art, .roles > li").forEach((el) => {
 		el.dataset.play = "";
 		playObserver.observe(el);
 	});
+
+	/*=============== STUDY NOTES ===============*/
+	// A project is stuck on while you scroll down, and comes off again on the way back up.
+	const studied = document.querySelector(".studied");
+	if (studied && !calm && CSS.supports("animation-timeline: view()")) {
+		const degrees = studied.querySelector(".degrees");
+		const notes = studied.querySelectorAll(".note");
+		// The same line is in styles.css.
+		const scene = matchMedia("(prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem)");
+		const number = (el, name) => Number(getComputedStyle(el).getPropertyValue(name));
+		let room = 0;
+		const stick = () => {
+			// How much of the timeline has run. 23 and 5 are --hold and --lead in styles.css.
+			const run = (innerHeight * 0.23 - studied.getBoundingClientRect().top) / (room + innerHeight * 0.05);
+			// Give the paper a tenth of the ruler's travel to settle before the degree ends.
+			const month = (run + 0.1) * number(studied, "--tracks");
+			notes.forEach((note) => {
+				const li = note.parentElement;
+				const ready = scene.matches
+					? month >= number(li, "--from") - 1 + number(li, "--months")
+					: note.getBoundingClientRect().top < innerHeight * 0.85;
+				note.dataset.play = ready ? "on" : "";
+			});
+		};
+		new ResizeObserver(() => {
+			const text = Math.max(...Array.from(degrees.children, (li) => {
+				return li.querySelector(".degrees__dates + p").getBoundingClientRect().bottom - li.getBoundingClientRect().top;
+			}));
+			// What the notes need beyond the text they cover.
+			room = degrees.offsetHeight - text;
+			studied.style.setProperty("--text", `${text}px`);
+			studied.style.setProperty("--room", `${room}px`);
+			stick();
+		}).observe(degrees);
+		lenis.on("scroll", stick);
+	}
 
 	/*=============== SCROLL PROGRESS BAR ===============*/
 	const scrollProgress = document.getElementById("scroll-progress");
@@ -1089,6 +1143,14 @@ for (const job of document.querySelectorAll(".roles > li")) {
 /*=============== GREYFALL SCREENSHOTS ===============*/
 const shots = document.getElementById("greyfall-shots");
 if (shots) {
+	// The keyboard finds the words and the gallery while the opening picture still covers them, or after the projects have covered them, so the page goes to where they are open.
+	// Only for visible focus: a clicked arrow gets its focus back with the browser tab, and that must not move the page.
+	const section = shots.closest("section");
+	section.addEventListener("focusin", ({ target }) => {
+		const passed = -section.getBoundingClientRect().top / innerHeight;
+		if (staged() && target.matches(":focus-visible") && (passed < 1.15 || passed > 1.5)) lenis.scrollTo(scrollY + (1.25 - passed) * innerHeight);
+	});
+
 	const gallery = shots.closest(".building__gallery");
 	const mount = gallery.parentElement;
 	const viewer = document.querySelector(".building__viewer");
@@ -1097,13 +1159,17 @@ if (shots) {
 	const caption = controls.querySelector('[role="status"]');
 	const strip = gallery.querySelector(".building__thumbs");
 	const slides = [...shots.children];
+	const greyfallCopy = document.querySelector(".work__greyfall");
 	let active = 0;
 
 	const select = (index) => {
 		if (index !== active) slides[active].querySelector("video")?.pause();
 		active = index;
 		caption.textContent = slides[index].querySelector("strong").textContent;
-		viewer.querySelector("a").href = slides[index].querySelector("[data-full]").dataset.full;
+		const media = slides[index].querySelector("[data-full]");
+		viewer.querySelector("a").href = media.dataset.full;
+		// The row of projects begins with the same picture.
+		greyfallCopy.src = media.poster || media.src;
 		for (const thumb of strip.children) {
 			thumb.setAttribute("aria-current", String(thumb === strip.children[index]));
 		}
