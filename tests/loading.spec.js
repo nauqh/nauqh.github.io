@@ -23,7 +23,24 @@ test.describe("boot sequence", () => {
 		await page.route("https://fonts.googleapis.com/**", async route => { await held; await route.fallback(); });
 		await page.goto("/", { waitUntil: "commit" });
 		await expect(page.locator("#loading-screen")).toBeVisible();
+		const count = page.locator(".loading__count");
+		await expect(count).toHaveText("25%");
 		answer();
+		await expect(count).toHaveText("100%");
+	});
+
+	test("the name fits a narrow screen and the prompt leaves with the intro", async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 568 });
+		await page.goto("/", { waitUntil: "commit" });
+		const loader = page.locator("#loading-screen");
+		const name = loader.locator(".loading__name");
+		await expect(name).toHaveCount(2);
+		await expect(name.first()).toBeInViewport({ ratio: 1 });
+		await expect(name.last()).toBeInViewport({ ratio: 1 });
+		await expect(loader.locator(".desk__prompt")).toBeVisible();
+		await loader.click();
+		await expect(loader).toHaveCount(0, { timeout: 1000 });
+		await expect(page.locator(".desk__computer .desk__prompt")).toBeHidden();
 	});
 
 	test("the sheet folds onto the blue side of the computer", async ({ page }) => {

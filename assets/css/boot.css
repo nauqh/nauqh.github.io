@@ -1,155 +1,162 @@
 /*=============== LOADING SCENE ===============*/
-/* Ideas into systems: the page opens on the plan of its computer and pulls it apart on a blue sheet. Then the
-   parts slide home, and the sheet folds into the blue side of the case with the finished page under it. */
 #loading-screen {
-	--apart: desk-apart 2300ms 200ms cubic-bezier(0.1, 0.95, 0.2, 1) both;
-	--home: 900ms cubic-bezier(0.7, 0, 0.15, 1) forwards;
-	--parts: var(--apart);
 	position: fixed;
 	inset: 0;
 	z-index: 9999;
 	display: grid;
+	grid-template-columns: auto 1.27em auto;
+	row-gap: 0.2em;
 	place-content: center;
+	place-items: center;
+	font-size: min(12.8vw, 2rem + 3.7vw, 14svh);
 	overflow: hidden;
 	cursor: pointer;
-	background: #2563eb;
-}
-
-#loading-screen.loading--close {
-	--parts: var(--apart), desk-home var(--home);
+	background: white;
+	clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+	transition: opacity 280ms ease-out;
 }
 
 #loading-screen.loading--exit {
-	pointer-events: none;
+	transition: clip-path 740ms 530ms cubic-bezier(0.68, 0, 0.22, 1);
 }
 
-/* A reload restores the scroll for the final font. Do not correct it while that font still arrives. */
+/* Restore the reading position behind the sheet, not in a glide that outlasts it. */
+html:has(#loading-screen) {
+	scroll-behavior: auto;
+}
+
 body:has(#loading-screen) {
 	overflow-anchor: none;
 }
 
-/* One line weight in white. The fills only hide what lies behind a part. */
-#loading-screen svg {
-	overflow: visible;
-	width: min(46vw, 76svh);
+.loading__count {
+	grid-area: 2 / 1 / 3 / -1;
+	justify-self: stretch;
+	display: grid;
+	grid-template-columns: 1fr 2.35em auto;
+	align-items: center;
+	color: black;
+	font-size: clamp(1.125rem, 0.285em, 2rem);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	letter-spacing: -0.05em;
+	text-align: right;
+}
+
+.loading__count::before {
+	content: "";
+	height: 2px;
+	background: linear-gradient(to right, #2563eb var(--loaded, 0%), #d4e5ff 0);
+}
+
+.loading__count sup {
+	align-self: start;
+	margin-left: 0.15em;
+	font-size: 0.6em;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.loading--exit .loading__count {
+	opacity: 0;
+	transition: opacity 260ms ease-in;
+}
+
+.loading__name {
+	height: 1em;
+	width: auto;
+	overflow: hidden;
+}
+
+.loading__name g {
+	animation: name-in 800ms 90ms cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
+}
+
+.loading__name:last-child g {
+	animation-delay: 210ms;
+}
+
+.loading--exit .loading__name g {
+	animation: name-out 460ms cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+
+@keyframes name-in {
+	from { transform: translateY(100%); }
+}
+
+@keyframes name-out {
+	to { transform: translateY(-100%); }
+}
+
+/* Centre the case, not the empty space for its mouse and keyboard. */
+.loading__computer {
+	width: 1.6em;
 	height: auto;
-	translate: 6% 6%;
+	translate: -1.875% 11.16%;
 	transform-origin: top left;
-	fill: #2563eb;
-	stroke: white;
-	transition: stroke 200ms;
+	fill: white;
+	stroke: #2563eb;
+	stroke-width: 10;
 }
 
-/* What is left of the sheet takes the ink of the case it lies on. */
-#loading-screen.loading--ink svg {
-	stroke: #111;
-}
-
-#loading-screen.loading--close svg {
-	animation: desk-land var(--home);
-}
-
-@keyframes desk-land {
-	to { transform: var(--desk); }
-}
-
-#loading-screen svg [fill]:not([fill="none"]) {
-	fill: #2563eb;
-}
-
-#loading-screen svg [stroke]:not([stroke="none"]) {
-	stroke: white;
-}
-
-#loading-screen [stroke-width="9"] {
+.loading--exit .loading__computer {
+	transform: var(--desk);
 	stroke-width: 3.5;
+	transition: transform 850ms 270ms cubic-bezier(0.65, 0, 0.15, 1), stroke-width 620ms 290ms;
 }
 
-#loading-screen .desk__inside {
-	display: inline;
-}
-
-#loading-screen :is(.desk__key-cable, .desk__shadow, .desk__hello, .desk__mouse ellipse, .desk__panel [stroke="white"]) {
+.loading__computer :is(.desk__key-cable, .desk__mouse-cable, .desk__shadow, .desk__mouse, .desk__hello, .desk__badge, .desk__light) {
 	display: none;
 }
 
-/* Where each part waits. The long ones run along the depth of the case, 82 across for every 40 down. */
-#loading-screen :is(.desk__base, .desk__case, .desk__board, .desk__coil, .desk__tube, .desk__panel, .desk__badge, .desk__mouse) {
-	animation: var(--parts);
+.loading__computer .desk__glass {
+	fill: #2563eb;
 }
 
-/* Chrome moves a part on the compositor by its transform, not by translate. Only then does it keep going
-   while the page sets itself up. */
-@keyframes desk-apart {
-	from { transform: translate(0, 0); }
-	to { transform: translate(var(--x), var(--y)); }
+.loading__computer .desk__vents {
+	stroke: white;
 }
 
-@keyframes desk-home {
-	to { transform: translate(0, 0); }
+.loading--exit .desk__case,
+.loading--exit .desk__vents {
+	stroke: #111;
+	transition: stroke 300ms 830ms;
 }
 
-#loading-screen .desk__panel { --x: -344px; --y: 168px; }
-#loading-screen .desk__badge { --x: -78px; --y: 46px; }
-#loading-screen .desk__tube { --x: -143px; --y: 70px; }
-#loading-screen .desk__coil { --x: 45px; --y: -22px; }
-#loading-screen .desk__case { --x: 295px; --y: -144px; }
-#loading-screen .desk__board { --x: 20px; --y: 90px; }
-#loading-screen .desk__base { --x: 20px; --y: 160px; }
-#loading-screen .desk__mouse { --x: 150px; --y: 74px; }
-
-/* A tall window has no room for the diagonal, so there they stand above each other. */
-@media (orientation: portrait) {
-	#loading-screen svg { width: min(116vw, 54svh); translate: 0 18%; }
-	#loading-screen .desk__axis { rotate: -64deg; }
-	#loading-screen .desk__case { --x: -36px; --y: -330px; }
-	#loading-screen .desk__coil { --x: 86px; --y: -164px; }
-	#loading-screen .desk__tube { --x: -6px; --y: -120px; }
-	#loading-screen .desk__panel { --x: 3px; --y: 60px; }
-	#loading-screen .desk__board { --x: -37px; --y: 200px; }
-	#loading-screen .desk__base { --x: -37px; --y: 270px; }
-	#loading-screen .desk__mouse { --x: -8px; --y: 170px; }
+.loading__computer .desk__prompt {
+	display: inline;
 }
 
-/* The line all parts hang on runs out to the edges of the window, and closes on the computer with them. */
-#loading-screen .desk__axis {
-	transform-origin: 253px 162px;
-	stroke-width: 2.5;
-	stroke-dasharray: 26 12 2 12;
-	animation: axis-out 900ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.loading__computer .desk__prompt path + path {
+	animation: prompt-blink 850ms steps(1) 3;
 }
 
-#loading-screen.loading--close .desk__axis {
-	animation: axis-out 900ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both, axis-in var(--home);
+@keyframes prompt-blink {
+	60% { opacity: 0; }
 }
 
-@keyframes axis-out {
-	from { clip-path: inset(50%) fill-box; }
-	to { clip-path: inset(0) fill-box; }
+.loading--exit .desk__prompt {
+	opacity: 0;
+	transition: opacity 260ms 320ms;
 }
 
-@keyframes axis-in {
-	to { clip-path: inset(50%) fill-box; }
+/* The paper passes over the words before it reaches the computer. */
+body:has(.loading--exit) :is(.home__intro, .home__name, .header .nav) {
+	animation: page-in 380ms 880ms ease-out backwards;
 }
 
-#loading-screen .desk__mouse-cable {
-	stroke-dasharray: 1 1.1;
-	stroke-dashoffset: 1.05;
+@keyframes page-in {
+	from { opacity: 0; }
 }
 
-#loading-screen.loading--close .desk__mouse-cable {
-	animation: desk-connect 450ms 650ms ease-in-out forwards;
-}
-
-@keyframes desk-connect {
-	to { stroke-dashoffset: 0; }
-}
-
-/* The page under the sheet waits for its turn: words and logo first, then the screen, then the keys. */
-body:has(#loading-screen:not(.loading--exit)) .home__name-hand > span,
-body:has(#loading-screen:not(.loading--exit)) .nav__logo-path,
-body:has(#loading-screen) .desk__computer text {
+body:has(#loading-screen) .home__name-hand > span,
+body:has(#loading-screen) .nav__logo-path {
 	animation-play-state: paused;
+}
+
+body:has(#loading-screen) .desk__computer text {
+	visibility: hidden;
+	animation: none;
 }
 
 /* The tube warms up: a line of light opens into the picture, then dims. */
@@ -157,7 +164,7 @@ body:has(.loading--exit) .desk__computer .desk__beam {
 	display: inline;
 	transform-box: fill-box;
 	transform-origin: center;
-	animation: desk-warm-up 420ms 180ms ease-in-out both;
+	animation: desk-warm-up 450ms 820ms ease-in-out both;
 }
 
 @keyframes desk-warm-up {
@@ -167,24 +174,25 @@ body:has(.loading--exit) .desk__computer .desk__beam {
 	100% { opacity: 0; scale: 1 1; }
 }
 
-body:has(#loading-screen) .desk__computer .desk__key-cable {
+body:has(#loading-screen) .desk__computer :is(.desk__key-cable, .desk__mouse-cable) {
 	stroke-dashoffset: 1.05;
 	transition: none;
 }
 
-body:has(#loading-screen) .desk__keys {
+body:has(#loading-screen) :is(.desk__keys, .desk__computer .desk__mouse) {
 	opacity: 0;
 	translate: 0 0.75rem;
 	transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.desk__computer .desk__key-cable {
+	.desk__computer :is(.desk__key-cable, .desk__mouse-cable) {
 		stroke-dasharray: 1 1.1;
 		transition: stroke-dashoffset 450ms ease-in-out;
 	}
 
-	.desk__keys {
+	.desk__keys,
+	.desk__computer .desk__mouse {
 		transition: opacity 300ms 250ms ease-out, translate 430ms 250ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 }

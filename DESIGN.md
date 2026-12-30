@@ -238,19 +238,16 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   signature, so it stays an accent.
 - **Flat fills only.** No glows, no radial gradients, no blur. Drawn objects get
   their depth from the hard offset shadow. The study notes are the one exception.
-- **Motion has a job or it goes.** On every homepage load the
-  loading scene acts out the headline, "Ideas into Systems". The window opens as
-  the plan of the computer, white lines on one blue sheet, as in the link preview.
-  The computer comes apart along the depth of its case, on one centre line, and
-  floats while the page sets up (2.5s at most). Then every part slides home in one
-  move, onto the spot the live computer stands on, and the sheet folds from its far
-  corner into the blue side of the case. The page lies finished underneath, so the
-  sheet's edge turns the drawing into the real thing. Tall windows stack the parts.
-  Whole parts move, no lines are drawn, because the page's own setup stalls the
-  browser and only whole parts keep moving through it. The inner parts are real ones
-  and fit where they sit. No words and no percentage: the number followed the
-  animation, not the loading. The earlier version built a small computer alone on a
-  white page and then moved it.
+- **Motion has a job or it goes.** The page opens on Minh Quan’s name in black
+  on white, with the blue computer between the two words. Like musign.net/en,
+  the opening keeps one mark in view through the change. The letters are drawn
+  so the name never shifts when the fonts arrive. A fine blue line under the
+  name and the percentage at its end count four things: the mark, the DOM,
+  fonts and the page load. They slow together and rest at 100% before the
+  name lifts away. After 2.5s the page opens even if a request is still out.
+  The same computer takes its place on the desk, gaining colour as the white sheet closes over
+  its blue side. Further down the page the mark fades in place. The old blue
+  screen took the computer apart before showing whose work it was.
   Titles rise word by word, then their key word takes its ink. Papers land at a
   slant and settle straight, leads ink in as you read them, and the gallery
   advances with a pause button. Nothing loops in the background. Everything

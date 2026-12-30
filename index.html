@@ -146,42 +146,20 @@
                                         <path d="M143 278L351 302" fill="none"/>
                                         <path d="M351 322V302L437 261V280Z" fill="#2563eb"/>
                                     </g>
-                                    <!-- Only the loading scene shows the parts inside -->
-                                    <g class="desk__inside" display="none">
-                                        <g class="desk__case"><path d="M132 51L369 80L364 306L136 279ZM143 63V270L353 295L358 89ZM143 270L209 238V71M209 238L354 256"/></g>
-                                        <path class="desk__axis" fill="none" d="M-1387 962L1893 -638"/>
-                                        <g class="desk__board">
-                                            <path d="M143 278V284L351 306L437 270V264L222 243Z"/>
-                                            <path d="M143 278L351 300L437 264M351 300V306" fill="none"/>
-                                            <path d="M190.9 270.7L249.2 276.9L287.7 260.2L229.5 254ZM284.2 284.1L338.3 289.8L359.6 280.6L305.5 274.9ZM318.6 269.2L372.7 274.9L387.5 268.5L333.4 262.8ZM254.9 274.4L296.5 278.8M283.6 261.9L325.2 266.3"/>
-                                        </g>
-                                        <g class="desk__coil">
-                                            <circle cx="126" cy="104" r="15" transform="matrix(1 .1 0 1 197 11.5)"/>
-                                            <path d="M315.5 114.4L265.5 138.8L280.5 166.2L330.5 141.8" stroke="none"/>
-                                            <path d="M315.5 114.4L265.5 138.8M280.5 166.2L330.5 141.8" fill="none"/>
-                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 151 33.8)"/>
-                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 139 39.7)"/>
-                                            <circle cx="126" cy="104" r="34" transform="matrix(1 .1 0 1 127 45.5)"/>
-                                            <circle cx="126" cy="104" r="15" transform="matrix(1 .1 0 1 127 45.5)"/>
-                                        </g>
-                                        <g class="desk__tube">
-                                            <rect x="22" y="24" width="208" height="160" rx="24" transform="matrix(1 .1 0 1 151 33.8)"/>
-                                            <path d="M161 76.1L185 64.4M345 248.1L369 236.4"/>
-                                            <rect x="22" y="24" width="208" height="160" rx="24" transform="matrix(1 .1 0 1 127 45.5)"/>
-                                            <path d="M41 60Q41 44 57 42Q128 37 196 42Q212 44 212 60Q216 102 212 147Q211 161 196 163Q125 169 57 163Q42 161 41 147Q37 104 41 60Z" transform="matrix(1 .1 0 1 124 47)"/>
-                                        </g>
-                                    </g>
                                     <!-- Case and vents -->
                                     <g class="desk__case">
                                         <path d="M132 51L205 15Q214 11 226 12L440 34Q450 35 454 42L369 80Z" fill="#f6f9ff"/>
                                         <path d="M369 80L451 40Q457 45 457 55V244Q457 260 446 266L364 306Z" fill="#2563eb"/>
-                                        <path d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
+                                        <path class="desk__vents" d="M391 102L442 77M391 111L442 86M391 120L442 95M391 129L442 104M391 138L442 113M391 147L442 122" stroke-width="4.5"/>
                                     </g>
                                     <g class="desk__panel"><g transform="matrix(1 .1 0 1 124 47)">
                                         <rect width="252" height="248" rx="18"/>
                                         <path d="M8 71V20Q8 8 20 8H126" stroke="white" stroke-width="5" fill="none"/>
                                         <rect x="17" y="20" width="218" height="166" rx="21" fill="#2563eb"/>
-                                        <path d="M31 54Q31 35 49 33Q128 27 204 33Q222 35 222 54Q227 102 222 152Q221 169 204 171Q125 178 49 171Q32 169 31 152Q26 104 31 54Z" fill="#111"/>
+                                        <path class="desk__glass" d="M31 54Q31 35 49 33Q128 27 204 33Q222 35 222 54Q227 102 222 152Q221 169 204 171Q125 178 49 171Q32 169 31 152Q26 104 31 54Z" fill="#111"/>
+                                        <g class="desk__prompt" display="none" fill="none" stroke="white" stroke-width="17">
+                                            <path d="M80 78L111 102L80 126"/><path d="M130 126H168"/>
+                                        </g>
                                         <g class="desk__hello" fill="#fff1b8" stroke="none" font-family="monospace" font-size="38" font-weight="bold">
                                             <text x="57" y="94">Hello,</text>
                                             <text x="57" y="137">World!</text>
@@ -217,6 +195,28 @@
             </div>
         </section>
 
+        <!-- The Minh Quan wordmark has to be ready before the web fonts arrive. -->
+        <template id="loading-template">
+            <div id="loading-screen" aria-hidden="true">
+                <span class="loading__count"><span>0</span><sup>%</sup></span>
+                <svg class="loading__name" viewBox="0 0 210 100">
+                    <g>
+                        <path d="M0 85V15H14L38 67L62 15H76V85H64V36L42 85H34L12 36V85Z"/>
+                        <circle cx="89" cy="16" r="7"/><path d="M83 31H95V85H83Z"/>
+                        <path d="M102 85V31H114V38C118 32 124 30 131 30Q152 30 152 54V85H140V55Q140 40 127 40Q114 40 114 55V85Z"/>
+                        <path d="M159 85V11H171V38C175 32 181 30 188 30Q209 30 209 54V85H197V55Q197 40 184 40Q171 40 171 55V85Z"/>
+                    </g>
+                </svg>
+                <svg class="loading__name" viewBox="0 0 243 100">
+                    <g>
+                        <circle cx="36" cy="50" r="30" fill="none" stroke="black" stroke-width="12"/><path d="M36 61H50L75 95H61Z"/>
+                        <path d="M127 31V85H115V78C111 84 105 86 98 86Q77 86 77 62V31H89V61Q89 76 102 76Q115 76 115 61V31Z"/>
+                        <path fill-rule="evenodd" d="M175 31H187V85H175V77Q169 86 157 86C143 86 132 75 132 58S143 30 157 30Q169 30 175 39ZM144 58C144 69 151 76 160 76S176 69 176 58S169 40 160 40S144 47 144 58Z"/>
+                        <path d="M193 85V31H205V38C209 32 215 30 222 30Q243 30 243 54V85H231V55Q231 40 218 40Q205 40 205 55V85Z"/>
+                    </g>
+                </svg>
+            </div>
+        </template>
         <!-- Start before the rest of the page and its external scripts load. -->
         <script>
             (() => {
@@ -224,10 +224,9 @@
                 if (motion.matches || location.hash === '#agents') return;
 
                 const computer = document.querySelector('.desk__computer svg');
-                const intro = document.createElement('div');
-                intro.id = 'loading-screen';
-                intro.setAttribute('aria-hidden', 'true');
-                const copy = intro.appendChild(computer.cloneNode(true));
+                const intro = document.getElementById('loading-template').content.firstElementChild;
+                const copy = intro.insertBefore(computer.cloneNode(true), intro.lastElementChild);
+                copy.classList.add('loading__computer');
                 document.body.appendChild(intro);
 
                 const events = new AbortController();
@@ -239,66 +238,61 @@
                 }
 
                 // Without boot.css there is nothing to play.
-                if (!copy.getAnimations({ subtree: true }).length) {
+                if (!intro.getAnimations({ subtree: true }).length) {
                     intro.remove();
                     return;
                 }
 
+                // Four readiness checks, not download bytes: the mark, the DOM, fonts and page load.
+                const count = intro.querySelector('.loading__count');
+                let target = 25;
+                let progress = 0;
+                function advance() { target += 25; }
+                document.addEventListener('DOMContentLoaded', () => {
+                    advance();
+                    document.fonts.ready.then(advance);
+                }, options);
+                window.addEventListener('load', advance, options);
+
                 const start = performance.now();
                 let previous = start;
                 let steady = 0;
-                let corners;
-                let elapsed = 0;
                 let frame = requestAnimationFrame(boot);
                 function boot(now) {
-                    // A busy page holds the sheet for a moment instead of skipping part of the fold.
-                    const delta = Math.min(40, Math.max(0, now - previous));
+                    const delta = Math.max(0, now - previous);
                     previous = now;
-                    if (corners) {
-                        elapsed += delta;
-                        fold();
-                    } else {
-                        // The parts stay apart while the page sets up, until frames run evenly.
-                        steady = document.readyState === 'complete' && delta < 34 ? steady + 1 : 0;
-                        const age = now - start;
-                        if (age >= 2500 || age >= 1000 && steady >= 3) close();
+                    const age = Math.max(0, now - start);
+                    if (progress < target) {
+                        // Ease into both ends and catch up gently after a stalled request.
+                        const t = Math.min(1, age / 1850);
+                        progress = Math.min(target, 100 * t * t * (3 - 2 * t), progress + delta / 8);
+                        count.style.setProperty('--loaded', `${progress}%`);
+                        count.firstElementChild.textContent = Math.floor(progress);
                     }
-                    if (elapsed < 1450) frame = requestAnimationFrame(boot);
-                    else dismiss();
+                    steady = progress === 100 && delta < 34 ? steady + 1 : 0;
+                    if (age >= 2500 || age >= 2200 && steady >= 3) close();
+                    else frame = requestAnimationFrame(boot);
                 }
 
-                // Measured once fonts and layout have settled: the parts slide home onto the live computer.
-                function close() {
-                    const from = copy.getBoundingClientRect();
+                async function close() {
                     const to = computer.getBoundingClientRect();
-                    const size = to.width / 560;
-                    // The browser draws the live computer on whole pixels.
-                    const left = Math.round(to.left);
-                    // A reload further down the page leaves the computer far above the window.
-                    const top = Math.max(Math.round(to.top), -innerHeight);
-                    intro.style.setProperty('--desk', `translate(${left - from.left}px, ${top - from.top}px) scale(${to.width / from.width})`);
-                    intro.classList.add('loading--close');
-                    window.addEventListener('resize', dismiss, options);
-                    // Each corner of the sheet, where it goes on the blue side of the case, and how late it leaves.
-                    corners = [
-                        [0, 0, 376, 76.6, 100],
-                        [innerWidth, 0, 451, 40, 200],
-                        [innerWidth, 0, 457, 52, 200],
-                        [innerWidth, innerHeight, 457, 248, 100],
-                        [innerWidth, innerHeight, 446, 266, 100],
-                        [0, innerHeight, 376, 300, 0],
-                    ].map(([x, y, toX, toY, late]) => [x, y, left + toX * size, top + toY * size, late]);
-                }
-
-                // The sheet folds from its far corner, along the line the parts came in on.
-                function fold() {
-                    intro.classList.toggle('loading--exit', elapsed >= 850);
-                    intro.classList.toggle('loading--ink', elapsed >= 1150);
-                    intro.style.clipPath = `polygon(${corners.map(([x, y, toX, toY, late]) => {
-                        const t = Math.min(1, Math.max(0, (elapsed - 550 - late) / 700));
-                        const k = t ** 3 * (t * (6 * t - 15) + 10);
-                        return `${x + (toX - x) * k}px ${y + (toY - y) * k}px`;
-                    })})`;
+                    if (to.bottom <= 0 || to.top >= innerHeight) {
+                        // A restored reading position has no computer to land on.
+                        intro.style.opacity = 0;
+                    } else {
+                        const from = copy.getBoundingClientRect();
+                        const left = Math.round(to.left);
+                        const top = Math.round(to.top);
+                        const size = to.width / computer.viewBox.baseVal.width;
+                        intro.style.setProperty('--desk', `translate(${left - from.left}px, ${top - from.top}px) scale(${to.width / from.width})`);
+                        intro.classList.add('loading--exit');
+                        // Fold the white paper onto the blue side of the case, in the drawing's coordinates.
+                        const side = [[376, 77], [451, 40], [457, 52], [457, 248], [446, 266], [376, 300]];
+                        intro.style.clipPath = `polygon(${side.map(([x, y]) => `${left + x * size}px ${top + y * size}px`).join(', ')})`;
+                        window.addEventListener('resize', dismiss, options);
+                    }
+                    await Promise.allSettled(intro.getAnimations().map(animation => animation.finished));
+                    dismiss();
                 }
 
                 function holdScroll(event) {
