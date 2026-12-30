@@ -27,13 +27,52 @@ test("the keyboard reaches each project, and closing one returns there", async (
 	await expect(page.getByRole("link", { name: "all works here" })).toBeFocused();
 });
 
+test("a short scroll finishes on one project, even when reversed mid-transition", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await page.goto("/");
+	await page.keyboard.press("Escape");
+	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
+	const track = page.locator(".work__track");
+	const at = step => track.evaluate((el, step) => {
+		const length = (el.offsetHeight - innerHeight) / (el.querySelectorAll(".project-card").length + 1);
+		lenis.scrollTo(el, { offset: step * length, immediate: true });
+	}, step);
+	const centered = async i => {
+		const card = track.locator(".project-card").nth(i);
+		await expect(card.locator(".project-card__title")).toHaveCSS("opacity", "1");
+		await expect.poll(() => card.locator(".project-card__window").evaluate(el => {
+			const { left, right } = el.getBoundingClientRect();
+			return Math.abs(left + right - innerWidth);
+		})).toBeLessThan(2);
+	};
+
+	await at(1 + 5 / 6);
+	await centered(0);
+	await page.mouse.move(640, 400);
+	await page.mouse.wheel(0, 324);
+	await centered(1);
+	await page.mouse.wheel(0, -38);
+	await centered(0);
+	// A scrollbar or touch gesture can also stop between the old resting positions.
+	await at(2.375);
+	await centered(1);
+	await page.mouse.wheel(0, 1200);
+	await page.waitForFunction(() => {
+		const now = Number(getComputedStyle(document.querySelector(".projects-grid")).getPropertyValue("--now"));
+		return now > 2 && now < 3;
+	});
+	await page.mouse.wheel(0, -120);
+	await centered(1);
+});
+
 test("the Greyfall picture joins the row of projects, and each project takes the window in turn", async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await page.goto("/");
 	await page.keyboard.press("Escape");
 	await expect(page.locator("html")).not.toHaveClass(/is-loading|booting/);
-	// 0 is the title, then one step for each project. Each stands still in the last third of its step.
+	// 0 is the title, then one step for each project.
 	const at = (step, selector) => page.evaluate(async ([step, selector]) => {
 		const track = document.querySelector(".work__track");
 		const length = (track.offsetHeight - innerHeight) / (track.querySelectorAll(".project-card").length + 1);

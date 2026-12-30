@@ -321,20 +321,51 @@ if (track) {
 	const cards = [...track.querySelectorAll(".project-card")];
 	const paper = work.dataset.headerColor;
 	const demo = document.querySelector(".building__shots video");
-	// The title and each project take one step of the scroll: two thirds to move, one third to stand still.
-	const step = () => (track.offsetHeight - track.firstElementChild.offsetHeight) / (cards.length + 1);
+	const row = track.firstElementChild;
+	const step = () => (track.offsetHeight - row.offsetHeight) / (cards.length + 1);
+	const position = () => -track.getBoundingClientRect().top / step();
+	// The title lands at 2/3 of the first step. Aim halfway between successive changes.
+	const show = (i) => lenis.scrollTo(track, { offset: (i + 5 / 6) * step(), immediate: true });
+	let selected = 0;
 
-	lenis.on("scroll", () => {
-		const now = staged() ? Math.floor(-track.getBoundingClientRect().top / step() - 1 / 3) : -1;
-		// The projects cover the demo, so it must not play on with its sound.
-		if (now >= 0) demo.pause();
-		const current = cards[now - 1];
-		const color = current?.style.getPropertyValue("--tone") ?? paper;
-		if (color === work.dataset.headerColor) return;
-		for (const card of cards) card.classList.toggle("is-preview", !!current && card !== current);
-		work.dataset.headerColor = color;
+	const selectProject = () => {
+		const at = staged() ? position() : -1;
+		if (at >= 2 / 3 && !demo.paused) demo.pause();
+		const next = Math.max(0, Math.min(cards.length, Math.floor(at - 1 / 3)));
+		if (next === selected) return;
+		selected = next;
+		const current = cards[selected - 1];
+		for (const card of cards) card.classList.toggle("is-current", card === current);
+		track.style.setProperty("--now", selected);
+		work.dataset.headerColor = current?.style.getPropertyValue("--tone") ?? paper;
+		row.style.backgroundColor = work.dataset.headerColor;
 		syncHeaderColor();
-	});
+	};
+	selectProject();
+	lenis.on("scroll", selectProject);
+	addEventListener("resize", selectProject);
+
+	// A wheel gesture picks a neighbour, not a fraction of the distance to it.
+	let lastWheel = 0;
+	let lastTurn = 0;
+	let direction = 0;
+	track.addEventListener("wheel", (event) => {
+		if (!event.deltaY || event.ctrlKey || lenis.isStopped || !staged()) return;
+		const at = position();
+		if (at < 2 / 3 || at > cards.length + 1) return;
+		const sign = Math.sign(event.deltaY);
+		const next = selected + sign;
+		// Absorb the tail of a trackpad flick, but let a held scroll keep going.
+		const trailing = sign === direction && event.timeStamp - lastWheel < 150 && event.timeStamp - lastTurn < 650;
+		if (!trailing && (next < 0 || next > cards.length)) return;
+		event.preventDefault();
+		event.stopPropagation();
+		lastWheel = event.timeStamp;
+		if (trailing) return;
+		lastTurn = lastWheel;
+		direction = sign;
+		show(next);
+	}, { passive: false });
 
 	// Lazy pictures would wait until they slide in from the side, so the whole row loads as the section comes near.
 	new IntersectionObserver(([entry], observer) => {
@@ -346,7 +377,7 @@ if (track) {
 	// All cards lie on top of each other, so the browser does not scroll to the one the keyboard reaches.
 	track.addEventListener("focusin", ({ target }) => {
 		const i = cards.indexOf(target) + 1;
-		if (i && staged() && target.matches(":focus-visible")) lenis.scrollTo(track.getBoundingClientRect().top + scrollY + (i + 5 / 6) * step());
+		if (i && staged() && target.matches(":focus-visible")) show(i);
 	});
 }
 

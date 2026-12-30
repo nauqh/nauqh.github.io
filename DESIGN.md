@@ -200,21 +200,22 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   brushes past.
 - **Giant type is the one big thing.** The agent steps, Greyfall and the project
   names use it. It never shares a window with a second giant.
-- **Projects are one row on strong colours.** After iamrossmason.com and
-  snp.agency. All title pages stand on one line with Greyfall at its head, and the
-  scroll takes them one by one: the current page grows large in the middle, its
-  colour slides in from the right, and its name stands below as large as it goes.
-  The colours come from the products' own pages and get deeper towards alfred's
-  night blue, on which the GitHub skyline stands. Kind, year and one sentence stay
-  small at the right. One number (`--now`) moves everything, and a third of every
-  step stands still. Clicking anywhere opens the project in front.
+- **Projects are one row on strong colours.** Greyfall leads the row. As on
+  iamrossmason.com, one turn of the wheel picks the next page. The row glides
+  until that page fills the middle, even if the wheel stops straight away.
+  Tying the whole turn to the scroll left two half-sized pages and cut the
+  name in two. Only the join from Greyfall still follows the scroll directly.
+  After musign.net/en/project, the number, kind and year sit above the picture,
+  with the name and one sentence below. The colour fades from one product's
+  palette to the next, ending on alfred's night blue under the GitHub skyline.
+  Clicking anywhere opens the project in front.
   Before this, six screenshots of different sizes on pale tones were boring, and
   coloured folders with the product inked on the front looked childish.
   Phones, tablets held upright and visitors without motion get the same colours,
   names and pages as tiles in one, two or three columns.
   The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy. Number and
-  colours of a project stand in its `style` in index.html. A seventh project also
-  needs a step in `@keyframes pass` and a longer `.work__track`.
+  colours of a project stand in its `style` in index.html. Each additional
+  project needs another 75svh on `.work__track`.
   A clicked project fills the window: only its page travels, the rest fades and
   the header steps aside. Closing puts it back in its place. The facts stand in
   one column beside the page and fit a 1280x680 window.

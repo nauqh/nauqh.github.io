@@ -2468,21 +2468,22 @@ body:has(#loading-screen) .deck,
 	display: none;
 }
 
-/* After iamrossmason.com and snp.agency: every project has its own colour, taken from its own pages, and a very large name. */
 .project-card {
+	counter-reset: project var(--i);
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	align-content: start;
-	padding: 1.5rem var(--nav-edge) 3rem;
+	padding: 1.25rem min(var(--nav-edge), 1.65rem) 1.9rem;
 	background: var(--tone);
 	color: var(--ink);
 }
 
 .project-card .project-card__title {
-	margin-left: -0.05em;
-	font-size: 20vw;
+	margin: 1.1rem 0 0 -0.05em;
+	font-size: clamp(2rem, 9vw, 3.25rem);
 	font-weight: var(--font-medium);
-	letter-spacing: -0.065em;
-	line-height: 1.3;
+	letter-spacing: -0.055em;
+	line-height: 1.1;
 	white-space: nowrap;
 	color: inherit;
 }
@@ -2504,15 +2505,33 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card__facts {
-	margin-top: 1.15rem;
+	max-width: 32ch;
+	margin-top: 0.65rem;
 	font-size: 0.95rem;
-	line-height: 1.55;
+	line-height: 1.45;
 }
 
 .project-card .project-card__meta {
 	display: flex;
-	justify-content: space-between;
-	gap: 1rem;
+	align-items: center;
+	gap: 0.55em;
+	margin-bottom: 1rem;
+	font-size: clamp(0.75rem, 3.6vw, 0.8rem);
+	font-weight: var(--font-medium);
+	line-height: 1.4;
+	letter-spacing: 0.035em;
+	text-transform: uppercase;
+}
+
+.project-card .project-card__meta::before {
+	content: counter(project, decimal-leading-zero);
+	margin-right: auto;
+	font-variant-numeric: tabular-nums;
+}
+
+.project-card .project-card__year::before {
+	content: "·";
+	margin-right: 0.55em;
 }
 
 .project-card__line {
@@ -2520,9 +2539,9 @@ body:has(#loading-screen) .deck,
 }
 
 .project-card__facts::after {
-	content: "see the project";
+	content: "see the project ↗";
 	display: block;
-	margin-top: 0.35rem;
+	margin-top: 0.65rem;
 	font-size: 0.9rem;
 	font-weight: var(--font-medium);
 	text-decoration: underline;
@@ -2547,25 +2566,17 @@ body:has(#loading-screen) .deck,
 	.projects-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-
-	.project-card .project-card__title {
-		font-size: 10vw;
-	}
 }
 
 @media (width >= 1200px) {
 	.projects-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
-
-	.project-card .project-card__title {
-		font-size: 6.6vw;
-	}
 }
 
 /* With room for it, all of them stand in one row with the Greyfall picture at its head, and the scroll takes them one by one. */
 @supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem) and (orientation: landscape) and (max-aspect-ratio: 27 / 10) {
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem) and (orientation: landscape) and (max-aspect-ratio: 27 / 10) {
 		.building.section,
 		.work.section {
 			--side: 4vw;
@@ -2588,30 +2599,32 @@ body:has(#loading-screen) .deck,
 		}
 
 		.work__track {
+			--now: 0;
+			--turn: 0.72s cubic-bezier(0.4, 0, 0.15, 1);
 			height: 625svh;
+			transition: --now var(--turn);
 		}
 
 		.projects-grid {
-			/* As large as the window allows below the header. */
-			--big: min(64vw, (100svh - var(--foot) - 5rem) * 2000 / 1080);
-			/* Goes from 1 on the title to 0 on the first project. */
+			--big: min(64vw, (100svh - 15.5rem) * 2000 / 1080);
+			--space: calc((100svh - 0.54 * var(--big)) / 2);
 			--lead: calc(1 - clamp(0, var(--now), 1));
-			/* A picture beside the current one. */
-			--thumb: calc(12.3vw + var(--lead) * (var(--first) - 12.3vw));
+			--thumb: calc(17.5vw + var(--lead) * (var(--first) - 17.5vw));
 			position: sticky;
 			top: 0;
 			z-index: 1;
 			height: 100svh;
 			overflow: clip;
 			translate: calc(min(0, var(--now)) * -100vw) 0;
-			animation: pass cubic-bezier(0.6, 0, 0.35, 1) both;
+			transition: background-color var(--turn);
+			/* Only the handoff follows the scroll. After it, inherit the track's timed turn. */
+			animation: enter-row cubic-bezier(0.6, 0, 0.35, 1) backwards;
 			animation-timeline: --projects;
-			animation-range: cover 100svh cover 600svh;
+			animation-range: cover 100svh cover 150svh;
 		}
 
-		/* The title and the names share a baseline. */
-		.work.section .section__title,
-		.project-card .project-card__title {
+		.work.section .section__title {
+			opacity: calc(1 - 2 * var(--now));
 			position: absolute;
 			bottom: calc(var(--name) * 0.24 + 2.5svh - 0.15em);
 			left: var(--side);
@@ -2623,6 +2636,7 @@ body:has(#loading-screen) .deck,
 
 		.project-card {
 			--away: calc(var(--i) - var(--now));
+			--distance: min(1, max(var(--away), -1 * var(--away)));
 			position: absolute;
 			inset: 0;
 			display: block;
@@ -2631,58 +2645,76 @@ body:has(#loading-screen) .deck,
 			pointer-events: none;
 		}
 
-		.project-card::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-			background: var(--tone);
-		}
-
-		.project-card::before,
-		.project-card > * {
+		/* On the title each picture opens separately. After that the whole scene opens the current project. */
+		.projects-grid:not(:has(.is-current)) .project-card__window,
+		.project-card.is-current {
 			pointer-events: auto;
 		}
 
-		/* A click through a side picture reaches the project in front. */
-		.project-card.is-preview .project-card__window,
-		.work__greyfall {
-			pointer-events: none;
+		.project-card :is(.project-card__meta, .project-card__title, .project-card__facts) {
+			position: absolute;
+			opacity: calc(1 - 2 * var(--distance));
+			margin-block: 0;
 		}
 
-		.project-card::before,
+		.project-card .project-card__meta {
+			inset-inline: var(--side);
+			bottom: calc(100% - var(--space) + 1.3rem);
+			font-size: 0.9rem;
+		}
+
+		.project-card .project-card__meta::before {
+			order: -2;
+		}
+
+		.project-card .project-card__meta::after {
+			content: "";
+			order: -1;
+			flex: 1;
+			margin-inline: 1rem;
+			border-bottom: 1px solid;
+			opacity: 0.3;
+		}
+
 		.project-card .project-card__title,
 		.project-card__facts {
-			translate: calc(clamp(0, var(--away), 1) * 100vw) 0;
+			bottom: calc(var(--space) / 2);
+			translate: 0 50%;
+		}
+
+		.project-card .project-card__title {
+			left: var(--side);
+			font-size: min(7vw, 10.5svh);
+			line-height: 1;
 		}
 
 		.project-card__facts {
-			position: absolute;
-			right: var(--side);
-			bottom: calc(var(--name) * 0.24 + 2.5svh - 0.4rem);
-			width: min(21rem, 28vw);
-			margin: 0;
+			right: max(8vw, 7rem);
+			width: 28vw;
+			font-size: 1rem;
 		}
 
 		/* All pictures stand on one line above all colours, and the current one grows out of the row. */
 		.project-card .project-card__window,
 		.work__greyfall {
 			position: absolute;
-			bottom: var(--foot);
+			bottom: calc(var(--lead) * var(--foot) + (1 - var(--lead)) * var(--space));
 			left: 0;
 			z-index: 1;
 			width: var(--big);
 			transform-origin: 0 100%;
 			translate: calc(
 				var(--lead) * var(--side) + (1 - var(--lead)) * (100vw - var(--big)) / 2
-				+ var(--away) * (var(--thumb) + 1vw)
+				+ var(--away) * (var(--thumb) + 0.5vw)
 				+ max(0, clamp(0, var(--away), 1) - var(--lead)) * (var(--big) - var(--thumb))
 			) 0;
-			scale: calc(1 - min(1, max(var(--away), -1 * var(--away))) * (1 - tan(atan2(var(--thumb), var(--big)))));
+			scale: calc(1 - var(--distance) * (1 - tan(atan2(var(--thumb), var(--big)))));
 		}
 
 		/* It takes over from the real picture once that one stands in the row. */
 		.work__greyfall {
 			--away: calc(-1 * var(--now));
+			pointer-events: none;
 			display: block;
 			width: var(--thumb);
 			aspect-ratio: 2000 / 1080;
@@ -2718,7 +2750,7 @@ body:has(#loading-screen) .deck,
 	from { transform: scale(1.18); }
 }
 
-/* Where the row is: -1 is the Greyfall section, 0 the title, and from 1 on the project with that number. A third of every step stands still. */
+/* -1 is Greyfall, 0 the title, then one stop per project. */
 @property --now {
 	syntax: "<number>";
 	inherits: true;
@@ -2750,15 +2782,9 @@ body:has(#loading-screen) .deck,
 	initial-value: 1px;
 }
 
-@keyframes pass {
-	0% { --now: -1; }
-	10%, 15% { --now: 0; }
-	25%, 30% { --now: 1; }
-	40%, 45% { --now: 2; }
-	55%, 60% { --now: 3; }
-	70%, 75% { --now: 4; }
-	85%, 90% { --now: 5; }
-	100% { --now: 6; }
+@keyframes enter-row {
+	from { --now: -1; }
+	to { --now: 0; }
 }
 
 /*=============== PROJECT DRAWER ===============*/
@@ -4899,7 +4925,7 @@ body:has(#loading-screen) .deck,
 
 /* With room for it, the section holds still while the scroll draws the picture back. */
 @supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem) and (orientation: landscape) and (max-aspect-ratio: 27 / 10) {
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem) and (orientation: landscape) and (max-aspect-ratio: 27 / 10) {
 		.building.section {
 			view-timeline: --greyfall;
 			height: 300svh;
