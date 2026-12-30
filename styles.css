@@ -153,11 +153,11 @@ a {
 }
 
 .sound {
-	color: #3f6f9b;
+	color: #1f5585;
 }
 
 .rhythm {
-	color: #b9607a;
+	color: #a83258;
 }
 
 p :is(.sound, .rhythm) {
@@ -175,21 +175,19 @@ p :is(.sound, .rhythm) {
 }
 
 /* ========== Header ========== */
+/* The entrance of a gallery: three pictures across the wall, the title below them, the name in the corner */
 .header {
+	--hang: min(var(--page) / 5, 50svh - 7rem); /* how high a frame is */
+
 	display: grid;
-	grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
-	gap: 0 clamp(1.5rem, 5vw, 5rem);
+	grid-template: 6.75rem 1fr auto auto 1.5fr auto / repeat(3, auto); /* the frames hang below the record */
+	justify-content: space-between;
+	align-items: start;
 	min-height: 100svh;
-	padding: 1.25rem var(--side) 2rem;
-
-	/* Ref: https://codepen.io/LauraAddams/pen/eBjrgj */
-	/* Ref: https://css-tricks.com/a-complete-guide-to-css-gradients/ */
-	/* From bottom left to top right, add % to minimse the blue color */
-	background: linear-gradient(120deg, #6dd5fa 0%, #f5f4f0 30%, #f4d6db 100%);
-}
-
-.header .back {
-	grid-column: 1 / -1;
+	padding: 1.25rem var(--side) 1.75rem;
+	overflow: clip; /* the light reaches past the edges */
+	isolation: isolate; /* and stays behind everything on the wall */
+	background: #e8e5de;
 }
 
 .back {
@@ -203,81 +201,96 @@ p :is(.sound, .rhythm) {
 	text-decoration: underline;
 }
 
-.header-content {
-	align-self: center;
+.header .back {
+	grid-area: 1 / 1 / auto / -1;
 }
 
-.title {
-	margin-left: -0.04em;
-	font-size: clamp(2.5rem, min(6.4vw, 12svh), 7rem);
+.print {
+	position: relative;
+	grid-row: 3;
+	font-size: 0.9375rem;
+	color: var(--quiet);
 }
 
-.header-tagline {
-	margin-top: 0.75rem;
-	font-size: clamp(1.25rem, 2vw, 1.75rem);
+.print i {
+	color: var(--ink);
+}
+
+/* The light on the wall */
+.print::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -55% -45% -60%;
+	background: radial-gradient(closest-side, #fbfaf7, transparent);
+}
+
+/* The border is the frame, the padding the white board around the photograph */
+.print img {
+	display: block;
+	width: calc(var(--hang) * var(--wide, 1.26));
+	height: var(--hang);
+	margin-bottom: 1rem;
+	padding: calc(var(--hang) * var(--board, 0.11));
+	border: calc(var(--hang) * 0.02) solid #1f1d1b;
+	background: linear-gradient(#c9c6bf 0 0) content-box, #fff; /* grey until the photograph is there */
+	box-shadow: 0 1px 2px rgb(27 27 27 / 0.25), 0 1.25rem 2rem -0.875rem rgb(27 27 27 / 0.4);
+	object-fit: cover;
+	filter: grayscale(1);
+}
+
+.print:nth-of-type(2) {
+	--wide: 1.65;
+}
+
+/* A small picture, so it gets a wider board */
+.print:nth-of-type(3) {
+	--board: 0.19;
+}
+
+/* Only the pictures decide how wide the columns are */
+.title,
+.header-tagline,
+.header-subtitle {
+	contain: inline-size;
+}
+
+.header-tagline,
+.header-subtitle {
+	grid-row: 4;
+	margin-top: 1.75rem;
+	font-size: 1.375rem;
+	line-height: 1.45;
 }
 
 .header-subtitle {
-	max-width: 30rem;
-	margin-top: clamp(1rem, 4svh, 2.5rem);
-	font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
-	line-height: 1.5;
+	grid-column: 2 / -1;
+	font-size: clamp(1.0625rem, 1.72vw, 1.375rem);
+	text-wrap: balance;
 }
 
+/* One line, as long as the wall without the name */
+.title {
+	grid-area: 6 / 1 / auto / -1;
+	align-self: last baseline;
+	margin-top: 0.25em;
+	font-size: calc((var(--page) - 12rem) / 13);
+	font-weight: 500;
+	letter-spacing: -0.045em;
+	text-indent: -0.05em;
+	white-space: nowrap;
+}
+
+/* Signed by hand */
 .header-info {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 1.25rem;
-	margin-top: 1rem;
+	grid-area: 6 / 3;
+	place-self: last baseline end;
+	font: 2rem/1 "Square Peg", "Bradley Hand", "Segoe Print", cursive;
+	font-size-adjust: 0.26; /* the wider stand-in fonts would run into the title */
 }
 
-/* Three round pictures that overlap like Kandinsky's circles further down */
-.header-images {
-	position: relative;
-	place-self: center end;
-	width: min(100%, 80svh);
-	aspect-ratio: 1;
-}
-
-.header-image-item {
-	position: absolute;
-	left: var(--x);
-	top: var(--y);
-	width: var(--d);
-	font-weight: 600;
-	mix-blend-mode: multiply;
-	--x: 0%;
-	--y: 58%;
-	--d: 38%;
-}
-
-.header-image-item:nth-child(2) {
-	--x: 22%;
-	--y: 8%;
-	--d: 68%;
-}
-
-.header-image-item:nth-child(3) {
-	--x: 66%;
-	--y: 64%;
-	--d: 32%;
-}
-
-.header-image-item span {
-	position: absolute;
-	inset: 100% 0 auto;
-	margin-top: 0.25rem;
-	text-align: center;
-}
-
-.header-image-item img {
+.header-info span {
 	display: block;
-	width: 100%;
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: rgb(27 27 27 / 0.15); /* until the picture is there */
-	object-fit: cover;
-	object-position: 50% 60%;
 }
 
 /* ========== Opening ========== */
@@ -1267,36 +1280,42 @@ html:not(.js) .player {
 		gap: 1.25rem;
 	}
 
-	.title {
-		font-size: clamp(2.5rem, min(13vw, 9svh), 7rem);
-	}
-
+	/* The title first, then the widest picture above the other two */
 	.header {
-		grid-template: auto auto 1fr / minmax(0, 1fr);
+		--hang: min(var(--page) / 2.7, 25svh);
+		grid-template: minmax(4rem, auto) / repeat(2, auto);
+		align-content: start;
+		row-gap: 1.25rem;
 		padding-bottom: 3rem;
 	}
 
-	.header-images {
-		width: min(100%, 52svh, max(13rem, 130svh - 38.5rem)); /* what the text leaves of the first screen */
-		margin-top: 1.5rem;
-		aspect-ratio: 1.3;
+	.print {
+		grid-row: 5;
 	}
 
-	.header-image-item {
-		--y: 55%;
-		--d: 34%;
+	.print:nth-of-type(2) {
+		grid-area: 4 / 1 / auto / -1;
+		contain: inline-size;
 	}
 
-	.header-image-item:nth-child(2) {
-		--x: 21%;
-		--y: 0%;
-		--d: 61%;
+	.print:nth-of-type(2) img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1.65;
 	}
 
-	.header-image-item:nth-child(3) {
-		--x: 71%;
-		--y: 60%;
-		--d: 29%;
+	.title {
+		grid-row: 2;
+		margin-top: 0;
+		font-size: min(var(--page) / 5.4, 9svh);
+		white-space: normal;
+	}
+
+	.header-tagline,
+	.header-subtitle,
+	.header-info {
+		grid-area: auto / 1 / auto / -1;
+		margin-top: 0;
 	}
 
 	.js .opening {
@@ -1584,32 +1603,21 @@ html:not(.js) .player {
 	}
 
 	.header {
+		--hang: 27svh;
+		grid-template-rows: 5rem;
 		padding-block: 0.5rem 1rem;
 	}
 
-	.title {
-		font-size: min(6vw, 11svh);
-	}
-
-	.header-tagline {
-		margin-top: 0.25rem;
-		font-size: 1rem;
-	}
-
+	.header-tagline,
 	.header-subtitle {
-		margin-top: 0.625rem;
-	}
-
-	.header :is(.header-subtitle, .header-info) {
+		margin-top: 0.75rem;
 		font-size: 0.875rem;
-		line-height: 1.45;
 	}
 
 	.header-info {
-		margin-top: 0.625rem;
+		font-size: 1.5rem;
 	}
 
-	.header-image-item,
 	.painting figcaption {
 		font-size: 0.8125rem;
 	}
@@ -1622,28 +1630,6 @@ html:not(.js) .player {
 			opacity: 0;
 			translate: 0 2rem;
 		}
-	}
-
-	.header-left,
-	.header-right,
-	.header-image-item {
-		animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-	}
-
-	.header-right {
-		animation-delay: 0.2s;
-	}
-
-	.header-image-item {
-		animation-delay: calc(0.35s + 0.15s * var(--turn, 0));
-	}
-
-	.header-image-item:nth-child(2) {
-		--turn: 1;
-	}
-
-	.header-image-item:nth-child(3) {
-		--turn: 2;
 	}
 
 	@supports (animation-timeline: view()) {
