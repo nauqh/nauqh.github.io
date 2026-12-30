@@ -1,7 +1,8 @@
-// Plays songs of the decade being read, after the reader puts the needle down.
+// Plays songs of the decade being read, after the reader presses play.
 // The songs are the list at the end of the page, so every one that can be heard is also credited there.
 const LOUD = 0.7;
 const HEARD = 10; // the seconds a song gets at least, because a reader passes a decade in fewer
+const NAMED = 7000; // the milliseconds a new song shows its name
 const AWAY = 2; // the seconds a song takes to fade out
 
 export function createPlayer(player, list) {
@@ -46,6 +47,8 @@ export function createPlayer(player, list) {
 		text.style.fontSize = "";
 		const { fontSize } = getComputedStyle(text);
 		text.style.fontSize = `${parseFloat(fontSize) * Math.min(1, 285 / text.getComputedTextLength())}px`;
+		const shown = { opacity: 1, visibility: "visible" };
+		credits.animate([{ opacity: 0, visibility: "visible" }, { ...shown, offset: 0.08 }, { ...shown, offset: 0.92 }, { opacity: 0, visibility: "visible" }], NAMED);
 	}
 
 	// Always the next song of the decade, so none is heard twice before the others had their turn
@@ -88,8 +91,7 @@ export function createPlayer(player, list) {
 		else fade(0, 0.5, () => audio.pause());
 	}
 
-	// At the top of the page the record says what it is for
-	const invite = () => player.classList.toggle("is-first", scrollY < innerHeight / 2);
+	const invite = () => player.classList.toggle("is-first", scrollY < innerHeight / 20);
 	addEventListener("scroll", invite, { passive: true });
 	invite();
 

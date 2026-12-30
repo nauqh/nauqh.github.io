@@ -43,6 +43,16 @@ test("the thumb scrolls the story without reserving a track", async ({ page }) =
 	await expect(thumb).toHaveAttribute("aria-valuenow", "0");
 });
 
+test("the first painting hangs on the wall of the title page, and the text stays readable on the next one", async ({ page }) => {
+	const lyrics = page.locator(".lyrics");
+	const wall = await page.locator(".header").evaluate(header => getComputedStyle(header).backgroundColor);
+	await expect(page.locator(".painting").first()).toHaveCSS("background-color", wall);
+	await expect(lyrics).toHaveCSS("color", "rgb(27, 27, 27)");
+	await page.locator(".opening").evaluate(opening => scrollTo({ top: opening.offsetTop + (opening.offsetHeight - innerHeight) / 3, behavior: "instant" }));
+	await expect(page.locator(".lyrics .is-on")).toHaveText(/songs from our childhood/);
+	await expect(lyrics).toHaveCSS("color", "rgb(245, 244, 240)");
+});
+
 test("the bars turn from tracks into genres and open every decade", async ({ page }) => {
 	const title = page.locator("#genres-scene .chart-title");
 	const values = page.locator("#genre-bar-chart-container .value");
@@ -166,6 +176,9 @@ test("the music waits for a click, follows the decade being read and says what i
 
 	await record.click();
 	await expect(artist).toHaveText(/, 198\d$/);
+	await expect(page.locator(".credits")).toBeVisible();
+	await page.mouse.move(300, 300);
+	await expect(page.locator(".credits")).toBeHidden({ timeout: 9000 });
 	await expect(page.locator(".credits")).toHaveAttribute("href", /^https:\/\/music\.apple\.com\//);
 	const first = await title.textContent();
 	await read(page, "#genres-scene", 5);

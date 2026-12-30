@@ -4,6 +4,8 @@
 	--paper: #f5f4f0;
 	--ink: #1b1b1b;
 	--quiet: #5c5953;
+	--gallery: #e8e5de; /* the wall of the title page and of the first painting */
+	--ring: 7rem; /* the music button with the song name around it */
 	--mood: #6dd5fa; /* main.js sets the color of the decade being read */
 	--tint: var(--paper);
 	--gutter: clamp(1.5rem, 6vw, 7.5rem);
@@ -180,14 +182,14 @@ p :is(.sound, .rhythm) {
 	--hang: min(var(--page) / 5, 50svh - 7rem); /* how high a frame is */
 
 	display: grid;
-	grid-template: 6.75rem 1fr auto auto 1.5fr auto / repeat(3, auto); /* the frames hang below the record */
+	grid-template: 6.75rem 1fr auto auto 1.5fr auto / repeat(3, auto); /* the frames hang below the music button */
 	justify-content: space-between;
 	align-items: start;
 	min-height: 100svh;
 	padding: 1.25rem var(--side) 1.75rem;
 	overflow: clip; /* the light reaches past the edges */
 	isolation: isolate; /* and stays behind everything on the wall */
-	background: #e8e5de;
+	background: var(--gallery);
 }
 
 .back {
@@ -203,6 +205,7 @@ p :is(.sound, .rhythm) {
 
 .header .back {
 	grid-area: 1 / 1 / auto / -1;
+	margin-top: calc(var(--ring) / 2 - 2.125rem); /* level with the music button */
 }
 
 .print {
@@ -356,6 +359,12 @@ figcaption cite {
 	z-index: 1;
 	grid-column: 1;
 	align-self: center;
+	transition: color 0.3s 0.4s; /* when the next wall reaches the text */
+}
+
+.js .wall:not(:has(.painting + .painting.is-on)) .lyrics,
+.js .painting:first-of-type {
+	color: var(--ink);
 }
 
 .js .lyrics span {
@@ -665,7 +674,7 @@ html:not(.js) :is(.prelude, .beat, .stage, #tempo, #charts-container, #ending > 
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0 2rem;
-	padding-right: 5rem; /* the record is in this corner */
+	padding-right: 5rem; /* the music button is in this corner */
 }
 
 .chart-title {
@@ -741,8 +750,6 @@ html:not(.js) .player {
 
 .ring,
 .record {
-	--ring: 7rem;
-
 	position: fixed;
 	z-index: 2;
 	top: 0.5rem;
@@ -762,44 +769,20 @@ html:not(.js) .player {
 	cursor: pointer;
 }
 
-/* The two light sectors are what makes the turning visible */
-.platter {
-	display: grid;
-	place-items: center;
-	height: 100%;
+.record img {
+	position: absolute;
+	inset: 13%;
+	width: 74%;
+	height: 74%;
 	border-radius: 50%;
-	background:
-		conic-gradient(from 20deg, transparent, rgb(255 255 255 / 0.3) 25deg, transparent 50deg 180deg, rgb(255 255 255 / 0.3) 205deg, transparent 230deg),
-		repeating-radial-gradient(circle, #1b1b1b 0 2px, #333 2px 3px);
-	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
-	animation: spin 1.8s linear infinite paused; /* 33 turns a minute */
-}
-
-.platter::before,
-.platter img {
-	grid-area: 1 / 1;
-	width: 46%;
-	height: 46%;
-	border-radius: 50%;
-}
-
-.platter::before {
-	content: "";
-	background: var(--mood, #d9d4c7);
-	transition: background 0.9s;
-}
-
-.platter img {
 	opacity: 0;
-	transition: opacity 0.5s;
+	transition: opacity 0.5s, filter 0.2s;
+	animation: spin 12s linear infinite paused;
 }
 
-.is-playing .platter {
-	animation-play-state: running;
-}
-
-.is-playing .platter img {
+.is-playing .record img {
 	opacity: 1;
+	animation-play-state: running;
 }
 
 @keyframes spin {
@@ -808,63 +791,92 @@ html:not(.js) .player {
 	}
 }
 
-.record svg {
+/* At the top of the page the button says what it is for */
+.invite {
 	position: absolute;
-	inset: 0;
-	fill: #a8a294;
-	stroke: #a8a294;
-	stroke-width: 2.5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	overflow: visible;
-	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5));
-	rotate: -28deg;
-	transform-origin: 50px 6px;
-	transition: rotate 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+	top: 50%;
+	right: 100%;
+	translate: 0 -50%;
+	color: var(--ink);
+	font: 0.9375rem Inter, sans-serif;
+	white-space: nowrap;
+	transition: opacity 0.3s, visibility 0.3s;
 }
 
-.record path {
-	fill: none;
+.player:is(.is-playing, :not(.is-first)) .invite {
+	visibility: hidden;
+	opacity: 0;
 }
 
-.is-playing .record svg {
-	rotate: 12deg;
-}
-
-/* The credits go around the record */
+/* The outline, the sign and the credits around it */
 .ring {
 	overflow: visible;
 	fill: #fff;
 	font-size: 13px;
 	font-weight: 500;
+	text-anchor: middle;
 	mix-blend-mode: difference; /* dark on paper, light on the black pages */
 	pointer-events: none;
-	animation: spin 40s linear infinite;
 }
 
-.ring:hover {
-	animation-play-state: paused;
+.ring circle,
+.sign-pause {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 1.25;
 }
 
+.sign-pause {
+	stroke-width: 3;
+}
+
+.sign-play,
+.sign-pause {
+	transition: opacity 0.2s;
+}
+
+.is-playing .sign-play,
+.sign-pause {
+	opacity: 0;
+}
+
+/* songs.js shows them for a moment when a song begins */
 .credits {
+	visibility: hidden;
+	opacity: 0;
 	pointer-events: auto;
+	transition: opacity 0.3s 0.5s, visibility 0.3s 0.5s; /* time to reach the link */
+}
+
+/* Not on touch screens, where a tap would count as hovering until the next one */
+@media (hover: hover) {
+	.is-playing .record:is(:hover, :focus-visible) img {
+		filter: brightness(0.4); /* the pause sign is on top */
+	}
+
+	.is-playing .record:is(:hover, :focus-visible) + .ring .sign-pause {
+		opacity: 1;
+	}
+
+	.player:is(:hover, :has(:focus-visible)) .credits {
+		visibility: visible;
+		opacity: 1;
+		transition-delay: 0s;
+	}
 }
 
 .credits-title {
 	font-weight: 700;
 }
 
-.invite {
-	opacity: 0;
-	transition: opacity 0.3s;
-}
-
-.player:not(.is-playing):is(.is-first, :has(.record:is(:hover, :focus-visible))) .invite {
-	opacity: 1;
-}
-
 .player:not(.is-playing) .credits {
 	display: none;
+}
+
+@media (width < 380px) {
+	.invite {
+		display: none; /* it would run into the link back */
+	}
 }
 
 #audio-tempo-chart-container {
@@ -1106,7 +1118,7 @@ html:not(.js) .player {
 	display: flex;
 	justify-content: space-between;
 	padding-block: 0.75rem;
-	padding-right: max(0rem, 8rem - var(--side)); /* beside the record */
+	padding-right: max(0rem, 8rem - var(--side)); /* beside the music button */
 	border: 0;
 	background: var(--tint);
 }
@@ -1421,8 +1433,7 @@ html:not(.js) .player {
 		height: 320svh;
 	}
 
-	.ring,
-	.record {
+	:root {
 		--ring: 4.75rem;
 	}
 
@@ -1432,7 +1443,7 @@ html:not(.js) .player {
 
 	.chart-head:has(.switch) {
 		align-content: start;
-		min-height: 4.25rem; /* the tallest bar ends below the record */
+		min-height: 4.25rem; /* the tallest bar ends below the music button */
 	}
 
 	#charts-container .stage {
@@ -1513,8 +1524,7 @@ html:not(.js) .player {
 
 /* ========== Phones held sideways ========== */
 @media (orientation: landscape) and (height < 480px) {
-	.ring,
-	.record {
+	:root {
 		--ring: 4.75rem;
 	}
 
@@ -1608,6 +1618,10 @@ html:not(.js) .player {
 		padding-block: 0.5rem 1rem;
 	}
 
+	.header .back {
+		margin-top: 1rem;
+	}
+
 	.header-tagline,
 	.header-subtitle {
 		margin-top: 0.75rem;
@@ -1632,6 +1646,44 @@ html:not(.js) .player {
 		}
 	}
 
+	/* The lights of the gallery come on, one picture after the other, then the words */
+	.header {
+		--wait: 0.7s;
+
+		animation: lights-up 1.4s ease-out;
+	}
+
+	.print:nth-of-type(1) {
+		--wait: 0.1s;
+	}
+
+	.print:nth-of-type(2) {
+		--wait: 0.3s;
+	}
+
+	.print:nth-of-type(3) {
+		--wait: 0.5s;
+	}
+
+	/* Not the figure itself: its light would then cover the title */
+	.header > :not(.print),
+	.print > *,
+	.print::before {
+		animation: appear 1.2s var(--wait) ease-out backwards;
+	}
+
+	@keyframes lights-up {
+		from {
+			background-color: #cbc6bb;
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+
 	@supports (animation-timeline: view()) {
 		blockquote > * {
 			animation: rise linear backwards;
@@ -1642,8 +1694,7 @@ html:not(.js) .player {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.platter,
-	.ring {
+	.record img {
 		animation: none;
 	}
 

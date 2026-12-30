@@ -25,9 +25,9 @@
             <h1 class="title">A Century of <i class="sound">Sound</i> and <i class="rhythm">Rhythm</i></h1>
             <p class="header-tagline">From Vinyl to Streaming</p>
             <p class="header-subtitle">
-                In the 1920s, almost half of the songs in this collection were tangos. Then came Bollywood, the crooners
-                and thirty years of rock. Today there are thousands of genres, and even the biggest, pop, makes up only
-                one song in twelve. Scroll down to see how it happened.
+                In the 1920s, almost half of the songs were tangos. Then came Bollywood, the crooners and thirty years
+                of rock. Today there are thousands of genres, and even the biggest, pop, makes up only one song in
+                twelve. Scroll down to see how it happened.
             </p>
             <p class="header-info">
                 <span>Ho Do Minh Quan</span>
@@ -58,7 +58,7 @@
                     <span>we grow up with the music of our time,</span>
                     <span>and we enjoy the music from the generations before us.</span>
                 </p>
-                <figure class="painting is-on" style="--wall: #4a2529">
+                <figure class="painting is-on" style="--wall: var(--gallery)">
                     <img src="assets/img/art/hals-lute-player.webp" width="1061" height="1200" alt="A young man in a red and black costume smiles to the side as he plays the lute">
                     <figcaption>Frans Hals, <cite>The Lute Player</cite>, about 1624</figcaption>
                 </figure>
@@ -606,13 +606,15 @@
 
     <div class="player">
         <button class="record" type="button" aria-pressed="false" aria-label="Music">
-            <span class="platter"><img alt="" width="100" height="100"></span>
-            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M50 6v22l-9 10"/><circle cx="50" cy="6" r="3.5"/></svg>
+            <span class="invite">Listen as you read</span>
+            <img alt="" width="100" height="100">
         </button>
         <svg class="ring" viewBox="0 0 120 120">
             <path id="ring" d="M60 109a49 49 0 1 1 .01 0" fill="none"/>
-            <text class="invite" aria-hidden="true"><textPath href="#ring" textLength="304">Listen as you read, listen as you read, </textPath></text>
-            <a class="credits"><text><textPath href="#ring"><tspan class="credits-title"></tspan><tspan class="credits-artist" dx="7"></tspan></textPath></text></a>
+            <circle cx="60" cy="60" r="25"/>
+            <path class="sign-play" d="M56 52.5v15l12-7.5z"/>
+            <path class="sign-pause" d="M55.5 53v14M64.5 53v14"/>
+            <a class="credits"><text><textPath href="#ring" startOffset="50%"><tspan class="credits-title"></tspan><tspan class="credits-artist" dx="7"></tspan></textPath></text></a>
         </svg>
     </div>
 
