@@ -775,7 +775,7 @@ function setupStack(stack, projects, openDrawer) {
 			const matches = [...projects].filter((project) =>
 				project.dataset.tech?.split(", ").includes(tool),
 			);
-			const inProgress = buildingTools.some((el) => el.textContent === tool.toLowerCase());
+			const inProgress = buildingTools.some((el) => el.textContent === tool);
 			if (!matches.length && !inProgress) continue;
 
 			const trigger = document.createElement("button");

@@ -4619,21 +4619,26 @@ body:has(#loading-screen) .deck {
 	object-fit: cover;
 }
 
+/* Set like the game's own title screen. */
 .building__name {
-	margin-left: -0.05em;
-	font-weight: var(--font-medium);
-	letter-spacing: -0.06em;
+	font-family: "EB Garamond", serif;
+	font-weight: 800;
+	letter-spacing: 0.08em;
 	line-height: 1.15;
+	text-transform: uppercase;
 	color: var(--title-color);
 }
 
 .building__cover .building__name {
 	position: absolute;
-	bottom: 2.2vw;
+	bottom: 0;
 	left: 4vw;
-	font-size: 28vw;
-	letter-spacing: -0.07em;
-	color: white;
+	font-size: min(17.3vw, 6rem);
+	letter-spacing: 0.03em;
+	color: #f2ead4;
+	-webkit-text-stroke: 0.07em #2e1a0e;
+	paint-order: stroke fill;
+	text-shadow: 0 0.035em 0 #2e1a0e;
 }
 
 /* The picture above already says it in large letters. */
@@ -4666,11 +4671,26 @@ body:has(#loading-screen) .deck {
 	margin-top: auto;
 	padding-top: 1rem;
 	line-height: 1.65;
+	color: var(--text-color);
 	text-wrap: pretty;
 }
 
+/* The same row as in an opened project. */
 .building__tech {
-	margin-top: 0.9rem;
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 30rem;
+	margin-top: 1rem;
+	padding-top: 0.8rem;
+	border-top: 1px solid #0000001f;
+	font-size: 0.85rem;
+}
+
+.building__tech dd {
+	color: var(--text-color);
+	text-wrap: balance;
 }
 
 .building__actions {
@@ -4988,10 +5008,10 @@ body:has(#loading-screen) .deck {
 			animation-range: cover 0svh cover 215svh;
 		}
 
-		/* The name stands twice in the same place, white on the picture and black on the page, so the edge between them turns it. */
+		/* The name stands twice in the same place, outlined on the picture and black on the page, so the edge between them turns it. */
 		.building__stage .building__name {
 			position: static;
-			font-size: 4.2vw;
+			font-size: 3.2vw;
 			clip-path: none;
 			transform-origin: 0 0;
 			animation: settle linear both;
@@ -5062,9 +5082,9 @@ body:has(#loading-screen) .deck {
 @keyframes settle {
 	from, 51% {
 		/* A percentage would mean the letters' own width here, so the edge is measured on the window. */
-		transform: translate(calc(2.9vw - max(var(--nav-edge), (100vw - 82rem) / 2)), calc(100svh - 34.2vw - var(--top) - 1.55rem)) scale(6.7);
+		transform: translate(calc(4vw - max(var(--nav-edge), (100vw - 82rem) / 2)), calc(100svh - 13.7vw - var(--top) - 1.55rem)) scale(3.4);
 		/* Large letters stand closer. As this one cannot run on the compositor, the text is also drawn fresh at every size. */
-		letter-spacing: -0.07em;
+		letter-spacing: 0.05em;
 		animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
 	}
 

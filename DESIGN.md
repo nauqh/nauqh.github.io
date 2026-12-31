@@ -149,9 +149,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   the text made the section long, and room kept free for them was a hole. Small
   windows and reduced motion keep the notes below the text.
 - **Greyfall opening.** After ouiwill.com and casamomo.at, one bright picture of
-  the game fills the window with the name across it in white. The scroll draws
+  the game fills the window with the name across it. The scroll draws
   both back: the picture to the demo's place, the name to its line, turning from
-  white to black where the picture's edge crosses it. Then the demo appears under
+  cream to black where the picture's edge crosses it. Then the demo appears under
   the picture. A drawn island stood here before. It looked childish, and next to
   the demo it was a second island. The dark cave was too dim to open with, and
   muted colours looked like a veil, so the pictures keep their own colours and
@@ -161,7 +161,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   right, on the paper the projects start on. No outlines, shadows or
   handwriting. The text is small and regular: the name at the top, the story and
   the buttons on the picture's lower edge. Larger and heavier, the story fought
-  with the name and the picture. On a desktop everything you can press stands on
+  with the name and the picture. The story is near black, and the tools stand under a
+  hairline as “Built with”, because two grey blocks looked like one text.
+  On a desktop everything you can press stands on
   one line under the picture. One picture beside a list of names was tried and
   was less good. The browser's player bar waits for the first play, so the
   poster stays clean.
@@ -258,6 +260,11 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   scroll timelines, the colours stay in place and the ruler is already full.
   Neutrals are black, #222, #666 and white. This is the palette system; do
   not add hues outside it.
+- **Greyfall wears its own title.** Its name is set as on the game's title
+  screen: EB Garamond, the heaviest weight, spaced capitals. On
+  the picture it is cream with the game's brown outline, because plain white did
+  not look like the game. Across the whole window, with the outline as thick as
+  in the game, it was scary, so it takes about 60% of the width. Beside the demo it is black. Only that name.
 - **Poppins for body text, Shantell Sans for handwriting only.** Poppins is
   round and friendly at small sizes. Shantell is kept to notes and the
   signature, so it stays an accent.
