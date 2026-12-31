@@ -188,7 +188,7 @@ function contrastColor(hex) {
 	const g = parseInt(full.slice(2, 4), 16);
 	const b = parseInt(full.slice(4, 6), 16);
 	// Perceived luminance; light backgrounds get dark text and vice versa.
-	return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#000000" : "#ffffff";
+	return 0.299 * r + 0.587 * g + 0.114 * b > 130 ? "#000000" : "#ffffff";
 }
 
 // Natural document top (offset-based) rather than getBoundingClientRect().

@@ -53,7 +53,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   one after another. A side panel left most of a wide window unused.
   The full bar belongs to the top of the page. It slides away whole and comes
   back as only the logo and the button, because a full bar on every scroll up
-  covered too much. From 1200px that pair has no bar and inverts what is under it.
+  covered too much. From 1200px that pair has no bar. It is
+  black or white, whichever reads better on the section. Inverting what lay
+  under it turned it blue on gold and murky green on orange.
 - **Computer sketch.** The blue case borrows the work section's palette.
   Its screen warms up and types "Hello, World!" as the loading scene ends.
   A click swaps it for the live Melbourne time.
@@ -209,15 +211,18 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   until that page fills the middle, even if the wheel stops straight away.
   Tying the whole turn to the scroll left two half-sized pages and cut the
   name in two. Only the join from Greyfall still follows the scroll directly.
-  After musign.net/en/project, the number, kind and year sit above the picture,
-  with the name and one sentence below. The colour fades from one product's
+  A caption with the kind and year sits on the picture's top left corner. It
+  holds still and only its words roll over. No number and no counter.
+  Small capitals at the window's edges, joined by a long rule, belonged to
+  nothing and blinked on every turn. Larger, the caption fought with the name.
+  The name and one sentence stand below. The colour fades from one product's
   palette to the next, ending on alfred's night blue under the GitHub skyline.
   Clicking anywhere opens the project in front.
   Before this, six screenshots of different sizes on pale tones were boring, and
   coloured folders with the product inked on the front looked childish.
   Phones, tablets held upright and visitors without motion get the same colours,
   names and pages as tiles in one, two or three columns.
-  The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy. Number and
+  The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy. Place and
   colours of a project stand in its `style` in index.html. Each additional
   project needs another 75svh on `.work__track`.
   A clicked project fills the window: only its page travels, the rest fades and

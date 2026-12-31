@@ -459,26 +459,23 @@ img {
 @media (prefers-reduced-motion: no-preference) {
 	.nav,
 	.nav .nav__logo,
+	.nav .nav__menu-btn,
 	.nav__identity {
 		transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-		transition-property: height, padding, max-height, margin, opacity, visibility, transform;
+		transition-property: color, height, padding, max-height, margin, opacity, visibility, transform;
 	}
 }
 
-/* Beside the column there is room for the pair, so it needs no bar. It inverts what lies under it. */
+/* Beside the column there is room for the pair, so it needs no bar. */
 @media (width >= 1200px) {
 	.header--slim .nav,
 	.header--slim ~ .nav-overlay .nav {
 		--nav-height: 4.5rem;
 	}
 
-	/* Over the inline colours of syncHeaderColor(). */
 	.header--slim {
-		--header-fg: #fff !important;
+		/* Over the inline colour of syncHeaderColor(). */
 		background: none !important;
-		mix-blend-mode: difference;
-		/* A white bar still fading out would be inverted to a black one. */
-		transition-property: transform, opacity;
 		pointer-events: none;
 	}
 
@@ -2538,7 +2535,6 @@ body:has(#loading-screen) .deck {
 }
 
 .project-card {
-	counter-reset: project var(--i);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-content: start;
@@ -2590,12 +2586,6 @@ body:has(#loading-screen) .deck {
 	line-height: 1.4;
 	letter-spacing: 0.035em;
 	text-transform: uppercase;
-}
-
-.project-card .project-card__meta::before {
-	content: counter(project, decimal-leading-zero);
-	margin-right: auto;
-	font-variant-numeric: tabular-nums;
 }
 
 .project-card .project-card__year::before {
@@ -2726,23 +2716,26 @@ body:has(#loading-screen) .deck {
 			margin-block: 0;
 		}
 
+		/* A caption on the picture's top left corner. It holds still while its words roll over with the turn. */
 		.project-card .project-card__meta {
-			inset-inline: var(--side);
-			bottom: calc(100% - var(--space) + 1.3rem);
-			font-size: 0.9rem;
+			inset-inline: calc((100vw - var(--big)) / 2);
+			bottom: calc(100% - var(--space) + 0.8rem);
+			gap: 0;
+			overflow-y: clip;
+			opacity: 1;
+			font-size: 1.5rem;
+			line-height: 1.3;
+			letter-spacing: -0.03em;
+			text-transform: none;
 		}
 
-		.project-card .project-card__meta::before {
-			order: -2;
+		.project-card .project-card__meta > * {
+			translate: 0 calc(clamp(-1, var(--away), 1) * 100%);
 		}
 
-		.project-card .project-card__meta::after {
-			content: "";
-			order: -1;
-			flex: 1;
-			margin-inline: 1rem;
-			border-bottom: 1px solid;
-			opacity: 0.3;
+		.project-card .project-card__year::before {
+			content: ",";
+			margin-right: 0.3em;
 		}
 
 		.project-card .project-card__title,

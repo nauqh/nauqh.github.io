@@ -94,6 +94,22 @@ test("the Greyfall picture joins the row of projects, and each project takes the
 			const picture = await at(i + 1 + 5 / 6, `.project-card[style*="--i: ${i + 1};"] .project-card__window`);
 			expect(Math.abs(picture.left + picture.right - 1280)).toBeLessThan(2);
 			expect(picture.width).toBeGreaterThan(600);
+			// The caption stands on the picture's edge, and only this project's words are in it.
+			const captions = await page.locator(".project-card .project-card__meta").evaluateAll(lines => lines.map(line => {
+				const { left, top, bottom } = line.getBoundingClientRect();
+				const shown = [...line.children].some(word => {
+					const box = word.getBoundingClientRect();
+					return box.bottom > top + 1 && box.top < bottom - 1;
+				});
+				return { left, shown };
+			}));
+			expect(captions.map(({ shown }) => shown)).toEqual(names.map((_, j) => j === i));
+			expect(Math.abs(captions[i].left - picture.left)).toBeLessThan(2);
+			// The logo and the menu button take the project's own text colour.
+			const ink = await page.locator(".project-card").nth(i).evaluate(card => getComputedStyle(card).color);
+			for (const control of await page.locator("#header :is(.nav__logo, #navMenuBtn)").all()) {
+				expect(await control.evaluate(el => getComputedStyle(el).color)).toBe(ink);
+			}
 			expect(await page.evaluate(([i, bottom]) => {
 				const card = document.querySelectorAll(".project-card")[i];
 				const hits = (x, y) => document.elementFromPoint(x, y).closest(".project-card") === card;
