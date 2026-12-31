@@ -2500,9 +2500,7 @@ body:has(#loading-screen) .deck {
 }
 
 /*=============== WORK ===============*/
-.work.section,
-#project-drawer {
-	--line: #0000001f;
+.work.section {
 	background: var(--body-color);
 	color: var(--title-color);
 }
@@ -2850,15 +2848,15 @@ body:has(#loading-screen) .deck {
 }
 
 /*=============== PROJECT DRAWER ===============*/
-/* The opened project fills the window: its pages at full size, its facts beside them, in the same hairlines. */
+/* The opened project keeps its colour. The facts hold still on the left while its pictures scroll by on the right. */
 #project-drawer {
-	--cursor-tag: #1d4ed8;
-	--bar: 4.5rem;
-	--space: clamp(1.25rem, 2.4vw, 3rem);
+	--line: color-mix(in srgb, currentColor 28%, transparent);
 	position: fixed;
 	inset: 0;
 	z-index: var(--z-modal);
 	visibility: hidden;
+	background: var(--tone);
+	color: var(--ink);
 }
 
 #project-drawer.active {
@@ -2867,95 +2865,70 @@ body:has(#loading-screen) .deck {
 
 .project-drawer__panel {
 	height: 100%;
-}
-
-.project-drawer__body {
-	display: grid;
-	align-content: start;
-	height: 100%;
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
 
-/* On a phone the page comes first, then the facts. */
-.project-card__thumbnail {
-	order: -1;
-	min-width: 0;
+.project-drawer__body {
+	display: grid;
+	gap: 1.75rem;
+	padding: 4rem var(--nav-edge) 2rem;
 }
 
-.project-card__info {
+.project-drawer__info {
 	display: flex;
 	flex-direction: column;
-	gap: 0.9rem;
 	min-width: 0;
-	padding: 0 var(--nav-edge) 2.5rem;
 	line-height: 1.5;
 }
 
-/* Both cells begin with a bar of the same height, so one line runs across the window. */
-.project-drawer__body .project-card__meta,
-.project-card__url {
-	display: flex;
-	flex: none;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	height: var(--bar);
-	border-bottom: 1px solid var(--line);
-	color: var(--text-color-light);
+/* On a phone the title page comes first, then the facts, then the other pictures. */
+.project-drawer__shots {
+	display: contents;
 }
 
-.project-drawer__body .project-card__meta {
-	margin: 0 calc(-1 * var(--nav-edge)) 0.75rem;
-	padding-inline: var(--nav-edge);
+.project-drawer__shots img {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
-.project-card__url {
-	padding-inline: var(--nav-edge) calc(var(--bar) + 1rem);
+/* Holds the place of a picture that is still loading. */
+.project-drawer__shots img + img {
+	aspect-ratio: auto 3 / 2;
+}
+
+.project-drawer__shots img:first-child {
+	order: -1;
+}
+
+.project-drawer__shots img + img + img {
+	margin-top: -1.25rem;
 }
 
 .project-drawer__body .project-card__title {
-	font-size: 2.25rem;
+	margin: 0.4rem 0 0 -0.05em;
+	font-size: clamp(2.75rem, 13vw, 4rem);
 	font-weight: var(--font-medium);
-	letter-spacing: -0.045em;
+	letter-spacing: -0.055em;
 	line-height: 1.05;
 	color: inherit;
 }
 
+.project-drawer__body .project-card__question {
+	margin-top: 1.4rem;
+	font-size: 1.3rem;
+	font-weight: var(--font-medium);
+	letter-spacing: -0.025em;
+	line-height: 1.3;
+}
+
 .project-drawer__body .project-card__desc {
-	margin-bottom: 0.75rem;
-	color: var(--text-color);
+	margin-top: 0.6rem;
 }
 
-.project-drawer__close {
-	position: absolute;
-	top: 0;
-	right: 0;
-	z-index: 1;
-	width: var(--bar);
-	height: var(--bar);
-	border: solid var(--line);
-	border-width: 0 0 1px 1px;
-	background: var(--body-color);
-	color: inherit;
-	font-size: 1rem;
-	transition: 0.2s;
-	transition-property: background, color;
-}
-
-.project-drawer__close:is(:hover, :focus-visible) {
-	background: var(--title-color);
-	color: var(--body-color);
-}
-
-/* contain (not cover): never crop a screenshot of another shape. */
-.project-drawer__img {
-	display: block;
-	width: 100%;
-	aspect-ratio: 2000 / 1080;
-	object-fit: contain;
-	outline: 1px solid var(--line);
-	outline-offset: -1px;
+.project-drawer__facts {
+	margin-top: 1.75rem;
 }
 
 .project-drawer__facts > :not([hidden]) {
@@ -2966,12 +2939,32 @@ body:has(#loading-screen) .deck {
 	border-top: 1px solid var(--line);
 }
 
-.project-drawer__facts dt {
-	color: var(--text-color-light);
+.project-drawer__facts dd {
+	font-weight: var(--font-medium);
+	text-wrap: pretty;
 }
 
-.project-drawer__facts dd {
-	color: var(--text-color);
+/* Sticky, not fixed: the keys and the wheel must reach the pictures from here. */
+.project-drawer__close {
+	position: sticky;
+	top: 0.5rem;
+	margin: 0 0.5rem -2.75rem auto;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 0;
+	background: var(--tone);
+	color: inherit;
+	font-size: 1.15rem;
+	transition: 0.2s;
+	transition-property: background, color;
+}
+
+.project-drawer__close:hover {
+	background: var(--ink);
+	color: var(--tone);
 }
 
 .project-drawer__actions {
@@ -2979,8 +2972,7 @@ body:has(#loading-screen) .deck {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.75rem 1.5rem;
-	margin-top: auto;
-	padding-top: 0.75rem;
+	padding-top: 1.1rem;
 }
 
 .building__go,
@@ -3007,78 +2999,78 @@ body:has(#loading-screen) .deck {
 }
 
 .building__go:is(:hover, :focus-visible),
-.building__play:is(:hover, :focus-visible),
-.project-drawer__actions #drawerLink:is(:hover, :focus-visible),
-.project-drawer__pause:hover {
+.building__play:is(:hover, :focus-visible) {
 	background: var(--cursor-tag);
 	color: white;
 }
 
-.project-drawer__thumbs:not([hidden]) {
-	display: flex;
-	gap: 0.5rem;
-	overflow-x: auto;
-	padding: 0.75rem var(--nav-edge);
-	scrollbar-width: thin;
-	scrollbar-color: var(--line) transparent;
+.project-drawer__actions #drawerLink {
+	background: var(--ink);
+	color: var(--tone);
+}
+
+.project-drawer__actions #drawerLink:hover {
+	text-decoration: underline;
+}
+
+#project-drawer :focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
 }
 
 @media (width >= 992px) {
 	.project-drawer__body {
-		grid-template: minmax(0, 1fr) / minmax(24rem, 1fr) minmax(0, 2.6fr);
-		align-content: normal;
-		overflow: hidden;
+		--shot: calc(100vw - 2 * var(--nav-edge) - 25rem);
+		/* The title page opens in the middle of the window, where it stood in the row. */
+		--above: max(2rem, (100dvh - var(--shot) * 1080 / 2000) / 2);
+		grid-template-columns: 22rem minmax(0, 1fr);
+		gap: 3rem;
+		padding-block: 0;
 	}
 
-	.project-card__info {
-		container-type: inline-size;
-		padding: 0 var(--space) var(--space) var(--nav-edge);
-		border-right: 1px solid var(--line);
+	/* In the middle of the margin beside the pictures. */
+	.project-drawer__close {
+		margin-right: calc((var(--nav-edge) - 2.75rem) / 2);
+	}
+
+	.project-drawer__info {
+		position: sticky;
+		top: 0;
+		height: 100dvh;
+		padding-block: 3rem;
 		overflow-y: auto;
+		scrollbar-width: thin;
 	}
 
-	/* The longest name just fits on one line. */
 	.project-drawer__body .project-card__title {
-		font-size: min(3.25rem, 13.5cqi);
+		font-size: 3.3rem;
 	}
 
-	.project-drawer__body .project-card__meta {
-		margin: 0 calc(-1 * var(--space)) calc(var(--space) - 0.9rem) calc(-1 * var(--nav-edge));
-		padding-inline: var(--nav-edge) var(--space);
+	.project-drawer__facts {
+		margin-top: auto;
+		padding-top: 1.5rem;
 	}
 
-	.project-card__thumbnail {
-		order: 1;
+	.project-drawer__shots {
 		display: grid;
-		grid-template-rows: minmax(0, 1fr) auto;
+		align-content: start;
+		gap: 0.5rem;
+		padding-block: var(--above);
 	}
 
-	.project-drawer__body .project-card__window {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
+	.project-drawer__shots img + img + img {
+		margin-top: 0;
 	}
+}
 
-	.project-card__url {
-		padding-left: var(--space);
-	}
-
-	/* The page is as large as the cell allows, whichever side ends first. */
-	.project-card__img {
-		container-type: size;
-		margin: var(--space);
-	}
-
-	.project-drawer__img {
-		width: min(100cqw, 100cqh * 2000 / 1080);
-	}
-
-	.project-drawer__thumbs:not([hidden]) {
-		padding: 0 var(--space) var(--space);
+@media (width >= 992px) and (height < 640px) {
+	.project-drawer__info {
+		padding-block: 1rem;
 	}
 }
 
 /* Only the page itself travels: from its place on the wall to its place in the sheet, and back. */
-:is(.project-card.is-open .project-card__shot, #project-drawer.active .project-drawer__img) {
+:is(.project-card.is-open .project-card__shot, #project-drawer.active #drawerImg) {
 	view-transition-name: project-picture;
 }
 
@@ -3122,131 +3114,6 @@ body:has(#loading-screen) .deck {
 	from {
 		opacity: 0;
 		transform: translateY(1.5rem);
-	}
-}
-
-/* Subtle transition when the preview switches (autoplay or thumbnail click). */
-.project-drawer__img.is-switching {
-	animation: drawer-img-switch 0.4s ease;
-}
-
-@keyframes drawer-img-switch {
-	from {
-		opacity: 0;
-		transform: translateY(4px);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.project-drawer__img.is-switching {
-		animation: none;
-	}
-}
-
-/* Pause sits at the head of the strip: autoplay runs past 5s, so it must stop on request. */
-.project-drawer__pause {
-	flex: 0 0 auto;
-	min-width: 54px;
-	height: 54px;
-	padding: 0 0.6rem;
-	border: 1px solid var(--line);
-	background: none;
-	color: inherit;
-	font: inherit;
-	font-size: var(--smaller-font-size);
-}
-
-.project-drawer__thumbs.is-paused .project-drawer__thumb.active::after {
-	animation-play-state: paused;
-}
-
-/* Thumbnail strip: click a thumb to swap the main shot. */
-.project-drawer__thumb {
-	flex: 0 0 auto;
-	width: 76px;
-	height: 54px;
-	padding: 0;
-	border: 2px solid transparent;
-	background: none;
-	cursor: pointer;
-	/* no overflow clipping: the progress ring lives just outside the edge */
-	overflow: visible;
-	opacity: 0.55;
-	transition:
-		opacity 0.2s ease,
-		border-color 0.2s ease;
-}
-
-.project-drawer__thumb:hover {
-	opacity: 0.85;
-}
-
-.project-drawer__thumb.active {
-	opacity: 1;
-}
-
-.project-drawer__thumb img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	display: block;
-	outline: 1px solid var(--line);
-	outline-offset: -1px;
-}
-
-/* Autoplay progress ring: a conic marker traces a full circle around the
-   active thumbnail, then the drawer advances to the next image. Duration
-   must match AUTOPLAY_MS in main.js (4s). */
-@property --drawer-ring {
-	syntax: "<angle>";
-	inherits: false;
-	initial-value: 0deg;
-}
-
-.project-drawer__thumb {
-	position: relative;
-}
-
-.project-drawer__thumb::after {
-	content: "";
-	position: absolute;
-	/* -2px so the ring band sits exactly over the 2px outer border */
-	inset: -2px;
-	/* ring thickness: masks everything but a thin band, so the conic
-	   progress traces the outer border instead of filling the thumbnail */
-	padding: 2px;
-	background: conic-gradient(
-		var(--cursor-tag) var(--drawer-ring),
-		transparent 0
-	);
-	-webkit-mask:
-		linear-gradient(#fff 0 0) content-box,
-		linear-gradient(#fff 0 0);
-	-webkit-mask-composite: xor;
-	mask:
-		linear-gradient(#fff 0 0) content-box,
-		linear-gradient(#fff 0 0);
-	mask-composite: exclude;
-	opacity: 0;
-	transition: opacity 0.2s ease;
-	pointer-events: none;
-}
-
-.project-drawer__thumb.active::after {
-	opacity: 1;
-	animation: drawer-ring-fill 4s linear forwards;
-}
-
-@keyframes drawer-ring-fill {
-	to {
-		--drawer-ring: 360deg;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.project-drawer__thumb.active::after {
-		animation: none;
-		opacity: 1;
 	}
 }
 

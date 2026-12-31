@@ -547,32 +547,13 @@ document.addEventListener("DOMContentLoaded", function () {
 	/*=============== PROJECT DRAWER ===============*/
 	const projectDrawer = document.getElementById("project-drawer");
 	const drawerClose = document.getElementById("drawerClose");
-	const drawerTag = document.getElementById("drawerTag");
+	const drawerKind = document.getElementById("drawerKind");
 	const drawerTitle = document.getElementById("drawerTitle");
-	const drawerYear = document.getElementById("drawerYear");
 	const drawerImg = document.getElementById("drawerImg");
-	const drawerThumbs = document.getElementById("drawerThumbs");
 	if (!projectDrawer) return;
 	projectDrawer.inert = true;
 	let releaseDrawer = null;
-	// Autoplay: one full progress ring per image, then advance to the next.
-	const AUTOPLAY_MS = 4000; // keep in sync with .drawer-ring-fill duration
-	let galleryTimer = null;
-
-	function stopGalleryAuto() {
-		if (galleryTimer) {
-			clearTimeout(galleryTimer);
-			galleryTimer = null;
-		}
-	}
-
-	function restartRing(btn) {
-		btn.style.animation = "none";
-		void btn.offsetWidth;
-		btn.style.animation = "";
-	}
 	const drawerQuestion = document.getElementById("drawerQuestion");
-	const drawerUrl = document.getElementById("drawerUrl");
 	const drawerDesc = document.getElementById("drawerDesc");
 	const drawerLink = document.getElementById("drawerLink");
 	const drawerGithub = document.getElementById("drawerGithub");
@@ -622,94 +603,22 @@ document.addEventListener("DOMContentLoaded", function () {
 	}
 
 	function showDrawer(card) {
-		drawerTag.textContent =
-			card.querySelector(".project-card__tag")?.textContent || "";
-		drawerTitle.textContent =
-			card.querySelector(".project-card__title")?.textContent || "";
-		drawerYear.textContent =
-			card.querySelector(".project-card__year")?.textContent || "";
+		for (const colour of ["--tone", "--ink"]) projectDrawer.style.setProperty(colour, card.style.getPropertyValue(colour));
+		drawerKind.textContent = `${card.querySelector(".project-card__tag").textContent}, ${card.querySelector(".project-card__year").textContent}`;
+		drawerTitle.textContent = card.querySelector(".project-card__title").textContent;
 		drawerQuestion.textContent = card.querySelector(".project-card__question").textContent;
-		drawerUrl.textContent = card.dataset.url;
-	const cover = card.querySelector(".project-card__shot");
-	const shot = cover.getAttribute("src");
-	// A card can carry data-images="a.png,b.png" for more shots with thumbnails.
-	drawerImg.src = shot;
-	drawerImg.alt = cover.alt;
-	const images = card.dataset.images ? [shot, ...card.dataset.images.split(",")] : [];
-	if (images.length > 0) {
-		drawerImg.onerror = () => {
-			// Gallery files may not exist yet - fall back to the card shot.
-			if (drawerImg.getAttribute("src") !== shot) drawerImg.src = shot;
-			drawerThumbs.hidden = true;
-		};
-		drawerThumbs.hidden = false;
-		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		drawerThumbs.classList.remove("is-paused");
-		drawerThumbs.innerHTML =
-			(reduceMotion || images.length < 2
-				? ""
-				: '<button type="button" class="project-drawer__pause" aria-pressed="false">pause</button>') +
-			images
-				.map(
-					(src, i) =>
-						`<button type="button" class="project-drawer__thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="view image ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`,
-				)
-				.join("");
-		const thumbs = drawerThumbs.querySelectorAll(".project-drawer__thumb");
-		const pauseBtn = drawerThumbs.querySelector(".project-drawer__pause");
-		const paused = () => drawerThumbs.classList.contains("is-paused");
-
-		const activate = (btn) => {
-			// restart the subtle fade-in on every switch
-			drawerImg.classList.remove("is-switching");
-			void drawerImg.offsetWidth;
-			drawerImg.src = btn.dataset.src;
-			drawerImg.classList.add("is-switching");
-			thumbs.forEach((b) => b.classList.toggle("active", b === btn));
-			restartRing(btn);
-		};
-
-		function startAuto() {
-			stopGalleryAuto();
-			if (reduceMotion || thumbs.length < 2 || paused()) return;
-			galleryTimer = setTimeout(() => {
-				const cur = Array.from(thumbs).findIndex((b) =>
-					b.classList.contains("active"),
-				);
-				activate(thumbs[(cur + 1) % thumbs.length]);
-				startAuto();
-			}, AUTOPLAY_MS);
-		}
-
-		pauseBtn?.addEventListener("click", () => {
-			const pause = !paused();
-			drawerThumbs.classList.toggle("is-paused", pause);
-			pauseBtn.setAttribute("aria-pressed", String(pause));
-			pauseBtn.textContent = pause ? "play" : "pause";
-			if (pause) stopGalleryAuto();
-			else {
-				activate(drawerThumbs.querySelector(".project-drawer__thumb.active") || thumbs[0]);
-				startAuto();
-			}
-		});
-
-		thumbs.forEach((btn) => {
-			const thumbImg = btn.querySelector("img");
-			if (thumbImg) {
-				thumbImg.onerror = () => btn.remove();
-			}
-			btn.addEventListener("click", () => {
-				activate(btn);
-				startAuto();
-			});
-		});
-		startAuto();
-	} else {
-		drawerImg.onerror = null;
-		drawerThumbs.hidden = true;
-		drawerThumbs.innerHTML = "";
-		stopGalleryAuto();
-	}
+		const cover = card.querySelector(".project-card__shot");
+		drawerImg.src = cover.getAttribute("src");
+		drawerImg.alt = cover.alt;
+		// A card can carry data-images="a.png,b.png" for more pictures.
+		drawerImg.parentElement.replaceChildren(drawerImg, ...(card.dataset.images?.split(",") ?? []).map((src, i) => {
+			const shot = new Image();
+			shot.loading = "lazy";
+			shot.alt = `${drawerTitle.textContent}, screenshot ${i + 1}`;
+			shot.onerror = () => shot.remove();
+			shot.src = src;
+			return shot;
+		}));
 		drawerDesc.textContent = card.querySelector(".project-card__desc").textContent;
 		for (const fact of projectDrawer.querySelectorAll("[data-fact]")) {
 			fact.textContent = card.dataset[fact.dataset.fact] || "";
@@ -722,6 +631,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		projectDrawer.classList.add("active");
 		projectDrawer.setAttribute("aria-hidden", "false");
 		projectDrawer.inert = false;
+		projectDrawer.querySelector(".project-drawer__panel").scrollTop = 0;
 		releaseDrawer = holdFocus(projectDrawer);
 		document.querySelector(".cursor-tag")?.classList.remove("is-on");
 		lenis.stop();
@@ -736,7 +646,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		projectDrawer.inert = true;
 		lenis.start();
 		document.body.style.overflow = "";
-		stopGalleryAuto();
 	}
 
 	const projects = document.querySelectorAll(".project-card");

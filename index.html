@@ -921,7 +921,6 @@
                 <img class="work__greyfall" src="assets/img/greyfall-demo.webp" width="1440" height="746" alt="" loading="lazy">
 
                 <a class="project-card" style="--i: 1; --tone: #67463a; --ink: white" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
-                    data-url="tierra-agent.vercel.app"
                     data-for="Tierra, a jewellery brand"
                     data-result="Average reply time fell from 2 hours to under 15 minutes"
                     data-link="try the English demo"
@@ -939,7 +938,6 @@
                 </a>
 
                 <a class="project-card" style="--i: 2; --tone: #bd7a5c; --ink: black" href="https://github.com/nauqh/ti" target="_blank" aria-label="T.i.: Discord teaching assistant, view project"
-                    data-url="github.com/nauqh/ti"
                     data-images="assets/img/ti-1.png,assets/img/ti-2.png,assets/img/ti-3.png,assets/img/ti-4.png"
                     data-for="CoderSchool’s students"
                     data-result="Answers 80% of general questions without staff"
@@ -958,7 +956,6 @@
                 </a>
 
                 <a class="project-card" style="--i: 3; --tone: #e5b53d; --ink: black" href="https://github.com/nauqh/fb-agent" target="_blank" aria-label="fb-agent: Publishing automation, view project"
-                    data-url="github.com/nauqh/fb-agent"
                     data-images="assets/img/fb-agent-overview.webp,assets/img/fb-agent-2.png,assets/img/fb-agent-3.png,assets/img/fb-agent-4.png"
                     data-for="A freelance client"
                     data-result="Replaced a manual process across three tools"
@@ -977,7 +974,6 @@
                 </a>
 
                 <a class="project-card" style="--i: 4; --tone: #c8372f; --ink: white" href="https://eassess.vercel.app/" target="_blank" aria-label="eAssess: Code assessment, view project"
-                    data-url="eassess.vercel.app"
                     data-images="assets/img/assessment-1.png,assets/img/assessment-2.png,assets/img/assessment-3.png,assets/img/assessment-4.png"
                     data-for="CoderSchool, where I work"
                     data-result="Exam results in 5 minutes instead of 24 hours"
@@ -996,7 +992,6 @@
                 </a>
 
                 <a class="project-card" style="--i: 5; --tone: #2c7970; --ink: white" href="https://www.minuri.tech/" aria-label="Minuri: Mobile city guide, view project"
-                    data-url="minuri.tech"
                     data-for="My team’s capstone at Monash"
                     data-link="visit the site"
                     data-tech="Next.js, React, FastAPI, PostgreSQL">
@@ -1013,7 +1008,6 @@
                 </a>
 
                 <a class="project-card" style="--i: 6; --tone: #1d2738; --ink: white" href="https://nauqh.github.io/alfred/" target="_blank" aria-label="alfred: Self-hosted music bot, view project"
-                    data-url="nauqh.github.io/alfred"
                     data-images="assets/img/alfred-1.png,assets/img/alfred-2.png"
                     data-for="Friends who game to music"
                     data-link="visit the site"
@@ -1096,8 +1090,8 @@
         <aside class="project-drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
             <button class="project-drawer__close" id="drawerClose" aria-label="Close">✕</button>
             <div class="project-drawer__body">
-                <div class="project-card__info">
-                    <p class="project-card__meta"><span id="drawerTag"></span> <span class="project-card__year" id="drawerYear"></span></p>
+                <div class="project-drawer__info">
+                    <p id="drawerKind"></p>
                     <h2 class="project-card__title" id="drawerTitle"></h2>
                     <p class="project-card__question" id="drawerQuestion"></p>
                     <p class="project-card__desc" id="drawerDesc"></p>
@@ -1111,15 +1105,7 @@
                         <a id="drawerGithub" href="#" target="_blank">read the code</a>
                     </div>
                 </div>
-                <div class="project-card__thumbnail">
-                    <div class="project-card__window">
-                        <span class="project-card__url" id="drawerUrl"></span>
-                        <div class="project-card__img">
-                            <img class="project-drawer__img" id="drawerImg" src="" alt="">
-                        </div>
-                    </div>
-                    <div class="project-drawer__thumbs" id="drawerThumbs" hidden></div>
-                </div>
+                <div class="project-drawer__shots"><img id="drawerImg" src="" alt="" width="2000" height="1080"></div>
             </div>
         </aside>
     </div>

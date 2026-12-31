@@ -25,6 +25,25 @@ test("the keyboard reaches each project, and closing one returns there", async (
 	}
 });
 
+test("an opened project keeps its colour, and its pictures scroll past the facts", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 680 });
+	await page.goto("/");
+	const card = page.locator(".project-card", { hasText: "fb-agent" });
+	await card.press("Enter");
+	const sheet = page.getByRole("dialog", { name: "fb-agent" });
+	await expect(page.locator("#project-drawer")).toHaveCSS("--tone", await card.evaluate(el => el.style.getPropertyValue("--tone")));
+	await expect(sheet.locator("img")).toHaveCount(5);
+	await expect(sheet.locator("img").last()).not.toBeInViewport();
+	await page.keyboard.press("End");
+	await expect(sheet.locator("img").last()).toBeInViewport({ ratio: 0.9 });
+	await expect(sheet.getByRole("link", { name: "read the code" })).toBeInViewport({ ratio: 1 });
+	await page.keyboard.press("Escape");
+	await page.locator(".project-card", { hasText: "Minuri" }).press("Enter");
+	const next = page.getByRole("dialog", { name: "Minuri" });
+	await expect(next.locator("img")).toHaveCount(1);
+	await expect(next.locator("img")).toBeInViewport({ ratio: 1 });
+});
+
 test("a short scroll finishes on one project, even when reversed mid-transition", async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.emulateMedia({ reducedMotion: "no-preference" });

@@ -29,7 +29,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   runs to both edges of the window. Graph paper behind everything looked like a
   template. Colour cards with a thin white margin around them made every section
   feel squeezed. Only objects have an outline and a hard shadow.
-- **Quiet where the work is.** The tools, the projects and the opened project are set after tucciostudio.com and lucaslima.design: large real
+- **Quiet where the work is.** The tools and the projects are set after tucciostudio.com and lucaslima.design: large real
   pictures, hairlines, white space, one weight of type and one accent under the
   mouse. No thick outline, hard shadow or pastel box there. Around real title
   pages they looked like a children's site.
@@ -227,10 +227,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   The picture is `<name>-title.webp`, 2000x1080, with a 1000px copy. Place and
   colours of a project stand in its `style` in index.html. Each additional
   project needs another 75svh on `.work__track`.
-  A clicked project fills the window: only its page travels, the rest fades and
-  the header steps aside. Closing puts it back in its place. The facts stand in
-  one column beside the page and fit a 1280x680 window.
-  Opened, the text keeps one order: title, question, what it does, then ruled
+  A clicked project fills the window in its own colour: only its page travels,
+  the rest fades and the header steps aside. Closing puts it back in its place.
+  As on quynh.moe and garcy.studio, the facts hold still on the left and fit a
+  1280x680 window, while all its pictures scroll by at full size on the right.
+  On white it lost the colour it was opened from, and its other pictures were
+  76px thumbnails that changed by themselves.
+  Opened, the text keeps one order: kind and year, title, question, what it does, then ruled
   rows for who it was made for, what changed and what it is built with. The
   title always sits at the same height. A project without a result the resume
   backs has no result row. Buttons say what they open, one per address.
@@ -281,8 +284,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   its blue side. Further down the page the mark fades in place. The old blue
   screen took the computer apart before showing whose work it was.
   Titles rise word by word, then their key word takes its ink. Papers land at a
-  slant and settle straight, leads ink in as you read them, and the gallery
-  advances with a pause button. Nothing loops in the background. Everything
+  slant and settle straight, and leads ink in as you read them. Nothing loops
+  in the background or moves on by itself. Everything
   checks `prefers-reduced-motion`; without motion the agent steps are all open
   at once.
 - **Real numbers only.** Metrics come from the resume. If a number cannot
