@@ -214,6 +214,12 @@ document.addEventListener("keydown", (e) => {
 /*=============== HIDE/SHOW HEADER ON SCROLL ===============*/
 // Infinity makes the next scroll count as upward, so a jump to a section keeps the header.
 let lastScroll = Infinity;
+// Until the visitor does something, only the browser scrolls: it opens a section, and follows it down while late
+// fonts make the page above taller.
+let visitorActed = false;
+for (const input of ["wheel", "pointerdown", "keydown"]) {
+	addEventListener(input, () => { visitorActed = true; }, { once: true, passive: true });
+}
 const _header = document.getElementById("header");
 const _colorSections = Array.from(
 	document.querySelectorAll("section[data-header-color]"),
@@ -276,7 +282,8 @@ function syncHeaderColor() {
 
 syncHeaderColor();
 
-lenis.on("scroll", ({ scroll, limit }) => {
+lenis.on("scroll", ({ scroll, limit, isScrolling }) => {
+	if (!visitorActed && isScrolling === "native") lastScroll = Infinity;
 	// A glide settles on a whole pixel, often a fraction backwards. That is not a turn.
 	const moved = Math.abs(scroll - lastScroll) > 4;
 	// Loaded or jumped into the page, so no full bar has slid away first.

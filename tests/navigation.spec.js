@@ -34,6 +34,19 @@ test("keyboard focus brings back a header that scrolled away", async ({ page }) 
 	await expect(header.locator(":focus-visible")).toBeInViewport();
 });
 
+test("a link to a section keeps the header while the page above still grows", async ({ page }) => {
+	await page.goto("/#agents");
+	await page.waitForFunction("lastScroll < Infinity && lenis.isScrolling === false");
+	const header = page.locator("#header");
+	const before = await page.evaluate(() => scrollY);
+	// Late fonts do the same: the browser keeps the section in place, which moves the scroll position.
+	await page.evaluate(() => { document.querySelector("#about").style.paddingTop = "40rem"; });
+	await expect.poll(() => page.evaluate("lastScroll")).toBeGreaterThan(before + 100);
+	await expect(header).not.toHaveClass(/header--hidden/);
+	await page.mouse.wheel(0, 400);
+	await expect(header).toHaveClass(/header--hidden/);
+});
+
 for (const reducedMotion of ["no-preference", "reduce"]) {
 	test(`the full bar leaves whole, comes back small and grows again at the top (motion: ${reducedMotion})`, async ({ page }) => {
 		await page.emulateMedia({ reducedMotion });

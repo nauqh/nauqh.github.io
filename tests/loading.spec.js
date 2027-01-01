@@ -26,7 +26,8 @@ test.describe("boot sequence", () => {
 		const count = page.locator(".loading__count");
 		await expect(count).toHaveText("25%");
 		answer();
-		await expect(count).toHaveText("100%");
+		// It leaves after 2.5 seconds at the latest, so a slow computer may never show 100%.
+		await expect(page.locator("#loading-screen")).toHaveCount(0, { timeout: 8000 });
 	});
 
 	test("the name fits a narrow screen and the prompt leaves with the intro", async ({ page }) => {
