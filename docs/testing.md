@@ -37,8 +37,9 @@ Failure screenshots and traces go to `test-results/<port>/`. The next run on tha
 ## Reviewing visual changes
 
 Windows Chromium compares the hero at 390, 834 and 1440 pixels with the PNGs in
-`tests/visual.spec.js-snapshots/`. The time-dependent deck is hidden for these
-screenshots. Linux runs the behavioral tests without comparing Windows pixels.
+`tests/visual.spec.js-snapshots/`. The clock is fixed at 2:30 pm in Melbourne for
+these screenshots, because the hero shows what Quan is doing now. Linux runs the
+behavioral tests without comparing Windows pixels.
 CI retains failure screenshots for seven days.
 
 1. Run `npm run test:visual` on Windows. Compare the expected, actual and diff images under `test-results/<port>/`.

@@ -57,33 +57,42 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   black or white, whichever reads better on the section. Inverting what lay
   under it turned it blue on gold and murky green on orange.
 - **Computer sketch.** The blue case borrows the work section's palette.
-  Its screen warms up and types "Hello, World!" as the loading scene ends.
-  A click swaps it for the live Melbourne time.
+  Its screen warms up and types "Hello, World!" as the loading scene ends. Then
+  it shows what Quan is doing now, so it has a job of its own. Two lines, like
+  the greeting: the name, and the drawing with the hour. In three rows it looked
+  crowded, and the drawing with all the words under it was too small on a phone.
+  One part of each drawing moves in two frames: the z, the steam, the code, the
+  buttons. A click swaps it for the live Melbourne time.
   The two oversized keys keep Connect and Resume part of the drawing.
 - **No smileys.** The same two eyes and a smile sat on the computer, the tool
   cards, the agent windows, the chip and the database, and looked like any
   robot mascot. A portrait of Quan on the computer screen looked worse. Each
   drawing now shows what the object does: message lines, a prompt, a button.
-- **Status deck.** A small closed fan of cards says what Quan is doing now. After
-  musign.net/en/project it starts in the hero, beside the computer and under the
-  Melbourne time, and the scroll carries it down the right margin to the corner.
-  Above or below the intro its way crossed the headline. From 1200px it shows its
-  words there. Without motion, or in a window under 34rem high, it starts in the
-  corner. Closed, it is only shapes: the current card in black with its line
-  drawing (moon, mug, laptop, game controller) and a white card leaning out behind
-  it. In the corner it waits tilted, with about a third tucked behind the right edge,
-  so it can be large and still take little room. Hover draws it out with its
-  name and the hour it lasts until, and a click opens the whole day as a hand of
-  cards with the current one lifted. Black and white only, in Poppins with fine
-  lines. Square picture cards and a plain label replaced the fan and looked worse.
-  Words on the closed stack looked heavy. At 1280px it stands in the margin,
-  clear of the column. No "Melbourne time": the header already says it. Every
-  day has the same four cards. It is the boot intro's last beat, gliding in from the edge just
-  after the keys. The cards glide without a bounce, like the computer's parts.
-  Scrolling, Esc or a click elsewhere gathers the cards, but not the rest of a
-  glide that began before the click. Past the hero it is on screen exactly when
-  the nav is: both leave as you scroll down and come back as you scroll up, in
-  every section. Only an opened project hides it.
+- **Status cards.** Quan's day is four small cards in a row under the intro, on
+  the text's left edge, and the computer reads them. The card on its screen is lit
+  like that screen, pale yellow on black. Pointing at another card, tabbing to it
+  or tapping it puts that part of the day on the screen, and leaving gives it
+  back. A click keeps it there. While a visitor holds a card there it is 1.3 times
+  as large and the others make room, clear of the text above. The row once opened
+  into large cards with words, but now the computer says them. The words stood
+  beside the cards before, and then the row and the computer had nothing to do
+  with each other. Every day has the same four cards. Low windows have no room for
+  the row, and there the computer still says it. The row is the boot intro's last
+  beat, dealt card by card after the keys.
+- **Status deck.** Further down, the same cards lean on the window's right edge as
+  a small hand: one upright card with a large drawing, the others just behind it,
+  with the hard shadow of the postcard. It stands in the page's margin, so it
+  covers little. It comes only when you scroll up, with the nav: then you look
+  around instead of reading. It stays away from the hero and from the footer's last
+  line. The mouse brings the current card in whole, with its words, and a click
+  opens a straight column of large cards, close together, the current one black,
+  after quang.studio. Black and white only, no "Melbourne time": the header already
+  says it. What did not work: a flying deck that followed the first scroll down
+  left a hole in the hero, a label with words was only a note, a wide fan spread
+  too far, and a low card on its side showed mostly empty paper. The cards glide
+  without a bounce, like the computer's parts. Scrolling, Esc or a click elsewhere
+  gathers them, but not the rest of a glide that began before the click. An opened
+  project hides the deck.
 - **About is a postcard.** It lies on the white page as an object: the message
   on the left, the stamp, the postmark and the address on the right, a fold
   line between them. Text alone always leaned to one side, and a giant title

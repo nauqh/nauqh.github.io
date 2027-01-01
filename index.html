@@ -120,7 +120,7 @@
     </div>
 
     <!--=============== STATUS DECK ===============-->
-    <div class="dock">
+    <div class="dock dock--away">
         <button class="deck" id="deck" type="button" aria-expanded="false" hidden></button>
     </div>
 
@@ -130,7 +130,10 @@
         <section class="home section" id="home" data-header-color="#FFFFFF" data-header-accent="#6B7280">
             <div class="home__container container">
                 <div class="home__data">
-                    <p class="home__intro">Software engineer specialising in data systems, applied AI and workflow automation, helping teams make sense of their data and reduce manual work.</p>
+                    <div class="home__words">
+                        <p class="home__intro">Software engineer specialising in data systems, applied AI and workflow automation, helping teams make sense of their data and reduce manual work.</p>
+                        <div class="day" id="day" role="group"></div>
+                    </div>
                     <h1 class="home__name">
                         Ideas into
                         <span class="home__name-hand"><span>Systems</span></span>
@@ -170,6 +173,7 @@
                                             <text x="127" y="90" fill="white">Melbourne</text>
                                             <text class="desk__time" x="127" y="126" font-weight="bold"></text>
                                         </g>
+                                        <g class="desk__day" display="none" fill="#fff1b8" stroke="none" font-family="monospace" font-size="23" font-weight="bold"></g>
                                         <g class="desk__beam" display="none" fill="#fff1b8" stroke="none"><rect x="42" y="44" width="170" height="118" rx="12"/></g>
                                         <path d="M120 210H220" stroke-width="9"/>
                                         <rect class="desk__light" x="201" y="224" width="22" height="6" rx="3" fill="white" stroke-width="2"/>

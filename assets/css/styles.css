@@ -951,254 +951,265 @@ img {
 }
 
 /*=============== STATUS DECK ===============*/
-/* 1 beside the hero computer, 0 in the corner. */
-@property --at-desk {
-	syntax: "<number>";
-	inherits: true;
-	initial-value: 0;
-}
-
-/* A small closed fan of cards, the current status in front. A click opens the whole day as a hand. */
-.deck {
-	--card: 7.4rem;
-	--raise: calc(var(--hero-height) * 0.29 + 5.5rem - 100dvh);
-	--beside: min(-1rem, (var(--content-width) - 100vw) / 2 + 5rem);
-	--tuck: 46%;
-	--lift: 0px;
-	--desk-size: 0.92;
-	--corner-size: 0.72;
-	--fold: calc(1 - var(--at-desk) * var(--at-desk));
-	/* The opened hand and the hover stay clear of the right edge. */
-	--inset: calc(min(var(--beside), 0px) * (1 - var(--fold)));
-	position: fixed;
-	right: 0.6rem;
-	bottom: 1rem;
-	z-index: var(--z-fixed);
-	width: var(--card);
-	height: 9.4rem;
-	padding: 0;
-	border-radius: 1rem;
-	background: none;
+/* Quan's day as four cards: a row in the hero (.day) that the computer reads, and a hand at the side (.deck). */
+.day__card {
+	overflow: hidden;
+	border: 2px solid var(--title-color);
+	border-radius: 0.7rem;
+	background: white;
 	color: var(--title-color);
-	cursor: pointer;
-	transform: translateX(var(--inset));
-	transform-origin: 40% 100%;
+	font: 600 1rem/1.25 var(--body-font);
+	letter-spacing: -0.03em;
+	text-align: left;
 	-webkit-tap-highlight-color: transparent;
 }
 
-.deck[hidden],
-body:has(#project-drawer.active) .deck {
-	display: none;
-}
-
-.deck__card {
-	/* Cards from the middle of the hand, so it bends evenly. */
-	--from-middle: calc(var(--i) - var(--last) / 2);
-	position: absolute;
-	inset: 0;
-	z-index: calc(var(--last) - var(--under));
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0.5rem 0 0.7rem;
-	border: 1.5px solid var(--title-color);
-	border-radius: 0.8rem;
-	background: white;
-	font: var(--font-medium) 1rem/1.1 var(--body-font);
-	letter-spacing: -0.03em;
-	transform-origin: 50% 100%;
-}
-
-/* Fan towards the page so all three white edges show while the deck is tucked away. */
-.deck__card:not(.is-now) {
-	translate: -6% -8%;
-	rotate: calc(var(--under) * -7deg);
-	scale: 0.86;
-}
-
-.deck[aria-expanded="false"] {
-	transform:
-		translate(calc(var(--beside) + (var(--tuck) - var(--beside)) * var(--fold)), calc(var(--lift) * var(--fold)))
-		rotate(calc(var(--at-desk) * 12deg - 6deg))
-		scale(calc(var(--desk-size) + (var(--corner-size) - var(--desk-size)) * var(--fold)));
-}
-
-.deck[aria-expanded="false"] :is(b, small),
-.deck[aria-expanded="false"] .deck__card:not(.is-now) svg {
-	opacity: 0;
-}
-
-.deck[aria-expanded="false"] svg {
-	transform: translate(calc(-23% * var(--fold)), 0.3rem) scale(1.25);
-}
-
-/* Beside the computer there is room for its words. */
-@media (width >= 1200px) {
-	.deck[aria-expanded="false"] .is-now :is(b, small) {
-		opacity: calc(1 - var(--fold) * 3);
-	}
-
-	.deck[aria-expanded="false"] svg {
-		transform: translate(calc(-23% * var(--fold)), calc(0.3rem * var(--fold))) scale(calc(1 + 0.15 * var(--fold)));
-	}
-}
-
-.deck__card.is-now {
-	background: var(--title-color);
-	color: white;
-}
-
-.deck__card small {
-	align-self: flex-start;
-	margin-left: 0.7rem;
-	font-size: 0.8em;
+.day__card small {
+	font-size: 0.8125rem;
 	font-weight: 400;
 	letter-spacing: normal;
 }
 
-.deck__card b {
-	max-width: min(6.2rem, 92%);
+.day__card b {
 	font-weight: inherit;
 }
 
-.deck__card svg {
-	position: absolute;
-	inset: 0 0 0.6rem;
-	width: 52%;
-	margin: auto;
+.day__card b::first-letter {
+	text-transform: uppercase;
+}
+
+.day__card svg {
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 2.5;
+	stroke-width: 3;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
 
-.deck[aria-expanded="true"] .deck__card {
-	z-index: var(--i);
-	translate: calc((var(--i) - var(--last)) * 94%) calc(var(--from-middle) * var(--from-middle) * 0.4rem - 1rem);
-	transform-origin: 50% 50%;
-	rotate: calc(var(--from-middle) * 5deg);
-	scale: 1;
+.day__card:focus-visible,
+.deck:focus-visible .is-now {
+	outline: 2px solid var(--title-color);
+	outline-offset: 2px;
+}
+
+.deck:focus-visible {
+	outline: none;
+}
+
+/* The row. The card on the computer's screen is lit like that screen. */
+.day {
+	--card: 3.75rem;
+	display: none;
+	align-items: center;
+	gap: 0.4rem;
+	width: max-content;
+	/* main.js fills it, and the intro must not move then. */
+	height: calc(var(--card) * 1.4);
+	margin-top: 1.75rem;
+}
+
+/* Lower windows have no room for it. */
+@media (height >= 41rem), (width >= 768px) and (height >= 34rem) {
+	.day {
+		display: flex;
+	}
+}
+
+@media (width < 992px) {
+	.day {
+		--card: 3.1rem;
+	}
+}
+
+.day .day__card {
+	--size: var(--card);
+	display: grid;
+	place-items: center;
+	width: var(--size);
+	height: calc(var(--size) * 1.4);
+	padding: 0;
+}
+
+.day .day__card svg {
+	width: 60%;
+}
+
+.day .is-on {
+	background: #111;
+	color: #fff1b8;
+}
+
+/* It grows only while a visitor holds it there. */
+.day:is(:hover, :focus-within) .is-on {
+	--size: calc(var(--card) * 1.3);
+}
+
+/* The deck at the side: a small hand of cards that leans on the window's right edge, the current one in front. */
+.dock {
+	--wide: 9rem;
+	--high: min(7.5rem, (100svh - 5.5rem) / 4);
+	--edge: 1.5rem;
+	--peek: 4.75rem;
+	--tilt: -5deg;
+	--lean: 5deg;
+	--words: 0;
+	position: fixed;
+	right: 0;
+	bottom: var(--edge);
+	z-index: var(--z-fixed);
+}
+
+/* The button reaches to the window's edge, so the mouse stays on it while the cards move. */
+.deck {
+	display: block;
+	padding: 0;
+	background: none;
+	-webkit-tap-highlight-color: transparent;
+	width: var(--peek);
+	height: calc(var(--high) + 1.5rem);
+}
+
+body:has(#project-drawer.active) .deck {
+	display: none;
+}
+
+.deck .day__card {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	z-index: calc(var(--last) - var(--behind));
+	width: var(--wide);
+	height: var(--high);
+	translate: calc(100% - var(--peek));
+	rotate: calc(var(--tilt) + var(--behind) * var(--lean));
+	transform-origin: 100% 100%;
+	box-shadow: 3px 4px var(--title-color);
+}
+
+.deck .day__card > * {
+	position: absolute;
+	white-space: nowrap;
+}
+
+/* In the middle of what shows, and higher once the name stands under it. */
+.deck .day__card svg {
+	top: calc(50% - 1.6rem - var(--words) * 0.85rem);
+	left: 0.75rem;
+	width: 3.2rem;
+}
+
+.deck .day__card small {
+	top: 0.6rem;
+	right: 0.7rem;
+}
+
+.deck .day__card b {
+	bottom: 0.5rem;
+	left: 0.8rem;
+}
+
+/* The window's edge would cut the words in half, and the card in front the drawings. */
+.deck .day__card :is(b, small) {
+	opacity: var(--words);
+}
+
+.deck[aria-expanded="false"] .day__card:not(.is-now) > * {
+	opacity: 0;
+}
+
+/* The mouse pulls the hand out whole, so it asks for the click. */
+.deck:focus-visible,
+.deck[aria-expanded="true"] {
+	--peek: calc(var(--wide) + var(--edge));
+	--tilt: 0deg;
+	--lean: 3.5deg;
+	--words: 1;
+}
+
+@media (hover: hover) {
+	.deck:hover {
+		--peek: calc(var(--wide) + var(--edge));
+		--tilt: 0deg;
+		--lean: 3.5deg;
+		--words: 1;
+	}
+}
+
+.deck[aria-expanded="true"] .day__card {
+	translate: calc(-1 * var(--edge)) calc((var(--i) - var(--last)) * (100% + 3px));
+	rotate: 0deg;
+	box-shadow: none;
 }
 
 .deck[aria-expanded="true"] .is-now {
-	z-index: 4;
-	translate: calc((var(--i) - var(--last)) * 94%) calc(var(--from-middle) * var(--from-middle) * 0.4rem - 2.2rem);
+	background: var(--title-color);
+	color: white;
 }
 
-/* Hover draws it out, with its words. */
-@media (hover: hover) {
-	.deck[aria-expanded="false"]:hover {
-		transform: translateX(var(--inset)) rotate(-2deg) scale(0.95);
+/* A phone on its side: the name has to stand beside the drawing. */
+@media (height < 26rem) {
+	.deck .day__card svg {
+		top: calc(50% - 1.1rem);
+		left: 0.6rem;
+		width: 2.2rem;
 	}
 
-	/* Keep the pointer over the deck as it pulls away from the edge. */
-	.deck[aria-expanded="false"]:hover::after {
-		content: "";
-		position: absolute;
-		inset: min(0px, 100vw - 22rem) -2rem -0.5rem 0;
+	.deck .day__card small {
+		top: 0.25rem;
 	}
 
-	.deck[aria-expanded="false"]:hover .is-now :is(b, small) {
-		opacity: 1;
-	}
-
-	.deck[aria-expanded="false"]:hover .deck__card:not(.is-now) {
-		translate: 0 -0.47rem;
-		rotate: var(--lean);
-		scale: 0.88;
-	}
-
-	.deck[aria-expanded="false"]:hover svg {
-		transform: none;
-	}
-}
-
-@media (width < 1200px) {
-	.deck {
-		--raise: calc(var(--hero-height) * 0.31 + 4.25rem - 100dvh);
-		--beside: 1.45rem;
-		--desk-size: 0.55;
+	.deck .day__card b {
+		bottom: 0.25rem;
+		left: 3.1rem;
+		font-size: 0.875rem;
 	}
 }
 
 @media (width < 768px) {
-	.deck {
-		--card: min(5.9rem, (100vw - 2.5rem) / 4);
-		--raise: calc(max(23rem, 51svh) + 3.25rem - 100dvh);
-		--beside: min(1rem, 10vw - 1.25rem);
-		--tuck: 51%;
-		--desk-size: 0.57;
-		--corner-size: 0.64;
-		/* Lift the fan clear of the hero title on narrow phones. */
-		--lift: min(0px, 64vw - 15.36rem);
-		height: 7.6rem;
-	}
-
-	.deck__card {
-		font-size: min(0.9rem, 3.8vw);
+	.dock {
+		--edge: 1rem;
 	}
 }
 
-/* The boot intro only runs with motion allowed: the deck waits past the edge until the computer lands.
-   Past the hero it leaves with the nav and returns with it, on the nav's own condition. */
-body:has(#loading-screen) .deck {
+/* It comes and goes with the nav, so only when you scroll up. main.js keeps it away from the hero and the footer. */
+:is(.header--hidden:not(:has(:focus-visible)) ~ .dock, .dock--away):not(:has(:focus-visible)) {
+	--tilt: 0deg;
+	--lean: 0deg;
 	visibility: hidden;
-	right: calc(var(--beside) - var(--card) - 2rem);
-}
-
-.header--hidden:not(:has(:focus-visible)) ~ .dock .deck:not(:focus-visible) {
-	visibility: hidden;
-	translate: calc(100% + 2rem) 0;
+	translate: calc(100% + 2rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	/* Arrives as the intro's last beat, just after the keys. */
-	.deck {
-		transition: right 700ms cubic-bezier(0.22, 1, 0.36, 1) 250ms, translate 700ms cubic-bezier(0.22, 1, 0.36, 1) 250ms, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 950ms;
+	.dock {
+		transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
 	}
 
-	.deck__card {
-		transition: 600ms cubic-bezier(0.22, 1, 0.36, 1);
-		transition-property: translate, rotate, scale, transform-origin;
+	.deck .day__card,
+	.deck .day__card > * {
+		transition: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition-property: translate, rotate, top, opacity, box-shadow, background-color, color;
 	}
 
-	.deck__card :is(svg, b, small) {
-		transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
+	.day .day__card {
+		transition: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition-property: width, height, background-color, color;
 	}
 
-	/* Fanned out one after another; folding back stays in step. */
-	.deck[aria-expanded="true"] .deck__card {
-		transition-delay: calc(var(--under) * 35ms);
+	/* The intro's last beat, just after the keys: the day is dealt card by card. */
+	body:has(#loading-screen) .day {
+		visibility: hidden;
 	}
-}
 
-/* With room for it, the deck starts beside the computer and the scroll carries it to the corner. */
-@supports (animation-timeline: scroll(root)) {
-	@media (prefers-reduced-motion: no-preference) and (height >= 34rem) {
-		/* --at-desk runs on the parent: a hover transition would start from the deck's pose without its own animation. */
-		body:not(:has(#loading-screen)) :is(.dock, .deck) {
-			animation: at-desk cubic-bezier(0.33, 0, 0.33, 1);
-			animation-timeline: scroll(root);
-			animation-range: 0px calc(var(--hero-height, 100svh) * 0.78);
-		}
-
-		body:not(:has(#loading-screen)) .deck {
-			animation-name: dock;
-		}
+	body:not(:has(#loading-screen)) .day .day__card {
+		animation: day-deal 600ms calc(400ms + var(--i) * 80ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
 	}
 }
 
-@keyframes at-desk {
-	from { --at-desk: 1; }
-	62%, 78% { --at-desk: 0; }
-}
-
-@keyframes dock {
-	from { translate: 0 var(--raise); visibility: visible; }
-	62% { translate: 0; }
-	78% { translate: 0; visibility: visible; }
+@keyframes day-deal {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem);
+	}
 }
 
 /*=============== HOME ===============*/
@@ -1232,8 +1243,11 @@ body:has(#loading-screen) .deck {
 	gap: 2rem;
 }
 
-.home__intro {
+.home__words {
 	align-self: center;
+}
+
+.home__intro {
 	max-width: 42ch;
 	font-size: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
 	line-height: 1.5;
@@ -1319,12 +1333,24 @@ body:has(#loading-screen) .deck {
 	box-shadow: 0 0 #111;
 }
 
-.desk__computer[data-screen="clock"] .desk__hello {
+.desk__computer:not([data-screen="hello"]) .desk__hello {
 	visibility: hidden;
 }
 
-.desk__computer[data-screen="clock"] .desk__clock {
+.desk__computer[data-screen="clock"] .desk__clock,
+.desk__computer[data-screen="day"] .desk__day {
 	display: inline;
+}
+
+.desk__day g {
+	fill: none;
+	stroke: #fff1b8;
+	stroke-width: 4.6;
+}
+
+.desk__day g + text {
+	fill: white;
+	font-weight: 400;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1336,13 +1362,24 @@ body:has(#loading-screen) .deck {
 		transition-duration: 70ms;
 	}
 
-	.desk__computer[data-screen="hello"] text {
+	.desk__computer:not([data-screen="clock"]) text,
+	.desk__day g {
 		animation: desk-type 360ms steps(6) backwards;
 	}
 
-	.desk__computer[data-screen="hello"] text + text {
+	.desk__computer:not([data-screen="clock"]) text ~ text,
+	.desk__day g {
 		animation-delay: 360ms;
 	}
+
+	/* Two frames, like an old game: the z, the steam, the code or the buttons. */
+	.desk__day g path:last-child {
+		animation: desk-live 1.2s 900ms steps(1) infinite;
+	}
+}
+
+@keyframes desk-live {
+	50% { opacity: 0.3; translate: 0 -2px; }
 }
 
 @keyframes desk-type {
@@ -3910,13 +3947,6 @@ body:has(#loading-screen) .deck {
 	color: var(--cursor-tag);
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
-}
-
-@media screen and (width < 992px) {
-	.contact__footer {
-		/* Keep Back to top clear of the tucked status cards. */
-		padding-right: 3rem;
-	}
 }
 
 @media screen and (width < 768px) {

@@ -16,54 +16,88 @@ requestAnimationFrame(raf);
 /*=============== STATUS DECK ===============*/
 const deck = document.querySelector("#deck");
 // Each status starts at this Melbourne hour and lasts until the next one. Its drawing has a 64 x 64 frame.
+// The last path of each is the part that moves on the computer's screen.
 const day = [
-	[23, "sleeping", '<path d="M38 9a25 25 0 1 0 17 37A21 21 0 0 1 38 9z"/><path d="M46 13h10L46 25h10"/>'],
-	[7, "coffee-ing", '<path d="M46 30h5a8 8 0 0 1 0 16h-6"/><path d="M12 25h34v22a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z"/><path d="M23 17c-4-4 4-6 0-11M35 17c-4-4 4-6 0-11"/>'],
-	[9, "working", '<rect x="12" y="13" width="40" height="30" rx="4"/><path d="M5 43h54l-4 9H9z"/><path d="m24 23-5 5 5 5m16-10 5 5-5 5m-6-12-4 14"/>'],
-	[18, "off the clock", '<path d="M20 19h24c9 0 15 9 16 22 1 11-9 14-14 6l-3-5H21l-3 5c-5 8-15 5-14-6 1-13 7-22 16-22z"/><path d="M21 25v10m-5-5h10M42 27h.1M47 33h.1"/>'],
+	[23, "sleeping", '<path d="M38 7.5a25 25 0 1 0 17 37A21 21 0 0 1 38 7.5z"/><path d="M46 11.5h10L46 23.5h10"/>'],
+	[7, "coffee-ing", '<path d="M43 30.5h4.5a7.5 7.5 0 0 1 0 15H43"/><path d="M9 25h34v22a10 10 0 0 1-10 10H19A10 10 0 0 1 9 47z"/><path d="M20 17c-4-4 4-7.5 0-11.5M32 17c-4-4 4-7.5 0-11.5"/>'],
+	[9, "working", '<path d="M12 43V17a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v26"/><path d="M5 43h54l-4 9H9z"/><path d="m24 23-5 5 5 5m16-10 5 5-5 5m-6-12-4 14"/>'],
+	[18, "off the clock", '<path d="M20 16h24c9 0 15 9 16 22 1 11-9 14-14 6l-3-5H21l-3 5c-5 8-15 5-14-6 1-13 7-22 16-22z"/><path d="M21 22v10m-5-5h10M40 29.2a.8.8 0 1 0 .1 0M46 23.2a.8.8 0 1 0 .1 0"/>'],
 ];
 
+const row = document.querySelector("#day");
+const computer = document.querySelector(".desk__computer");
+let now = 0;
+
+function until(i) {
+	const next = day[(i + 1) % day.length][0];
+	return `${next % 12 || 12} ${next < 12 ? "am" : "pm"}`;
+}
+
 if (deck) {
-	const until = (i) => {
-		const next = day[(i + 1) % day.length][0];
-		return `${next % 12 || 12} ${next < 12 ? "am" : "pm"}`;
+	const picture = (drawing) => `<svg viewBox="0 0 64 64" aria-hidden="true">${drawing}</svg>`;
+	row.innerHTML = day.map(([, doing, drawing], i) => {
+		return `<button class="day__card" type="button" style="--i: ${i}" aria-label="${doing} until ${until(i)}">${picture(drawing)}</button>`;
+	}).join("");
+	// A click keeps its card on the screen for as long as it has the focus.
+	const point = ({ target }) => {
+		const i = [...row.children].indexOf(target.closest(".day__card"));
+		if (i >= 0) show(i);
 	};
+	row.addEventListener("mouseover", point);
+	row.addEventListener("focusin", point);
+	row.addEventListener("mouseleave", () => row.contains(document.activeElement) ? point({ target: document.activeElement }) : show());
+	row.addEventListener("focusout", () => show());
+
+	deck.innerHTML = day.map(([, doing, drawing], i) => {
+		return `<span class="day__card" style="--i: ${i}"><small>til ${until(i)}</small>${picture(drawing)}<b>${doing}</b></span>`;
+	}).join("");
 	deck.style.setProperty("--last", day.length - 1);
 	deck.setAttribute("aria-description", day.map(([, doing], i) => `${doing} until ${until(i)}`).join(", "));
-	deck.innerHTML = day.map(([, doing, drawing], i) => {
-		return `<span class="deck__card" style="--i: ${i}"><small>til ${until(i)}</small><svg viewBox="0 0 64 64" aria-hidden="true">${drawing}</svg><b>${doing}</b></span>`;
-	}).join("");
-	const toggle = (open) => deck.setAttribute("aria-expanded", open);
+	deck.hidden = false;
+	const close = () => deck.setAttribute("aria-expanded", false);
 	let from, moving;
 	deck.addEventListener("click", (e) => {
 		// A double click counts as one.
 		if (e.detail > 1) return;
-		toggle(deck.getAttribute("aria-expanded") !== "true");
+		deck.setAttribute("aria-expanded", deck.getAttribute("aria-expanded") !== "true");
 		from = lenis.scroll;
 		moving = lenis.isScrolling;
 	});
-	lenis.on("scroll", ({ scroll, isScrolling }) => {
+	lenis.on("scroll", ({ scroll, limit, isScrolling }) => {
+		// In the hero the computer says it, and at the end it would cover the footer's last line.
+		deck.parentElement.classList.toggle("dock--away", scroll < innerHeight * 0.6 || scroll > limit - 120);
 		// The rest of a glide or a jump that began before the click must not close the cards.
 		if (moving) {
 			from = scroll;
 			moving = isScrolling;
-		} else if (Math.abs(scroll - from) > 40) toggle(false);
+		} else if (Math.abs(scroll - from) > 40) close();
 	});
-	addEventListener("keydown", (e) => e.key === "Escape" && toggle(false));
-	addEventListener("click", (e) => deck.contains(e.target) || toggle(false));
-	deck.hidden = false;
+	addEventListener("keydown", (e) => e.key === "Escape" && close());
+	addEventListener("click", (e) => deck.contains(e.target) || close());
+}
+
+// Puts one card on the computer's screen: the one Quan is on now, or the one a visitor points at.
+function show(i = now) {
+	if (computer.dataset.screen === "day" && row.children[i].classList.contains("is-on")) return;
+	const [, doing, drawing] = day[i];
+	const name = doing[0].toUpperCase() + doing.slice(1);
+	computer.dataset.screen = "day";
+	computer.setAttribute("aria-label", "Show Melbourne time");
+	// Two lines, like the greeting. The name gets as large as it can be in the widest monospace font.
+	computer.querySelector(".desk__day").innerHTML = `<text x="46" y="94" font-size="${Math.min(36, 276 / name.length)}">${name}</text><g transform="translate(44 104) scale(.66)">${drawing}</g><text x="94" y="133">til ${until(i)}</text>`;
+	[...row.children].forEach((card, j) => card.classList.toggle("is-on", j === i));
 }
 
 function showStatus(hour) {
+	const live = computer.dataset.screen === "day" && row.children[now].classList.contains("is-on");
 	// Sleeping comes first and runs past midnight.
-	const now = hour >= day[0][0] ? 0 : Math.max(0, day.findLastIndex(([from]) => from <= hour));
-	deck.querySelectorAll(".deck__card").forEach((card, i) => {
+	now = hour >= day[0][0] ? 0 : Math.max(0, day.findLastIndex(([from]) => from <= hour));
+	deck.querySelectorAll(".day__card").forEach((card, i) => {
 		card.classList.toggle("is-now", i === now);
-		const under = (now - i + day.length) % day.length;
-		card.style.setProperty("--under", under);
-		card.style.setProperty("--lean", `${[0, -14, 14, 0][under]}deg`);
+		card.style.setProperty("--behind", (i - now + day.length) % day.length);
 	});
-	deck.setAttribute("aria-label", `Quan is ${day[now][1]}`);
+	[row, deck].forEach((it) => it.setAttribute("aria-label", `Quan is ${day[now][1]}`));
+	if (live) show();
 }
 
 const clock = document.querySelector("#melbourne-time");
@@ -94,13 +128,17 @@ document.querySelectorAll(".about__postmark tspan").forEach((line, i) => {
 });
 
 /*=============== HERO COMPUTER ===============*/
-const computer = document.querySelector(".desk__computer");
 if (computer) {
 	computer.addEventListener("click", () => {
-		const showClock = computer.dataset.screen === "hello";
-		computer.dataset.screen = showClock ? "clock" : "hello";
-		computer.setAttribute("aria-label", showClock ? "Show Hello, World!" : "Show Melbourne time");
+		if (computer.dataset.screen === "clock") return show();
+		computer.dataset.screen = "clock";
+		computer.setAttribute("aria-label", "Show what Quan is doing");
 	});
+	// The intro types the greeting first, and then the day takes its place.
+	const greeted = () => computer.dataset.screen === "hello" && show();
+	if (document.querySelector("#loading-screen")) {
+		computer.querySelector(".desk__hello text:last-child").addEventListener("animationend", () => setTimeout(greeted, 1400));
+	} else greeted();
 }
 
 /*=============== MODAL FOCUS ===============*/
