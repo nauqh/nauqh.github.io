@@ -5123,7 +5123,7 @@ body:has(#project-drawer.active) .deck {
 
 	.is-live[data-step="4"] .agents__art a {
 		opacity: 1;
-		transition: opacity 0.4s 1.2s;
+		transition: opacity 0.4s 0.7s;
 	}
 }
 
