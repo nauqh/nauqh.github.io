@@ -44,7 +44,10 @@ test("the cards fly from the hero to the side, stay there while you read, and fl
 	const deck = page.locator("#deck");
 	const row = page.locator("#day");
 	// How far the arriving cards start from the ones they replace.
-	const takeOff = (y, leaving, arriving) => page.evaluate(([y, leaving, arriving]) => {
+	const takeOff = (y, leaving, arriving) => page.evaluate(async ([y, leaving, arriving]) => {
+		// Cards that still settle would move between the two measurements.
+		const settling = document.getAnimations().filter(({ effect }) => effect.target.closest(".day, .dock"));
+		await Promise.all(settling.map(({ finished }) => finished));
 		const centres = selector => [...document.querySelector(selector).children].flatMap(card => {
 			const box = card.getBoundingClientRect();
 			return [box.x + box.width / 2, box.y + box.height / 2];
