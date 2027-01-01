@@ -58,7 +58,8 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
 		await expect(name).toBeHidden();
 		expect(await height()).toBeLessThan(full);
 		for (const control of await header.locator(".nav__logo, #navMenuBtn").all()) {
-			expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
+			// 44px, less the rounding while the bar slides in.
+			expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(43.99);
 		}
 		await to(0);
 		await expect(name).toBeVisible();
