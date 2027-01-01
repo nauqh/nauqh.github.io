@@ -16,9 +16,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   because as two animations the string could hang there without its plane.
   Without motion only the part from postcard to tools is drawn, so the hero
   stays clean. The agent scene's colour opens out of its own sun and closes back
-  into it. The last stroke of the ruler becomes the yellow rail that the passes
-  drop from. Greyfall opens as one picture that widens to the
-  whole window and then draws back into its layout. Then the demo
+  into it. The last stroke of the ruler becomes the top edge of the jobs
+  card, which comes down from it. Greyfall opens as one picture that widens to
+  the whole window and then draws back into its layout. Then the demo
   picture itself shrinks and becomes the first picture in the row of projects,
   while the title slides in beside it. The first project's page used to wait
   behind that picture and stuck out from under its thumbnails. The GitHub
@@ -119,10 +119,10 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   pointer leaves; a host reached within 150ms still morphs. Mouse only.
 - **A year on GitHub.** Every day of the past year is an inked block on one slab,
   as tall as its count, so a busy autumn rises like a skyline. The busiest day is
-  the only yellow one, with its number by hand. It is an object, like the passes
-  and the postcard. A ring-bound notebook with folders and a talking cat felt
-  childish, and a plain bar chart after it looked poor: half of it was empty. The
-  blocks land week by week, once, and the cursor tag gives each day's count. On
+  the only yellow one, with its number by hand. It is an object, like the
+  postcard. A ring-bound notebook with folders and a talking cat felt childish,
+  and a plain bar chart after it looked poor: half of it was empty. The blocks
+  land week by week, once, and the cursor tag gives each day's count. On
   phones the year stands in two rows. The slab stays thin and tilted. Each
   recent repo gets a small block of its own. Ink lines from the repos to their
   push dates only cluttered the drawing.
@@ -201,20 +201,26 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   the step, and the change then runs along the threads from the left and plays
   to its end. Nothing may cross the column or the padding. Without motion,
   or in a low window, the last drawing stands under all four steps.
-- **Staff passes.** Each job is the staff pass it came with, hung on one rail.
-  The colour is the employer, so the two CoderSchool jobs share one. A pass
-  shows the job, employer, dates and one drawing from its inside. It carries no
-  detail in words, because even one line per job read as too many. A click wipes the pass's colour across the whole
-  row, over the other passes, with the details on it: three parts per job, each a
-  drawing with one or two short sentences. A drawing counts something real from
-  the resume (50 graduates are 50 dots, 12 events are 12 tickets) or shows how
-  the work went. Peer Mentor has no numbers, so its drawings claim none. Automation Engineer also
-  names its three parts, data management first and largest: the data platform is
-  the engineering work to be seen, and is never sold with a number about
-  reports. From 1200px all four fit one window side by side. Below that the
-  earlier ones hang from the current one, and on phones they form a chain. They
-  drop once, swing until they hang still, and swing again when the mouse
-  brushes past.
+- **Jobs card.** One large card of words, grown from the one this section had
+  before 26 December. The employers stand on the left on the yellow the ruler
+  uses for work, each with the role and its years, and a black block slides to
+  the chosen one. The page beside it is set like the resume: the job with its
+  dates on the right, the employer by hand, one sentence on what the role is,
+  then labelled points that start with a verb. The facts come from the resume
+  and from older versions of this site. Three short facts under a huge title
+  read as too little and too casual.
+  Staff passes hung here in between, and none of them looked as professional:
+  with a labelled drawing and the words inside they were too much, with flat
+  prints they were too much art next to the rest of the page, and with the
+  words underneath they still did not look good.
+  Automation Engineer names its parts, data management first: the data platform
+  is the engineering work to be seen, and is never sold with a number about
+  reports.
+  All four pages lie in one place, so the card keeps its height. The words rise
+  out of a hidden edge as in the menu. The list is a group of radio buttons, so
+  it needs no script. The card stands at least 70% of the window high, because
+  lower it looked short. At 1280 by 680 it still fits one window with its title.
+  On phones the list lies on top and each page has its own height.
 - **Giant type is the one big thing.** The agent steps, Greyfall and the project
   names use it. It never shares a window with a second giant.
 - **Projects are one row on strong colours.** Greyfall leads the row. As on

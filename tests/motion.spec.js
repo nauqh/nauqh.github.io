@@ -62,15 +62,15 @@ test("the paper plane stays on the end of its string", async ({ page }) => {
 	}
 });
 
-test("the rail holds once the passes hang from it", async ({ page }) => {
-	const railAt = (share) => page.evaluate(async (share) => {
-		const roles = document.querySelector(".roles");
-		lenis.scrollTo(scrollY + roles.getBoundingClientRect().top - innerHeight * share, { immediate: true });
+test("the jobs card stays open once it has come down", async ({ page }) => {
+	const cutAt = (share) => page.evaluate(async (share) => {
+		const card = document.querySelector(".roles");
+		lenis.scrollTo(scrollY + card.getBoundingClientRect().top - innerHeight * share, { immediate: true });
 		for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-		return getComputedStyle(roles, "::before").scale;
+		return getComputedStyle(card).clipPath;
 	}, share);
-	expect(await railAt(0.9)).not.toBe("none");
-	await railAt(0.2);
-	await expect(page.locator('.roles > [data-play="on"]')).not.toHaveCount(0);
-	expect(await railAt(0.9)).toBe("none");
+	expect(await cutAt(0.9)).not.toBe("none");
+	await cutAt(0.2);
+	await expect(page.locator(".roles")).toHaveCSS("clip-path", "none");
+	expect(await cutAt(0.9)).toBe("none");
 });
