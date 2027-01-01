@@ -53,7 +53,9 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   one after another. A side panel left most of a wide window unused.
   The full bar belongs to the top of the page. It slides away whole and comes
   back as only the logo and the button, because a full bar on every scroll up
-  covered too much. From 1200px that pair has no bar. It is
+  covered too much. The logo does not shrink with the bar: without the name beside
+  it a smaller one looked lost. From 1200px that pair has no bar, and there the
+  logo is a little larger still. It is
   black or white, whichever reads better on the section. Inverting what lay
   under it turned it blue on gold and murky green on orange.
 - **Computer sketch.** The blue case borrows the work section's palette.
@@ -78,21 +80,24 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   beside the cards before, and then the row and the computer had nothing to do
   with each other. Every day has the same four cards. Low windows have no room for
   the row, and there the computer still says it. The row is the boot intro's last
-  beat, dealt card by card after the keys.
-- **Status deck.** Further down, the same cards lean on the window's right edge as
-  a small hand: one upright card with a large drawing, the others just behind it,
-  with the hard shadow of the postcard. It stands in the page's margin, so it
-  covers little. It comes only when you scroll up, with the nav: then you look
-  around instead of reading. It stays away from the hero and from the footer's last
-  line. The mouse brings the current card in whole, with its words, and a click
-  opens a straight column of large cards, close together, the current one black,
-  after quang.studio. Black and white only, no "Melbourne time": the header already
-  says it. What did not work: a flying deck that followed the first scroll down
-  left a hole in the hero, a label with words was only a note, a wide fan spread
-  too far, and a low card on its side showed mostly empty paper. The cards glide
-  without a bounce, like the computer's parts. Scrolling, Esc or a click elsewhere
-  gathers them, but not the rest of a glide that began before the click. An opened
-  project hides the deck.
+  beat, dealt card by card after the keys. Its cards leave for the side and come
+  back, see the next entry.
+- **Status deck.** The four cards are always on the page: in the hero's row or at
+  the window's right edge. They fly between the two, the current one first, over
+  the computer and down the side. They take off when the row is about to leave the
+  window: a deck that followed the first scroll down left a hole in the hero. At
+  the side they are a small hand of the row's own cards, the current one in front
+  and lit as in the hero, the others just behind it. It stands in the page's
+  margin and stays while you read. Coming only on scroll up did not work: most
+  people only scroll down, so they never saw it, and nothing tied it to the row.
+  It makes way for the footer's last line and for an opened project. The mouse
+  brings the current card in whole, with its words, and a click opens a straight
+  column of large cards, close together, after quang.studio. Black, white and the
+  screen's pale yellow only, no "Melbourne time": the header already says it. What
+  did not work: a label with words was only a note, a wide fan spread too far, and
+  a low card on its side showed mostly empty paper. The cards glide without a
+  bounce, like the computer's parts. Scrolling, Esc or a click elsewhere gathers
+  them, but not the rest of a glide that began before the click.
 - **About is a postcard.** It lies on the white page as an object: the message
   on the left, the stamp, the postmark and the address on the right, a fold
   line between them. Text alone always leaned to one side, and a giant title

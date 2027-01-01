@@ -55,7 +55,9 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
 		const name = header.locator(".nav__identity");
 		const height = async () => (await header.boundingBox()).height;
 		const to = (y) => page.evaluate((y) => lenis.scrollTo(y, { immediate: true }), y);
+		const logo = async () => (await header.locator(".nav__logo-svg").boundingBox()).width;
 		const full = await height();
+		const fullLogo = await logo();
 		if (reducedMotion === "reduce") await expect(header).toHaveCSS("transition-duration", "0s");
 		await header.evaluate((bar) => {
 			new MutationObserver(() => {
@@ -70,6 +72,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
 		await expect(header).toBeInViewport({ ratio: 0.99 });
 		await expect(name).toBeHidden();
 		expect(await height()).toBeLessThan(full);
+		expect(await logo()).toBeGreaterThanOrEqual(fullLogo - 0.01);
 		for (const control of await header.locator(".nav__logo, #navMenuBtn").all()) {
 			// 44px, less the rounding while the bar slides in.
 			expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(43.99);

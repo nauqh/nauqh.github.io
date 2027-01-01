@@ -63,9 +63,58 @@ if (deck) {
 		from = lenis.scroll;
 		moving = lenis.isScrolling;
 	});
+
+	// The cards are in the hero or at the side. Those that arrive start where the others were, so the same four seem to fly.
+	const dock = deck.parentElement;
+	const pose = (card) => {
+		const { x, y, width, height } = card.getBoundingClientRect();
+		const { rotate, scale } = getComputedStyle(card);
+		return { x: x + width / 2, y: y + height / 2, width: card.offsetWidth * (parseFloat(scale) || 1), rotate, ink: getComputedStyle(card.querySelector("svg")).opacity };
+	};
+	let aside = false;
+	let flying = [];
+	function move() {
+		const starts = [...(aside ? deck : row).children].map(pose);
+		for (const flight of flying) flight.cancel();
+		flying = [];
+		aside = !aside;
+		row.classList.toggle("day--away", aside);
+		dock.classList.toggle("dock--home", !aside);
+		if (calm || dock.matches(".dock--away")) return;
+		// Jumped past the row, or the window has no room for it.
+		if (!row.offsetParent || row.getBoundingClientRect().bottom < 0) {
+			if (aside) dock.animate({ translate: ["calc(100% + 2rem)", "0"] }, { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+			return;
+		}
+		[...(aside ? deck : row).children].forEach((card, i) => {
+			const start = starts[i];
+			const end = pose(card);
+			const fly = (part, keyframes, easing, composite = "replace") => flying.push(part.animate(keyframes, {
+				duration: 850,
+				delay: (i - now + day.length) % day.length * 55,
+				fill: "backwards",
+				easing,
+				composite,
+			}));
+			// Over the computer first, then down the side. The way back is the same.
+			const [early, late] = ["cubic-bezier(0.3, 0, 0.2, 1)", "cubic-bezier(0.6, 0, 0.3, 1)"];
+			fly(card, { translate: [`${start.x - end.x}px 0`, "0 0"] }, aside ? early : late, "add");
+			fly(card, { translate: [`0 ${start.y - end.y}px`, "0 0"] }, aside ? late : early, "add");
+			fly(card, [{ offset: 0, rotate: start.rotate, scale: start.width / end.width }], "ease-in-out");
+			fly(card.querySelector("svg"), [{ offset: 0, opacity: start.ink }], aside ? "ease-in" : "ease-out");
+		});
+	}
+	// They leave just before the row would, so the hero has no gap.
+	const settle = () => {
+		const { bottom } = row.parentElement.getBoundingClientRect();
+		if (aside ? bottom > 190 : bottom < 160) move();
+	};
+	settle();
+	addEventListener("resize", settle);
+
 	lenis.on("scroll", ({ scroll, limit, isScrolling }) => {
-		// In the hero the computer says it, and at the end it would cover the footer's last line.
-		deck.parentElement.classList.toggle("dock--away", scroll < innerHeight * 0.6 || scroll > limit - 120);
+		dock.classList.toggle("dock--away", scroll > limit - 120);
+		settle();
 		// The rest of a glide or a jump that began before the click must not close the cards.
 		if (moving) {
 			from = scroll;
@@ -92,11 +141,13 @@ function showStatus(hour) {
 	const live = computer.dataset.screen === "day" && row.children[now].classList.contains("is-on");
 	// Sleeping comes first and runs past midnight.
 	now = hour >= day[0][0] ? 0 : Math.max(0, day.findLastIndex(([from]) => from <= hour));
-	deck.querySelectorAll(".day__card").forEach((card, i) => {
-		card.classList.toggle("is-now", i === now);
-		card.style.setProperty("--behind", (i - now + day.length) % day.length);
-	});
-	[row, deck].forEach((it) => it.setAttribute("aria-label", `Quan is ${day[now][1]}`));
+	for (const cards of [row, deck]) {
+		cards.setAttribute("aria-label", `Quan is ${day[now][1]}`);
+		[...cards.children].forEach((card, i) => {
+			card.classList.toggle("is-now", i === now);
+			card.style.setProperty("--behind", (i - now + day.length) % day.length);
+		});
+	}
 	if (live) show();
 }
 

@@ -415,15 +415,10 @@ img {
    The menu's own pair follows, because its cross lies on the button. */
 .header--slim .nav,
 .header--slim ~ .nav-overlay .nav {
-	--nav-height: 3.25rem;
-	--nav-control-height: max(44px, 2.25rem);
+	--nav-height: 3.5rem;
+	--nav-control-height: max(44px, 2.75rem);
 	padding-block: 0;
 	height: var(--nav-height);
-}
-
-.header--slim .nav__logo-svg,
-.header--slim ~ .nav-overlay .nav__logo-svg {
-	max-width: 2.25rem;
 }
 
 .header--slim .nav__identity {
@@ -471,6 +466,8 @@ img {
 	.header--slim .nav,
 	.header--slim ~ .nav-overlay .nav {
 		--nav-height: 4.5rem;
+		/* Alone, without the name beside it, the logo needs a little more size. */
+		--nav-control-height: max(44px, 3rem);
 	}
 
 	.header--slim {
@@ -953,6 +950,8 @@ img {
 /*=============== STATUS DECK ===============*/
 /* Quan's day as four cards: a row in the hero (.day) that the computer reads, and a hand at the side (.deck). */
 .day__card {
+	/* The current one lies on top, also while they fly. */
+	z-index: calc(0 - var(--behind));
 	overflow: hidden;
 	border: 2px solid var(--title-color);
 	border-radius: 0.7rem;
@@ -996,8 +995,10 @@ img {
 	outline: none;
 }
 
-/* The row. The card on the computer's screen is lit like that screen. */
+/* The row. */
 .day {
+	position: relative;
+	z-index: 1;
 	--card: 3.75rem;
 	display: none;
 	align-items: center;
@@ -1034,7 +1035,9 @@ img {
 	width: 60%;
 }
 
-.day .is-on {
+/* Lit like the computer's screen: the card it shows, and the current one at the side. */
+.day .is-on,
+.deck .is-now {
 	background: #111;
 	color: #fff1b8;
 }
@@ -1044,12 +1047,22 @@ img {
 	--size: calc(var(--card) * 1.3);
 }
 
+/* Away from the hero the same four cards are at the side. */
+.day--away:not(:has(:focus-visible)) {
+	opacity: 0;
+	pointer-events: none;
+}
+
 /* The deck at the side: a small hand of cards that leans on the window's right edge, the current one in front. */
 .dock {
 	--wide: 9rem;
 	--high: min(7.5rem, (100svh - 5.5rem) / 4);
 	--edge: 1.5rem;
-	--peek: 4.75rem;
+	/* Closed, a card has the shape of the row's cards, so the flight between them only scales it. */
+	--card: 4.65rem;
+	--w: var(--card);
+	--h: calc(var(--card) * 1.4);
+	--peek: calc(var(--card) - 0.35rem);
 	--tilt: -5deg;
 	--lean: 5deg;
 	--words: 0;
@@ -1066,7 +1079,7 @@ img {
 	background: none;
 	-webkit-tap-highlight-color: transparent;
 	width: var(--peek);
-	height: calc(var(--high) + 1.5rem);
+	height: calc(var(--h) + 1rem);
 }
 
 body:has(#project-drawer.active) .deck {
@@ -1077,13 +1090,10 @@ body:has(#project-drawer.active) .deck {
 	position: absolute;
 	right: 0;
 	bottom: 0;
-	z-index: calc(var(--last) - var(--behind));
-	width: var(--wide);
-	height: var(--high);
-	translate: calc(100% - var(--peek));
+	width: var(--w);
+	height: var(--h);
+	translate: calc(100% - var(--peek) + var(--behind) * 0.3rem) calc(var(--behind) * -0.2rem);
 	rotate: calc(var(--tilt) + var(--behind) * var(--lean));
-	transform-origin: 100% 100%;
-	box-shadow: 3px 4px var(--title-color);
 }
 
 .deck .day__card > * {
@@ -1093,9 +1103,9 @@ body:has(#project-drawer.active) .deck {
 
 /* In the middle of what shows, and higher once the name stands under it. */
 .deck .day__card svg {
-	top: calc(50% - 1.6rem - var(--words) * 0.85rem);
-	left: 0.75rem;
-	width: 3.2rem;
+	top: calc(50% - var(--card) * 0.3);
+	left: calc((var(--peek) - var(--card) * 0.6) / 2 - 2px);
+	width: calc(var(--card) * 0.6);
 }
 
 .deck .day__card small {
@@ -1106,6 +1116,11 @@ body:has(#project-drawer.active) .deck {
 .deck .day__card b {
 	bottom: 0.5rem;
 	left: 0.8rem;
+}
+
+/* A dark card needs an edge on a dark section. */
+.deck .is-now {
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35);
 }
 
 /* The window's edge would cut the words in half, and the card in front the drawings. */
@@ -1120,6 +1135,8 @@ body:has(#project-drawer.active) .deck {
 /* The mouse pulls the hand out whole, so it asks for the click. */
 .deck:focus-visible,
 .deck[aria-expanded="true"] {
+	--w: var(--wide);
+	--h: var(--high);
 	--peek: calc(var(--wide) + var(--edge));
 	--tilt: 0deg;
 	--lean: 3.5deg;
@@ -1128,6 +1145,8 @@ body:has(#project-drawer.active) .deck {
 
 @media (hover: hover) {
 	.deck:hover {
+		--w: var(--wide);
+		--h: var(--high);
 		--peek: calc(var(--wide) + var(--edge));
 		--tilt: 0deg;
 		--lean: 3.5deg;
@@ -1135,20 +1154,20 @@ body:has(#project-drawer.active) .deck {
 	}
 }
 
+.deck:is(:hover, :focus-visible, [aria-expanded="true"]) svg {
+	top: calc(50% - 2.45rem);
+	left: 0.75rem;
+	width: 3.2rem;
+}
+
 .deck[aria-expanded="true"] .day__card {
 	translate: calc(-1 * var(--edge)) calc((var(--i) - var(--last)) * (100% + 3px));
 	rotate: 0deg;
-	box-shadow: none;
-}
-
-.deck[aria-expanded="true"] .is-now {
-	background: var(--title-color);
-	color: white;
 }
 
 /* A phone on its side: the name has to stand beside the drawing. */
 @media (height < 26rem) {
-	.deck .day__card svg {
+	.deck:is(:hover, :focus-visible, [aria-expanded="true"]) svg {
 		top: calc(50% - 1.1rem);
 		left: 0.6rem;
 		width: 2.2rem;
@@ -1165,14 +1184,20 @@ body:has(#project-drawer.active) .deck {
 	}
 }
 
-@media (width < 768px) {
+/* Less margin to stand in, so it takes less of the text. */
+@media (width < 992px) {
 	.dock {
+		--card: 3.1rem;
 		--edge: 1rem;
 	}
 }
 
-/* It comes and goes with the nav, so only when you scroll up. main.js keeps it away from the hero and the footer. */
-:is(.header--hidden:not(:has(:focus-visible)) ~ .dock, .dock--away):not(:has(:focus-visible)) {
+/* In the hero the cards are in the row, and at the end they would cover the footer's last line. */
+.dock--home {
+	visibility: hidden;
+}
+
+.dock--away:not(:has(:focus-visible)) {
 	--tilt: 0deg;
 	--lean: 0deg;
 	visibility: hidden;
@@ -1180,14 +1205,14 @@ body:has(#project-drawer.active) .deck {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.dock {
+	.dock:not(.dock--home) {
 		transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
 	}
 
 	.deck .day__card,
 	.deck .day__card > * {
 		transition: 500ms cubic-bezier(0.22, 1, 0.36, 1);
-		transition-property: translate, rotate, top, opacity, box-shadow, background-color, color;
+		transition-property: translate, rotate, top, left, width, height, opacity;
 	}
 
 	.day .day__card {

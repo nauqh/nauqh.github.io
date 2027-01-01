@@ -17,7 +17,7 @@ test("a tap opens the project on screen, and closing returns to it", async ({ pa
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test("the header and status deck stay away while you read", async ({ page }) => {
+test("the header stays away while you read, and the status deck stays at the side", async ({ page }) => {
 	await page.goto("/#agents");
 	const header = page.locator("#header");
 	const deck = page.locator("#deck");
@@ -29,7 +29,7 @@ test("the header and status deck stay away while you read", async ({ page }) => 
 		for (let i = 1; i <= 10; i++) await send("touchMove", [{ x: 8, y: from + (to - from) * i / 10 }]);
 		await send("touchEnd", []);
 		await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - start)).toBeGreaterThan(200);
-		// Lenis reports once more when the scroll settles, and that used to bring both back.
+		// Lenis reports once more when the scroll settles, and that used to bring the header back.
 		await page.waitForFunction("lenis.isScrolling === false");
 	};
 
@@ -37,7 +37,7 @@ test("the header and status deck stay away while you read", async ({ page }) => 
 	await expect(header).toBeInViewport();
 	await swipe(780, 80);
 	await expect(header).not.toBeInViewport();
-	await expect(deck).not.toBeInViewport();
+	await expect(deck).toBeInViewport();
 	await swipe(200, 500);
 	await expect(header).toBeInViewport();
 	await expect(deck).toBeInViewport();
