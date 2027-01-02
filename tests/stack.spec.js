@@ -5,7 +5,7 @@ test("a tool swaps in its projects without moving the page", async ({ page }) =>
 	const cards = page.locator(".stack__card");
 	await expect(cards).toHaveCount(4);
 	await page.evaluate(() => document.fonts.ready);
-	for (const [i, tool] of ["LangChain", "Python", "FastAPI", "React"].entries()) {
+	for (const [i, tool] of ["Pydantic AI", "Python", "FastAPI", "React"].entries()) {
 		const card = cards.nth(i);
 		const trigger = card.locator("button", { hasText: tool }).first();
 		const { height } = await card.boundingBox();
@@ -16,6 +16,6 @@ test("a tool swaps in its projects without moving the page", async ({ page }) =>
 		await page.keyboard.press("Escape");
 		await expect(trigger).toBeFocused();
 	}
-	await cards.first().locator("li", { hasText: "LangChain" }).click({ position: { x: 4, y: 4 } });
-	await expect(cards.first().getByRole("heading", { name: "LangChain projects" })).toBeVisible();
+	await cards.first().locator("li", { hasText: "Pydantic AI" }).click({ position: { x: 4, y: 4 } });
+	await expect(cards.first().getByRole("heading", { name: "Pydantic AI projects" })).toBeVisible();
 });

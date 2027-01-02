@@ -1,6 +1,6 @@
 const { test, expect } = require("./portfolio");
 
-const names = ["Tierra Chatbot", "T.i.", "fb-agent", "eAssess", "Minuri", "alfred"];
+const names = ["Tierra Chatbot", "A century of music", "fb-agent", "eAssess", "Minuri", "alfred"];
 
 test("the keyboard reaches each project, and closing one returns there", async ({ page }) => {
 	await page.goto("/");

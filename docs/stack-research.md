@@ -6,7 +6,8 @@ The [2026 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2026/
 
 | Tools | Where they appear |
 | --- | --- |
-| OpenAI, Gemini, OpenRouter | [Project tags](../index.html) for T.i., fb-agent and Tierra Chatbot respectively. The exact names connect each tool to the project list. |
+| Gemini, OpenRouter | [Project tags](../index.html) for fb-agent and Tierra Chatbot respectively. The exact names connect each tool to the project list. |
+| OpenAI | [T.i.](https://github.com/nauqh/ti), which left the project list on 2027-01-02. Without a project there, the name opens nothing, and the same goes for LangChain. |
 | Metabase, Google Cloud | [Resume](../assets/pdf/Resume.pdf): reporting dashboards and jobs on Google Cloud Run. |
 | shadcn/ui | [Resume](../assets/pdf/Resume.pdf): CoderSchool e-learning platform. |
 | GitHub Actions, Playwright | [Portfolio checks](../.github/workflows/checks.yml) and [browser tests](../tests/stack.spec.js). |
