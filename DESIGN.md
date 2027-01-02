@@ -18,10 +18,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   stays clean. The agent scene's colour opens out of its own sun and closes back
   into it. The ruler's four strips for work come off it and stack up as the
   list of the jobs card. Greyfall opens as one picture that widens to
-  the whole window and then draws back into its layout. Then the demo
-  picture itself shrinks and becomes the first picture in the row of projects,
-  while the title slides in beside it. The first project's page used to wait
-  behind that picture and stuck out from under its thumbnails. The GitHub
+  the whole window. At the end that picture itself shrinks and becomes the
+  first one in the row of projects, while the title slides in beside it. The GitHub
   section's top edge is the year in weeks, each as tall as its count. Before
   this, the same highlighter block opened and closed at every section, and by
   the third time it was only a habit.
@@ -162,25 +160,29 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   ruler’s length before its degree ends. Scrolling back lifts it off. Notes below
   the text made the section long, and room kept free for them was a hole. Small
   windows and reduced motion keep the notes below the text.
-- **Greyfall opening.** After ouiwill.com and casamomo.at, one bright picture of
-  the game fills the window with the name across it. The scroll draws
-  both back: the picture to the demo's place, the name to its line, turning from
-  cream to black where the picture's edge crosses it. Then the demo appears under
-  the picture. A drawn island stood here before. It looked childish, and next to
-  the demo it was a second island. The dark cave was too dim to open with, and
-  muted colours looked like a veil, so the pictures keep their own colours and
-  no filter or overlay darkens them. Phones, low windows and reduced motion show
-  the picture above the layout, and nothing is held.
-- **Greyfall layout.** Words on the left, the demo and its thumbnails on the
-  right, on the paper the projects start on. No outlines, shadows or
-  handwriting. The text is small and regular: the name at the top, the story and
-  the buttons on the picture's lower edge. Larger and heavier, the story fought
-  with the name and the picture. The story is near black, and the tools stand under a
-  hairline as “Built with”, because two grey blocks looked like one text.
-  On a desktop everything you can press stands on
-  one line under the picture. One picture beside a list of names was tried and
-  was less good. The browser's player bar waits for the first play, so the
-  poster stays clean.
+- **Greyfall scene.** One picture of the game, close up, with its name in it,
+  like the key art on the sites of AdHoc Studio and The Aviator. The knight and
+  the bonfire never move. The scroll changes the land around them, because going
+  from bonfire to bonfire is what you do in the game. It opens without colour: in
+  the story the Grey takes the colour out of the world until someone lights a
+  fire. The scroll lights it, and the colour spreads from the fire in a circle of
+  whole pixels. Three more lands open the same way. The story stands on the paper
+  under the picture and goes one sentence further with the land, with the links
+  beside it. Then the paper sinks away and the picture leaves for the projects.
+  The knight and the flames move only while the page does.
+  Before this, a map seen from far above filled the window and then drew back
+  beside a player with eight thumbnails. The map had no hero and nowhere to look,
+  and the layout looked like a product page in a shop. The gallery is now in the
+  window that “watch the demo” opens.
+  The grey lasts only until the fire burns, because muted colours looked like a
+  veil before. A drawn island was childish here, and a dark cave too dim to open
+  with.
+  The lands are real places in the game without their people and without the
+  game's glow: 800 by 500 of its own pixels, the foot of the fire at 437, 290, no
+  big object behind the name or the knight. They are saved without loss and
+  enlarged with hard edges, so all four weigh 100 KB and stay sharp on any screen.
+  Phones, low windows and reduced motion show the first land in colour above the
+  whole story, and nothing is held.
 - **Agent scene.** Three threads draw all four steps with one pen, and each step
   is something a hand does with a line: a tangle, a ball wound for each worker,
   a ring round each part of the brief, then one ball wound from all three. They
@@ -301,7 +303,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   screen: EB Garamond, the heaviest weight, spaced capitals. On
   the picture it is cream with the game's brown outline, because plain white did
   not look like the game. Across the whole window, with the outline as thick as
-  in the game, it was scary, so it takes about 60% of the width. Beside the demo it is black. Only that name.
+  in the game, it was scary, so it takes about 60% of the width. Only that name.
 - **Poppins for body text, Shantell Sans for handwriting only.** Poppins is
   round and friendly at small sizes. Shantell is kept to notes and the
   signature, so it stays an accent.

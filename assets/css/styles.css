@@ -2843,7 +2843,7 @@ body:has(#project-drawer.active) .deck {
 			aspect-ratio: 2000 / 1080;
 			object-fit: cover;
 			scale: none;
-			opacity: calc(1 + 1000 * var(--now));
+			opacity: calc(2 + 1000 * var(--now));
 		}
 	}
 }
@@ -3045,7 +3045,6 @@ body:has(#project-drawer.active) {
 }
 
 .building__go,
-.building__play,
 .project-drawer__actions a:not([hidden]) {
 	display: inline-flex;
 	align-items: center;
@@ -3058,7 +3057,6 @@ body:has(#project-drawer.active) {
 }
 
 .building__go,
-.building__play,
 .project-drawer__actions #drawerLink {
 	padding-inline: 1.4rem;
 	background: var(--title-color);
@@ -3067,8 +3065,7 @@ body:has(#project-drawer.active) {
 	transition: background 0.2s;
 }
 
-.building__go:is(:hover, :focus-visible),
-.building__play:is(:hover, :focus-visible) {
+.building__go:is(:hover, :focus-visible) {
 	background: var(--cursor-tag);
 	color: white;
 }
@@ -4475,7 +4472,7 @@ body:has(#project-drawer.active) {
 }
 
 /*=============== BUILDING (NOW) ===============*/
-/* After ouiwill.com and casamomo.at: one picture fills the window with the name on it, then both draw back into the layout. */
+/* The knight and the fire stay where they are, and the scroll changes the land around them. */
 .building.section {
 	--cursor-tag: #0f766e;
 	--section-accent: #0d9488;
@@ -4487,249 +4484,138 @@ body:has(#project-drawer.active) {
 }
 
 .building__stage {
-	display: grid;
-	grid-template-columns: var(--edge) minmax(0, 1fr) var(--edge);
-	row-gap: 3rem;
 	padding-bottom: calc(var(--section-space) / 2);
 }
 
-.building__stage > * {
-	grid-column: -3;
-}
-
-.building__stage > .building__cover {
+/* One pixel of the game is --u wide. Each land is 800 by 500 of them, with the foot of the fire at 437, 290. */
+.building__scene {
+	--u: calc(100vw / 290);
+	--x: 54.6%;
+	--y: 58%;
 	position: relative;
-	grid-column: 1 / -1;
 	aspect-ratio: 4 / 5;
 	overflow: clip;
+	image-rendering: pixelated;
 }
 
-/* A little too tall, because the picture's last row of pixels is dark. */
-.building__cover img {
-	display: block;
-	width: 100%;
-	height: calc(100% + 2px);
-	object-fit: cover;
+.building__land,
+.building__scene::before {
+	position: absolute;
+	top: calc(var(--y) - 290 * var(--u));
+	left: calc(var(--x) - 437 * var(--u));
+	width: calc(800 * var(--u));
+	height: calc(500 * var(--u));
+	max-width: none;
 }
 
-/* Set like the game's own title screen. */
+.building__land + .building__land {
+	display: none;
+}
+
+.building__fire,
+.building__knight {
+	position: absolute;
+	top: calc(var(--y) - 103 * var(--u));
+	left: calc(var(--x) - 61 * var(--u));
+	width: calc(122 * var(--u));
+	height: calc(122 * var(--u));
+	background: url("../img/greyfall-fire.webp") calc(100% * 8 / 14) 0 / 1500% 100%;
+}
+
+.building__knight {
+	top: calc(var(--y) - 92 * var(--u));
+	left: calc(var(--x) - 119 * var(--u));
+	width: calc(88 * var(--u));
+	height: calc(92 * var(--u));
+	background: url("../img/greyfall-knight.webp") 0 0 / 800% 100%;
+}
+
+/* Set like the game's own title screen. It stands right above the knight. */
 .building__name {
+	position: absolute;
+	inset-inline: 0;
+	bottom: calc(100% - var(--y) + 92 * var(--u));
+	z-index: 1;
 	font-family: "EB Garamond", serif;
+	font-size: calc(50 * var(--u));
 	font-weight: 800;
-	letter-spacing: 0.08em;
-	line-height: 1.15;
+	letter-spacing: 0.04em;
+	line-height: 1;
+	text-align: center;
 	text-transform: uppercase;
-	color: var(--title-color);
-}
-
-.building__cover .building__name {
-	position: absolute;
-	bottom: 0;
-	left: 4vw;
-	font-size: min(17.3vw, 6rem);
-	letter-spacing: 0.03em;
 	color: #f2ead4;
-	-webkit-text-stroke: 0.07em #2e1a0e;
+	-webkit-text-stroke: 0.05em #2e1a0e;
 	paint-order: stroke fill;
-	text-shadow: 0 0.035em 0 #2e1a0e;
-}
-
-/* The picture above already says it in large letters. */
-.building__body .building__name {
-	position: absolute;
-	clip-path: inset(50%);
 }
 
 .building__body {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	color: var(--text-color-light);
-	font-size: 0.95rem;
+	padding: 1.5rem var(--edge) 0;
 }
 
-/* A set height, because the large name comes to rest under this line. */
 .building__now {
-	line-height: 1.55rem;
+	font-size: 0.95rem;
+	color: var(--text-color-light);
 }
 
-.building__genre {
-	margin-top: 0.35rem;
-	color: var(--title-color);
-}
-
-/* The story and the buttons stand on the lower edge of the picture. */
 .building__pitch {
-	max-width: 30rem;
-	margin-top: auto;
-	padding-top: 1rem;
-	line-height: 1.65;
-	color: var(--text-color);
+	margin-top: 0.35rem;
+	font-size: clamp(1.45rem, 6.2vw, 2rem);
+	font-weight: var(--font-medium);
+	letter-spacing: -0.035em;
+	line-height: 1.22;
+	color: var(--title-color);
 	text-wrap: pretty;
 }
 
-/* The same row as in an opened project. */
-.building__tech {
-	display: grid;
-	grid-template-columns: 5.5rem minmax(0, 1fr);
-	gap: 0.75rem;
-	width: 100%;
-	max-width: 30rem;
-	margin-top: 1rem;
-	padding-top: 0.8rem;
-	border-top: 1px solid #0000001f;
-	font-size: 0.85rem;
+.building__facts {
+	margin-top: 1.5rem;
+	font-size: 0.95rem;
 }
 
-.building__tech dd {
-	color: var(--text-color);
-	text-wrap: balance;
+.building__genre {
+	color: var(--title-color);
+}
+
+.building__tech {
+	display: flex;
+	gap: 0.4em;
+}
+
+.building__tech dt {
+	flex: none;
+	color: var(--text-color-light);
 }
 
 .building__actions {
 	display: flex;
-	gap: 1.5rem;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
 	margin-top: 0.9rem;
 }
 
-.building__mount {
-	container: shots / inline-size;
-	position: relative;
-	z-index: 2;
-	min-width: 0;
-}
-
-/* The picture, the arrows and the thumbnails share one grid. */
-.building__mount .building__gallery {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 0.9rem 1.5rem;
-}
-
-.building__mount .building__print {
-	display: contents;
-}
-
-.building__gallery button:not(.building__play),
-.building__viewer form button {
-	background: none;
-}
-
-.building__controls:not([hidden]) {
-	display: flex;
+.building .building__link {
+	display: inline-flex;
 	align-items: center;
+	min-height: max(44px, 2.75rem);
 }
 
-.building__controls span {
-	flex: 1;
-	order: -1;
+.building__link {
+	font-size: 0.9rem;
+	font-weight: 500;
 	color: var(--title-color);
-	font-weight: var(--font-medium);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	align-self: center;
 }
 
-.building__controls button,
-.building__viewer form button {
-	display: grid;
-	place-items: center;
-	width: max(44px, 2.75rem);
-	height: max(44px, 2.75rem);
-	color: var(--title-color);
-	font-size: 1.6rem;
-}
-
-.building__controls .building__expand {
-	font-size: 1.2rem;
-}
-
-.building__controls button:is(:hover, :focus-visible),
-.building__viewer form button:is(:hover, :focus-visible) {
-	background: var(--title-color);
-	color: white;
-}
-
-.building__shots {
-	position: relative;
-	display: flex;
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	overscroll-behavior-x: contain;
-	scrollbar-width: none;
-}
-
-.building__shots figure {
-	display: grid;
-	flex: 0 0 100%;
-	min-width: 0;
-	scroll-snap-align: start;
-}
-
-.building__shots :is(img, video) {
-	display: block;
-	grid-area: 1 / 1;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
-	background: #60aaa9;
-	object-fit: contain;
-}
-
-/* The demo's own shape, so it shows whole and the screenshots lose a sliver. */
-.building__mount .building__shots :is(img, video) {
-	aspect-ratio: 1440 / 746;
-	object-fit: cover;
-}
-
-.building__shots img {
-	cursor: grab;
-	user-select: none;
-}
-
-.building__shots.is-dragging {
-	scroll-snap-type: none;
-	user-select: none;
-	cursor: grabbing;
-}
-
-.building__play {
-	/* Safari paints a video over what follows it. */
-	position: relative;
-	grid-area: 1 / 1;
-	place-self: end start;
-	gap: 0.4rem;
-}
-
-.building__play[hidden],
-.building__mount figcaption {
-	display: none;
-}
-
-.building__play i {
-	margin-left: -0.3rem;
-	font-size: 1.6em;
-}
-
-.building__thumbs {
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: minmax(0, 1fr);
-	gap: 0.4rem;
-}
-
-.building__thumbs img {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 1;
-	object-fit: cover;
-}
-
-.building__thumbs button:is(:hover, :focus-visible, [aria-current="true"]) {
-	outline: 3px solid var(--title-color);
-	outline-offset: -3px;
+.building__link:hover,
+.building__link:focus-visible {
+	color: var(--cursor-tag);
 }
 
 .building__viewer {
-	width: min(94vw, 75rem);
+	/* As wide as the picture can be with its words in one window. */
+	width: min(94vw, 75rem, (94dvh - 13rem) * 1440 / 746 + 2rem);
 	max-width: none;
 	max-height: 94dvh;
 	margin: auto;
@@ -4785,165 +4671,279 @@ body:has(#project-drawer.active) {
 	background: white;
 }
 
-.building .building__link {
-	display: inline-flex;
-	align-items: center;
-	min-height: max(44px, 2.75rem);
+.building__gallery {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.9rem 1.5rem;
 }
 
-.building__viewer .building__expand,
-.building__viewer figcaption strong {
-	display: none;
+.building__print {
+	display: contents;
 }
 
-.building__viewer .building__shots :is(img, video) {
-	max-height: 60dvh;
+.building__controls:not([hidden]) {
+	display: flex;
+}
+
+/* The words under the picture already have the name. */
+.building__controls span {
+	position: absolute;
+	clip-path: inset(50%);
+}
+
+.building__viewer button {
+	background: none;
+}
+
+.building__viewer :is(form, .building__controls) button {
+	display: grid;
+	place-items: center;
+	width: max(44px, 2.75rem);
+	height: max(44px, 2.75rem);
+	color: var(--title-color);
+	font-size: 1.6rem;
+}
+
+.building__viewer :is(form, .building__controls) button:is(:hover, :focus-visible) {
 	background: var(--title-color);
+	color: white;
+}
+
+.building__shots {
+	position: relative;
+	display: flex;
+	grid-column: 1 / -1;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.building__shots figure {
+	display: grid;
+	flex: 0 0 100%;
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.building__shots :is(img, video) {
+	display: block;
+	width: 100%;
+	height: auto;
+	/* The demo's own shape, so it shows whole and the screenshots lose a sliver. */
+	aspect-ratio: 1440 / 746;
+	object-fit: cover;
+}
+
+/* The row would cut off an outline around it. */
+.building__shots video {
+	outline-offset: -3px;
+}
+
+.building__shots img {
+	cursor: grab;
+	user-select: none;
+}
+
+.building__shots.is-dragging {
+	scroll-snap-type: none;
+	user-select: none;
+	cursor: grabbing;
 }
 
 .building__viewer figcaption {
 	padding-top: 0.9rem;
 }
 
-.building__viewer .building__thumbs {
-	max-width: 25rem;
-	margin-inline: auto;
+.building__viewer figcaption strong {
+	margin-right: 0.4em;
+	font-weight: var(--font-medium);
+	color: var(--title-color);
 }
 
-.building__link {
-	font-size: 0.9rem;
-	font-weight: 500;
-	color: var(--title-color);
-	text-decoration: underline;
-	text-underline-offset: 4px;
+.building__thumbs {
+	display: grid;
+	grid-area: 2 / 1;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 4.5rem);
+	gap: 0.4rem;
 	align-self: center;
 }
 
-.building__link:hover,
-.building__link:focus-visible {
-	color: var(--cursor-tag);
+.building__thumbs img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.building__thumbs button:is(:hover, :focus-visible, [aria-current="true"]) {
+	outline: 3px solid var(--title-color);
+	outline-offset: -3px;
 }
 
 @media (width >= 768px) {
-	.building__stage > .building__cover {
-		aspect-ratio: 2;
-	}
-
-	.building__mount .building__thumbs img {
+	.building__thumbs img {
 		aspect-ratio: 1440 / 746;
 	}
 }
 
-@media (width >= 992px) {
-	.building__stage {
-		grid-template-columns: var(--edge) 20rem 3rem minmax(0, 1fr) var(--edge);
+@media (width >= 768px) {
+	.building__scene {
+		--u: calc(100vw / 640);
+		aspect-ratio: 1.6;
 	}
 
-	.building__stage > .building__body {
-		grid-column: 2;
-	}
-
-	/* Everything you can press stands on one line under the picture. The name has a fixed width, so the thumbnails stay put when it changes. */
-	@container shots (width >= 35rem) {
-		.building__mount .building__gallery {
-			grid-template-columns: minmax(0, 1fr) 18.5rem;
-		}
-
-		.building__mount .building__shots {
-			grid-column: 1 / -1;
-		}
-
-		.building__mount .building__thumbs {
-			grid-area: 2 / 1;
-			grid-auto-columns: minmax(0, 4.5rem);
-			align-self: center;
-		}
+	.building__name {
+		font-size: calc(74 * var(--u));
 	}
 }
 
-/* With room for it, the section holds still while the scroll draws the picture back. */
+@media (width >= 992px) {
+	.building__scene {
+		aspect-ratio: 2;
+	}
+
+	.building__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto 1fr;
+		column-gap: 4rem;
+	}
+
+	.building__facts {
+		grid-area: 1 / 2 / span 2;
+		margin-top: 0;
+	}
+}
+
+/* With room for it, the section holds still while the scroll lights the fire and travels from land to land. */
 @supports (animation-timeline: view()) {
 	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem) and (orientation: landscape) and (max-aspect-ratio: 27 / 10) {
 		.building.section {
 			view-timeline: --greyfall;
-			height: 300svh;
-			/* The menu lands where everything is in place. */
-			scroll-margin-top: -125svh;
+			height: 370svh;
+			/* The menu lands where the fire burns and the words are in place. */
+			scroll-margin-top: -66svh;
 			animation: stay-white step-end both;
 			animation-timeline: --greyfall;
 			animation-range: cover 0svh cover 95svh;
 		}
 
 		.building__stage {
-			--wide: min(min(82rem, 100vw - 2 * var(--nav-edge)) - 23rem, (100svh - 12rem) * 1440 / 746);
-			--tall: calc(var(--wide) * 746 / 1440);
-			/* A little below the middle, clear of the header. */
-			--top: calc((100svh - var(--tall) - 4rem) / 2 + 1rem);
+			--band: max(11.75rem, 26svh);
 			position: sticky;
 			top: 0;
 			/* Above the projects until the picture stands in their row, then below them. */
 			z-index: clamp(0, -1000 * var(--now), 2);
-			grid-template-columns: var(--edge) minmax(0, 1fr) 3rem var(--wide) var(--edge);
-			align-content: start;
 			height: 100svh;
-			padding-block: var(--top) 0;
+			padding: 0;
 			overflow: clip;
 			animation: leave cubic-bezier(0.6, 0, 0.35, 1) forwards;
 			animation-timeline: --greyfall;
-			animation-range: cover 250svh cover 300svh;
+			animation-range: cover 320svh cover 370svh;
 		}
 
-		.building__stage > .building__cover {
+		/* At the end the whole picture shrinks into its place in the row of projects, cropped to their shape. */
+		.building__scene {
+			--u: max(100vw / 800, 100svh / 500);
+			--gone: calc(1 + var(--now));
+			--small: max(tan(atan2(var(--first), 100vw)), tan(atan2(0.54 * var(--first), 100svh)));
 			position: absolute;
 			inset: 0;
-			z-index: 3;
+			z-index: 1;
 			aspect-ratio: auto;
-			animation: draw-back linear both;
-			animation-timeline: --greyfall;
-			animation-range: cover 0svh cover 215svh;
-		}
-
-		/* The name stands twice in the same place, outlined on the picture and black on the page, so the edge between them turns it. */
-		.building__stage .building__name {
-			position: static;
-			font-size: 3.2vw;
-			clip-path: none;
-			transform-origin: 0 0;
-			animation: settle linear both;
-			animation-timeline: --greyfall;
-			animation-range: cover 0svh cover 215svh;
-		}
-
-		.building__cover .building__name {
-			position: absolute;
-			top: calc(var(--top) + 1.55rem);
-			bottom: auto;
-			left: var(--edge);
-		}
-
-		/* The rest waits until the large letters have left its place. */
-		.building__body > :not(.building__name),
-		.building__controls,
-		.building__thumbs {
-			animation: come-in linear both;
-			animation-timeline: --greyfall;
-			animation-range: cover 148svh cover 162svh;
-		}
-
-		/* The words go first, then the picture shrinks into its place in the row of projects, a little cropped to their shape. */
-		.building__body > *,
-		.building__mount :is(.building__controls, .building__thumbs, .building__play) {
-			opacity: calc(-3 * var(--now) - 2);
-		}
-
-		.building__mount .building__shots {
-			--gone: calc(1 + var(--now));
-			transform-origin: 0 100%;
-			clip-path: inset(0 calc(var(--gone) * 2.03%));
 			translate:
-				calc(var(--gone) * (var(--side) - 0.0212 * var(--first) + max(var(--nav-edge), (100vw - 82rem) / 2) + var(--wide) - 100vw))
-				calc(var(--gone) * (100svh - var(--foot) - var(--top) - var(--tall)));
-			scale: calc(1 - var(--gone) * (1 - tan(atan2(0.54 * var(--first), var(--tall)))));
+				calc(var(--gone) * (var(--side) + var(--first) / 2 - 50%))
+				calc(var(--gone) * (50% - var(--foot) - 0.27 * var(--first)));
+			scale: calc(1 - var(--gone) * (1 - var(--small)));
+			animation: make-room linear both;
+			animation-timeline: --greyfall;
+			animation-range: cover 0svh cover 370svh;
+		}
+
+		/* The land before the fire burns. */
+		.building__scene::before {
+			content: "";
+			background: url("../img/greyfall-lanternport.webp") 0 0 / 100%;
+			filter: grayscale(1) contrast(1.25);
+		}
+
+		.building__land,
+		.building__land + .building__land {
+			display: block;
+			mask: url("../img/greyfall-circle.svg") 54.6% 58% / 150% auto no-repeat;
+			animation: spread cubic-bezier(0.45, 0, 0.6, 1) backwards;
+			animation-timeline: --greyfall;
+			animation-range: cover 111svh cover 140svh;
+		}
+
+		.building__land:nth-of-type(2) {
+			animation-range: cover 184svh cover 212svh;
+		}
+
+		.building__land:nth-of-type(3) {
+			animation-range: cover 226svh cover 254svh;
+		}
+
+		.building__land:nth-of-type(4) {
+			animation-range: cover 268svh cover 296svh;
+		}
+
+		/* Both move only while the page does. */
+		.building__fire {
+			animation: kindle steps(8, jump-none) both, burn steps(7, jump-none) 12 forwards;
+			animation-timeline: --greyfall;
+			animation-range: cover 104svh cover 118svh, cover 118svh cover 370svh;
+		}
+
+		.building__knight {
+			animation: take-colour step-end both, breathe steps(8, jump-none) 15 both;
+			animation-timeline: --greyfall;
+			animation-range: cover 0svh cover 112svh, cover 0svh cover 370svh;
+		}
+
+		.building__name {
+			font-size: calc(92 * var(--u));
+			bottom: calc(100% - var(--y) + 87 * var(--u));
+		}
+
+		.building__body {
+			position: absolute;
+			inset: auto 0 0;
+			grid-template-rows: auto auto;
+			align-content: center;
+			height: var(--band);
+			/* The day's cards stand in the corner at the right. */
+			padding-block: 0;
+			padding-right: calc(var(--edge) + 2rem);
+			opacity: calc(-1000 * var(--now) - 999);
+		}
+
+		.building__pitch {
+			display: grid;
+			overflow: clip;
+			font-size: clamp(2rem, 2.75vw, 3.25rem);
+			line-height: 1.16;
+		}
+
+		.building__pitch span {
+			grid-area: 1 / 1;
+			max-width: 24ch;
+			animation: say backwards, said forwards;
+			animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+			animation-timeline: --greyfall;
+			animation-range: cover 140svh cover 154svh, cover 190svh cover 204svh;
+		}
+
+		.building__pitch span:nth-child(2) {
+			animation-range: cover 190svh cover 204svh, cover 274svh cover 288svh;
+		}
+
+		.building__pitch span:nth-child(3) {
+			animation-name: say;
+			animation-range: cover 274svh cover 288svh;
 		}
 	}
 }
@@ -4952,44 +4952,41 @@ body:has(#project-drawer.active) {
 	from { background-color: var(--body-color); }
 }
 
-@keyframes draw-back {
-	from {
-		clip-path: inset(0 var(--edge));
-		animation-timing-function: ease-out;
-	}
-
-	42%, 51% {
-		clip-path: inset(0);
-		animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-	}
-
-	/* On the demo's place, then up and away from it. */
-	74%, 84% {
-		clip-path: inset(var(--top) var(--edge) calc(100% - var(--top) - var(--tall)) calc(100% - var(--edge) - var(--wide)));
-		animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-	}
-
-	to {
-		clip-path: inset(var(--top) var(--edge) calc(100% - var(--top)) calc(100% - var(--edge) - var(--wide)));
-	}
+@keyframes make-room {
+	from { clip-path: inset(0 var(--edge)); }
+	24%, 36.5% { clip-path: inset(0); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+	41.5%, 83.5% { clip-path: inset(0 0 var(--band)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+	88%, to { clip-path: inset(calc(var(--gone) * max(0px, 50% - 0.27 * var(--first) / var(--small))) calc(var(--gone) * max(0px, 50% - var(--first) / 2 / var(--small)))); }
 }
 
-@keyframes settle {
-	from, 51% {
-		/* A percentage would mean the letters' own width here, so the edge is measured on the window. */
-		transform: translate(calc(4vw - max(var(--nav-edge), (100vw - 82rem) / 2)), calc(100svh - 13.7vw - var(--top) - 1.55rem)) scale(3.4);
-		/* Large letters stand closer. As this one cannot run on the compositor, the text is also drawn fresh at every size. */
-		letter-spacing: 0.05em;
-		animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-	}
-
-	74%, to {
-		transform: none;
-	}
+@keyframes spread {
+	from { mask-size: 0 auto; }
 }
 
-@keyframes come-in {
-	from { opacity: 0; }
+@keyframes kindle {
+	from { background-position-x: 0; }
+	to { background-position-x: 50%; }
+}
+
+@keyframes burn {
+	from { background-position-x: calc(100% * 8 / 14); }
+	to { background-position-x: 100%; }
+}
+
+@keyframes breathe {
+	to { background-position-x: 100%; }
+}
+
+@keyframes take-colour {
+	from { filter: grayscale(1) contrast(1.25); }
+}
+
+@keyframes say {
+	from { translate: 0 110%; }
+}
+
+@keyframes said {
+	to { translate: 0 -110%; }
 }
 
 @keyframes leave {

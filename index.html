@@ -754,81 +754,28 @@
         <!--=============== BUILDING (NOW) ===============-->
         <section class="building section" id="building" data-header-color="#F1EBE2" data-header-accent="#0D9488">
             <div class="building__stage">
-                <div class="building__cover" aria-hidden="true">
-                    <img src="assets/img/greyfall-forest.webp" srcset="assets/img/greyfall-forest.webp 1440w, assets/img/greyfall-forest-2560.webp 2560w" sizes="(max-width: 767px) 225vw, 100vw"
-                        width="2560" height="1421" alt="" loading="lazy">
-                    <p class="building__name">Greyfall</p>
+                <div class="building__scene">
+                    <h2 class="building__name">Greyfall</h2>
+                    <img class="building__land" src="assets/img/greyfall-lanternport.webp" width="800" height="500" alt="A knight by a bonfire on the shore of Lanternport, a harbour town" loading="lazy">
+                    <img class="building__land" src="assets/img/greyfall-emberwood.webp" width="800" height="500" alt="Emberwood, a forest of orange and yellow trees" loading="lazy">
+                    <img class="building__land" src="assets/img/greyfall-sunhold.webp" width="800" height="500" alt="Sunhold, a city with golden towers in the sky" loading="lazy">
+                    <img class="building__land" src="assets/img/greyfall-citadel.webp" width="800" height="500" alt="A black tower and dead trees on the way to the Warlord" loading="lazy">
+                    <span class="building__fire"></span>
+                    <span class="building__knight"></span>
                 </div>
                 <div class="building__body">
                     <p class="building__now">Currently building</p>
-                    <h2 class="building__name">Greyfall</h2>
-                    <p class="building__genre">A souls-like action RPG</p>
-                    <p class="building__pitch">You wash ashore in Lanternport with no name.
-                        Follow the bonfires across the dying land of Aurum to uncover
-                        what happened to the Grey Warlord’s crown.</p>
-                    <dl class="building__tech"><dt>Built with</dt> <dd><span>Phaser</span>, <span>TypeScript</span>, <span>tRPC</span>, <span>Tiny Swords</span></dd></dl>
-                    <div class="building__actions">
-                        <a href="https://www.greyfall.online/" target="_blank" rel="noopener" class="building__go">Play Greyfall</a>
-                        <a href="https://github.com/nauqh/greyfall" target="_blank" rel="noopener"
-                            class="building__link">view source</a>
-                    </div>
-                </div>
-                <div class="building__mount">
-                    <div class="building__gallery" role="region" aria-roledescription="carousel" aria-label="Greyfall demo and screenshots">
-                        <div class="building__print">
-                            <div class="building__shots" id="greyfall-shots" tabindex="0" aria-label="Game demo and screenshots" role="group">
-                                <figure role="group" aria-roledescription="slide" aria-label="1 of 8">
-                                    <video src="assets/img/greyfall-gameplay.mp4" data-full="assets/img/greyfall-gameplay.mp4" poster="assets/img/greyfall-demo.webp"
-                                        width="1440" height="746" aria-label="Greyfall gameplay: the Warrior uses fire and sword skills beside a bonfire" controls playsinline preload="none"></video>
-                                    <button type="button" class="building__play" hidden><i class="bx bx-play" aria-hidden="true"></i> watch the demo</button>
-                                    <figcaption><strong>Gameplay demo</strong> The Warrior tries out sword and ember skills beside a bonfire.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="2 of 8">
-                                    <img src="assets/img/greyfall-title.webp" data-full="assets/img/greyfall-title.png"
-                                        width="1440" height="802" alt="Greyfall title screen with the Journey, War and Versus menu beside an island" loading="lazy" draggable="false">
-                                    <figcaption><strong>Journey begins</strong> A boat waits on the southern shore. Just above it, a bonfire lights the way up to the cottages.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="3 of 8">
-                                    <img src="assets/img/greyfall-classes.webp" data-full="assets/img/greyfall-classes.png"
-                                        width="1440" height="802" alt="Warrior selected beside the Archer, Lancer and Monk options" loading="lazy" draggable="false">
-                                    <figcaption><strong>Choose a class</strong> The Warrior carries a sword and shield. The class book pairs a character preview with seven attributes.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="4 of 8">
-                                    <img src="assets/img/greyfall-harbor.webp" data-full="assets/img/greyfall-harbor.png"
-                                        width="1440" height="802" alt="A coastal town of stone terraces, docks and wooden bridges" loading="lazy" draggable="false">
-                                    <figcaption><strong>Harbor town</strong> Follow the stairs down through the town. The stone terraces give way to wooden docks at the water’s edge.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="5 of 8">
-                                    <img src="assets/img/greyfall-forest.webp" data-full="assets/img/greyfall-forest.png"
-                                        width="1440" height="800" alt="A trail through yellow pines and patches of charred forest" loading="lazy" draggable="false">
-                                    <figcaption><strong>The burned woods</strong> Look for the blackened trees. They cut a path through the bright pines toward the eastern clearing.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="6 of 8">
-                                    <img src="assets/img/greyfall-crossings.webp" data-full="assets/img/greyfall-crossings.png"
-                                        width="1440" height="800" alt="Woodland settlements connected by bridges across a narrow channel" loading="lazy" draggable="false">
-                                    <figcaption><strong>The crossings</strong> Two bridges cross the same stretch of water. The paths meet again along the southern tree line.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="7 of 8">
-                                    <img src="assets/img/greyfall-caverns.webp" data-full="assets/img/greyfall-caverns.png"
-                                        width="1440" height="800" alt="Dark caverns with blue chambers and green pools of light" loading="lazy" draggable="false">
-                                    <figcaption><strong>Below ground</strong> The tunnels disappear into darkness between the blue chambers. Look to the east for the first green glow.</figcaption>
-                                </figure>
-                                <figure role="group" aria-roledescription="slide" aria-label="8 of 8">
-                                    <img src="assets/img/greyfall-equipment.webp" data-full="assets/img/greyfall-equipment.png"
-                                        width="1440" height="802" alt="Warrior equipment screen with the Drowned Locket equipped" loading="lazy" draggable="false">
-                                    <figcaption><strong>The Drowned Locket</strong> The Drowned Locket adds 20 to max health. It sits in the first charm slot beside the Warrior.</figcaption>
-                                </figure>
-                            </div>
-                            <div class="building__controls" hidden>
-                                <button type="button" aria-label="Previous screenshot"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
-                                <span role="status"></span>
-                                <button type="button" aria-label="Next screenshot"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
-                                <button type="button" class="building__expand" aria-label="Enlarge screenshot and read field notes" aria-haspopup="dialog">
-                                    <i class="bx bx-expand" aria-hidden="true"></i>
-                                </button>
-                            </div>
+                    <p class="building__pitch"><span>You wash ashore in Lanternport with no name.</span>
+                        <span>Follow the bonfires across the dying land of Aurum</span>
+                        <span>to uncover what happened to the Grey Warlord’s crown.</span></p>
+                    <div class="building__facts">
+                        <p class="building__genre">A souls-like action RPG</p>
+                        <dl class="building__tech"><dt>Built with</dt> <dd><span>Phaser</span>, <span>TypeScript</span>, <span>tRPC</span>, <span>Tiny Swords</span></dd></dl>
+                        <div class="building__actions">
+                            <a href="https://www.greyfall.online/" target="_blank" rel="noopener" class="building__go">Play Greyfall</a>
+                            <a href="assets/img/greyfall-gameplay.mp4" class="building__link" id="greyfall-demo" aria-haspopup="dialog">watch the demo</a>
+                            <a href="https://github.com/nauqh/greyfall" target="_blank" rel="noopener" class="building__link">view source</a>
                         </div>
-                        <div class="building__thumbs" aria-label="Choose a screenshot" role="group"></div>
                     </div>
                 </div>
             </div>
@@ -837,6 +784,58 @@
                     <a class="building__link" target="_blank" rel="noopener">open full size</a>
                     <button autofocus aria-label="Close Greyfall viewer"><span aria-hidden="true">×</span></button>
                 </form>
+                <div class="building__gallery" role="region" aria-roledescription="carousel" aria-label="Greyfall demo and screenshots">
+                    <div class="building__print">
+                        <div class="building__shots" id="greyfall-shots" tabindex="0" aria-label="Game demo and screenshots" role="group">
+                            <figure role="group" aria-roledescription="slide" aria-label="1 of 8">
+                                <video src="assets/img/greyfall-gameplay.mp4" data-full="assets/img/greyfall-gameplay.mp4" poster="assets/img/greyfall-demo.webp"
+                                    width="1440" height="746" aria-label="Greyfall gameplay: the Warrior uses fire and sword skills beside a bonfire" controls playsinline preload="none"></video>
+                                <figcaption><strong>Gameplay demo</strong> The Warrior tries out sword and ember skills beside a bonfire.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="2 of 8">
+                                <img src="assets/img/greyfall-title.webp" data-full="assets/img/greyfall-title.png"
+                                    width="1440" height="802" alt="Greyfall title screen with the Journey, War and Versus menu beside an island" loading="lazy" draggable="false">
+                                <figcaption><strong>Journey begins</strong> A boat waits on the southern shore. Just above it, a bonfire lights the way up to the cottages.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="3 of 8">
+                                <img src="assets/img/greyfall-classes.webp" data-full="assets/img/greyfall-classes.png"
+                                    width="1440" height="802" alt="Warrior selected beside the Archer, Lancer and Monk options" loading="lazy" draggable="false">
+                                <figcaption><strong>Choose a class</strong> The Warrior carries a sword and shield. The class book pairs a character preview with seven attributes.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="4 of 8">
+                                <img src="assets/img/greyfall-harbor.webp" data-full="assets/img/greyfall-harbor.png"
+                                    width="1440" height="802" alt="A coastal town of stone terraces, docks and wooden bridges" loading="lazy" draggable="false">
+                                <figcaption><strong>Harbor town</strong> Follow the stairs down through the town. The stone terraces give way to wooden docks at the water’s edge.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="5 of 8">
+                                <img src="assets/img/greyfall-forest.webp" data-full="assets/img/greyfall-forest.png"
+                                    width="1440" height="800" alt="A trail through yellow pines and patches of charred forest" loading="lazy" draggable="false">
+                                <figcaption><strong>The burned woods</strong> Look for the blackened trees. They cut a path through the bright pines toward the eastern clearing.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="6 of 8">
+                                <img src="assets/img/greyfall-crossings.webp" data-full="assets/img/greyfall-crossings.png"
+                                    width="1440" height="800" alt="Woodland settlements connected by bridges across a narrow channel" loading="lazy" draggable="false">
+                                <figcaption><strong>The crossings</strong> Two bridges cross the same stretch of water. The paths meet again along the southern tree line.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="7 of 8">
+                                <img src="assets/img/greyfall-caverns.webp" data-full="assets/img/greyfall-caverns.png"
+                                    width="1440" height="800" alt="Dark caverns with blue chambers and green pools of light" loading="lazy" draggable="false">
+                                <figcaption><strong>Below ground</strong> The tunnels disappear into darkness between the blue chambers. Look to the east for the first green glow.</figcaption>
+                            </figure>
+                            <figure role="group" aria-roledescription="slide" aria-label="8 of 8">
+                                <img src="assets/img/greyfall-equipment.webp" data-full="assets/img/greyfall-equipment.png"
+                                    width="1440" height="802" alt="Warrior equipment screen with the Drowned Locket equipped" loading="lazy" draggable="false">
+                                <figcaption><strong>The Drowned Locket</strong> The Drowned Locket adds 20 to max health. It sits in the first charm slot beside the Warrior.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="building__controls" hidden>
+                            <button type="button" aria-label="Previous screenshot"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
+                            <span role="status"></span>
+                            <button type="button" aria-label="Next screenshot"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="building__thumbs" aria-label="Choose a screenshot" role="group"></div>
+                </div>
             </dialog>
         </section>
 
@@ -845,7 +844,7 @@
             <div class="work__track">
             <div class="projects-grid">
                 <h2 class="section__title">things I've <em>built</em></h2>
-                <img class="work__greyfall" src="assets/img/greyfall-demo.webp" width="1440" height="746" alt="" loading="lazy">
+                <img class="work__greyfall" src="assets/img/greyfall-row.webp" width="1000" height="540" alt="" loading="lazy">
 
                 <a class="project-card" style="--i: 1; --tone: #67463a; --ink: white" id="tierra" href="https://tierra-agent.vercel.app" target="_blank" aria-label="Tierra Chatbot: AI shopping assistant, view project"
                     data-for="Tierra, a jewellery brand"

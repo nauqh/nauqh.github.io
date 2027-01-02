@@ -418,7 +418,6 @@ if (track) {
 	const work = track.closest("section");
 	const cards = [...track.querySelectorAll(".project-card")];
 	const paper = work.dataset.headerColor;
-	const demo = document.querySelector(".building__shots video");
 	const row = track.firstElementChild;
 	const step = () => (track.offsetHeight - row.offsetHeight) / (cards.length + 1);
 	const position = () => -track.getBoundingClientRect().top / step();
@@ -428,7 +427,6 @@ if (track) {
 
 	const selectProject = () => {
 		const at = staged() ? position() : -1;
-		if (at >= 2 / 3 && !demo.paused) demo.pause();
 		const next = Math.max(0, Math.min(cards.length, Math.floor(at - 1 / 3)));
 		if (next === selected) return;
 		selected = next;
@@ -1125,36 +1123,34 @@ if (team) {
 	}
 }
 
-/*=============== GREYFALL SCREENSHOTS ===============*/
+/*=============== GREYFALL DEMO AND SCREENSHOTS ===============*/
 const shots = document.getElementById("greyfall-shots");
 if (shots) {
-	// The keyboard finds the words and the gallery while the opening picture still covers them, or after the projects have covered them, so the page goes to where they are open.
-	// Only for visible focus: a clicked arrow gets its focus back with the browser tab, and that must not move the page.
+	// The keyboard finds the links while the picture still covers them, or after the projects have covered them, so the page goes to where they are open.
+	// Only for visible focus: a clicked link gets its focus back with the browser tab, and that must not move the page.
 	const section = shots.closest("section");
 	section.addEventListener("focusin", ({ target }) => {
 		const passed = -section.getBoundingClientRect().top / innerHeight;
-		if (staged() && target.matches(":focus-visible") && (passed < 1.15 || passed > 1.5)) lenis.scrollTo(scrollY + (1.25 - passed) * innerHeight);
+		if (!staged() || !target.matches(".building__actions :focus-visible") || (passed > 0.55 && passed < 2.1)) return;
+		// The browser may have moved the page for the focus already, and Lenis would measure from the old place.
+		lenis.reset();
+		lenis.scrollTo(scrollY + (0.66 - passed) * innerHeight);
 	});
 
-	const gallery = shots.closest(".building__gallery");
-	const mount = gallery.parentElement;
-	const viewer = document.querySelector(".building__viewer");
-	const controls = gallery.querySelector(".building__controls");
-	const [previous, next, expand] = controls.querySelectorAll("button");
+	const viewer = section.querySelector(".building__viewer");
+	const controls = viewer.querySelector(".building__controls");
+	const [previous, next] = controls.querySelectorAll("button");
 	const caption = controls.querySelector('[role="status"]');
-	const strip = gallery.querySelector(".building__thumbs");
+	const strip = viewer.querySelector(".building__thumbs");
+	const demo = shots.querySelector("video");
 	const slides = [...shots.children];
-	const greyfallCopy = document.querySelector(".work__greyfall");
 	let active = 0;
 
 	const select = (index) => {
-		if (index !== active) slides[active].querySelector("video")?.pause();
+		if (index !== active) demo.pause();
 		active = index;
 		caption.textContent = slides[index].querySelector("strong").textContent;
-		const media = slides[index].querySelector("[data-full]");
-		viewer.querySelector("a").href = media.dataset.full;
-		// The row of projects begins with the same picture.
-		greyfallCopy.src = media.poster || media.src;
+		viewer.querySelector("a").href = slides[index].querySelector("[data-full]").dataset.full;
 		for (const thumb of strip.children) {
 			thumb.setAttribute("aria-current", String(thumb === strip.children[index]));
 		}
@@ -1188,47 +1184,31 @@ if (shots) {
 	controls.hidden = false;
 	select(0);
 
-	// The browser's player bar darkens the poster, so it waits for the first play or keyboard focus.
-	const demo = shots.querySelector("video");
-	const watch = shots.querySelector(".building__play");
-	const showBar = (on) => {
-		demo.controls = on;
-		watch.hidden = on;
-	};
-	const start = () => {
-		if (demo.controls) return;
+	// Without this script the link opens the film itself.
+	document.getElementById("greyfall-demo").onclick = (event) => {
+		event.preventDefault();
+		viewer.showModal();
+		lenis.stop();
+		show(0, false);
 		// Changing the slide before it loads rejects the play.
 		demo.play().catch(() => {});
 		demo.focus();
 	};
-	showBar(false);
-	demo.tabIndex = 0;
-	demo.onplay = () => showBar(true);
-	demo.onfocus = () => demo.matches(":focus-visible") && showBar(true);
-	demo.onclick = watch.onclick = start;
 
 	previous.onclick = () => show(active - 1);
 	next.onclick = () => show(active + 1);
-	const navigate = (event) => {
+	viewer.onkeydown = (event) => {
 		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 		event.preventDefault();
 		show(active + (event.key === "ArrowLeft" ? -1 : 1));
 	};
-	mount.onkeydown = viewer.onkeydown = navigate;
 
-	// Keep the same swipe track and reserve its place while enlarged.
-	expand.onclick = () => {
-		mount.style.height = `${mount.offsetHeight}px`;
-		viewer.append(gallery);
-		viewer.showModal();
-		lenis.stop();
-		show(active, false);
-	};
-	// Let the gallery fade out before moving it back into the page.
+	// Let the viewer fade out before it closes.
 	const closeViewer = async (event) => {
 		event.preventDefault();
 		if (viewer.classList.contains("is-closing")) return;
 		viewer.classList.add("is-closing");
+		demo.pause();
 		await Promise.allSettled(viewer.getAnimations().map((animation) => animation.finished));
 		viewer.close();
 	};
@@ -1236,11 +1216,7 @@ if (shots) {
 	viewer.onsubmit = closeViewer;
 	viewer.onclose = () => {
 		viewer.classList.remove("is-closing");
-		mount.append(gallery);
-		mount.style.height = "";
-		show(active, false);
 		lenis.start();
-		expand.focus({ preventScroll: true });
 	};
 
 	let settled;

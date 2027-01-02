@@ -39,3 +39,20 @@ test("the menu and the keyboard land on the open jobs card", async ({ page }) =>
 	await jobs.getByRole("radio").first().focus();
 	await isOpen();
 });
+
+test("the keyboard finds the Greyfall links on top, not behind the picture", async ({ page }) => {
+	const link = page.locator("#greyfall-demo");
+	const onTop = () => link.evaluate((element) => {
+		const { x, y, width, height } = element.getBoundingClientRect();
+		return document.elementFromPoint(x + width / 2, y + height / 2) === element;
+	});
+	for (const from of ["#experience", "#work"]) {
+		await page.evaluate((id) => {
+			document.activeElement.blur();
+			lenis.scrollTo(id, { immediate: true });
+		}, from);
+		await expect.poll(onTop).toBe(false);
+		await link.focus();
+		await expect.poll(onTop).toBe(true);
+	}
+});
