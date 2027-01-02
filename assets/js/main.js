@@ -599,11 +599,11 @@ document.addEventListener("DOMContentLoaded", function () {
 	/*=============== STUDY NOTES ===============*/
 	// A project is stuck on while you scroll down, and comes off again on the way back up.
 	const studied = document.querySelector(".studied");
+	// The same line is in styles.css.
+	const scene = matchMedia("(prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem)");
 	if (studied && !calm && CSS.supports("animation-timeline: view()")) {
 		const degrees = studied.querySelector(".degrees");
 		const notes = studied.querySelectorAll(".note");
-		// The same line is in styles.css.
-		const scene = matchMedia("(prefers-reduced-motion: no-preference) and (width >= 992px) and (height >= 36rem)");
 		const number = (el, name) => Number(getComputedStyle(el).getPropertyValue(name));
 		let room = 0;
 		const stick = () => {
@@ -630,6 +630,73 @@ document.addEventListener("DOMContentLoaded", function () {
 			stick();
 		}).observe(degrees);
 		lenis.on("scroll", stick);
+	}
+
+	/*=============== JOB STRIPS ===============*/
+	// The ruler's strips for work come off it and stack up as the list of the jobs card. Scrolling back returns them.
+	const jobs = document.querySelector(".experience");
+	if (jobs && !calm) {
+		const stage = jobs.firstElementChild;
+		const [title, card] = stage.children;
+		const strips = [...document.querySelectorAll(".ruler__strips span:not(.ruler__study)")];
+		const box = (el) => el.getBoundingClientRect();
+		const mix = (from, to, t) => from + (to - from) * t;
+		const clamp = (t) => Math.min(1, Math.max(0, t));
+		const ease = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+		const moves = [...card.querySelectorAll("label")].map((row, i) => {
+			const [, employer, { textContent: role }, years] = row.children;
+			const strip = strips.find((el) => el.textContent.startsWith(role));
+			const copy = document.createElement("div");
+			copy.className = "strip";
+			copy.hidden = true;
+			copy.ariaHidden = "true";
+			copy.innerHTML = `${employer.outerHTML}<span>${role}<i>${strip.textContent.slice(role.length)}</i></span>${years.outerHTML}`;
+			stage.append(copy);
+			// Laid from the bottom up, so the present job lands last.
+			return { row, strip, copy, leaves: [0.27, 0.235, 0.08, 0.04][i] };
+		});
+
+		const draw = () => {
+			// Only where the card fits the window with its title.
+			const fits = scene.matches && box(card).bottom - box(title).top < innerHeight * 1.06;
+			if (!fits && !jobs.dataset.step) return;
+			// In window heights, from where the card comes to hold still.
+			const at = fits ? -box(jobs).top / innerHeight : -1;
+			if (fits) jobs.dataset.step = at < 0.42 ? 0 : at < 0.61 ? 1 : 2;
+			else delete jobs.dataset.step;
+			const base = box(stage);
+			// Every place is read before anything moves.
+			const places = moves.map(({ strip, row }) => [box(strip), box(row)]);
+			moves.forEach(({ strip, copy, leaves }, i) => {
+				const [from, to] = places[i];
+				const p = clamp((at - leaves) / 0.32);
+				const x = ease(p / 0.7);
+				const y = ease((p - 0.22) / 0.78);
+				// The card's outline is one pixel outside the row.
+				const row = to.top - 1;
+				// A strip that began below its row stops there while the ruler moves on.
+				const caught = at > 0 && from.top + at * innerHeight > row;
+				const top = caught ? Math.max(from.top, row) : mix(from.top, row, y);
+				const away = p > 0 || top > from.top;
+				strip.classList.toggle("is-away", away);
+				copy.hidden = !away;
+				copy.style.cssText = `--p: ${p}; left: ${mix(from.left, to.left - 1, x) - base.left}px; top: ${top - base.top}px; width: ${mix(from.width, to.width + 1, x)}px; height: ${mix(from.height, to.height + 2, y)}px`;
+			});
+		};
+		draw();
+		lenis.on("scroll", draw);
+		new ResizeObserver(() => {
+			for (const { strip, copy } of moves) {
+				const words = document.createRange();
+				words.selectNodeContents(strip);
+				copy.children[1].style.setProperty("--x", `${box(words).left - box(strip).left}px`);
+			}
+			draw();
+		}).observe(document.querySelector(".main"));
+		// The keyboard can reach the card before it is open.
+		card.addEventListener("focusin", () => {
+			if (jobs.dataset.step < 2) lenis.scrollTo(jobs);
+		});
 	}
 
 	/*=============== SCROLL PROGRESS BAR ===============*/

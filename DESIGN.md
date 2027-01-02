@@ -16,8 +16,8 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   because as two animations the string could hang there without its plane.
   Without motion only the part from postcard to tools is drawn, so the hero
   stays clean. The agent scene's colour opens out of its own sun and closes back
-  into it. The last stroke of the ruler becomes the top edge of the jobs
-  card, which comes down from it. Greyfall opens as one picture that widens to
+  into it. The ruler's four strips for work come off it and stack up as the
+  list of the jobs card. Greyfall opens as one picture that widens to
   the whole window and then draws back into its layout. Then the demo
   picture itself shrinks and becomes the first picture in the row of projects,
   while the title slides in beside it. The first project's page used to wait
@@ -230,6 +230,13 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   it needs no script. The card stands at least 70% of the window high, because
   lower it looked short. At 1280 by 680 it still fits one window with its title.
   On phones the list lies on top and each page has its own height.
+  The strips on the ruler are the same four jobs, so they become the list. Each
+  one shortens and goes to its row, the lowest first, and keeps the job's name
+  readable on the way. The present job lands last and turns black, then its
+  page opens to the right. This takes 0.6 window heights and makes the page no
+  longer. One merged section was left out: it would hold the page through four
+  long texts. Where the card does not fit the window with its title, and on
+  phones, it comes down from its own top edge instead.
 - **Giant type is the one big thing.** The agent steps, Greyfall and the project
   names use it. It never shares a window with a second giant.
 - **Projects are one row on strong colours.** Greyfall leads the row. As on

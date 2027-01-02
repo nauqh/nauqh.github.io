@@ -4089,7 +4089,8 @@ body:has(#project-drawer.active) .deck {
 	outline-offset: -6px;
 }
 
-.roles b {
+.roles b,
+.strip b {
 	font-size: 1.35rem;
 	font-weight: var(--font-medium);
 	letter-spacing: -0.045em;
@@ -4100,7 +4101,8 @@ body:has(#project-drawer.active) .deck {
 	font-size: 0.95rem;
 }
 
-.roles small {
+.roles small,
+.strip small {
 	margin-top: 0.35rem;
 	font-size: 0.85rem;
 	opacity: 0.7;
@@ -4342,6 +4344,127 @@ body:has(#project-drawer.active) .deck {
 	.roles dl > div {
 		padding-block: 0.9rem;
 	}
+}
+
+/* With room for it, the ruler's yellow strips come off it and stack up as this list, then the page opens.
+   main.js moves copies of them and sets the step: 0 as they leave, 1 once the title has room, 2 when all have landed. */
+.experience[data-step] {
+	/* The card holds still from the moment the ruler is a quarter down the window. 20rem is the ruler with its margin. */
+	margin-top: calc(-27svh - 20rem);
+	padding-block: 0 4rem;
+	/* The menu lands on the open card. */
+	scroll-margin-top: -68svh;
+	pointer-events: none;
+}
+
+/* The way the card can hold still. */
+.experience[data-step]::after {
+	content: "";
+	display: block;
+	height: 84svh;
+}
+
+.experience[data-step] .experience__stage {
+	position: sticky;
+	top: 0;
+	align-content: center;
+	min-height: 100svh;
+}
+
+.experience[data-step="2"] .experience__stage {
+	pointer-events: auto;
+}
+
+.experience[data-step="0"] .word > span {
+	translate: 0 120%;
+}
+
+.experience[data-step="0"] .section__title em {
+	color: inherit;
+}
+
+.experience[data-step] .roles {
+	clip-path: inset(0 100% 0 0);
+	animation: none;
+	transition: clip-path 0.35s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.experience[data-step="2"] .roles {
+	clip-path: inset(0 -7px -7px 0);
+	transition-duration: 0.9s;
+}
+
+/* The words wait for the page to open. */
+.experience:is([data-step="0"], [data-step="1"]) .roles :is(hgroup, .job-at, .job-lead, dt, dd) {
+	animation: none;
+}
+
+.strip {
+	position: absolute;
+	display: grid;
+	align-content: center;
+	gap: 0.15rem;
+	padding-left: calc(1.7rem + 1px);
+	contain: strict;
+	clip-path: inset(0);
+	outline: 2px solid;
+	outline-offset: -2px;
+	background: #fff1b8;
+	color: var(--title-color);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.strip[hidden] {
+	display: none;
+}
+
+.strip:first-of-type {
+	border-top-left-radius: calc(0.5rem * var(--p));
+}
+
+.strip:last-of-type {
+	border-bottom-left-radius: calc(0.5rem * var(--p));
+	/* As tight as on its short strip. */
+	letter-spacing: calc(-0.03em * (1 - var(--p)));
+}
+
+/* The job's name stays readable all the way, from its place on the strip to its place in the row. */
+.strip span {
+	margin-left: calc((var(--x) - 1.7rem - 1px) * (1 - var(--p)));
+	font-size: calc(0.875rem + 0.075rem * var(--p));
+	font-weight: calc(500 - 100 * round(var(--p)));
+}
+
+.strip i {
+	font-style: normal;
+	opacity: calc(1 - 3 * var(--p));
+}
+
+.strip b {
+	opacity: calc(4 * var(--p) - 2.8);
+}
+
+.strip small {
+	opacity: min(0.7, 4 * var(--p) - 2.8);
+}
+
+/* They are wiped off the list they have become, so the chosen job turns black from the left, like a month on the ruler. */
+.experience[data-step="2"] .strip {
+	clip-path: inset(0 0 0 100%);
+	transition: clip-path 0.55s 0.15s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.ruler .is-away {
+	visibility: hidden;
+}
+
+.ruler em {
+	transition: opacity 0.3s;
+}
+
+.ruler:has(.is-away) em {
+	opacity: 0;
 }
 
 /*=============== BUILDING (NOW) ===============*/
