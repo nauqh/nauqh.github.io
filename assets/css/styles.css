@@ -5082,6 +5082,12 @@ body:has(#project-drawer.active) {
 	opacity: 0;
 }
 
+/* These stand inside their rings. */
+.agents__art .agents__brief b {
+	font-size: calc(var(--ring) * 0.3);
+	translate: calc(var(--x) - 50%) calc(var(--y) - 50%);
+}
+
 /* The thread below is the underline, and the link can be hit in 44px. */
 .agents__art a {
 	--spare: calc((2.75rem - 1em) / 2);

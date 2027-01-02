@@ -183,26 +183,29 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
   poster stays clean.
 - **Agent scene.** Three threads draw all four steps with one pen, and each step
   is something a hand does with a line: a tangle, a ball wound for each worker,
-  three lines of writing for the brief, then one sun that all three circle. The
-  balls and the circle are the tangle's own scribble, smaller or wound tight, so
+  a ring round each part of the brief, then one ball wound from all three. They
+  all are the tangle's own scribble, with less slack where a word needs room, so
   every step is as bold as the first. Single loops looked too simple next to the
   tangle, woven knots and large words were too much, and thin round circles and
-  waves looked careless and made by a machine. So nothing repeats: no two balls
-  are alike, and no two loops of the writing have the same height. The loops
-  turn the way handwriting turns, or the thread runs into them with a kink, and
-  the small ones are nearly as wide as the tall ones, or they close up.
-  Flat suns lie behind the ink: one for the tangle, one for each worker, and one
-  again from the brief on. The last one is smaller than its ring, so the ring
-  can be seen. Terminal windows with cards and taped briefs stood here before
-  and were too much, so no boxes, no outlines and no second ink. The section
-  holds still while its steps go by in giant type. It states the process and
-  tells no story.
+  waves looked careless and made by a machine. Three rows of handwriting loops
+  and a wide ring round a sun came next, and only the tangle and the balls were
+  good. So nothing repeats, and no two balls or rings are alike. The numbers
+  behind the rings were searched for: no line may cross the word or have a kink.
+  In the last step one thread runs in over the ball, one under it, and the
+  middle one goes straight in and comes out again alone. That one has no name,
+  and least of all "main", because I decide when the work is committed.
+  Flat suns lie behind the ink: one for the tangle, then one for each worker.
+  Those stay where they are for the brief and slide into one for the merge.
+  Terminal windows with cards and taped briefs stood here before and were too
+  much, so no boxes, no outlines and no second ink. The section holds still while
+  its steps go by in giant type. It states the process and tells no story.
   Text sits on a thread: the sentence on the loose ends of the tangle, each
-  branch name on its worker's own thread, goal, files and tests where their
-  lines begin, and at the end the two links, with the thread as their underline.
+  branch name on its worker's own thread, and at the end the two links, with the
+  thread as their underline. Only goal, files and tests stand inside their rings.
   Phones have no room for that last one, so the links keep a line of their own,
   and the tangle sits at the right with its threads turning back under it. Where
   there is no room for a name between two balls, they stand one below the other.
+  The rings do so too, and then no thread joins them.
   The line is a pen stroke, heavy on the way down and light on the way up, and a
   loose end runs out to a point. It is a canvas because SVG paths took half as
   long again per frame. The old threads slip away along their own path while the

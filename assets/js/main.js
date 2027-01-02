@@ -902,7 +902,7 @@ const heldStep = (section, count) => {
 };
 
 /*=============== AGENT SCENE ===============*/
-// Three threads draw every step: a tangle, a ball for each worker, three lines of writing, then one sun they all circle.
+// Three threads draw every step: a tangle, a ball for each worker, a ring round each part of the brief, then one ball wound from all three.
 // The scroll only picks the step. The change then plays to its end, so the scene never rests halfway.
 const team = document.getElementById("agents");
 if (team) {
@@ -930,6 +930,7 @@ if (team) {
 	const flow = (stops, x) => stops.slice(1).reduce((y, [to, next], i) => mix(y, next, ramp(stops[i][0], to, x)), stops[0][1]);
 	// A line from one x to the next, as high as y says.
 	const along = (from, to, y) => trace(Math.ceil((to - from) / 4), (t) => [mix(from, to, t), y(mix(from, to, t)), 1]);
+	const put = (line, [x, y]) => line.map(([dx, dy, weight]) => [x + dx, y + dy, weight]);
 	// Where the pen is in a scribbled ball, seen from its middle. At loose 0 it would be a plain circle.
 	// The odd numbers keep it from looking planned.
 	const scribble = (R, a, u, k, loose = 1) => {
@@ -984,52 +985,42 @@ if (team) {
 		const worker = (s) => {
 			const [x, y] = spots[s];
 			const end = narrow || s === 2 ? W : spots[s + 1][0] - r * 1.4;
-			return [...wind(r, 6.25, [3.98, 5.36, 6.84][s], 1).map(([dx, dy, weight]) => [x + dx, y + dy, weight]), ...along(x, end, () => y + r)];
+			return [...put(wind(r, 6.25, [3.98, 5.36, 6.84][s], 1), spots[s]), ...along(x, end, () => y + r)];
 		};
 
-		// Goal, files and tests are written out. Each number is a loop that high, and 0 is the gap after a word.
-		const write = (s) => {
-			const size = H * (tall ? 0.02 : 0.044);
-			const step = size * 3.1;
-			const [from, y] = [say * 4.2, lane(s) + H * 0.07];
-			const loops = ["364340463633404636", "664340346364034", "43630363443064"][s].slice(0, (W * 0.94 - from) / step);
-			const row = trace(loops.length * 50, (t) => {
-				const at = Math.min(t * loops.length, loops.length - 0.001);
-				const i = Math.floor(at);
-				// No hand makes the same loop twice.
-				const high = +loops[i] && size * (+loops[i] + 0.45 * Math.sin(i * 2.3 + s * 1.7));
-				const wide = high && size * 0.8 + high * 0.15;
-				const turn = TURN * (at % 1);
-				const up = (1 - Math.cos(turn)) / 2;
-				return [from + step * at + wide * Math.sin(turn) + high * up * 0.42, y - high * up, 1 + (high && up * 0.35)];
-			});
-			return [...along(0, from, () => y), ...row, ...along(from + step * loops.length, W, () => y)];
+		// The same balls with less slack, so each leaves room for its word. One thread runs through all three.
+		const brief = (s) => {
+			const [x, y] = spots[s];
+			const [x1, y1] = (!narrow && spots[s + 1]) || [W, y];
+			const ground = (at) => mix(y, y1, ramp(x + r / 2, x1 - r / 2, at)) + r;
+			return [...put(wind(r, 6.25, [0.38, 10.81, 2.45][s], 0.78), spots[s]), ...along(x, x1, ground)];
 		};
 
-		// The threads come down in turn, as branches do, and circle one sun: the same ball, wound tight and run backwards.
+		// All three are wound into one ball. One runs in over it, one under it, and the middle one goes straight in and comes out again.
 		const big = tall ? Math.min(H * 0.24, W * 0.28) : Math.min(H * 0.41, W * 0.155);
-		const last = [W - big * 1.1, tall ? H * 0.37 : H * 0.93 - big];
+		const last = tall ? [W * 0.56, H * 0.34] : [W * 0.7, H / 2];
 		const merged = (s) => {
-			const near = last[0] - big;
-			const own = tall ? last[1] + big * (0.25 + s * 0.25) : lane(s);
-			const from = [0.48, 0.27, 0.1][s] * near;
-			const way = [[0, own], [tall ? from : Math.max(from, links[s] + say || 0), own], [[1.1, 0.8, 0.5][s] * near, last[1] + big]];
-			return [...along(0, last[0], (x) => flow(way, x)), ...wind(big, 2.25, [1.44, 2.23, 3.03][s], 0.22).reverse().map(([x, y, weight]) => [last[0] - x, last[1] + y, weight])];
+			const wound = wind(big, 5.25, [7.37, 4.9, 5][s], 0.9);
+			// The middle thread joins where the winding runs level, so it does not bend there.
+			const line = put(s === 1 ? wound.slice(125) : wound.reverse().map(([x, y, weight]) => [-x, y * (s - 1), weight]), last);
+			const own = tall ? last[1] + (s - 1) * big * 0.7 : lane(s);
+			const from = (last[0] - big) * 0.6;
+			const way = [[tall ? from : Math.max(from, links[s] + say || 0), own], line[0]];
+			return [...along(0, line[0][0], (x) => flow(way, x)), ...line, ...(s === 1 ? along(last[0], W, () => last[1] + big) : [])];
 		};
 
 		return {
 			nib,
-			lines: [[], ...[tangle, worker, write, merged].map(each)],
+			lines: [[], ...[tangle, worker, brief, merged].map(each)],
 			suns: [
 				...[0, 1].map(() => each(() => [...ball, halo])),
-				spots.map(([x, y]) => [x, y, r * 1.2]),
-				each(() => [W / 2, H / 2, halo]),
-				each(() => [...last, big * 0.84]),
+				...[2, 3].map(() => spots.map((spot) => [...spot, r * 1.2])),
+				each(() => [...last, big * 1.12]),
 			],
 			spots: [
 				...each((s) => [indent, row(s)]),
 				...spots.map(([x, y]) => [x + r * 1.22, y + r]),
-				...each((s) => [0, lane(s) + H * 0.07]),
+				...spots,
 				...(tall ? [[0, H * 0.76], [links[0] + say * 1.4, H * 0.76]] : [[0, lane(0)], [0, lane(1)]]),
 			],
 		};
@@ -1103,6 +1094,7 @@ if (team) {
 		const sun = ([x, y]) => `calc(50% + ${x - W / 2}px) calc(50% + ${art.offsetTop + y - stage.offsetHeight / 2}px)`;
 		stage.style.setProperty("--sunrise", sun(plan.suns[1][0]));
 		stage.style.setProperty("--sunset", sun(plan.suns[4][0]));
+		art.style.setProperty("--ring", `${plan.suns[3][0][2]}px`);
 		canvas.width = (W + BLEED[0] * 2) * devicePixelRatio;
 		canvas.height = (H + BLEED[1] * 2) * devicePixelRatio;
 		ink.scale(devicePixelRatio, devicePixelRatio);
