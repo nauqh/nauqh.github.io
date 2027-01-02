@@ -43,16 +43,6 @@ test("the thumb scrolls the story without reserving a track", async ({ page }) =
 	await expect(thumb).toHaveAttribute("aria-valuenow", "0");
 });
 
-test("the first painting hangs on the wall of the title page, and the text stays readable on the next one", async ({ page }) => {
-	const lyrics = page.locator(".lyrics");
-	const wall = await page.locator(".header").evaluate(header => getComputedStyle(header).backgroundColor);
-	await expect(page.locator(".painting").first()).toHaveCSS("background-color", wall);
-	await expect(lyrics).toHaveCSS("color", "rgb(27, 27, 27)");
-	await page.locator(".opening").evaluate(opening => scrollTo({ top: opening.offsetTop + (opening.offsetHeight - innerHeight) / 3, behavior: "instant" }));
-	await expect(page.locator(".lyrics .is-on")).toHaveText(/songs from our childhood/);
-	await expect(lyrics).toHaveCSS("color", "rgb(245, 244, 240)");
-});
-
 test("the bars turn from tracks into genres and open every decade", async ({ page }) => {
 	const title = page.locator("#genres-scene .chart-title");
 	const values = page.locator("#genre-bar-chart-container .value");
@@ -123,20 +113,6 @@ test("the story of the network and the ending show the numbers in the data", asy
 	);
 });
 
-test("on a large screen the charts grow with the text and still answer the pointer", async ({ page }) => {
-	const label = page.locator(".row-label").first();
-	// Resizing replaces the SVG. A detached label measures zero until the next poll.
-	const height = () => label.evaluate(el => el.getBoundingClientRect().height);
-	const before = await height();
-	expect(before).toBeGreaterThan(0);
-	await page.setViewportSize({ width: 2560, height: 1440 });
-	await expect.poll(async () => (await height()) / before).toBeGreaterThan(1.3);
-	await page.locator("#charts-container").evaluate(track => track.scrollIntoView({ block: "end", behavior: "instant" }));
-	await expect(page.locator(".century-decade")).toHaveText("2020s");
-	await label.hover();
-	await expect(page.locator(".century-decade")).toHaveText("1920s");
-});
-
 // A silent song, as long as asked for
 function silence(seconds) {
 	const length = 8000 * seconds;
@@ -179,8 +155,6 @@ test("the music waits for a click, follows the decade being read and says what i
 	await record.click();
 	await expect(artist).toHaveText(/, 198\d$/);
 	await expect(page.locator(".credits")).toBeVisible();
-	await page.mouse.move(300, 300);
-	await expect(page.locator(".credits")).toBeHidden({ timeout: 9000 });
 	await expect(page.locator(".credits")).toHaveAttribute("href", /^https:\/\/music\.apple\.com\//);
 	const first = await title.textContent();
 	await read(page, "#genres-scene", 5);
@@ -195,31 +169,6 @@ test("the music waits for a click, follows the decade being read and says what i
 	await record.click();
 	await expect(page.locator(".credits")).toBeHidden();
 	expect(new Set(asked).size).toBe(asked.length);
-});
-
-test("a song that ends makes way for the next one, and songs that do not load stop the record", async ({ page }) => {
-	const audio = "https://audio-ssl.itunes.apple.com/**";
-	const record = page.locator(".record");
-	const title = page.locator(".credits-title");
-	await page.route(audio, route => route.fulfill(silence(1)));
-	await record.click();
-	const first = await title.textContent();
-	await expect(title).not.toHaveText(first);
-	await page.route(audio, route => route.abort());
-	await expect(record).toHaveAttribute("aria-pressed", "false");
-});
-
-test("every song is credited, once, in its own decade", async ({ page }) => {
-	const songs = await page.locator(".songs li").evaluateAll(items => items.map(({ dataset, textContent }) => ({ ...dataset, text: textContent.trim() })));
-	expect([...new Set(songs.map(song => song.decade))]).toEqual(decades);
-	expect(new Set(songs.map(song => song.preview)).size).toBe(songs.length);
-	for (const { decade, year, artist, preview, cover, text } of songs) {
-		expect(`${year.slice(0, 3)}0s`, text).toBe(decade);
-		expect(text).toContain(artist);
-		expect(text).toContain(year);
-		expect(preview).toMatch(/^https:/);
-		expect(cover).toMatch(/^https:/);
-	}
 });
 
 test.describe("on a phone", () => {

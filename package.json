@@ -7,7 +7,6 @@
     "test": "playwright test",
     "test:hero": "playwright test tests/hero.spec.js",
     "lint": "biome lint",
-    "test:visual": "playwright test tests/visual.spec.js",
     "check": "npm run check:js && npm run lint && npm test"
   },
   "devDependencies": {

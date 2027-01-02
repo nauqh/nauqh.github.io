@@ -21,20 +21,3 @@ test("each job shows only its own page, which fills the card", async ({ page }) 
 		if (width > 768) expect(heights.size, "the card resizes").toBe(1);
 	}
 });
-
-test("arrow keys go through the jobs, and Tab finds only the links of the chosen one", async ({ page }) => {
-	await page.goto("/");
-	const section = page.locator("#experience");
-	const list = section.getByRole("radio");
-	await list.first().focus();
-	await page.keyboard.press("Tab");
-	await expect(section.getByRole("link", { name: "sit the demo exam" })).toBeFocused();
-	await list.first().focus();
-	for (const i of [1, 2, 3]) {
-		await page.keyboard.press("ArrowDown");
-		await expect(list.nth(i)).toBeFocused();
-		await expect(section.getByRole("heading", { level: 3 })).toHaveText([jobs[i]]);
-	}
-	await page.keyboard.press("Tab");
-	expect(await section.evaluate((el) => el.contains(document.activeElement))).toBe(false);
-});

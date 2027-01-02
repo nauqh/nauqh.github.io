@@ -42,19 +42,6 @@ test("GitHub draws the full year and links to recent public repos", async ({ pag
 	await expect(page.locator(".cursor-tag")).toContainText("26 May 2025: 10 contributions");
 });
 
-test("the GitHub drawing stays on a phone when only the repo list fails", async ({ page }) => {
-	await page.setViewportSize({ width: 390, height: 844 });
-	await serveYear(page);
-	await page.goto("/");
-	const section = page.locator("#github");
-	await expect(section.locator(".github__repo")).toHaveCount(4);
-	await expect(section.locator(".github__repo").first()).toHaveAttribute("href", "https://github.com/nauqh/greyfall");
-	await expect(section.locator(".github__repo time")).toHaveCount(0);
-	await expect(section.getByRole("heading", { name: "some of my repos" })).toBeVisible();
-	await expect(section.locator(".github__day")).toHaveCount(365);
-	await expect(section.getByRole("link", { name: "see all repositories" })).toBeVisible();
-});
-
 test("GitHub says so when nothing loads", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#github");

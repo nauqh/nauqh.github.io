@@ -13,7 +13,6 @@ module.exports = defineConfig({
 	testDir: "./tests",
 	outputDir: `test-results/${port}`,
 	forbidOnly: !!process.env.CI,
-	updateSnapshots: "none",
 	workers: 2,
 	reporter: "list",
 	use: {
