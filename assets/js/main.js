@@ -475,7 +475,10 @@ if (track) {
 	// All cards lie on top of each other, so the browser does not scroll to the one the keyboard reaches.
 	track.addEventListener("focusin", ({ target }) => {
 		const i = cards.indexOf(target) + 1;
-		if (i && staged() && target.matches(":focus-visible")) show(i);
+		if (!i || !staged() || !target.matches(":focus-visible")) return;
+		// The browser may have moved the page for the focus already, and Lenis would measure from the old place.
+		lenis.reset();
+		show(i);
 	});
 }
 
@@ -697,7 +700,9 @@ document.addEventListener("DOMContentLoaded", function () {
 		}).observe(document.querySelector(".main"));
 		// The keyboard can reach the card before it is open.
 		card.addEventListener("focusin", () => {
-			if (jobs.dataset.step < 2) lenis.scrollTo(jobs);
+			if (jobs.dataset.step >= 2) return;
+			lenis.reset(); // as for the projects
+			lenis.scrollTo(jobs);
 		});
 	}
 
