@@ -1678,7 +1678,8 @@ body:has(#project-drawer.active) .deck {
 
 .flight__string {
 	stroke-dasharray: 1;
-	stroke-dashoffset: calc(1 - var(--flown));
+	/* Firefox wants a unit inside calc(). */
+	stroke-dashoffset: calc(1px - var(--flown) * 1px);
 }
 
 /* It grows out of the last letter, and folds away as the paper opens. */
@@ -2923,6 +2924,12 @@ body:has(#project-drawer.active) .deck {
 
 #project-drawer.active {
 	visibility: visible;
+}
+
+/* Until the sheet has landed: Safari's engine crashes when the page gets its scrolling back during a transition. */
+.is-turning body,
+body:has(#project-drawer.active) {
+	overflow: hidden;
 }
 
 .project-drawer__panel {
@@ -4684,6 +4691,8 @@ body:has(#project-drawer.active) .deck {
 }
 
 .building__play {
+	/* Safari paints a video over what follows it. */
+	position: relative;
 	grid-area: 1 / 1;
 	place-self: end start;
 	gap: 0.4rem;

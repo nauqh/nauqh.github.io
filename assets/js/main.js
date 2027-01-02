@@ -43,6 +43,8 @@ if (deck) {
 		const i = [...row.children].indexOf(target.closest(".day__card"));
 		if (i >= 0) show(i);
 	};
+	// Safari does not focus a clicked button.
+	row.addEventListener("click", ({ target }) => target.closest(".day__card")?.focus());
 	row.addEventListener("mouseover", point);
 	row.addEventListener("focusin", point);
 	row.addEventListener("mouseleave", () => row.contains(document.activeElement) ? point({ target: document.activeElement }) : show());
@@ -798,7 +800,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		releaseDrawer = holdFocus(projectDrawer);
 		document.querySelector(".cursor-tag")?.classList.remove("is-on");
 		lenis.stop();
-		document.body.style.overflow = "hidden";
 	}
 
 	function hideDrawer() {
@@ -808,7 +809,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		projectDrawer.setAttribute("aria-hidden", "true");
 		projectDrawer.inert = true;
 		lenis.start();
-		document.body.style.overflow = "";
 	}
 
 	const projects = document.querySelectorAll(".project-card");
